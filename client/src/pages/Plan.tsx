@@ -11,6 +11,7 @@ import { CurrencyConverter, CurrencyConverterSkeleton } from "@/components/Curre
 import { YouTubeVideoGrid, YouTubeVideoGridSkeleton } from "@/components/YouTubeVideoGrid";
 import { ItineraryBuilder, ItineraryBuilderSkeleton } from "@/components/ItineraryBuilder";
 import { TripSummary, TripSummarySkeleton } from "@/components/TripSummary";
+import { SuggestedActivities } from "@/components/SuggestedActivities";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -258,11 +259,12 @@ export function Plan() {
               onShare={handleShare}
             />
             
+            <SuggestedActivities destination={tripPlan.preferences.destination} />
+
             <div className="grid gap-6 lg:grid-cols-3">
               <div className="lg:col-span-2">
                 <ItineraryBuilder
                   itinerary={tripPlan.itinerary}
-                  currency={tripPlan.currency.code}
                 />
               </div>
               <div className="space-y-6">

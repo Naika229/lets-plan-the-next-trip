@@ -182,7 +182,7 @@ function generateFallbackItinerary(
             : `Explore the local area of ${request.destination}`,
           location: request.destination,
           duration: "2 hours",
-          type: (i === 0 ? "transport" : "sightseeing") as const,
+          type: i === 0 ? "transport" as const : "sightseeing" as const,
           estimatedCost: i === 0 ? 30 : 25,
         },
         {
@@ -204,7 +204,7 @@ function generateFallbackItinerary(
             : `${request.travelStyle.join(" & ")} experience based on your preferences`,
           location: request.destination,
           duration: "3 hours",
-          type: (i === tripDays - 1 ? "shopping" : "activity") as const,
+          type: i === tripDays - 1 ? "shopping" as const : "activity" as const,
           estimatedCost: 60,
         },
         {
