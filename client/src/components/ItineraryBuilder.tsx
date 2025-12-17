@@ -116,7 +116,7 @@ export function ItineraryBuilder({ itinerary, currency = "USD" }: ItineraryBuild
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Calendar className="h-5 w-5 text-primary" />
-            Suggested Itinerary
+            Must-See Attractions & Itinerary
           </CardTitle>
           <div className="flex items-center gap-2">
             <Badge variant="secondary" className="gap-1">

@@ -206,68 +206,6 @@ export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryPro
         </CardContent>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {selectedFlight && (
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Plane className="h-5 w-5 text-primary" />
-                Suggested Flight
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <p className="font-medium">{selectedFlight.airline}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {selectedFlight.departureAirport} → {selectedFlight.arrivalAirport}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {selectedFlight.duration} • {selectedFlight.stops === 0 ? "Direct" : `${selectedFlight.stops} stop(s)`}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="text-xl font-semibold text-primary">
-                    {formatPrice(selectedFlight.price, selectedFlight.currency)}
-                  </p>
-                  <p className="text-xs text-muted-foreground">per person</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        )}
-
-        {selectedHotel && (
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Hotel className="h-5 w-5 text-primary" />
-                Suggested Hotel
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <p className="font-medium">{selectedHotel.name}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {selectedHotel.rating} stars • {selectedHotel.distanceFromCenter} from center
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {selectedHotel.amenities.slice(0, 3).join(", ")}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="text-xl font-semibold text-primary">
-                    {formatPrice(selectedHotel.pricePerNight, selectedHotel.currency)}
-                  </p>
-                  <p className="text-xs text-muted-foreground">per night</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        )}
-      </div>
-
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-base">
@@ -282,20 +220,12 @@ export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryPro
 
       <Card className="speakable-content trip-summary">
         <CardHeader className="pb-2">
-          <CardTitle className="text-base">Estimated Cost Breakdown (USD)</CardTitle>
+          <CardTitle className="text-base">Estimated Activities Cost (USD)</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Flights ({preferences.travelers} travelers)</span>
-              <span>{formatPrice((selectedFlight?.price || 0) * preferences.travelers)}</span>
-            </div>
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Accommodation ({tripDuration} nights)</span>
-              <span>{formatPrice((selectedHotel?.pricePerNight || 0) * tripDuration)}</span>
-            </div>
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Activities & Experiences</span>
+              <span className="text-muted-foreground">Attractions & Experiences</span>
               <span>{formatPrice(itinerary.reduce((sum, day) => sum + day.dailyBudget, 0) * 0.6)}</span>
             </div>
             <div className="flex items-center justify-between text-sm">
@@ -304,8 +234,8 @@ export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryPro
             </div>
             <Separator />
             <div className="flex items-center justify-between font-semibold">
-              <span>Estimated Total</span>
-              <span className="text-lg text-primary">{formatPrice(totalEstimatedCost)}</span>
+              <span>Estimated Total for {tripDuration} Days</span>
+              <span className="text-lg text-primary">{formatPrice(itinerary.reduce((sum, day) => sum + day.dailyBudget, 0))}</span>
             </div>
           </div>
         </CardContent>

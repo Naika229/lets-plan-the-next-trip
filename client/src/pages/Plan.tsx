@@ -81,12 +81,10 @@ export function Plan() {
     setLoadingProgress(0);
     
     const loadingSteps = [
-      { progress: 15, message: "Searching for flights..." },
-      { progress: 30, message: "Finding the best hotels..." },
-      { progress: 45, message: "Checking weather forecasts..." },
-      { progress: 60, message: "Getting currency rates..." },
-      { progress: 75, message: "Curating travel videos..." },
-      { progress: 90, message: "Generating your personalized itinerary..." },
+      { progress: 20, message: "Checking weather forecasts..." },
+      { progress: 40, message: "Getting currency rates..." },
+      { progress: 60, message: "Curating travel videos..." },
+      { progress: 80, message: "Finding must-see attractions..." },
       { progress: 100, message: "Finalizing your trip plan..." },
     ];
 
@@ -178,14 +176,12 @@ export function Plan() {
           <Progress value={loadingProgress} className="h-2" />
           <p className="mt-2 text-sm text-muted-foreground">{loadingProgress}%</p>
 
-          <div className="mt-8 grid grid-cols-3 gap-4">
+          <div className="mt-8 grid grid-cols-4 gap-4">
             {[
-              { icon: Plane, label: "Flights", done: loadingProgress >= 15 },
-              { icon: Hotel, label: "Hotels", done: loadingProgress >= 30 },
-              { icon: Sun, label: "Weather", done: loadingProgress >= 45 },
-              { icon: DollarSign, label: "Currency", done: loadingProgress >= 60 },
-              { icon: Play, label: "Videos", done: loadingProgress >= 75 },
-              { icon: Calendar, label: "Itinerary", done: loadingProgress >= 90 },
+              { icon: Sun, label: "Weather", done: loadingProgress >= 20 },
+              { icon: DollarSign, label: "Currency", done: loadingProgress >= 40 },
+              { icon: Play, label: "Videos", done: loadingProgress >= 60 },
+              { icon: Calendar, label: "Attractions", done: loadingProgress >= 80 },
             ].map((item) => (
               <div
                 key={item.label}
@@ -240,24 +236,14 @@ export function Plan() {
         </Alert>
 
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:w-auto lg:grid-cols-none lg:flex">
+          <TabsList className="grid w-full grid-cols-2 lg:w-auto lg:grid-cols-none lg:flex">
             <TabsTrigger value="overview" className="gap-2" data-testid="tab-overview">
               <Calendar className="h-4 w-4" />
-              <span className="hidden sm:inline">Overview</span>
-            </TabsTrigger>
-            <TabsTrigger value="flights" className="gap-2" data-testid="tab-flights">
-              <Plane className="h-4 w-4" />
-              <span className="hidden sm:inline">Flights</span>
-              <Badge variant="secondary" className="ml-1">{tripPlan.flights.length}</Badge>
-            </TabsTrigger>
-            <TabsTrigger value="hotels" className="gap-2" data-testid="tab-hotels">
-              <Hotel className="h-4 w-4" />
-              <span className="hidden sm:inline">Hotels</span>
-              <Badge variant="secondary" className="ml-1">{tripPlan.hotels.length}</Badge>
+              <span className="hidden sm:inline">Attractions & Itinerary</span>
             </TabsTrigger>
             <TabsTrigger value="inspiration" className="gap-2" data-testid="tab-inspiration">
               <Play className="h-4 w-4" />
-              <span className="hidden sm:inline">Inspiration</span>
+              <span className="hidden sm:inline">Inspiration Videos</span>
             </TabsTrigger>
           </TabsList>
 
@@ -290,51 +276,6 @@ export function Plan() {
                 />
               </div>
             </div>
-          </TabsContent>
-
-          <TabsContent value="flights" className="space-y-4">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Plane className="h-5 w-5 text-primary" />
-                  Available Flights
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {tripPlan.flights.map((flight) => (
-                  <FlightCard
-                    key={flight.id}
-                    flight={flight}
-                    selected={selectedFlight?.id === flight.id}
-                    onSelect={(f) => setSelectedFlight(f)}
-                    showCompare
-                  />
-                ))}
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="hotels" className="space-y-4">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Hotel className="h-5 w-5 text-primary" />
-                  Recommended Hotels
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {tripPlan.hotels.map((hotel) => (
-                    <HotelCard
-                      key={hotel.id}
-                      hotel={hotel}
-                      selected={selectedHotel?.id === hotel.id}
-                      onSelect={(h) => setSelectedHotel(h)}
-                    />
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
           </TabsContent>
 
           <TabsContent value="inspiration" className="space-y-6">
