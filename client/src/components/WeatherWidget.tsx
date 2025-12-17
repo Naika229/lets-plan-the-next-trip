@@ -1,0 +1,164 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { Sun, Cloud, CloudRain, CloudSnow, CloudLightning, Wind, Droplets, Thermometer } from "lucide-react";
+import { type WeatherDay } from "@shared/schema";
+import { cn } from "@/lib/utils";
+
+interface WeatherWidgetProps {
+  weather: WeatherDay[];
+  destination: string;
+}
+
+const weatherIcons: Record<string, typeof Sun> = {
+  "clear": Sun,
+  "sunny": Sun,
+  "clouds": Cloud,
+  "cloudy": Cloud,
+  "partly cloudy": Cloud,
+  "rain": CloudRain,
+  "drizzle": CloudRain,
+  "thunderstorm": CloudLightning,
+  "snow": CloudSnow,
+};
+
+const getWeatherIcon = (condition: string) => {
+  const lowerCondition = condition.toLowerCase();
+  for (const [key, Icon] of Object.entries(weatherIcons)) {
+    if (lowerCondition.includes(key)) {
+      return Icon;
+    }
+  }
+  return Sun;
+};
+
+const getWeatherColor = (condition: string) => {
+  const lowerCondition = condition.toLowerCase();
+  if (lowerCondition.includes("sun") || lowerCondition.includes("clear")) {
+    return "text-yellow-500";
+  }
+  if (lowerCondition.includes("rain") || lowerCondition.includes("drizzle")) {
+    return "text-blue-500";
+  }
+  if (lowerCondition.includes("snow")) {
+    return "text-sky-300";
+  }
+  if (lowerCondition.includes("thunder")) {
+    return "text-purple-500";
+  }
+  return "text-gray-500";
+};
+
+export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
+  if (!weather || weather.length === 0) {
+    return null;
+  }
+
+  const today = weather[0];
+  const Icon = getWeatherIcon(today.condition);
+
+  return (
+    <Card data-testid="weather-widget">
+      <CardHeader className="pb-2">
+        <CardTitle className="flex items-center justify-between gap-2 text-lg">
+          <span>Weather in {destination}</span>
+          <div className="flex items-center gap-1 text-sm font-normal text-muted-foreground">
+            <Thermometer className="h-4 w-4" />
+            <span>7-Day Forecast</span>
+          </div>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="flex items-center justify-between gap-4 rounded-lg bg-muted p-4">
+          <div className="flex items-center gap-4">
+            <Icon className={cn("h-16 w-16", getWeatherColor(today.condition))} />
+            <div>
+              <p className="text-4xl font-bold">{today.tempHigh}°</p>
+              <p className="text-sm text-muted-foreground capitalize">{today.condition}</p>
+            </div>
+          </div>
+          <div className="space-y-2 text-sm">
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Droplets className="h-4 w-4 text-blue-500" />
+              <span>{today.humidity}% humidity</span>
+            </div>
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Wind className="h-4 w-4" />
+              <span>{today.windSpeed} km/h wind</span>
+            </div>
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <CloudRain className="h-4 w-4 text-blue-400" />
+              <span>{today.precipitation}% rain</span>
+            </div>
+          </div>
+        </div>
+
+        <ScrollArea className="w-full">
+          <div className="flex gap-2 pb-2">
+            {weather.map((day, index) => {
+              const DayIcon = getWeatherIcon(day.condition);
+              return (
+                <div
+                  key={day.date}
+                  className={cn(
+                    "flex min-w-[80px] flex-col items-center gap-1 rounded-lg p-3 text-center",
+                    index === 0 ? "bg-primary/10" : "bg-muted/50"
+                  )}
+                  data-testid={`weather-day-${index}`}
+                >
+                  <p className="text-xs font-medium">
+                    {index === 0 ? "Today" : day.dayName}
+                  </p>
+                  <DayIcon className={cn("h-6 w-6", getWeatherColor(day.condition))} />
+                  <div className="flex items-center gap-1 text-sm">
+                    <span className="font-semibold">{day.tempHigh}°</span>
+                    <span className="text-muted-foreground">{day.tempLow}°</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">{day.precipitation}%</p>
+                </div>
+              );
+            })}
+          </div>
+          <ScrollBar orientation="horizontal" />
+        </ScrollArea>
+      </CardContent>
+    </Card>
+  );
+}
+
+export function WeatherWidgetSkeleton() {
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <div className="flex items-center justify-between">
+          <div className="h-6 w-40 animate-pulse rounded bg-muted" />
+          <div className="h-4 w-24 animate-pulse rounded bg-muted" />
+        </div>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="flex items-center justify-between gap-4 rounded-lg bg-muted p-4">
+          <div className="flex items-center gap-4">
+            <div className="h-16 w-16 animate-pulse rounded-full bg-muted-foreground/20" />
+            <div className="space-y-2">
+              <div className="h-10 w-20 animate-pulse rounded bg-muted-foreground/20" />
+              <div className="h-4 w-16 animate-pulse rounded bg-muted-foreground/20" />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <div className="h-4 w-24 animate-pulse rounded bg-muted-foreground/20" />
+            <div className="h-4 w-24 animate-pulse rounded bg-muted-foreground/20" />
+            <div className="h-4 w-24 animate-pulse rounded bg-muted-foreground/20" />
+          </div>
+        </div>
+        <div className="flex gap-2">
+          {Array.from({ length: 7 }).map((_, i) => (
+            <div key={i} className="min-w-[80px] space-y-2 rounded-lg bg-muted/50 p-3">
+              <div className="mx-auto h-3 w-10 animate-pulse rounded bg-muted" />
+              <div className="mx-auto h-6 w-6 animate-pulse rounded-full bg-muted" />
+              <div className="mx-auto h-4 w-12 animate-pulse rounded bg-muted" />
+            </div>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

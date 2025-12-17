@@ -1,0 +1,55 @@
+# TripPlanner - AI-Powered Trip Planning Website
+
+## Overview
+An AI-powered trip planning platform that aggregates live data from multiple sources to create comprehensive travel plans. Features include flight/hotel searches, weather forecasts, currency conversion, YouTube inspiration, and AI-generated itineraries.
+
+## Current State
+- Full-stack JavaScript application with Express backend and React frontend
+- Using in-memory storage (MemStorage) for trip persistence
+- OpenAI integration for AI-powered itinerary generation
+- Mock data for flights, hotels, weather, currency, and YouTube videos (ready for real API integration)
+
+## Recent Changes
+- December 17, 2025: Initial implementation complete
+  - Built all frontend components with Airbnb-inspired design
+  - Implemented backend API endpoints for trip planning
+  - Added AI-powered itinerary generation with OpenAI
+  - Created comprehensive data schema with Drizzle tables
+
+## Project Architecture
+
+### Frontend (`client/src/`)
+- **Pages**: Home (landing with hero), Plan (trip planner), Destinations (browse destinations)
+- **Components**: Header, Footer, TripPlannerForm, FlightCard, HotelCard, WeatherWidget, CurrencyConverter, YouTubeVideoGrid, ItineraryBuilder, TripSummary
+- **Design**: Following design_guidelines.md - Inter/Playfair Display fonts, mobile-first responsive, dark mode support
+
+### Backend (`server/`)
+- **routes.ts**: All API endpoints for trip planning, data fetching
+- **storage.ts**: In-memory storage for users and saved trips
+- **openai-helper.ts**: AI-powered itinerary generation
+
+### Shared (`shared/`)
+- **schema.ts**: TypeScript types, Zod validation schemas, Drizzle tables
+
+## Key API Endpoints
+- `POST /api/plan-trip` - Main trip planning endpoint (aggregates all data)
+- `GET /api/weather/:city` - Weather forecast
+- `GET /api/currency/:destination` - Currency rates
+- `GET /api/videos/:destination` - YouTube videos
+- `POST /api/flights/search` - Flight search
+- `POST /api/hotels/search` - Hotel search
+- `POST /api/export/pdf` - Export trip as PDF
+
+## User Preferences
+- Design follows Airbnb-inspired visual hierarchy
+- Inter for body text, Playfair Display for headings
+- Mobile-first responsive approach
+- Dark mode support with proper color tokens
+
+## API Keys Required (for live data)
+- `OWM_KEY` - OpenWeatherMap API key for weather data
+- `AMADEUS_TOKEN` - Amadeus API for flight data
+- `YOUTUBE_KEY` - YouTube Data API for video content
+
+## Running the Project
+The workflow `Start application` runs `npm run dev` which starts Express + Vite on port 5000.
