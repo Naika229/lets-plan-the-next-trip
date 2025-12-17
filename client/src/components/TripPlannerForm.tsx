@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
@@ -50,6 +50,13 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
   const [showDepartureSuggestions, setShowDepartureSuggestions] = useState(false);
   const [destinations, setDestinations] = useState<string[]>([]);
   const [showStats, setShowStats] = useState<{ city: string; country: string } | null>(null);
+  const formRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (formRef.current) {
+      formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [currentStep]);
 
   const form = useForm<TripPreferences>({
     resolver: zodResolver(tripPreferencesSchema),
@@ -140,7 +147,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
   const progress = (currentStep / steps.length) * 100;
 
   return (
-    <Card className="mx-auto w-full max-w-2xl">
+    <Card ref={formRef} className="mx-auto w-full max-w-2xl">
       <CardHeader className="space-y-4">
         <div className="flex items-center justify-between gap-4">
           {steps.map((step, index) => (
