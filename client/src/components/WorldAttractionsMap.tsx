@@ -8,6 +8,14 @@ import { MapPin, Star, Globe } from "lucide-react";
 const topAttractions = [
   {
     id: 1,
+    name: "El Morro",
+    location: "San Juan, Puerto Rico",
+    coordinates: [18.4702, -66.1214] as [number, number],
+    visitors: "1.2M/year",
+    description: "16th-century Spanish fortress guarding San Juan Bay",
+  },
+  {
+    id: 2,
     name: "Eiffel Tower",
     location: "Paris, France",
     coordinates: [48.8584, 2.2945] as [number, number],
@@ -15,7 +23,7 @@ const topAttractions = [
     description: "Iconic iron lattice tower on the Champ de Mars",
   },
   {
-    id: 2,
+    id: 3,
     name: "Colosseum",
     location: "Rome, Italy",
     coordinates: [41.8902, 12.4922] as [number, number],
@@ -23,7 +31,7 @@ const topAttractions = [
     description: "Ancient Roman amphitheater and gladiatorial arena",
   },
   {
-    id: 3,
+    id: 4,
     name: "Machu Picchu",
     location: "Cusco, Peru",
     coordinates: [-13.1631, -72.545] as [number, number],
@@ -31,7 +39,7 @@ const topAttractions = [
     description: "15th-century Incan citadel in the Andes Mountains",
   },
   {
-    id: 4,
+    id: 5,
     name: "Great Wall of China",
     location: "Beijing, China",
     coordinates: [40.4319, 116.5704] as [number, number],
@@ -39,7 +47,7 @@ const topAttractions = [
     description: "Ancient fortification stretching 13,000+ miles",
   },
   {
-    id: 5,
+    id: 6,
     name: "Taj Mahal",
     location: "Agra, India",
     coordinates: [27.1751, 78.0421] as [number, number],
@@ -47,7 +55,7 @@ const topAttractions = [
     description: "Ivory-white marble mausoleum and UNESCO World Heritage Site",
   },
   {
-    id: 6,
+    id: 7,
     name: "Grand Canyon",
     location: "Arizona, USA",
     coordinates: [36.0544, -112.1401] as [number, number],
@@ -55,7 +63,7 @@ const topAttractions = [
     description: "Steep-sided canyon carved by the Colorado River",
   },
   {
-    id: 7,
+    id: 8,
     name: "Christ the Redeemer",
     location: "Rio de Janeiro, Brazil",
     coordinates: [-22.9519, -43.2105] as [number, number],
@@ -63,7 +71,7 @@ const topAttractions = [
     description: "Art Deco statue of Jesus Christ atop Corcovado mountain",
   },
   {
-    id: 8,
+    id: 9,
     name: "Petra",
     location: "Ma'an, Jordan",
     coordinates: [30.3285, 35.4444] as [number, number],
@@ -71,20 +79,12 @@ const topAttractions = [
     description: "Ancient city carved into rose-red cliffs",
   },
   {
-    id: 9,
+    id: 10,
     name: "Sydney Opera House",
     location: "Sydney, Australia",
     coordinates: [-33.8568, 151.2153] as [number, number],
     visitors: "10.9M/year",
     description: "Iconic performing arts venue with distinctive sail design",
-  },
-  {
-    id: 10,
-    name: "Statue of Liberty",
-    location: "New York, USA",
-    coordinates: [40.6892, -74.0445] as [number, number],
-    visitors: "4.5M/year",
-    description: "Colossal neoclassical sculpture on Liberty Island",
   },
 ];
 
