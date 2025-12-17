@@ -16,7 +16,7 @@ export interface ItineraryRequest {
   startDate: string;
   endDate: string;
   budget: "budget" | "moderate" | "luxury";
-  travelStyle: string;
+  travelStyle: string[];
   interests: string[];
   travelers: number;
 }
@@ -65,7 +65,7 @@ export async function generateItinerary(request: ItineraryRequest): Promise<Gene
 Trip Details:
 - Dates: ${request.startDate} to ${request.endDate}
 - Budget Level: ${request.budget}
-- Travel Style: ${request.travelStyle}
+- Travel Style: ${request.travelStyle.join(", ")}
 - Interests: ${request.interests.join(", ")}
 - Number of Travelers: ${request.travelers}
 
@@ -201,7 +201,7 @@ function generateFallbackItinerary(
           title: i === tripDays - 1 ? "Last-minute Shopping" : "Afternoon Activity",
           description: i === tripDays - 1 
             ? "Pick up souvenirs and gifts before departure"
-            : `${request.travelStyle} experience based on your preferences`,
+            : `${request.travelStyle.join(" & ")} experience based on your preferences`,
           location: request.destination,
           duration: "3 hours",
           type: (i === tripDays - 1 ? "shopping" : "activity") as const,
