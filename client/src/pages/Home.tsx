@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { popularDestinations } from "@shared/schema";
 import { useState } from "react";
+import { WorldAttractionsMap } from "@/components/WorldAttractionsMap";
 
 const features = [
   {
@@ -182,6 +183,21 @@ export function Home() {
       </section>
 
       <section className="bg-muted py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="text-center mb-8">
+            <Badge variant="outline" className="mb-4">Explore</Badge>
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl">
+              World's Top Attractions
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
+              Discover iconic landmarks and must-see destinations around the globe.
+            </p>
+          </div>
+          <WorldAttractionsMap />
+        </div>
+      </section>
+
+      <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
