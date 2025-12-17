@@ -1,0 +1,482 @@
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { format } from "date-fns";
+import { Calendar as CalendarIcon, MapPin, Users, Wallet, Compass, Search, Sparkles, ChevronRight, ChevronLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Progress } from "@/components/ui/progress";
+import { tripPreferencesSchema, type TripPreferences, popularDestinations, travelInterests } from "@shared/schema";
+import { cn } from "@/lib/utils";
+
+interface TripPlannerFormProps {
+  onSubmit: (data: TripPreferences) => void;
+  isLoading?: boolean;
+}
+
+const steps = [
+  { id: 1, title: "Where & When", icon: MapPin },
+  { id: 2, title: "Travel Style", icon: Compass },
+  { id: 3, title: "Interests", icon: Sparkles },
+];
+
+const budgetOptions = [
+  { value: "budget", label: "Budget-Friendly", description: "Best value for money" },
+  { value: "moderate", label: "Moderate", description: "Balance of comfort & cost" },
+  { value: "luxury", label: "Luxury", description: "Premium experiences" },
+];
+
+const travelStyleOptions = [
+  { value: "adventure", label: "Adventure", icon: "mountain-snow" },
+  { value: "relaxation", label: "Relaxation", icon: "palmtree" },
+  { value: "cultural", label: "Cultural", icon: "landmark" },
+  { value: "family", label: "Family", icon: "users" },
+  { value: "romantic", label: "Romantic", icon: "heart" },
+  { value: "solo", label: "Solo", icon: "user" },
+];
+
+export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
+  const [currentStep, setCurrentStep] = useState(1);
+  const [destinationSearch, setDestinationSearch] = useState("");
+  const [departureSearch, setDepartureSearch] = useState("");
+  const [showDestinationSuggestions, setShowDestinationSuggestions] = useState(false);
+  const [showDepartureSuggestions, setShowDepartureSuggestions] = useState(false);
+
+  const form = useForm<TripPreferences>({
+    resolver: zodResolver(tripPreferencesSchema),
+    defaultValues: {
+      destination: "",
+      departureCity: "",
+      startDate: "",
+      endDate: "",
+      budget: "moderate",
+      travelStyle: "cultural",
+      interests: [],
+      travelers: 2,
+    },
+  });
+
+  const { watch, setValue, formState: { errors } } = form;
+  const selectedInterests = watch("interests") || [];
+  const startDate = watch("startDate");
+  const endDate = watch("endDate");
+
+  const filteredDestinations = popularDestinations.filter(
+    (dest) =>
+      dest.city.toLowerCase().includes(destinationSearch.toLowerCase()) ||
+      dest.country.toLowerCase().includes(destinationSearch.toLowerCase())
+  );
+
+  const filteredDepartures = popularDestinations.filter(
+    (dest) =>
+      dest.city.toLowerCase().includes(departureSearch.toLowerCase()) ||
+      dest.country.toLowerCase().includes(departureSearch.toLowerCase())
+  );
+
+  const toggleInterest = (interest: string) => {
+    const current = selectedInterests;
+    if (current.includes(interest)) {
+      setValue("interests", current.filter((i) => i !== interest));
+    } else {
+      setValue("interests", [...current, interest]);
+    }
+  };
+
+  const handleNext = async () => {
+    let fieldsToValidate: (keyof TripPreferences)[] = [];
+    
+    if (currentStep === 1) {
+      fieldsToValidate = ["destination", "departureCity", "startDate", "endDate"];
+    } else if (currentStep === 2) {
+      fieldsToValidate = ["budget", "travelStyle", "travelers"];
+    }
+
+    const isValid = await form.trigger(fieldsToValidate);
+    if (isValid && currentStep < 3) {
+      setCurrentStep(currentStep + 1);
+    }
+  };
+
+  const handleBack = () => {
+    if (currentStep > 1) {
+      setCurrentStep(currentStep - 1);
+    }
+  };
+
+  const handleFormSubmit = form.handleSubmit((data) => {
+    onSubmit(data);
+  });
+
+  const progress = (currentStep / steps.length) * 100;
+
+  return (
+    <Card className="mx-auto w-full max-w-2xl">
+      <CardHeader className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          {steps.map((step, index) => (
+            <div
+              key={step.id}
+              className={cn(
+                "flex flex-1 items-center gap-2",
+                step.id <= currentStep ? "text-foreground" : "text-muted-foreground"
+              )}
+            >
+              <div
+                className={cn(
+                  "flex h-8 w-8 items-center justify-center rounded-full border-2 text-sm font-medium transition-colors",
+                  step.id === currentStep
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : step.id < currentStep
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "border-muted"
+                )}
+              >
+                {step.id}
+              </div>
+              <span className="hidden text-sm font-medium sm:inline">{step.title}</span>
+              {index < steps.length - 1 && (
+                <div
+                  className={cn(
+                    "ml-2 h-0.5 flex-1",
+                    step.id < currentStep ? "bg-primary" : "bg-muted"
+                  )}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+        <Progress value={progress} className="h-1" />
+      </CardHeader>
+
+      <CardContent>
+        <form onSubmit={handleFormSubmit} className="space-y-6">
+          {currentStep === 1 && (
+            <div className="space-y-6">
+              <CardTitle className="font-serif text-2xl">Where would you like to go?</CardTitle>
+              <CardDescription>
+                Tell us your dream destination and travel dates
+              </CardDescription>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="departure">Departure City</Label>
+                  <div className="relative">
+                    <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                      id="departure"
+                      placeholder="Where are you flying from?"
+                      className="pl-10"
+                      value={departureSearch}
+                      onChange={(e) => {
+                        setDepartureSearch(e.target.value);
+                        setShowDepartureSuggestions(true);
+                      }}
+                      onFocus={() => setShowDepartureSuggestions(true)}
+                      onBlur={() => setTimeout(() => setShowDepartureSuggestions(false), 200)}
+                      data-testid="input-departure"
+                    />
+                    {showDepartureSuggestions && departureSearch && filteredDepartures.length > 0 && (
+                      <div className="absolute z-10 mt-1 w-full rounded-md border border-border bg-popover p-1 shadow-lg">
+                        {filteredDepartures.slice(0, 5).map((dest) => (
+                          <button
+                            key={dest.code}
+                            type="button"
+                            className="w-full rounded-sm px-3 py-2 text-left text-sm hover-elevate"
+                            onClick={() => {
+                              setValue("departureCity", `${dest.city}, ${dest.country}`);
+                              setDepartureSearch(`${dest.city}, ${dest.country}`);
+                              setShowDepartureSuggestions(false);
+                            }}
+                            data-testid={`departure-option-${dest.code}`}
+                          >
+                            <span className="font-medium">{dest.city}</span>
+                            <span className="text-muted-foreground">, {dest.country}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  {errors.departureCity && (
+                    <p className="text-sm text-destructive">{errors.departureCity.message}</p>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="destination">Destination</Label>
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                      id="destination"
+                      placeholder="Search destinations..."
+                      className="pl-10"
+                      value={destinationSearch}
+                      onChange={(e) => {
+                        setDestinationSearch(e.target.value);
+                        setShowDestinationSuggestions(true);
+                      }}
+                      onFocus={() => setShowDestinationSuggestions(true)}
+                      onBlur={() => setTimeout(() => setShowDestinationSuggestions(false), 200)}
+                      data-testid="input-destination"
+                    />
+                    {showDestinationSuggestions && destinationSearch && filteredDestinations.length > 0 && (
+                      <div className="absolute z-10 mt-1 w-full rounded-md border border-border bg-popover p-1 shadow-lg">
+                        {filteredDestinations.slice(0, 5).map((dest) => (
+                          <button
+                            key={dest.code}
+                            type="button"
+                            className="w-full rounded-sm px-3 py-2 text-left text-sm hover-elevate"
+                            onClick={() => {
+                              setValue("destination", `${dest.city}, ${dest.country}`);
+                              setDestinationSearch(`${dest.city}, ${dest.country}`);
+                              setShowDestinationSuggestions(false);
+                            }}
+                            data-testid={`destination-option-${dest.code}`}
+                          >
+                            <span className="font-medium">{dest.city}</span>
+                            <span className="text-muted-foreground">, {dest.country}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  {errors.destination && (
+                    <p className="text-sm text-destructive">{errors.destination.message}</p>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label>Start Date</Label>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant="outline"
+                        className={cn(
+                          "w-full justify-start text-left font-normal",
+                          !startDate && "text-muted-foreground"
+                        )}
+                        data-testid="button-start-date"
+                      >
+                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        {startDate ? format(new Date(startDate), "PPP") : "Pick a date"}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={startDate ? new Date(startDate) : undefined}
+                        onSelect={(date) => date && setValue("startDate", date.toISOString().split("T")[0])}
+                        disabled={(date) => date < new Date()}
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                  {errors.startDate && (
+                    <p className="text-sm text-destructive">{errors.startDate.message}</p>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <Label>End Date</Label>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant="outline"
+                        className={cn(
+                          "w-full justify-start text-left font-normal",
+                          !endDate && "text-muted-foreground"
+                        )}
+                        data-testid="button-end-date"
+                      >
+                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        {endDate ? format(new Date(endDate), "PPP") : "Pick a date"}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={endDate ? new Date(endDate) : undefined}
+                        onSelect={(date) => date && setValue("endDate", date.toISOString().split("T")[0])}
+                        disabled={(date) => 
+                          date < new Date() || 
+                          (startDate ? date < new Date(startDate) : false)
+                        }
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                  {errors.endDate && (
+                    <p className="text-sm text-destructive">{errors.endDate.message}</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {currentStep === 2 && (
+            <div className="space-y-6">
+              <CardTitle className="font-serif text-2xl">How do you like to travel?</CardTitle>
+              <CardDescription>
+                Help us customize your trip to match your style
+              </CardDescription>
+
+              <div className="space-y-4">
+                <Label>Number of Travelers</Label>
+                <div className="flex items-center gap-4">
+                  <Users className="h-5 w-5 text-muted-foreground" />
+                  <Select
+                    value={String(watch("travelers"))}
+                    onValueChange={(value) => setValue("travelers", parseInt(value))}
+                  >
+                    <SelectTrigger className="w-32" data-testid="select-travelers">
+                      <SelectValue placeholder="Select" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
+                        <SelectItem key={num} value={String(num)}>
+                          {num} {num === 1 ? "traveler" : "travelers"}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <Label>Budget Level</Label>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {budgetOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      className={cn(
+                        "flex flex-col items-start rounded-md border p-4 text-left transition-colors hover-elevate",
+                        watch("budget") === option.value
+                          ? "border-primary bg-primary/5"
+                          : "border-border"
+                      )}
+                      onClick={() => setValue("budget", option.value as TripPreferences["budget"])}
+                      data-testid={`budget-${option.value}`}
+                    >
+                      <Wallet className={cn(
+                        "mb-2 h-5 w-5",
+                        watch("budget") === option.value ? "text-primary" : "text-muted-foreground"
+                      )} />
+                      <span className="font-medium">{option.label}</span>
+                      <span className="text-xs text-muted-foreground">{option.description}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <Label>Travel Style</Label>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {travelStyleOptions.map((style) => (
+                    <button
+                      key={style.value}
+                      type="button"
+                      className={cn(
+                        "flex items-center gap-2 rounded-md border p-3 text-left transition-colors hover-elevate",
+                        watch("travelStyle") === style.value
+                          ? "border-primary bg-primary/5"
+                          : "border-border"
+                      )}
+                      onClick={() => setValue("travelStyle", style.value as TripPreferences["travelStyle"])}
+                      data-testid={`style-${style.value}`}
+                    >
+                      <span className={cn(
+                        "text-sm font-medium",
+                        watch("travelStyle") === style.value && "text-primary"
+                      )}>
+                        {style.label}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {currentStep === 3 && (
+            <div className="space-y-6">
+              <CardTitle className="font-serif text-2xl">What are you interested in?</CardTitle>
+              <CardDescription>
+                Select all that apply to personalize your recommendations
+              </CardDescription>
+
+              <div className="flex flex-wrap gap-2">
+                {travelInterests.map((interest) => (
+                  <Badge
+                    key={interest}
+                    variant={selectedInterests.includes(interest) ? "default" : "outline"}
+                    className={cn(
+                      "cursor-pointer px-4 py-2 text-sm transition-colors",
+                      selectedInterests.includes(interest) && "bg-primary text-primary-foreground"
+                    )}
+                    onClick={() => toggleInterest(interest)}
+                    data-testid={`interest-${interest.toLowerCase().replace(/\s+/g, "-")}`}
+                  >
+                    {interest}
+                  </Badge>
+                ))}
+              </div>
+              {errors.interests && (
+                <p className="text-sm text-destructive">{errors.interests.message}</p>
+              )}
+
+              {selectedInterests.length > 0 && (
+                <div className="rounded-md bg-muted p-4">
+                  <p className="text-sm text-muted-foreground">
+                    Selected: <span className="font-medium text-foreground">{selectedInterests.join(", ")}</span>
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="flex items-center justify-between gap-4 pt-4">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleBack}
+              disabled={currentStep === 1}
+              data-testid="button-back"
+            >
+              <ChevronLeft className="mr-1 h-4 w-4" />
+              Back
+            </Button>
+
+            {currentStep < 3 ? (
+              <Button type="button" onClick={handleNext} data-testid="button-next">
+                Next
+                <ChevronRight className="ml-1 h-4 w-4" />
+              </Button>
+            ) : (
+              <Button type="submit" disabled={isLoading} data-testid="button-plan-trip">
+                {isLoading ? (
+                  <>
+                    <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                    Planning...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    Plan My Trip
+                  </>
+                )}
+              </Button>
+            )}
+          </div>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}

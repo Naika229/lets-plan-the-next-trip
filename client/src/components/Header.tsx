@@ -1,0 +1,104 @@
+import { Link, useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { useTheme } from "@/lib/theme-context";
+import { Plane, Moon, Sun, Menu, X } from "lucide-react";
+import { useState } from "react";
+
+export function Header() {
+  const { theme, toggleTheme } = useTheme();
+  const [location] = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/plan", label: "Plan a Trip" },
+    { href: "/destinations", label: "Destinations" },
+  ];
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex h-16 items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2" data-testid="link-home">
+            <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary">
+              <Plane className="h-5 w-5 text-primary-foreground" />
+            </div>
+            <span className="font-serif text-xl font-semibold tracking-tight">
+              TripPlanner
+            </span>
+          </Link>
+
+          <nav className="hidden items-center gap-1 md:flex" role="navigation" aria-label="Main navigation">
+            {navLinks.map((link) => (
+              <Link key={link.href} href={link.href}>
+                <Button
+                  variant={location === link.href ? "secondary" : "ghost"}
+                  size="sm"
+                  data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
+                >
+                  {link.label}
+                </Button>
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+              data-testid="button-theme-toggle"
+            >
+              {theme === "light" ? (
+                <Moon className="h-5 w-5" />
+              ) : (
+                <Sun className="h-5 w-5" />
+              )}
+            </Button>
+
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle menu"
+              data-testid="button-mobile-menu"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </Button>
+
+            <Link href="/plan" className="hidden md:block">
+              <Button data-testid="button-start-planning">
+                Start Planning
+              </Button>
+            </Link>
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <nav className="border-t border-border py-4 md:hidden" role="navigation" aria-label="Mobile navigation">
+            <div className="flex flex-col gap-2">
+              {navLinks.map((link) => (
+                <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)}>
+                  <Button
+                    variant={location === link.href ? "secondary" : "ghost"}
+                    className="w-full justify-start"
+                    data-testid={`mobile-nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
+                  >
+                    {link.label}
+                  </Button>
+                </Link>
+              ))}
+              <Link href="/plan" onClick={() => setMobileMenuOpen(false)}>
+                <Button className="mt-2 w-full" data-testid="mobile-button-start-planning">
+                  Start Planning
+                </Button>
+              </Link>
+            </div>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+}
