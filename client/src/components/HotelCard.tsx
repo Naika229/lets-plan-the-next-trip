@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Star, MapPin, Wifi, Car, Coffee, Dumbbell, Waves, Home, Building2 } from "lucide-react";
+import { Star, MapPin, Wifi, Car, Coffee, Dumbbell, Waves, Home, Building2, ExternalLink } from "lucide-react";
 import { type Hotel } from "@shared/schema";
 import { cn } from "@/lib/utils";
 
@@ -122,6 +122,53 @@ export function HotelCard({ hotel, selected, onSelect }: HotelCardProps) {
               >
                 {selected ? "Selected" : "Select"}
               </Button>
+            )}
+          </div>
+
+          <div className="flex gap-2 pt-2">
+            {hotel.type === "vacation_rental" ? (
+              <a
+                href={`https://www.airbnb.com/s/${encodeURIComponent(hotel.address)}/homes`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="flex-1"
+                data-testid={`link-airbnb-${hotel.id}`}
+              >
+                <Button variant="outline" size="sm" className="w-full gap-1">
+                  <ExternalLink className="h-3 w-3" />
+                  View on Airbnb
+                </Button>
+              </a>
+            ) : (
+              <>
+                <a
+                  href={`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(hotel.address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="flex-1"
+                  data-testid={`link-booking-${hotel.id}`}
+                >
+                  <Button variant="outline" size="sm" className="w-full gap-1">
+                    <ExternalLink className="h-3 w-3" />
+                    Booking.com
+                  </Button>
+                </a>
+                <a
+                  href={`https://www.hotels.com/search.do?q-destination=${encodeURIComponent(hotel.address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="flex-1"
+                  data-testid={`link-hotels-${hotel.id}`}
+                >
+                  <Button variant="outline" size="sm" className="w-full gap-1">
+                    <ExternalLink className="h-3 w-3" />
+                    Hotels.com
+                  </Button>
+                </a>
+              </>
             )}
           </div>
         </div>

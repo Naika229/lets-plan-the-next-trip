@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Plane, Clock, ArrowRight, ChevronDown, ChevronUp, Briefcase } from "lucide-react";
+import { Plane, Clock, ArrowRight, ChevronDown, ChevronUp, Briefcase, ExternalLink } from "lucide-react";
 import { type Flight } from "@shared/schema";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -178,6 +178,32 @@ export function FlightCard({
               <div className="flex items-center gap-2">
                 <Plane className="h-4 w-4 text-muted-foreground" />
                 <span>Aircraft: Boeing 787 Dreamliner</span>
+              </div>
+              <div className="flex gap-2 pt-2 border-t border-border">
+                <a
+                  href={`https://www.google.com/travel/flights?q=flights%20from%20${encodeURIComponent(flight.departureAirport)}%20to%20${encodeURIComponent(flight.arrivalAirport)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  data-testid={`link-google-flights-${flight.id}`}
+                >
+                  <Button variant="outline" size="sm" className="gap-1">
+                    <ExternalLink className="h-3 w-3" />
+                    Google Flights
+                  </Button>
+                </a>
+                <a
+                  href={`https://www.skyscanner.com/transport/flights/${encodeURIComponent(flight.departureAirport)}/${encodeURIComponent(flight.arrivalAirport)}/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  data-testid={`link-skyscanner-${flight.id}`}
+                >
+                  <Button variant="outline" size="sm" className="gap-1">
+                    <ExternalLink className="h-3 w-3" />
+                    Skyscanner
+                  </Button>
+                </a>
               </div>
             </div>
           )}

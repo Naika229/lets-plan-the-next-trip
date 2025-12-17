@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-import { Sun, Cloud, CloudRain, CloudSnow, CloudLightning, Wind, Droplets, Thermometer } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sun, Cloud, CloudRain, CloudSnow, CloudLightning, Wind, Droplets, Thermometer, ExternalLink } from "lucide-react";
 import { type WeatherDay } from "@shared/schema";
 import { cn } from "@/lib/utils";
 
@@ -120,6 +121,20 @@ export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
           </div>
           <ScrollBar orientation="horizontal" />
         </ScrollArea>
+
+        <div className="pt-2 border-t border-border">
+          <a
+            href={`https://weather.com/weather/tenday/l/${encodeURIComponent(destination)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="link-weather-com"
+          >
+            <Button variant="outline" size="sm" className="w-full gap-1">
+              <ExternalLink className="h-3 w-3" />
+              View Full Forecast on Weather.com
+            </Button>
+          </a>
+        </div>
       </CardContent>
     </Card>
   );

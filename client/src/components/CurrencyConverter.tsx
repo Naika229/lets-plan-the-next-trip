@@ -2,8 +2,9 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowRightLeft, TrendingUp, TrendingDown, Minus } from "lucide-react";
+import { ArrowRightLeft, TrendingUp, TrendingDown, Minus, ExternalLink } from "lucide-react";
 import { type CurrencyRate } from "@shared/schema";
 import { cn } from "@/lib/utils";
 
@@ -153,6 +154,20 @@ export function CurrencyConverter({
         <p className="text-center text-xs text-muted-foreground">
           Exchange rates are for reference only. Actual rates may vary.
         </p>
+
+        <div className="pt-2 border-t border-border">
+          <a
+            href={`https://www.xe.com/currencyconverter/convert/?Amount=${numericAmount}&From=${fromCurrency}&To=${destinationCurrency.code}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="link-xe-currency"
+          >
+            <Button variant="outline" size="sm" className="w-full gap-1">
+              <ExternalLink className="h-3 w-3" />
+              View Live Rates on XE.com
+            </Button>
+          </a>
+        </div>
       </CardContent>
     </Card>
   );
