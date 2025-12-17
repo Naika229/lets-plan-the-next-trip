@@ -212,7 +212,7 @@ export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryPro
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-base">
                 <Plane className="h-5 w-5 text-primary" />
-                Selected Flight
+                Suggested Flight
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -242,7 +242,7 @@ export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryPro
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-base">
                 <Hotel className="h-5 w-5 text-primary" />
-                Selected Hotel
+                Suggested Hotel
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -282,7 +282,7 @@ export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryPro
 
       <Card className="speakable-content trip-summary">
         <CardHeader className="pb-2">
-          <CardTitle className="text-base">Cost Breakdown</CardTitle>
+          <CardTitle className="text-base">Estimated Cost Breakdown (USD)</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">

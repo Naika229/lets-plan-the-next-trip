@@ -73,7 +73,7 @@ export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
           <div className="flex items-center gap-4">
             <Icon className={cn("h-16 w-16", getWeatherColor(today.condition))} />
             <div>
-              <p className="text-4xl font-bold">{today.tempHigh}°</p>
+              <p className="text-4xl font-bold">{today.tempHigh}°F</p>
               <p className="text-sm text-muted-foreground capitalize">{today.condition}</p>
             </div>
           </div>
@@ -111,8 +111,8 @@ export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
                   </p>
                   <DayIcon className={cn("h-6 w-6", getWeatherColor(day.condition))} />
                   <div className="flex items-center gap-1 text-sm">
-                    <span className="font-semibold">{day.tempHigh}°</span>
-                    <span className="text-muted-foreground">{day.tempLow}°</span>
+                    <span className="font-semibold">{day.tempHigh}°F</span>
+                    <span className="text-muted-foreground">{day.tempLow}°F</span>
                   </div>
                   <p className="text-xs text-muted-foreground">{day.precipitation}%</p>
                 </div>
