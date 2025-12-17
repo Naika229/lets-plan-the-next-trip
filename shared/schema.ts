@@ -205,65 +205,215 @@ export const popularDestinations = [
   { city: "Vieques", country: "Puerto Rico", code: "VQS", featured: true },
   { city: "Culebra", country: "Puerto Rico", code: "CPX", featured: true },
   
-  // USA - Major Cities
-  { city: "New York", country: "USA", code: "JFK" },
-  { city: "Los Angeles", country: "USA", code: "LAX" },
-  { city: "Chicago", country: "USA", code: "ORD" },
-  { city: "Houston", country: "USA", code: "IAH" },
-  { city: "Phoenix", country: "USA", code: "PHX" },
-  { city: "Philadelphia", country: "USA", code: "PHL" },
-  { city: "San Antonio", country: "USA", code: "SAT" },
-  { city: "San Diego", country: "USA", code: "SAN" },
-  { city: "Dallas", country: "USA", code: "DFW" },
-  { city: "San Jose", country: "USA", code: "SJC" },
-  { city: "Austin", country: "USA", code: "AUS" },
-  { city: "Jacksonville", country: "USA", code: "JAX" },
-  { city: "Fort Worth", country: "USA", code: "DFW" },
-  { city: "Columbus", country: "USA", code: "CMH" },
-  { city: "Charlotte", country: "USA", code: "CLT" },
-  { city: "San Francisco", country: "USA", code: "SFO" },
-  { city: "Indianapolis", country: "USA", code: "IND" },
-  { city: "Seattle", country: "USA", code: "SEA" },
-  { city: "Denver", country: "USA", code: "DEN" },
-  { city: "Washington DC", country: "USA", code: "DCA" },
-  { city: "Boston", country: "USA", code: "BOS" },
-  { city: "Nashville", country: "USA", code: "BNA" },
-  { city: "Detroit", country: "USA", code: "DTW" },
-  { city: "Portland", country: "USA", code: "PDX" },
-  { city: "Las Vegas", country: "USA", code: "LAS" },
-  { city: "Memphis", country: "USA", code: "MEM" },
-  { city: "Louisville", country: "USA", code: "SDF" },
-  { city: "Baltimore", country: "USA", code: "BWI" },
-  { city: "Milwaukee", country: "USA", code: "MKE" },
-  { city: "Albuquerque", country: "USA", code: "ABQ" },
-  { city: "Tucson", country: "USA", code: "TUS" },
-  { city: "Fresno", country: "USA", code: "FAT" },
-  { city: "Sacramento", country: "USA", code: "SMF" },
-  { city: "Atlanta", country: "USA", code: "ATL" },
-  { city: "Miami", country: "USA", code: "MIA" },
-  { city: "Orlando", country: "USA", code: "MCO" },
-  { city: "Tampa", country: "USA", code: "TPA" },
-  { city: "Fort Lauderdale", country: "USA", code: "FLL" },
-  { city: "Minneapolis", country: "USA", code: "MSP" },
-  { city: "Cleveland", country: "USA", code: "CLE" },
-  { city: "New Orleans", country: "USA", code: "MSY" },
-  { city: "Pittsburgh", country: "USA", code: "PIT" },
-  { city: "St. Louis", country: "USA", code: "STL" },
-  { city: "Kansas City", country: "USA", code: "MCI" },
-  { city: "Salt Lake City", country: "USA", code: "SLC" },
-  { city: "Raleigh", country: "USA", code: "RDU" },
-  { city: "Cincinnati", country: "USA", code: "CVG" },
-  { city: "Buffalo", country: "USA", code: "BUF" },
-  { city: "Honolulu", country: "USA", code: "HNL" },
-  { city: "Maui", country: "USA", code: "OGG" },
-  { city: "Anchorage", country: "USA", code: "ANC" },
-  { city: "Palm Beach", country: "USA", code: "PBI" },
-  { city: "Savannah", country: "USA", code: "SAV" },
-  { city: "Charleston", country: "USA", code: "CHS" },
-  { city: "Myrtle Beach", country: "USA", code: "MYR" },
-  { city: "Key West", country: "USA", code: "EYW" },
-  { city: "Hartford", country: "USA", code: "BDL" },
-  { city: "New Haven", country: "USA", code: "HVN" },
+  // USA - All 50 States (alphabetical by state)
+  // Alabama
+  { city: "Birmingham", country: "Alabama, USA", code: "BHM" },
+  { city: "Mobile", country: "Alabama, USA", code: "MOB" },
+  { city: "Montgomery", country: "Alabama, USA", code: "MGM" },
+  // Alaska
+  { city: "Anchorage", country: "Alaska, USA", code: "ANC" },
+  { city: "Fairbanks", country: "Alaska, USA", code: "FAI" },
+  { city: "Juneau", country: "Alaska, USA", code: "JNU" },
+  // Arizona
+  { city: "Phoenix", country: "Arizona, USA", code: "PHX" },
+  { city: "Tucson", country: "Arizona, USA", code: "TUS" },
+  { city: "Scottsdale", country: "Arizona, USA", code: "PHX" },
+  { city: "Sedona", country: "Arizona, USA", code: "FLG" },
+  // Arkansas
+  { city: "Little Rock", country: "Arkansas, USA", code: "LIT" },
+  { city: "Fayetteville", country: "Arkansas, USA", code: "XNA" },
+  // California
+  { city: "Los Angeles", country: "California, USA", code: "LAX" },
+  { city: "San Francisco", country: "California, USA", code: "SFO" },
+  { city: "San Diego", country: "California, USA", code: "SAN" },
+  { city: "San Jose", country: "California, USA", code: "SJC" },
+  { city: "Sacramento", country: "California, USA", code: "SMF" },
+  { city: "Fresno", country: "California, USA", code: "FAT" },
+  { city: "Oakland", country: "California, USA", code: "OAK" },
+  { city: "Palm Springs", country: "California, USA", code: "PSP" },
+  { city: "Santa Barbara", country: "California, USA", code: "SBA" },
+  { city: "Napa Valley", country: "California, USA", code: "SFO" },
+  // Colorado
+  { city: "Denver", country: "Colorado, USA", code: "DEN" },
+  { city: "Colorado Springs", country: "Colorado, USA", code: "COS" },
+  { city: "Aspen", country: "Colorado, USA", code: "ASE" },
+  { city: "Vail", country: "Colorado, USA", code: "EGE" },
+  // Connecticut
+  { city: "Hartford", country: "Connecticut, USA", code: "BDL" },
+  { city: "New Haven", country: "Connecticut, USA", code: "HVN" },
+  { city: "Stamford", country: "Connecticut, USA", code: "BDL" },
+  // Delaware
+  { city: "Wilmington", country: "Delaware, USA", code: "PHL" },
+  { city: "Dover", country: "Delaware, USA", code: "PHL" },
+  // Florida
+  { city: "Miami", country: "Florida, USA", code: "MIA" },
+  { city: "Orlando", country: "Florida, USA", code: "MCO" },
+  { city: "Tampa", country: "Florida, USA", code: "TPA" },
+  { city: "Fort Lauderdale", country: "Florida, USA", code: "FLL" },
+  { city: "Jacksonville", country: "Florida, USA", code: "JAX" },
+  { city: "Key West", country: "Florida, USA", code: "EYW" },
+  { city: "Palm Beach", country: "Florida, USA", code: "PBI" },
+  { city: "Naples", country: "Florida, USA", code: "RSW" },
+  { city: "Sarasota", country: "Florida, USA", code: "SRQ" },
+  // Georgia
+  { city: "Atlanta", country: "Georgia, USA", code: "ATL" },
+  { city: "Savannah", country: "Georgia, USA", code: "SAV" },
+  { city: "Augusta", country: "Georgia, USA", code: "AGS" },
+  // Hawaii
+  { city: "Honolulu", country: "Hawaii, USA", code: "HNL" },
+  { city: "Maui", country: "Hawaii, USA", code: "OGG" },
+  { city: "Kauai", country: "Hawaii, USA", code: "LIH" },
+  { city: "Kona", country: "Hawaii, USA", code: "KOA" },
+  // Idaho
+  { city: "Boise", country: "Idaho, USA", code: "BOI" },
+  { city: "Sun Valley", country: "Idaho, USA", code: "SUN" },
+  // Illinois
+  { city: "Chicago", country: "Illinois, USA", code: "ORD" },
+  { city: "Springfield", country: "Illinois, USA", code: "SPI" },
+  // Indiana
+  { city: "Indianapolis", country: "Indiana, USA", code: "IND" },
+  { city: "Fort Wayne", country: "Indiana, USA", code: "FWA" },
+  // Iowa
+  { city: "Des Moines", country: "Iowa, USA", code: "DSM" },
+  { city: "Cedar Rapids", country: "Iowa, USA", code: "CID" },
+  // Kansas
+  { city: "Wichita", country: "Kansas, USA", code: "ICT" },
+  { city: "Kansas City", country: "Kansas, USA", code: "MCI" },
+  // Kentucky
+  { city: "Louisville", country: "Kentucky, USA", code: "SDF" },
+  { city: "Lexington", country: "Kentucky, USA", code: "LEX" },
+  // Louisiana
+  { city: "New Orleans", country: "Louisiana, USA", code: "MSY" },
+  { city: "Baton Rouge", country: "Louisiana, USA", code: "BTR" },
+  // Maine
+  { city: "Portland", country: "Maine, USA", code: "PWM" },
+  { city: "Bangor", country: "Maine, USA", code: "BGR" },
+  { city: "Bar Harbor", country: "Maine, USA", code: "BHB" },
+  // Maryland
+  { city: "Baltimore", country: "Maryland, USA", code: "BWI" },
+  { city: "Annapolis", country: "Maryland, USA", code: "BWI" },
+  // Massachusetts
+  { city: "Boston", country: "Massachusetts, USA", code: "BOS" },
+  { city: "Cape Cod", country: "Massachusetts, USA", code: "HYA" },
+  { city: "Martha's Vineyard", country: "Massachusetts, USA", code: "MVY" },
+  { city: "Nantucket", country: "Massachusetts, USA", code: "ACK" },
+  // Michigan
+  { city: "Detroit", country: "Michigan, USA", code: "DTW" },
+  { city: "Grand Rapids", country: "Michigan, USA", code: "GRR" },
+  { city: "Traverse City", country: "Michigan, USA", code: "TVC" },
+  // Minnesota
+  { city: "Minneapolis", country: "Minnesota, USA", code: "MSP" },
+  { city: "St. Paul", country: "Minnesota, USA", code: "MSP" },
+  { city: "Duluth", country: "Minnesota, USA", code: "DLH" },
+  // Mississippi
+  { city: "Jackson", country: "Mississippi, USA", code: "JAN" },
+  { city: "Biloxi", country: "Mississippi, USA", code: "GPT" },
+  // Missouri
+  { city: "St. Louis", country: "Missouri, USA", code: "STL" },
+  { city: "Kansas City", country: "Missouri, USA", code: "MCI" },
+  { city: "Branson", country: "Missouri, USA", code: "BKG" },
+  // Montana
+  { city: "Billings", country: "Montana, USA", code: "BIL" },
+  { city: "Bozeman", country: "Montana, USA", code: "BZN" },
+  { city: "Missoula", country: "Montana, USA", code: "MSO" },
+  // Nebraska
+  { city: "Omaha", country: "Nebraska, USA", code: "OMA" },
+  { city: "Lincoln", country: "Nebraska, USA", code: "LNK" },
+  // Nevada
+  { city: "Las Vegas", country: "Nevada, USA", code: "LAS" },
+  { city: "Reno", country: "Nevada, USA", code: "RNO" },
+  { city: "Lake Tahoe", country: "Nevada, USA", code: "RNO" },
+  // New Hampshire
+  { city: "Manchester", country: "New Hampshire, USA", code: "MHT" },
+  { city: "Portsmouth", country: "New Hampshire, USA", code: "PSM" },
+  // New Jersey
+  { city: "Newark", country: "New Jersey, USA", code: "EWR" },
+  { city: "Atlantic City", country: "New Jersey, USA", code: "ACY" },
+  { city: "Jersey City", country: "New Jersey, USA", code: "EWR" },
+  // New Mexico
+  { city: "Albuquerque", country: "New Mexico, USA", code: "ABQ" },
+  { city: "Santa Fe", country: "New Mexico, USA", code: "SAF" },
+  // New York
+  { city: "New York City", country: "New York, USA", code: "JFK" },
+  { city: "Buffalo", country: "New York, USA", code: "BUF" },
+  { city: "Albany", country: "New York, USA", code: "ALB" },
+  { city: "Syracuse", country: "New York, USA", code: "SYR" },
+  { city: "Long Island", country: "New York, USA", code: "ISP" },
+  // North Carolina
+  { city: "Charlotte", country: "North Carolina, USA", code: "CLT" },
+  { city: "Raleigh", country: "North Carolina, USA", code: "RDU" },
+  { city: "Asheville", country: "North Carolina, USA", code: "AVL" },
+  { city: "Wilmington", country: "North Carolina, USA", code: "ILM" },
+  // North Dakota
+  { city: "Fargo", country: "North Dakota, USA", code: "FAR" },
+  { city: "Bismarck", country: "North Dakota, USA", code: "BIS" },
+  // Ohio
+  { city: "Columbus", country: "Ohio, USA", code: "CMH" },
+  { city: "Cleveland", country: "Ohio, USA", code: "CLE" },
+  { city: "Cincinnati", country: "Ohio, USA", code: "CVG" },
+  { city: "Dayton", country: "Ohio, USA", code: "DAY" },
+  // Oklahoma
+  { city: "Oklahoma City", country: "Oklahoma, USA", code: "OKC" },
+  { city: "Tulsa", country: "Oklahoma, USA", code: "TUL" },
+  // Oregon
+  { city: "Portland", country: "Oregon, USA", code: "PDX" },
+  { city: "Eugene", country: "Oregon, USA", code: "EUG" },
+  { city: "Bend", country: "Oregon, USA", code: "RDM" },
+  // Pennsylvania
+  { city: "Philadelphia", country: "Pennsylvania, USA", code: "PHL" },
+  { city: "Pittsburgh", country: "Pennsylvania, USA", code: "PIT" },
+  { city: "Harrisburg", country: "Pennsylvania, USA", code: "MDT" },
+  // Rhode Island
+  { city: "Providence", country: "Rhode Island, USA", code: "PVD" },
+  { city: "Newport", country: "Rhode Island, USA", code: "PVD" },
+  // South Carolina
+  { city: "Charleston", country: "South Carolina, USA", code: "CHS" },
+  { city: "Myrtle Beach", country: "South Carolina, USA", code: "MYR" },
+  { city: "Columbia", country: "South Carolina, USA", code: "CAE" },
+  // South Dakota
+  { city: "Sioux Falls", country: "South Dakota, USA", code: "FSD" },
+  { city: "Rapid City", country: "South Dakota, USA", code: "RAP" },
+  // Tennessee
+  { city: "Nashville", country: "Tennessee, USA", code: "BNA" },
+  { city: "Memphis", country: "Tennessee, USA", code: "MEM" },
+  { city: "Knoxville", country: "Tennessee, USA", code: "TYS" },
+  { city: "Gatlinburg", country: "Tennessee, USA", code: "TYS" },
+  // Texas
+  { city: "Houston", country: "Texas, USA", code: "IAH" },
+  { city: "Dallas", country: "Texas, USA", code: "DFW" },
+  { city: "Austin", country: "Texas, USA", code: "AUS" },
+  { city: "San Antonio", country: "Texas, USA", code: "SAT" },
+  { city: "Fort Worth", country: "Texas, USA", code: "DFW" },
+  { city: "El Paso", country: "Texas, USA", code: "ELP" },
+  // Utah
+  { city: "Salt Lake City", country: "Utah, USA", code: "SLC" },
+  { city: "Park City", country: "Utah, USA", code: "SLC" },
+  { city: "St. George", country: "Utah, USA", code: "SGU" },
+  // Vermont
+  { city: "Burlington", country: "Vermont, USA", code: "BTV" },
+  { city: "Stowe", country: "Vermont, USA", code: "BTV" },
+  // Virginia
+  { city: "Richmond", country: "Virginia, USA", code: "RIC" },
+  { city: "Virginia Beach", country: "Virginia, USA", code: "ORF" },
+  { city: "Norfolk", country: "Virginia, USA", code: "ORF" },
+  { city: "Charlottesville", country: "Virginia, USA", code: "CHO" },
+  // Washington
+  { city: "Seattle", country: "Washington, USA", code: "SEA" },
+  { city: "Spokane", country: "Washington, USA", code: "GEG" },
+  { city: "Tacoma", country: "Washington, USA", code: "SEA" },
+  // Washington DC
+  { city: "Washington DC", country: "District of Columbia, USA", code: "DCA" },
+  // West Virginia
+  { city: "Charleston", country: "West Virginia, USA", code: "CRW" },
+  { city: "Morgantown", country: "West Virginia, USA", code: "MGW" },
+  // Wisconsin
+  { city: "Milwaukee", country: "Wisconsin, USA", code: "MKE" },
+  { city: "Madison", country: "Wisconsin, USA", code: "MSN" },
+  { city: "Green Bay", country: "Wisconsin, USA", code: "GRB" },
+  // Wyoming
+  { city: "Jackson Hole", country: "Wyoming, USA", code: "JAC" },
+  { city: "Cheyenne", country: "Wyoming, USA", code: "CYS" },
+  { city: "Yellowstone", country: "Wyoming, USA", code: "JAC" },
   
   // Canada
   { city: "Toronto", country: "Canada", code: "YYZ" },
