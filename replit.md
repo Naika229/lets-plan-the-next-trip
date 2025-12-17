@@ -10,6 +10,10 @@ An AI-powered trip planning platform that aggregates live data from multiple sou
 - Mock data for flights, hotels, weather, currency, and YouTube videos (ready for real API integration)
 
 ## Recent Changes
+- December 17, 2025: Destination stats and video categories
+  - Added DestinationStats popup showing crime level, population, fun facts, famous food, must-see places when adding destinations
+  - Inspiration page now has tabs for All/Travel/Food/Places video categories
+  - Contact page simplified to "Advertise with Us" form only with "What is your proposal?" field
 - December 17, 2025: Expanded city search to 200+ destinations
   - Added comprehensive list of cities with airports across USA and globally
   - Cities organized by region: Puerto Rico (featured), USA, Canada, Mexico/Caribbean, Central/South America, Europe, Middle East, Asia, Australia/Pacific, Africa
