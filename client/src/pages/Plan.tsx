@@ -360,7 +360,7 @@ export function Plan() {
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
           Tell us about your dream vacation and we'll create a personalized itinerary 
-          with live flight prices, hotel recommendations, weather forecasts, and more.
+          with live flight comparison, hotel recommendations, weather forecasts, and more.
         </p>
       </div>
 

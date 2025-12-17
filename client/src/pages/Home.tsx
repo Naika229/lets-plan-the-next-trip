@@ -25,7 +25,7 @@ import { useState } from "react";
 const features = [
   {
     icon: Plane,
-    title: "Live Flight Prices",
+    title: "Live Flight Comparison",
     description: "Compare real-time flight prices from multiple airlines to find the best deals.",
   },
   {
