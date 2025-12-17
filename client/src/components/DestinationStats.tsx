@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Users, Shield, Lightbulb, Utensils, Camera, X } from "lucide-react";
+import { Users, Shield, Lightbulb, Utensils, Camera, X, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface DestinationStatsProps {
@@ -11,6 +11,7 @@ interface DestinationStatsProps {
 
 const destinationData: Record<string, {
   population: string;
+  languages: string[];
   crimeLevel: "low" | "moderate" | "high";
   crimeDesc: string;
   funFacts: string[];
@@ -19,6 +20,7 @@ const destinationData: Record<string, {
 }> = {
   "San Juan": {
     population: "342,000",
+    languages: ["Spanish", "English"],
     crimeLevel: "moderate",
     crimeDesc: "Tourist areas are generally safe. Stay aware in less populated areas at night.",
     funFacts: [
@@ -31,6 +33,7 @@ const destinationData: Record<string, {
   },
   "Vieques": {
     population: "8,200",
+    languages: ["Spanish", "English"],
     crimeLevel: "low",
     crimeDesc: "Very safe island community with low crime rates.",
     funFacts: [
@@ -43,6 +46,7 @@ const destinationData: Record<string, {
   },
   "Paris": {
     population: "2.1 million",
+    languages: ["French", "English (tourist areas)"],
     crimeLevel: "moderate",
     crimeDesc: "Watch for pickpockets in tourist areas. Metro is generally safe.",
     funFacts: [
@@ -55,6 +59,7 @@ const destinationData: Record<string, {
   },
   "Tokyo": {
     population: "14 million",
+    languages: ["Japanese", "English (limited)"],
     crimeLevel: "low",
     crimeDesc: "One of the safest major cities in the world.",
     funFacts: [
@@ -67,6 +72,7 @@ const destinationData: Record<string, {
   },
   "New York": {
     population: "8.3 million",
+    languages: ["English", "Spanish", "Chinese", "800+ languages"],
     crimeLevel: "moderate",
     crimeDesc: "Major tourist areas are well-policed. Use common sense at night.",
     funFacts: [
@@ -79,6 +85,7 @@ const destinationData: Record<string, {
   },
   "Miami": {
     population: "442,000",
+    languages: ["English", "Spanish", "Haitian Creole"],
     crimeLevel: "moderate",
     crimeDesc: "Beach areas are safe. Avoid certain neighborhoods at night.",
     funFacts: [
@@ -91,6 +98,7 @@ const destinationData: Record<string, {
   },
   "Barcelona": {
     population: "1.6 million",
+    languages: ["Spanish", "Catalan", "English (tourist areas)"],
     crimeLevel: "moderate",
     crimeDesc: "Pickpocketing is common in tourist areas. Stay vigilant on La Rambla.",
     funFacts: [
@@ -103,6 +111,7 @@ const destinationData: Record<string, {
   },
   "Bali": {
     population: "4.3 million",
+    languages: ["Indonesian", "Balinese", "English (tourist areas)"],
     crimeLevel: "low",
     crimeDesc: "Generally safe. Be cautious with motorbike rentals and beach vendors.",
     funFacts: [
@@ -115,6 +124,7 @@ const destinationData: Record<string, {
   },
   "Rome": {
     population: "2.8 million",
+    languages: ["Italian", "English (tourist areas)"],
     crimeLevel: "moderate",
     crimeDesc: "Pickpockets operate near major attractions. Watch bags on public transit.",
     funFacts: [
@@ -127,6 +137,7 @@ const destinationData: Record<string, {
   },
   "London": {
     population: "8.9 million",
+    languages: ["English", "Polish", "Bengali", "300+ languages"],
     crimeLevel: "moderate",
     crimeDesc: "Safe overall. Be aware of pickpockets in crowded areas.",
     funFacts: [
@@ -139,6 +150,7 @@ const destinationData: Record<string, {
   },
   "Dubai": {
     population: "3.5 million",
+    languages: ["Arabic", "English", "Hindi", "Urdu"],
     crimeLevel: "low",
     crimeDesc: "Very safe city with strict laws and high security.",
     funFacts: [
@@ -153,6 +165,7 @@ const destinationData: Record<string, {
 
 const defaultStats = {
   population: "Data unavailable",
+  languages: ["Local language", "English may be limited"],
   crimeLevel: "moderate" as const,
   crimeDesc: "Always research your specific destination and check travel advisories.",
   funFacts: [
@@ -202,15 +215,25 @@ export function DestinationStats({ city, country, onClose }: DestinationStatsPro
           </div>
           <div className="flex items-start gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 shrink-0">
-              <Shield className="h-4 w-4 text-primary" />
+              <Languages className="h-4 w-4 text-primary" />
             </div>
             <div>
-              <p className="text-sm font-medium">Safety Level</p>
-              <Badge className={crimeColors[stats.crimeLevel]} variant="outline">
-                {stats.crimeLevel.charAt(0).toUpperCase() + stats.crimeLevel.slice(1)} Risk
-              </Badge>
-              <p className="text-xs text-muted-foreground mt-1">{stats.crimeDesc}</p>
+              <p className="text-sm font-medium">Languages Spoken</p>
+              <p className="text-sm text-muted-foreground">{stats.languages.join(", ")}</p>
             </div>
+          </div>
+        </div>
+
+        <div className="flex items-start gap-3">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 shrink-0">
+            <Shield className="h-4 w-4 text-primary" />
+          </div>
+          <div>
+            <p className="text-sm font-medium">Safety Level</p>
+            <Badge className={crimeColors[stats.crimeLevel]} variant="outline">
+              {stats.crimeLevel.charAt(0).toUpperCase() + stats.crimeLevel.slice(1)} Risk
+            </Badge>
+            <p className="text-xs text-muted-foreground mt-1">{stats.crimeDesc}</p>
           </div>
         </div>
 
