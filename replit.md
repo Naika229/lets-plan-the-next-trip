@@ -10,6 +10,14 @@ An AI-powered trip planning platform that aggregates live data from multiple sou
 - Mock data for flights, hotels, weather, currency, and YouTube videos (ready for real API integration)
 
 ## Recent Changes
+- December 17, 2025: UI Label Updates & All 50 US States
+  - Changed labels from "Selected" to "Suggested" for flights, hotels, and itinerary
+  - Cost breakdown now shows "Estimated Cost Breakdown (USD)"
+  - Weather displays in degrees Fahrenheit (°F)
+  - Added all 50 US states with major cities/destinations to explore options
+  - Travel style now allows selecting up to 2 styles instead of 1
+  - Removed "Ready to Plan Your Dream Trip?" section from home page
+  - Improved AI itinerary error handling with fallback generation
 - December 17, 2025: Destination stats and video categories
   - Added DestinationStats popup showing crime level, population, fun facts, famous food, must-see places when adding destinations
   - Inspiration page now has tabs for All/Travel/Food/Places video categories
