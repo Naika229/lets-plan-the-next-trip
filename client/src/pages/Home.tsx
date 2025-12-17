@@ -268,48 +268,6 @@ export function Home() {
           </div>
         </div>
       </section>
-
-      <section className="bg-primary py-16 text-primary-foreground lg:py-24">
-        <div className="mx-auto max-w-4xl px-4 text-center">
-          <h2 className="font-serif text-3xl font-bold sm:text-4xl">
-            Ready to Plan Your Dream Trip?
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl opacity-90">
-            Join thousands of travelers who have discovered the easiest way to plan 
-            their perfect vacation.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href="/plan">
-              <Button size="lg" variant="secondary" data-testid="button-cta-plan">
-                Start Planning Now
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="border-primary-foreground/30 bg-transparent text-primary-foreground"
-              data-testid="button-cta-demo"
-            >
-              Watch Demo
-            </Button>
-          </div>
-
-          <div className="mt-12 flex flex-wrap justify-center gap-6 opacity-80">
-            {[
-              { icon: Shield, text: "Secure & Private" },
-              { icon: Clock, text: "Plans in Minutes" },
-              { icon: Users, text: "24/7 Support" },
-              { icon: CheckCircle, text: "Free to Start" },
-            ].map((item) => (
-              <div key={item.text} className="flex items-center gap-2 text-sm">
-                <item.icon className="h-4 w-4" />
-                {item.text}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
