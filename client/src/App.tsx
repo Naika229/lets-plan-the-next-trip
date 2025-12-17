@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/lib/theme-context";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { CookieConsent } from "@/components/CookieConsent";
 import { Home } from "@/pages/Home";
 import { Plan } from "@/pages/Plan";
 import { Destinations } from "@/pages/Destinations";
@@ -37,6 +38,7 @@ function App() {
             <Footer />
           </div>
           <Toaster />
+          <CookieConsent />
         </TooltipProvider>
       </ThemeProvider>
     </QueryClientProvider>
