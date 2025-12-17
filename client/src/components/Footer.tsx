@@ -14,16 +14,6 @@ export function Footer() {
     resources: [
       { label: "FAQs", href: "/faqs" },
       { 
-        label: "Compare Flights", 
-        href: "https://www.google.com/travel/flights", 
-        external: true 
-      },
-      { 
-        label: "Compare Hotels", 
-        href: "https://www.trivago.com", 
-        external: true 
-      },
-      { 
         label: "Currency Converter", 
         href: "https://www.xe.com/currencyconverter/", 
         external: true 
