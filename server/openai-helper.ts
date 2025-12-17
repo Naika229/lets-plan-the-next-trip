@@ -112,15 +112,27 @@ Make the itinerary practical and exciting, with a good mix of activities based o
       model: MODEL,
       messages: [{ role: "user", content: prompt }],
       response_format: { type: "json_object" },
-      max_completion_tokens: 4096,
+      max_tokens: 4096,
     });
 
     const content = response.choices[0]?.message?.content;
-    if (!content) {
-      throw new Error("No response from AI");
+    if (!content || content.trim() === "") {
+      console.log("Empty response from AI, using fallback itinerary");
+      return generateFallbackItinerary(request, tripDays, baseDailyBudget, startDate);
     }
 
-    const parsed = JSON.parse(content) as GeneratedItinerary;
+    let parsed: GeneratedItinerary;
+    try {
+      parsed = JSON.parse(content) as GeneratedItinerary;
+    } catch (parseError) {
+      console.error("JSON parse error, content received:", content.substring(0, 500));
+      return generateFallbackItinerary(request, tripDays, baseDailyBudget, startDate);
+    }
+    
+    if (!parsed.days || !Array.isArray(parsed.days)) {
+      console.log("Invalid itinerary structure, using fallback");
+      return generateFallbackItinerary(request, tripDays, baseDailyBudget, startDate);
+    }
     
     // Ensure proper date formatting
     parsed.days = parsed.days.map((day, index) => {
