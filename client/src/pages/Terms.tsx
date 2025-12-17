@@ -70,8 +70,6 @@ export default function Terms() {
                 Our service contains links to third-party websites and services including but not limited to:
               </p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
-                <li>Google Flights, Skyscanner (flight comparison)</li>
-                <li>Booking.com, Hotels.com, Airbnb (accommodation)</li>
                 <li>Weather.com (weather information)</li>
                 <li>XE.com (currency conversion)</li>
               </ul>
@@ -97,16 +95,16 @@ export default function Terms() {
             <section>
               <h2 className="text-xl font-semibold">6. Pricing and Availability</h2>
               <p className="text-muted-foreground">
-                Flight prices, hotel rates, and availability displayed on TripPlanner are sourced from third-party 
-                providers and are subject to change without notice. We do not guarantee:
+                Information displayed on TripPlanner is sourced from third-party 
+                providers and is subject to change without notice. We do not guarantee:
               </p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
-                <li>The accuracy of prices displayed</li>
-                <li>The availability of flights, hotels, or other services</li>
-                <li>That prices will remain the same at time of booking</li>
+                <li>The accuracy of information displayed</li>
+                <li>The availability of attractions or activities</li>
+                <li>That conditions will remain the same at time of visit</li>
               </ul>
               <p className="text-muted-foreground mt-4">
-                Final prices are determined at the time of booking with the respective provider.
+                Always verify details with official sources before visiting.
               </p>
             </section>
 

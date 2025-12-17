@@ -4,8 +4,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import {
-  Plane,
-  Hotel,
+  Camera,
+  Compass,
   Sun,
   DollarSign,
   Play,
@@ -25,14 +25,14 @@ import { WorldAttractionsMap } from "@/components/WorldAttractionsMap";
 
 const features = [
   {
-    icon: Plane,
-    title: "Live Flight Comparison",
-    description: "Compare real-time flight prices from multiple airlines to find the best deals.",
+    icon: Camera,
+    title: "Must-See Attractions",
+    description: "Discover top tourist attractions, landmarks, and hidden gems at your destination.",
   },
   {
-    icon: Hotel,
-    title: "Hotel Comparisons",
-    description: "Browse hotels with live availability, ratings, and price comparisons.",
+    icon: Compass,
+    title: "Adventure Activities",
+    description: "Find exciting adventures, outdoor activities, and unique local experiences.",
   },
   {
     icon: Sun,

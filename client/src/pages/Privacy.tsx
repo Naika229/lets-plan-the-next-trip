@@ -41,7 +41,7 @@ export default function Privacy() {
               <p className="text-muted-foreground">We use your information to:</p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
                 <li>Generate personalized AI-powered trip itineraries</li>
-                <li>Display relevant flight, hotel, and activity options</li>
+                <li>Display relevant tourist attractions and activity options</li>
                 <li>Save and manage your trip plans</li>
                 <li>Improve our services and user experience</li>
                 <li>Send service-related communications</li>
@@ -57,8 +57,6 @@ export default function Privacy() {
                 Our service integrates with third-party providers to display travel information:
               </p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
-                <li><strong>Flight Data:</strong> We link to Google Flights and Skyscanner for flight comparison</li>
-                <li><strong>Accommodation:</strong> We link to Booking.com, Hotels.com, and Airbnb for accommodation options</li>
                 <li><strong>Weather:</strong> Weather data is sourced from OpenWeatherMap</li>
                 <li><strong>Currency:</strong> Exchange rates are sourced from third-party providers</li>
                 <li><strong>AI Services:</strong> We use OpenAI to generate itinerary recommendations</li>
