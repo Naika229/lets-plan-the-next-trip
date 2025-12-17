@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, MapPin, Users, Wallet, Compass, Search, Sparkles, ChevronRight, ChevronLeft } from "lucide-react";
+import { Calendar as CalendarIcon, MapPin, Users, Wallet, Compass, Search, Sparkles, ChevronRight, ChevronLeft, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -47,6 +47,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
   const [departureSearch, setDepartureSearch] = useState("");
   const [showDestinationSuggestions, setShowDestinationSuggestions] = useState(false);
   const [showDepartureSuggestions, setShowDepartureSuggestions] = useState(false);
+  const [destinations, setDestinations] = useState<string[]>([]);
 
   const form = useForm<TripPreferences>({
     resolver: zodResolver(tripPreferencesSchema),
@@ -86,6 +87,22 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
     } else {
       setValue("interests", [...current, interest]);
     }
+  };
+
+  const addDestination = (city: string) => {
+    if (!destinations.includes(city) && destinations.length < 5) {
+      const newDestinations = [...destinations, city];
+      setDestinations(newDestinations);
+      setValue("destination", newDestinations.join(" → "));
+      setDestinationSearch("");
+      setShowDestinationSuggestions(false);
+    }
+  };
+
+  const removeDestination = (city: string) => {
+    const newDestinations = destinations.filter((d) => d !== city);
+    setDestinations(newDestinations);
+    setValue("destination", newDestinations.join(" → "));
   };
 
   const handleNext = async () => {
@@ -208,12 +225,12 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="destination">Destination</Label>
+                  <Label htmlFor="destination">Destinations (up to 5 cities)</Label>
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
                       id="destination"
-                      placeholder="Search destinations..."
+                      placeholder={destinations.length === 0 ? "Search and add cities..." : "Add another city..."}
                       className="pl-10"
                       value={destinationSearch}
                       onChange={(e) => {
@@ -222,6 +239,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                       }}
                       onFocus={() => setShowDestinationSuggestions(true)}
                       onBlur={() => setTimeout(() => setShowDestinationSuggestions(false), 200)}
+                      disabled={destinations.length >= 5}
                       data-testid="input-destination"
                     />
                     {showDestinationSuggestions && destinationSearch && filteredDestinations.length > 0 && (
@@ -231,13 +249,10 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                             key={dest.code}
                             type="button"
                             className="w-full rounded-sm px-3 py-2 text-left text-sm hover-elevate"
-                            onClick={() => {
-                              setValue("destination", `${dest.city}, ${dest.country}`);
-                              setDestinationSearch(`${dest.city}, ${dest.country}`);
-                              setShowDestinationSuggestions(false);
-                            }}
+                            onClick={() => addDestination(`${dest.city}, ${dest.country}`)}
                             data-testid={`destination-option-${dest.code}`}
                           >
+                            <Plus className="mr-2 inline h-3 w-3" />
                             <span className="font-medium">{dest.city}</span>
                             <span className="text-muted-foreground">, {dest.country}</span>
                           </button>
@@ -245,6 +260,26 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                       </div>
                     )}
                   </div>
+                  {destinations.length > 0 && (
+                    <div className="flex flex-wrap gap-2 mt-2">
+                      {destinations.map((city, index) => (
+                        <Badge key={city} variant="secondary" className="gap-1 pr-1">
+                          {index > 0 && <span className="text-muted-foreground mr-1">→</span>}
+                          {city}
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="h-4 w-4 ml-1 hover:bg-destructive/20"
+                            onClick={() => removeDestination(city)}
+                            data-testid={`remove-destination-${index}`}
+                          >
+                            <X className="h-3 w-3" />
+                          </Button>
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
                   {errors.destination && (
                     <p className="text-sm text-destructive">{errors.destination.message}</p>
                   )}

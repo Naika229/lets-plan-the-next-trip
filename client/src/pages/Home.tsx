@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Search,
   MapPin,
-  Star,
   Shield,
   Clock,
   Users,
@@ -53,27 +52,6 @@ const features = [
     icon: Sparkles,
     title: "AI Itineraries",
     description: "Get personalized day-by-day plans created by artificial intelligence.",
-  },
-];
-
-const testimonials = [
-  {
-    name: "Sarah M.",
-    location: "New York",
-    rating: 5,
-    text: "This tool saved me hours of planning. The AI-generated itinerary was spot-on!",
-  },
-  {
-    name: "James L.",
-    location: "London",
-    rating: 5,
-    text: "The live flight and hotel prices helped me save over $500 on my trip to Tokyo.",
-  },
-  {
-    name: "Emma K.",
-    location: "Sydney",
-    rating: 5,
-    text: "Love the YouTube integration - discovered amazing local restaurants I never would have found.",
   },
 ];
 
@@ -270,41 +248,6 @@ export function Home() {
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="text-center">
-            <Badge variant="outline" className="mb-4">Testimonials</Badge>
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl">
-              Loved by Travelers Worldwide
-            </h2>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {testimonials.map((testimonial, i) => (
-              <Card key={i} data-testid={`testimonial-${i}`}>
-                <CardContent className="p-6">
-                  <div className="mb-4 flex">
-                    {Array.from({ length: testimonial.rating }).map((_, j) => (
-                      <Star key={j} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <p className="text-muted-foreground">"{testimonial.text}"</p>
-                  <div className="mt-4 flex items-center gap-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary">
-                      {testimonial.name.charAt(0)}
-                    </div>
-                    <div>
-                      <p className="font-medium">{testimonial.name}</p>
-                      <p className="text-sm text-muted-foreground">{testimonial.location}</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
           </div>
         </div>
       </section>

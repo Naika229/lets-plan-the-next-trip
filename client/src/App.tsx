@@ -10,7 +10,8 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { Home } from "@/pages/Home";
 import { Plan } from "@/pages/Plan";
 import { Destinations } from "@/pages/Destinations";
-import { MyTrips } from "@/pages/MyTrips";
+import { Inspiration } from "@/pages/Inspiration";
+import { FAQs } from "@/pages/FAQs";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -19,7 +20,8 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/plan" component={Plan} />
       <Route path="/destinations" component={Destinations} />
-      <Route path="/my-trips" component={MyTrips} />
+      <Route path="/inspiration" component={Inspiration} />
+      <Route path="/faqs" component={FAQs} />
       <Route component={NotFound} />
     </Switch>
   );
