@@ -1,9 +1,15 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { Sun, Cloud, CloudRain, CloudSnow, CloudLightning, Wind, Droplets, Thermometer, ExternalLink } from "lucide-react";
 import { type WeatherDay } from "@shared/schema";
 import { cn } from "@/lib/utils";
+
+type TempUnit = "F" | "C";
+
+const toFahrenheit = (celsius: number) => Math.round((celsius * 9/5) + 32);
+const toCelsius = (fahrenheit: number) => Math.round((fahrenheit - 32) * 5/9);
 
 interface WeatherWidgetProps {
   weather: WeatherDay[];
@@ -50,6 +56,8 @@ const getWeatherColor = (condition: string) => {
 };
 
 export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
+  const [tempUnit, setTempUnit] = useState<TempUnit>("F");
+
   if (!weather || weather.length === 0) {
     return null;
   }
@@ -57,14 +65,45 @@ export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
   const today = weather[0];
   const Icon = getWeatherIcon(today.condition);
 
+  const formatTemp = (tempF: number) => {
+    if (tempUnit === "C") {
+      return `${toCelsius(tempF)}°C`;
+    }
+    return `${tempF}°F`;
+  };
+
   return (
     <Card data-testid="weather-widget">
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center justify-between gap-2 text-lg">
           <span>Weather in {destination}</span>
-          <div className="flex items-center gap-1 text-sm font-normal text-muted-foreground">
-            <Thermometer className="h-4 w-4" />
-            <span>7-Day Forecast</span>
+          <div className="flex items-center gap-2">
+            <div className="flex rounded-md border border-border overflow-hidden">
+              <button
+                onClick={() => setTempUnit("F")}
+                className={cn(
+                  "px-2 py-1 text-xs font-medium transition-colors",
+                  tempUnit === "F" 
+                    ? "bg-primary text-primary-foreground" 
+                    : "bg-background hover:bg-muted"
+                )}
+                data-testid="button-temp-fahrenheit"
+              >
+                °F
+              </button>
+              <button
+                onClick={() => setTempUnit("C")}
+                className={cn(
+                  "px-2 py-1 text-xs font-medium transition-colors",
+                  tempUnit === "C" 
+                    ? "bg-primary text-primary-foreground" 
+                    : "bg-background hover:bg-muted"
+                )}
+                data-testid="button-temp-celsius"
+              >
+                °C
+              </button>
+            </div>
           </div>
         </CardTitle>
       </CardHeader>
@@ -73,7 +112,7 @@ export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
           <div className="flex items-center gap-4">
             <Icon className={cn("h-16 w-16", getWeatherColor(today.condition))} />
             <div>
-              <p className="text-4xl font-bold">{today.tempHigh}°F</p>
+              <p className="text-4xl font-bold">{formatTemp(today.tempHigh)}</p>
               <p className="text-sm text-muted-foreground capitalize">{today.condition}</p>
             </div>
           </div>
@@ -111,8 +150,8 @@ export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
                   </p>
                   <DayIcon className={cn("h-6 w-6", getWeatherColor(day.condition))} />
                   <div className="flex items-center gap-1 text-sm">
-                    <span className="font-semibold">{day.tempHigh}°F</span>
-                    <span className="text-muted-foreground">{day.tempLow}°F</span>
+                    <span className="font-semibold">{formatTemp(day.tempHigh)}</span>
+                    <span className="text-muted-foreground">{formatTemp(day.tempLow)}</span>
                   </div>
                   <p className="text-xs text-muted-foreground">{day.precipitation}%</p>
                 </div>
