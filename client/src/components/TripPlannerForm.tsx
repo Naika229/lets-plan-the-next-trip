@@ -59,7 +59,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
       startDate: "",
       endDate: "",
       budget: "moderate",
-      travelStyle: "cultural",
+      travelStyle: [],
       interests: [],
       travelers: 2,
     },
@@ -430,30 +430,44 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
               </div>
 
               <div className="space-y-4">
-                <Label>Travel Style</Label>
+                <Label>Travel Style (select up to 2)</Label>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {travelStyleOptions.map((style) => (
+                  {travelStyleOptions.map((style) => {
+                    const selectedStyles = watch("travelStyle") || [];
+                    const isSelected = selectedStyles.includes(style.value as any);
+                    return (
                     <button
                       key={style.value}
                       type="button"
                       className={cn(
                         "flex items-center gap-2 rounded-md border p-3 text-left transition-colors hover-elevate",
-                        watch("travelStyle") === style.value
+                        isSelected
                           ? "border-primary bg-primary/5"
                           : "border-border"
                       )}
-                      onClick={() => setValue("travelStyle", style.value as TripPreferences["travelStyle"])}
+                      onClick={() => {
+                        const current = selectedStyles;
+                        if (isSelected) {
+                          setValue("travelStyle", current.filter((s: string) => s !== style.value) as any);
+                        } else if (current.length < 2) {
+                          setValue("travelStyle", [...current, style.value] as any);
+                        }
+                      }}
                       data-testid={`style-${style.value}`}
                     >
                       <span className={cn(
                         "text-sm font-medium",
-                        watch("travelStyle") === style.value && "text-primary"
+                        isSelected && "text-primary"
                       )}>
                         {style.label}
                       </span>
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
+                {errors.travelStyle && (
+                  <p className="text-sm text-destructive">Please select 1 or 2 travel styles</p>
+                )}
               </div>
             </div>
           )}

@@ -10,7 +10,7 @@ export const tripPreferencesSchema = z.object({
   startDate: z.string().min(1, "Start date is required"),
   endDate: z.string().min(1, "End date is required"),
   budget: z.enum(["budget", "moderate", "luxury"]),
-  travelStyle: z.enum(["adventure", "relaxation", "cultural", "family", "romantic", "solo"]),
+  travelStyle: z.array(z.enum(["adventure", "relaxation", "cultural", "family", "romantic", "solo"])).min(1).max(2),
   interests: z.array(z.string()).min(1, "Select at least one interest"),
   travelers: z.number().min(1).max(20),
 });
@@ -262,6 +262,8 @@ export const popularDestinations = [
   { city: "Charleston", country: "USA", code: "CHS" },
   { city: "Myrtle Beach", country: "USA", code: "MYR" },
   { city: "Key West", country: "USA", code: "EYW" },
+  { city: "Hartford", country: "USA", code: "BDL" },
+  { city: "New Haven", country: "USA", code: "HVN" },
   
   // Canada
   { city: "Toronto", country: "Canada", code: "YYZ" },
