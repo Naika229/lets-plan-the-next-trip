@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Calendar,
-  DollarSign,
   Users,
   MapPin,
   Shield,
@@ -17,7 +16,6 @@ import {
 } from "lucide-react";
 import { type TripPlan, type SafetyInfo } from "@shared/schema";
 import { cn } from "@/lib/utils";
-import { useCurrency } from "@/lib/currency-context";
 
 interface TripSummaryProps {
   tripPlan: TripPlan;
@@ -126,12 +124,9 @@ function SafetySection({ safety }: { safety: SafetyInfo }) {
 }
 
 export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryProps) {
-  const { preferences, flights, hotels, itinerary, safety, totalEstimatedCost } = tripPlan;
-  const { formatPrice, currency } = useCurrency();
+  const { preferences, itinerary, safety } = tripPlan;
 
   const tripDuration = itinerary.length;
-  const selectedFlight = flights[0];
-  const selectedHotel = hotels[0];
 
   return (
     <div className="space-y-6" data-testid="trip-summary">
@@ -163,7 +158,7 @@ export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryPro
           </div>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-3">
             <div className="flex items-center gap-3 rounded-lg bg-muted p-4">
               <Calendar className="h-8 w-8 text-primary" />
               <div>
@@ -183,13 +178,6 @@ export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryPro
               <div>
                 <p className="text-sm text-muted-foreground">From</p>
                 <p className="text-lg font-semibold truncate">{preferences.departureCity.split(",")[0]}</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 rounded-lg bg-muted p-4">
-              <DollarSign className="h-8 w-8 text-primary" />
-              <div>
-                <p className="text-sm text-muted-foreground">Est. Total</p>
-                <p className="text-lg font-semibold text-primary">{formatPrice(totalEstimatedCost)}</p>
               </div>
             </div>
           </div>
@@ -221,8 +209,8 @@ export function TripSummarySkeleton() {
           <div className="mt-2 h-4 w-40 animate-pulse rounded bg-muted" />
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {Array.from({ length: 4 }).map((_, i) => (
+          <div className="grid gap-4 sm:grid-cols-3">
+            {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="flex items-center gap-3 rounded-lg bg-muted p-4">
                 <div className="h-8 w-8 animate-pulse rounded bg-muted-foreground/20" />
                 <div className="space-y-2">

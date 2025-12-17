@@ -1,15 +1,21 @@
 # TripPlanner - AI-Powered Trip Planning Website
 
 ## Overview
-An AI-powered trip planning platform that aggregates live data from multiple sources to create comprehensive travel plans. Features include flight/hotel searches, weather forecasts, currency conversion, YouTube inspiration, and AI-generated itineraries.
+An AI-powered trip planning platform focused exclusively on tourist attractions, must-see places, weather forecasts, currency conversion, curated YouTube video inspiration, and AI-generated itineraries. No flight or hotel booking - just pure destination discovery and trip planning.
 
 ## Current State
 - Full-stack JavaScript application with Express backend and React frontend
 - Using in-memory storage (MemStorage) for trip persistence
 - OpenAI integration for AI-powered itinerary generation
-- Mock data for flights, hotels, weather, currency, and YouTube videos (ready for real API integration)
+- Mock data for weather, currency, and YouTube videos (ready for real API integration)
+- SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 17, 2025: Removed flight/hotel comparison, added suggested activities
+  - Removed FlightCard and HotelCard components (no booking features)
+  - Added SuggestedActivities component with must-try activities, adventures, food, and cultural sites
+  - Trip summary now shows duration, travelers, and departure city only
+  - Focus shifted to tourist attractions and destination discovery
 - December 17, 2025: UI Label Updates & All 50 US States
   - Changed labels from "Selected" to "Suggested" for flights, hotels, and itinerary
   - Cost breakdown now shows "Estimated Cost Breakdown (USD)"
@@ -37,7 +43,7 @@ An AI-powered trip planning platform that aggregates live data from multiple sou
 
 ### Frontend (`client/src/`)
 - **Pages**: Home (landing with hero), Plan (trip planner), Destinations (browse destinations)
-- **Components**: Header, Footer, TripPlannerForm, FlightCard, HotelCard, WeatherWidget, CurrencyConverter, YouTubeVideoGrid, ItineraryBuilder, TripSummary
+- **Components**: Header, Footer, TripPlannerForm, WeatherWidget, CurrencyConverter, YouTubeVideoGrid, ItineraryBuilder, TripSummary, SuggestedActivities
 - **Design**: Following design_guidelines.md - Inter/Playfair Display fonts, mobile-first responsive, dark mode support
 
 ### Backend (`server/`)
@@ -53,8 +59,6 @@ An AI-powered trip planning platform that aggregates live data from multiple sou
 - `GET /api/weather/:city` - Weather forecast
 - `GET /api/currency/:destination` - Currency rates
 - `GET /api/videos/:destination` - YouTube videos
-- `POST /api/flights/search` - Flight search
-- `POST /api/hotels/search` - Hotel search
 - `POST /api/export/pdf` - Export trip as PDF
 
 ## User Preferences
@@ -65,7 +69,6 @@ An AI-powered trip planning platform that aggregates live data from multiple sou
 
 ## API Keys Required (for live data)
 - `OWM_KEY` - OpenWeatherMap API key for weather data
-- `AMADEUS_TOKEN` - Amadeus API for flight data
 - `YOUTUBE_KEY` - YouTube Data API for video content
 
 ## Running the Project

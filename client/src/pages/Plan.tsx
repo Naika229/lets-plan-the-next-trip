@@ -4,8 +4,6 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { TripPlannerForm } from "@/components/TripPlannerForm";
-import { FlightCard, FlightCardSkeleton } from "@/components/FlightCard";
-import { HotelCard, HotelCardSkeleton } from "@/components/HotelCard";
 import { WeatherWidget, WeatherWidgetSkeleton } from "@/components/WeatherWidget";
 import { CurrencyConverter, CurrencyConverterSkeleton } from "@/components/CurrencyConverter";
 import { YouTubeVideoGrid, YouTubeVideoGridSkeleton } from "@/components/YouTubeVideoGrid";
@@ -18,21 +16,17 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import {
-  Plane,
-  Hotel,
   Sun,
   DollarSign,
   Play,
   Calendar,
   ChevronLeft,
   RefreshCw,
-  Download,
-  Share2,
   Sparkles,
   Info,
 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { type TripPreferences, type TripPlan, type Flight, type Hotel as HotelType } from "@shared/schema";
+import { type TripPreferences, type TripPlan } from "@shared/schema";
 
 type PlanningStep = "preferences" | "loading" | "results";
 
@@ -43,8 +37,6 @@ export function Plan() {
   
   const [step, setStep] = useState<PlanningStep>("preferences");
   const [tripPlan, setTripPlan] = useState<TripPlan | null>(null);
-  const [selectedFlight, setSelectedFlight] = useState<Flight | null>(null);
-  const [selectedHotel, setSelectedHotel] = useState<HotelType | null>(null);
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [loadingMessage, setLoadingMessage] = useState("");
 
@@ -59,8 +51,6 @@ export function Plan() {
     },
     onSuccess: (data) => {
       setTripPlan(data);
-      setSelectedFlight(data.flights[0] || null);
-      setSelectedHotel(data.hotels[0] || null);
       setStep("results");
       toast({
         title: "Trip planned successfully!",
@@ -158,8 +148,6 @@ export function Plan() {
   const handleStartOver = () => {
     setStep("preferences");
     setTripPlan(null);
-    setSelectedFlight(null);
-    setSelectedHotel(null);
   };
 
   if (step === "loading") {
@@ -250,11 +238,7 @@ export function Plan() {
 
           <TabsContent value="overview" className="space-y-6">
             <TripSummary
-              tripPlan={{
-                ...tripPlan,
-                flights: selectedFlight ? [selectedFlight, ...tripPlan.flights.filter(f => f.id !== selectedFlight.id)] : tripPlan.flights,
-                hotels: selectedHotel ? [selectedHotel, ...tripPlan.hotels.filter(h => h.id !== selectedHotel.id)] : tripPlan.hotels,
-              }}
+              tripPlan={tripPlan}
               onDownloadPDF={handleDownloadPDF}
               onShare={handleShare}
             />
@@ -303,7 +287,7 @@ export function Plan() {
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
           Tell us about your dream vacation and we'll create a personalized itinerary 
-          with live flight comparison, hotel recommendations, weather forecasts, and more.
+          with weather forecasts, must-see attractions, and local recommendations.
         </p>
       </div>
 
