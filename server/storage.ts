@@ -1,4 +1,4 @@
-import { savedTrips, type SavedTrip, type InsertSavedTrip } from "@shared/schema";
+import { savedTrips, type SavedTrip, type InsertSavedTrip, inquiries, type Inquiry, type InsertInquiry } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 
@@ -7,6 +7,7 @@ export interface IStorage {
   getSavedTripsByUser(userId: string): Promise<SavedTrip[]>;
   createSavedTrip(trip: InsertSavedTrip): Promise<SavedTrip>;
   deleteSavedTrip(id: string): Promise<void>;
+  createInquiry(inquiry: InsertInquiry): Promise<Inquiry>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -30,6 +31,11 @@ export class DatabaseStorage implements IStorage {
 
   async deleteSavedTrip(id: string): Promise<void> {
     await db.delete(savedTrips).where(eq(savedTrips.id, id));
+  }
+
+  async createInquiry(insertInquiry: InsertInquiry): Promise<Inquiry> {
+    const [inquiry] = await db.insert(inquiries).values(insertInquiry).returning();
+    return inquiry;
   }
 }
 

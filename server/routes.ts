@@ -1,10 +1,13 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { tripPreferencesSchema } from "@shared/schema";
+import { tripPreferencesSchema, insertInquirySchema } from "@shared/schema";
 import { generateItinerary } from "./openai-helper";
 import { z } from "zod";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
+
+// Destination email for inquiries (stored in environment variable)
+const INQUIRY_EMAIL = process.env.INQUIRY_EMAIL || "contact@tripplanner.com";
 
 // Mock data generators for demo purposes
 function generateMockFlights(origin: string, destination: string, date: string, travelers: number) {
@@ -168,33 +171,71 @@ function generateMockCurrency(destination: string) {
 
 function generateMockVideos(destination: string) {
   const city = destination.split(",")[0];
-  const videoTypes = [
-    "Travel Guide",
-    "Hidden Gems",
-    "Food Tour",
-    "Budget Tips",
-    "Top Attractions",
-    "Local Culture",
+  
+  const travelVideos = [
+    { type: "Travel Guide", category: "travel" },
+    { type: "Hidden Gems", category: "travel" },
+    { type: "Budget Tips", category: "travel" },
+    { type: "Top Attractions", category: "places" },
+    { type: "Must-See Places", category: "places" },
+    { type: "Local Landmarks", category: "places" },
   ];
 
-  const videoThumbnails = [
+  const foodVideos = [
+    { type: "Food Tour", category: "food" },
+    { type: "Street Food Guide", category: "food" },
+    { type: "Best Restaurants", category: "food" },
+    { type: "Local Cuisine", category: "food" },
+  ];
+
+  const placesVideos = [
+    { type: "Walking Tour", category: "places" },
+    { type: "Day Trip Ideas", category: "places" },
+  ];
+
+  const allVideos = [...travelVideos, ...foodVideos, ...placesVideos];
+
+  const travelThumbnails = [
     "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=640&q=80",
     "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=640&q=80",
-    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=640&q=80",
     "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=640&q=80",
-    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=640&q=80",
-    "https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=640&q=80",
   ];
 
-  return videoTypes.map((type, i) => ({
-    id: `video-${i + 1}`,
-    title: `${city} ${type} - Must-See ${new Date().getFullYear()}`,
-    thumbnail: videoThumbnails[i % videoThumbnails.length],
-    channelName: `Travel ${type === "Food Tour" ? "Foodie" : "Explorer"} Channel`,
-    duration: `${10 + Math.floor(Math.random() * 20)}:${String(Math.floor(Math.random() * 60)).padStart(2, "0")}`,
-    viewCount: `${Math.floor(100 + Math.random() * 900)}K`,
-    publishedAt: `${Math.floor(1 + Math.random() * 11)} months ago`,
-  }));
+  const foodThumbnails = [
+    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=640&q=80",
+    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=640&q=80",
+    "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=640&q=80",
+    "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=640&q=80",
+  ];
+
+  const placesThumbnails = [
+    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=640&q=80",
+    "https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=640&q=80",
+    "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=640&q=80",
+  ];
+
+  return allVideos.map((video, i) => {
+    const thumbnails = video.category === "food" 
+      ? foodThumbnails 
+      : video.category === "places" 
+        ? placesThumbnails 
+        : travelThumbnails;
+    
+    return {
+      id: `video-${video.category}-${i + 1}`,
+      title: `${city} ${video.type} - Must-See ${new Date().getFullYear()}`,
+      thumbnail: thumbnails[i % thumbnails.length],
+      channelName: video.category === "food" 
+        ? "Travel Foodie Channel" 
+        : video.category === "places" 
+          ? "Explore Places" 
+          : "Travel Explorer Channel",
+      duration: `${10 + Math.floor(Math.random() * 20)}:${String(Math.floor(Math.random() * 60)).padStart(2, "0")}`,
+      viewCount: `${Math.floor(100 + Math.random() * 900)}K`,
+      publishedAt: `${Math.floor(1 + Math.random() * 11)} months ago`,
+      category: video.category,
+    };
+  });
 }
 
 export async function registerRoutes(
@@ -409,6 +450,25 @@ ${day.activities.map((a: any) => `  - ${a.time}: ${a.title}`).join("\n")}
       res.json({ success: true });
     } catch (error) {
       res.status(500).json({ error: "Failed to delete trip" });
+    }
+  });
+
+  // Submit inquiry (general or advertising)
+  app.post("/api/inquiries", async (req, res) => {
+    try {
+      const validatedData = insertInquirySchema.parse(req.body);
+      const inquiry = await storage.createInquiry(validatedData);
+      
+      // Log for backend visibility (email stored securely, not exposed to client)
+      console.log(`New ${validatedData.type} inquiry received from ${validatedData.email}. Destination: ${INQUIRY_EMAIL}`);
+      
+      res.json({ success: true, id: inquiry.id });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ error: "Invalid inquiry data", details: error.errors });
+      } else {
+        res.status(500).json({ error: "Failed to submit inquiry" });
+      }
     }
   });
 

@@ -87,6 +87,7 @@ export const youtubeVideoSchema = z.object({
   duration: z.string(),
   viewCount: z.string(),
   publishedAt: z.string(),
+  category: z.enum(["travel", "food", "places"]).optional(),
 });
 
 export type YouTubeVideo = z.infer<typeof youtubeVideoSchema>;
@@ -173,6 +174,27 @@ export const insertSavedTripSchema = createInsertSchema(savedTrips).omit({
 
 export type SavedTrip = typeof savedTrips.$inferSelect;
 export type InsertSavedTrip = z.infer<typeof insertSavedTripSchema>;
+
+// Inquiries table for contact forms
+export const inquiries = pgTable("inquiries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  type: text("type").notNull(), // "general" or "advertising"
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  subject: text("subject"),
+  message: text("message").notNull(),
+  status: text("status").default("pending"), // "pending", "read", "replied"
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertInquirySchema = createInsertSchema(inquiries).omit({
+  id: true,
+  status: true,
+  createdAt: true,
+});
+
+export type Inquiry = typeof inquiries.$inferSelect;
+export type InsertInquiry = z.infer<typeof insertInquirySchema>;
 
 // Popular destinations for autocomplete - comprehensive list of cities with airports
 export const popularDestinations = [

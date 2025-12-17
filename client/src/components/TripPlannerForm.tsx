@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, MapPin, Users, Wallet, Compass, Search, Sparkles, ChevronRight, ChevronLeft, Plus, X } from "lucide-react";
+import { Calendar as CalendarIcon, MapPin, Users, Wallet, Compass, Search, Sparkles, ChevronRight, ChevronLeft, Plus, X, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Progress } from "@/components/ui/progress";
 import { tripPreferencesSchema, type TripPreferences, popularDestinations, travelInterests } from "@shared/schema";
 import { cn } from "@/lib/utils";
+import { DestinationStats } from "./DestinationStats";
 
 interface TripPlannerFormProps {
   onSubmit: (data: TripPreferences) => void;
@@ -48,6 +49,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
   const [showDestinationSuggestions, setShowDestinationSuggestions] = useState(false);
   const [showDepartureSuggestions, setShowDepartureSuggestions] = useState(false);
   const [destinations, setDestinations] = useState<string[]>([]);
+  const [showStats, setShowStats] = useState<{ city: string; country: string } | null>(null);
 
   const form = useForm<TripPreferences>({
     resolver: zodResolver(tripPreferencesSchema),
@@ -91,13 +93,16 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
     }
   };
 
-  const addDestination = (city: string) => {
-    if (!destinations.includes(city) && destinations.length < 5) {
-      const newDestinations = [...destinations, city];
+  const addDestination = (cityFull: string, cityName?: string, countryName?: string) => {
+    if (!destinations.includes(cityFull) && destinations.length < 5) {
+      const newDestinations = [...destinations, cityFull];
       setDestinations(newDestinations);
       setValue("destination", newDestinations.join(" → "));
       setDestinationSearch("");
       setShowDestinationSuggestions(false);
+      if (cityName && countryName) {
+        setShowStats({ city: cityName, country: countryName });
+      }
     }
   };
 
@@ -252,7 +257,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                             key={`${dest.code}-${dest.city}`}
                             type="button"
                             className="w-full rounded-sm px-3 py-2 text-left text-sm hover-elevate"
-                            onClick={() => addDestination(`${dest.city}, ${dest.country}`)}
+                            onClick={() => addDestination(`${dest.city}, ${dest.country}`, dest.city, dest.country)}
                             data-testid={`destination-option-${dest.code}`}
                           >
                             <Plus className="mr-2 inline h-3 w-3" />
@@ -286,6 +291,15 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                   )}
                   {errors.destination && (
                     <p className="text-sm text-destructive">{errors.destination.message}</p>
+                  )}
+                  {showStats && (
+                    <div className="mt-4">
+                      <DestinationStats
+                        city={showStats.city}
+                        country={showStats.country}
+                        onClose={() => setShowStats(null)}
+                      />
+                    </div>
                   )}
                 </div>
               </div>

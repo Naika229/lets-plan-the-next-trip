@@ -9,6 +9,7 @@ export function Footer() {
       { label: "Plan a Trip", href: "/plan" },
       { label: "Destinations", href: "/destinations" },
       { label: "Video Inspiration", href: "/inspiration" },
+      { label: "Contact Us", href: "/contact" },
     ],
     resources: [
       { label: "FAQs", href: "/faqs" },

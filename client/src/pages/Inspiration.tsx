@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Play,
   Clock,
@@ -14,6 +15,9 @@ import {
   Search,
   MapPin,
   TrendingUp,
+  Utensils,
+  Camera,
+  Plane,
 } from "lucide-react";
 import { type YouTubeVideo, popularDestinations } from "@shared/schema";
 
@@ -30,12 +34,99 @@ const trendingCities = [
   "New York",
 ];
 
+function VideoCard({ video, onClick }: { video: YouTubeVideo; onClick: () => void }) {
+  return (
+    <div
+      className="group cursor-pointer overflow-hidden rounded-lg border border-border transition-all hover-elevate"
+      onClick={onClick}
+      data-testid={`video-card-${video.id}`}
+    >
+      <div className="relative aspect-video w-full overflow-hidden">
+        <img
+          src={video.thumbnail}
+          alt={video.title}
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <Play className="h-6 w-6 fill-current" />
+          </div>
+        </div>
+        <Badge className="absolute bottom-2 right-2 bg-black/80 text-white">
+          <Clock className="mr-1 h-3 w-3" />
+          {video.duration}
+        </Badge>
+      </div>
+      <div className="p-3">
+        <h4 className="line-clamp-2 text-sm font-medium leading-snug">
+          {video.title}
+        </h4>
+        <div className="mt-2 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+          <span className="truncate">{video.channelName}</span>
+          <div className="flex items-center gap-1 shrink-0">
+            <Eye className="h-3 w-3" />
+            {video.viewCount}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function VideoGrid({ videos, onVideoClick, isLoading, selectedCity }: {
+  videos: YouTubeVideo[] | undefined;
+  onVideoClick: (video: YouTubeVideo) => void;
+  isLoading: boolean;
+  selectedCity: string;
+}) {
+  if (isLoading) {
+    return (
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div key={i} className="overflow-hidden rounded-lg border border-border">
+            <Skeleton className="aspect-video w-full" />
+            <div className="space-y-2 p-3">
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-3/4" />
+              <div className="flex items-center justify-between">
+                <Skeleton className="h-3 w-20" />
+                <Skeleton className="h-3 w-16" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (!videos || videos.length === 0) {
+    return (
+      <div className="py-12 text-center">
+        <Play className="mx-auto h-12 w-12 text-muted-foreground/50 mb-4" />
+        <p className="text-muted-foreground">
+          No videos found for {selectedCity}. Try another destination!
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {videos.map((video) => (
+        <VideoCard key={video.id} video={video} onClick={() => onVideoClick(video)} />
+      ))}
+    </div>
+  );
+}
+
 export function Inspiration() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<YouTubeVideo | null>(null);
+  const [activeTab, setActiveTab] = useState("all");
 
-  const { data: videos, isLoading, refetch } = useQuery<YouTubeVideo[]>({
+  const { data: videos, isLoading } = useQuery<YouTubeVideo[]>({
     queryKey: ["/api/videos", selectedCity],
     enabled: !!selectedCity,
   });
@@ -51,6 +142,15 @@ export function Inspiration() {
     setSearchQuery(city);
     setSelectedCity(city);
   };
+
+  const filteredVideos = videos?.filter((video) => {
+    if (activeTab === "all") return true;
+    return video.category === activeTab;
+  });
+
+  const travelVideos = videos?.filter((v) => v.category === "travel" || !v.category);
+  const foodVideos = videos?.filter((v) => v.category === "food");
+  const placesVideos = videos?.filter((v) => v.category === "places");
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 lg:py-16">
@@ -99,7 +199,7 @@ export function Inspiration() {
               variant={selectedCity === city ? "default" : "outline"}
               className="cursor-pointer"
               onClick={() => handleCityClick(city)}
-              data-testid={`badge-trending-${city.toLowerCase()}`}
+              data-testid={`badge-trending-${city.toLowerCase().replace(/\s+/g, '-')}`}
             >
               <MapPin className="mr-1 h-3 w-3" />
               {city}
@@ -114,7 +214,7 @@ export function Inspiration() {
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <CardTitle className="text-lg flex items-center gap-2">
                 <Play className="h-5 w-5 text-primary" />
-                Travel Videos for {selectedCity}
+                Videos for {selectedCity}
               </CardTitle>
               {videos && (
                 <Badge variant="secondary">
@@ -124,71 +224,79 @@ export function Inspiration() {
             </div>
           </CardHeader>
           <CardContent>
-            {isLoading ? (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="overflow-hidden rounded-lg border border-border">
-                    <Skeleton className="aspect-video w-full" />
-                    <div className="space-y-2 p-3">
-                      <Skeleton className="h-4 w-full" />
-                      <Skeleton className="h-4 w-3/4" />
-                      <div className="flex items-center justify-between">
-                        <Skeleton className="h-3 w-20" />
-                        <Skeleton className="h-3 w-16" />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : videos && videos.length > 0 ? (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {videos.map((video) => (
-                  <div
-                    key={video.id}
-                    className="group cursor-pointer overflow-hidden rounded-lg border border-border transition-all hover-elevate"
-                    onClick={() => setSelectedVideo(video)}
-                    data-testid={`video-card-${video.id}`}
-                  >
-                    <div className="relative aspect-video w-full overflow-hidden">
-                      <img
-                        src={video.thumbnail}
-                        alt={video.title}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                          <Play className="h-6 w-6 fill-current" />
-                        </div>
-                      </div>
-                      <Badge className="absolute bottom-2 right-2 bg-black/80 text-white">
-                        <Clock className="mr-1 h-3 w-3" />
-                        {video.duration}
-                      </Badge>
-                    </div>
-                    <div className="p-3">
-                      <h4 className="line-clamp-2 text-sm font-medium leading-snug">
-                        {video.title}
-                      </h4>
-                      <div className="mt-2 flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                        <span className="truncate">{video.channelName}</span>
-                        <div className="flex items-center gap-1 shrink-0">
-                          <Eye className="h-3 w-3" />
-                          {video.viewCount}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="py-12 text-center">
-                <Play className="mx-auto h-12 w-12 text-muted-foreground/50 mb-4" />
-                <p className="text-muted-foreground">
-                  No videos found for {selectedCity}. Try another destination!
-                </p>
-              </div>
-            )}
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="mb-6 grid w-full grid-cols-4 max-w-md">
+                <TabsTrigger value="all" className="gap-1" data-testid="tab-all">
+                  All
+                </TabsTrigger>
+                <TabsTrigger value="travel" className="gap-1" data-testid="tab-travel">
+                  <Plane className="h-3 w-3" />
+                  Travel
+                </TabsTrigger>
+                <TabsTrigger value="food" className="gap-1" data-testid="tab-food">
+                  <Utensils className="h-3 w-3" />
+                  Food
+                </TabsTrigger>
+                <TabsTrigger value="places" className="gap-1" data-testid="tab-places">
+                  <Camera className="h-3 w-3" />
+                  Places
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="all">
+                <VideoGrid 
+                  videos={videos} 
+                  onVideoClick={setSelectedVideo} 
+                  isLoading={isLoading} 
+                  selectedCity={selectedCity} 
+                />
+              </TabsContent>
+
+              <TabsContent value="travel">
+                <VideoGrid 
+                  videos={travelVideos} 
+                  onVideoClick={setSelectedVideo} 
+                  isLoading={isLoading} 
+                  selectedCity={selectedCity} 
+                />
+              </TabsContent>
+
+              <TabsContent value="food">
+                <div className="mb-4">
+                  <h3 className="text-lg font-semibold flex items-center gap-2">
+                    <Utensils className="h-5 w-5 text-primary" />
+                    Food Videos - {selectedCity}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Discover the best food tours, restaurants, and local cuisine
+                  </p>
+                </div>
+                <VideoGrid 
+                  videos={foodVideos} 
+                  onVideoClick={setSelectedVideo} 
+                  isLoading={isLoading} 
+                  selectedCity={selectedCity} 
+                />
+              </TabsContent>
+
+              <TabsContent value="places">
+                <div className="mb-4">
+                  <h3 className="text-lg font-semibold flex items-center gap-2">
+                    <Camera className="h-5 w-5 text-primary" />
+                    Places to Visit - {selectedCity}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Explore top attractions, landmarks, and hidden gems
+                  </p>
+                </div>
+                <VideoGrid 
+                  videos={placesVideos} 
+                  onVideoClick={setSelectedVideo} 
+                  isLoading={isLoading} 
+                  selectedCity={selectedCity} 
+                />
+              </TabsContent>
+            </Tabs>
           </CardContent>
         </Card>
       )}
@@ -210,12 +318,12 @@ export function Inspiration() {
           Explore All Destinations
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {popularDestinations.map((dest) => (
+          {popularDestinations.map((dest, index) => (
             <Card
-              key={dest.code}
+              key={`${dest.code}-${index}`}
               className="cursor-pointer hover-elevate overflow-hidden"
               onClick={() => handleCityClick(dest.city)}
-              data-testid={`destination-card-${dest.code}`}
+              data-testid={`destination-card-${dest.code}-${index}`}
             >
               <CardContent className="p-4">
                 <div className="flex items-center gap-3">
