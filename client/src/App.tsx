@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { Home } from "@/pages/Home";
 import { Plan } from "@/pages/Plan";
 import { Destinations } from "@/pages/Destinations";
+import { MyTrips } from "@/pages/MyTrips";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/plan" component={Plan} />
       <Route path="/destinations" component={Destinations} />
+      <Route path="/my-trips" component={MyTrips} />
       <Route component={NotFound} />
     </Switch>
   );

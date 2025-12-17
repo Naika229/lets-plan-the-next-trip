@@ -146,13 +146,13 @@ export const tripPlanSchema = z.object({
 
 export type TripPlan = z.infer<typeof tripPlanSchema>;
 
-// Database tables for persistence
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
-});
+// Re-export auth models
+export * from "./models/auth";
 
+// Import users from auth for foreign key reference
+import { users } from "./models/auth";
+
+// Saved trips table
 export const savedTrips = pgTable("saved_trips", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").references(() => users.id),
@@ -164,18 +164,11 @@ export const savedTrips = pgTable("saved_trips", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
-});
-
 export const insertSavedTripSchema = createInsertSchema(savedTrips).omit({
   id: true,
   createdAt: true,
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
 export type SavedTrip = typeof savedTrips.$inferSelect;
 export type InsertSavedTrip = z.infer<typeof insertSavedTripSchema>;
 

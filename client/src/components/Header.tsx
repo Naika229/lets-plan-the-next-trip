@@ -1,19 +1,35 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useTheme } from "@/lib/theme-context";
-import { Plane, Moon, Sun, Menu, X } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
+import { Plane, Moon, Sun, Menu, X, LogIn, LogOut, User, Heart } from "lucide-react";
 import { useState } from "react";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, isLoading, isAuthenticated } = useAuth();
 
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/plan", label: "Plan a Trip" },
     { href: "/destinations", label: "Destinations" },
   ];
+
+  const getInitials = (firstName?: string | null, lastName?: string | null) => {
+    const first = firstName?.charAt(0) || "";
+    const last = lastName?.charAt(0) || "";
+    return (first + last).toUpperCase() || "U";
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -68,6 +84,50 @@ export function Header() {
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
 
+            {!isLoading && (
+              <>
+                {isAuthenticated && user ? (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="icon" className="rounded-full" data-testid="button-user-menu">
+                        <Avatar className="h-8 w-8">
+                          <AvatarImage src={user.profileImageUrl || undefined} alt={user.firstName || "User"} />
+                          <AvatarFallback>{getInitials(user.firstName, user.lastName)}</AvatarFallback>
+                        </Avatar>
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-48">
+                      <div className="px-2 py-1.5">
+                        <p className="text-sm font-medium">{user.firstName} {user.lastName}</p>
+                        <p className="text-xs text-muted-foreground">{user.email}</p>
+                      </div>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem asChild>
+                        <Link href="/my-trips" className="flex items-center gap-2 cursor-pointer">
+                          <Heart className="h-4 w-4" />
+                          My Saved Trips
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem asChild>
+                        <a href="/api/logout" className="flex items-center gap-2 cursor-pointer" data-testid="button-logout">
+                          <LogOut className="h-4 w-4" />
+                          Log Out
+                        </a>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                ) : (
+                  <a href="/api/login">
+                    <Button variant="outline" size="sm" data-testid="button-login">
+                      <LogIn className="mr-2 h-4 w-4" />
+                      Log In
+                    </Button>
+                  </a>
+                )}
+              </>
+            )}
+
             <Link href="/plan" className="hidden md:block">
               <Button data-testid="button-start-planning">
                 Start Planning
@@ -90,11 +150,40 @@ export function Header() {
                   </Button>
                 </Link>
               ))}
-              <Link href="/plan" onClick={() => setMobileMenuOpen(false)}>
-                <Button className="mt-2 w-full" data-testid="mobile-button-start-planning">
-                  Start Planning
-                </Button>
-              </Link>
+              {isAuthenticated && (
+                <Link href="/my-trips" onClick={() => setMobileMenuOpen(false)}>
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start"
+                    data-testid="mobile-nav-my-trips"
+                  >
+                    <Heart className="mr-2 h-4 w-4" />
+                    My Saved Trips
+                  </Button>
+                </Link>
+              )}
+              <div className="mt-2 flex flex-col gap-2">
+                {isAuthenticated ? (
+                  <a href="/api/logout">
+                    <Button variant="outline" className="w-full" data-testid="mobile-button-logout">
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Log Out
+                    </Button>
+                  </a>
+                ) : (
+                  <a href="/api/login">
+                    <Button variant="outline" className="w-full" data-testid="mobile-button-login">
+                      <LogIn className="mr-2 h-4 w-4" />
+                      Log In
+                    </Button>
+                  </a>
+                )}
+                <Link href="/plan" onClick={() => setMobileMenuOpen(false)}>
+                  <Button className="w-full" data-testid="mobile-button-start-planning">
+                    Start Planning
+                  </Button>
+                </Link>
+              </div>
             </div>
           </nav>
         )}

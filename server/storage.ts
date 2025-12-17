@@ -1,67 +1,36 @@
-import { type User, type InsertUser, type SavedTrip, type InsertSavedTrip } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { savedTrips, type SavedTrip, type InsertSavedTrip } from "@shared/schema";
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
-  
   getSavedTrip(id: string): Promise<SavedTrip | undefined>;
   getSavedTripsByUser(userId: string): Promise<SavedTrip[]>;
   createSavedTrip(trip: InsertSavedTrip): Promise<SavedTrip>;
   deleteSavedTrip(id: string): Promise<void>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private savedTrips: Map<string, SavedTrip>;
-
-  constructor() {
-    this.users = new Map();
-    this.savedTrips = new Map();
-  }
-
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
-  }
-
+export class DatabaseStorage implements IStorage {
   async getSavedTrip(id: string): Promise<SavedTrip | undefined> {
-    return this.savedTrips.get(id);
+    const [trip] = await db.select().from(savedTrips).where(eq(savedTrips.id, id));
+    return trip || undefined;
   }
 
   async getSavedTripsByUser(userId: string): Promise<SavedTrip[]> {
-    return Array.from(this.savedTrips.values()).filter(
-      (trip) => trip.userId === userId
-    );
+    return await db
+      .select()
+      .from(savedTrips)
+      .where(eq(savedTrips.userId, userId))
+      .orderBy(desc(savedTrips.createdAt));
   }
 
   async createSavedTrip(insertTrip: InsertSavedTrip): Promise<SavedTrip> {
-    const id = randomUUID();
-    const trip: SavedTrip = {
-      ...insertTrip,
-      id,
-      createdAt: new Date(),
-    };
-    this.savedTrips.set(id, trip);
+    const [trip] = await db.insert(savedTrips).values(insertTrip).returning();
     return trip;
   }
 
   async deleteSavedTrip(id: string): Promise<void> {
-    this.savedTrips.delete(id);
+    await db.delete(savedTrips).where(eq(savedTrips.id, id));
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

@@ -77,13 +77,6 @@ const testimonials = [
   },
 ];
 
-const stats = [
-  { value: "50K+", label: "Trips Planned" },
-  { value: "120+", label: "Destinations" },
-  { value: "4.9", label: "User Rating" },
-  { value: "24/7", label: "AI Support" },
-];
-
 export function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isListening, setIsListening] = useState(false);
@@ -175,19 +168,6 @@ export function Home() {
                   {dest.city}
                 </Badge>
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-card py-8">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center">
-                <p className="text-3xl font-bold text-primary">{stat.value}</p>
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
-              </div>
             ))}
           </div>
         </div>

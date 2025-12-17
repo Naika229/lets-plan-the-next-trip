@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { tripPreferencesSchema } from "@shared/schema";
 import { generateItinerary } from "./openai-helper";
 import { z } from "zod";
+import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
 
 // Mock data generators for demo purposes
 function generateMockFlights(origin: string, destination: string, date: string, travelers: number) {
@@ -161,6 +162,10 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   
+  // Set up authentication FIRST
+  await setupAuth(app);
+  registerAuthRoutes(app);
+  
   // Main trip planning endpoint
   app.post("/api/plan-trip", async (req, res) => {
     try {
@@ -301,12 +306,13 @@ ${day.activities.map((a: any) => `  - ${a.time}: ${a.title}`).join("\n")}
     }
   });
 
-  // Save trip
-  app.post("/api/trips/save", async (req, res) => {
+  // Save trip (protected route)
+  app.post("/api/trips/save", isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user?.claims?.sub;
       const tripData = req.body;
       const savedTrip = await storage.createSavedTrip({
-        userId: null,
+        userId,
         destination: tripData.preferences.destination,
         departureCity: tripData.preferences.departureCity,
         startDate: tripData.preferences.startDate,
@@ -319,7 +325,18 @@ ${day.activities.map((a: any) => `  - ${a.time}: ${a.title}`).join("\n")}
     }
   });
 
-  // Get saved trip
+  // Get user's saved trips (protected route)
+  app.get("/api/trips", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      const trips = await storage.getSavedTripsByUser(userId);
+      res.json(trips);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get trips" });
+    }
+  });
+
+  // Get saved trip by ID
   app.get("/api/trips/:id", async (req, res) => {
     try {
       const { id } = req.params;
@@ -331,6 +348,27 @@ ${day.activities.map((a: any) => `  - ${a.time}: ${a.title}`).join("\n")}
       res.json(trip);
     } catch (error) {
       res.status(500).json({ error: "Failed to get trip" });
+    }
+  });
+
+  // Delete saved trip (protected route)
+  app.delete("/api/trips/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      const { id } = req.params;
+      const trip = await storage.getSavedTrip(id);
+      if (!trip) {
+        res.status(404).json({ error: "Trip not found" });
+        return;
+      }
+      if (trip.userId !== userId) {
+        res.status(403).json({ error: "Not authorized to delete this trip" });
+        return;
+      }
+      await storage.deleteSavedTrip(id);
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to delete trip" });
     }
   });
 
