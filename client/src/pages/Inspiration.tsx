@@ -19,15 +19,15 @@ import { type YouTubeVideo, popularDestinations } from "@shared/schema";
 
 const trendingCities = [
   "San Juan",
-  "Old San Juan",
   "Vieques",
   "Culebra",
-  "Rincon",
-  "Ponce",
   "El Yunque",
-  "Fajardo",
-  "Cabo Rojo",
-  "Isabela",
+  "Paris",
+  "Tokyo",
+  "Bali",
+  "Rome",
+  "Barcelona",
+  "New York",
 ];
 
 export function Inspiration() {
@@ -60,11 +60,11 @@ export function Inspiration() {
           Video Inspiration
         </Badge>
         <h1 className="font-serif text-3xl font-bold sm:text-4xl">
-          Explore Puerto Rico
+          Get Inspired for Your Next Trip
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-          Watch curated travel videos about Puerto Rico's amazing destinations. From bioluminescent bays 
-          to rainforests, discover hidden gems and local tips.
+          Watch curated travel videos from top creators. Featured: Puerto Rico's bioluminescent bays and rainforests. 
+          Or search any destination worldwide.
         </p>
       </div>
 
@@ -74,7 +74,7 @@ export function Inspiration() {
             <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search Puerto Rico... (e.g., San Juan, Vieques)"
+              placeholder="Search any destination... (e.g., San Juan, Paris, Tokyo)"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="h-12 pl-10"

@@ -35,7 +35,7 @@ export const flightSchema = z.object({
 
 export type Flight = z.infer<typeof flightSchema>;
 
-// Hotel data types
+// Hotel/Accommodation data types
 export const hotelSchema = z.object({
   id: z.string(),
   name: z.string(),
@@ -47,6 +47,8 @@ export const hotelSchema = z.object({
   distanceFromCenter: z.string(),
   amenities: z.array(z.string()),
   address: z.string(),
+  type: z.enum(["hotel", "vacation_rental"]).default("hotel"),
+  propertyType: z.string().optional(),
 });
 
 export type Hotel = z.infer<typeof hotelSchema>;
@@ -174,11 +176,11 @@ export type InsertSavedTrip = z.infer<typeof insertSavedTripSchema>;
 
 // Popular destinations for autocomplete
 export const popularDestinations = [
-  { city: "San Juan", country: "Puerto Rico", code: "SJU" },
-  { city: "Ponce", country: "Puerto Rico", code: "PSE" },
-  { city: "Rincon", country: "Puerto Rico", code: "RIN" },
-  { city: "Vieques", country: "Puerto Rico", code: "VQS" },
-  { city: "Culebra", country: "Puerto Rico", code: "CPX" },
+  { city: "San Juan", country: "Puerto Rico", code: "SJU", featured: true },
+  { city: "Vieques", country: "Puerto Rico", code: "VQS", featured: true },
+  { city: "Rincon", country: "Puerto Rico", code: "RIN", featured: true },
+  { city: "Culebra", country: "Puerto Rico", code: "CPX", featured: true },
+  { city: "Ponce", country: "Puerto Rico", code: "PSE", featured: true },
   { city: "Paris", country: "France", code: "PAR" },
   { city: "Tokyo", country: "Japan", code: "TYO" },
   { city: "New York", country: "USA", code: "NYC" },
@@ -189,6 +191,9 @@ export const popularDestinations = [
   { city: "Cancun", country: "Mexico", code: "CUN" },
   { city: "Miami", country: "USA", code: "MIA" },
   { city: "Bali", country: "Indonesia", code: "DPS" },
+  { city: "Sydney", country: "Australia", code: "SYD" },
+  { city: "Amsterdam", country: "Netherlands", code: "AMS" },
+  { city: "Bangkok", country: "Thailand", code: "BKK" },
 ];
 
 // Travel interests options

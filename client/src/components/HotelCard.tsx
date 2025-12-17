@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Star, MapPin, Wifi, Car, Coffee, Dumbbell, Waves } from "lucide-react";
+import { Star, MapPin, Wifi, Car, Coffee, Dumbbell, Waves, Home, Building2 } from "lucide-react";
 import { type Hotel } from "@shared/schema";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +17,13 @@ const amenityIcons: Record<string, typeof Wifi> = {
   "breakfast": Coffee,
   "gym": Dumbbell,
   "pool": Waves,
+  "kitchen": Coffee,
+  "washer": Car,
+  "beach access": Waves,
+  "ac": Wifi,
+  "patio": Home,
+  "bbq grill": Coffee,
+  "ocean view": Waves,
 };
 
 export function HotelCard({ hotel, selected, onSelect }: HotelCardProps) {

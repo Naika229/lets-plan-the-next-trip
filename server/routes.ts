@@ -56,10 +56,24 @@ function generateMockHotels(destination: string, budget: string) {
     ? ["City Hotel", "Comfort Inn", "Central Lodge", "Urban Stay", "Metro Hotel", "Plaza Inn"]
     : ["Budget Inn", "Hostel Central", "Economy Stay", "Backpacker Lodge", "Simple Rooms", "Basic Hotel"];
 
+  const vacationRentalTypes = budget === "luxury"
+    ? ["Beachfront Villa", "Luxury Penthouse", "Private Estate", "Ocean View Mansion"]
+    : budget === "moderate"
+    ? ["Cozy Apartment", "Beach Condo", "Garden Cottage", "Modern Loft"]
+    : ["Studio Apartment", "Guest House", "Private Room", "Shared Space"];
+
+  const propertyTypes = budget === "luxury"
+    ? ["Villa", "Penthouse", "Estate", "Mansion"]
+    : budget === "moderate"
+    ? ["Apartment", "Condo", "Cottage", "Loft"]
+    : ["Studio", "Guest house", "Private room", "Shared room"];
+
   const priceMultiplier = budget === "luxury" ? 3 : budget === "moderate" ? 1.5 : 1;
   const basePrice = 80 * priceMultiplier;
+  const rentalBasePrice = 70 * priceMultiplier;
 
-  const amenities = ["WiFi", "Breakfast", "Pool", "Gym", "Spa", "Parking", "Restaurant", "Bar", "Room Service", "Concierge"];
+  const hotelAmenities = ["WiFi", "Breakfast", "Pool", "Gym", "Spa", "Parking", "Restaurant", "Bar", "Room Service", "Concierge"];
+  const rentalAmenities = ["WiFi", "Kitchen", "Pool", "Washer", "Beach Access", "Parking", "AC", "Patio", "BBQ Grill", "Ocean View"];
 
   const hotelImages = [
     "https://images.unsplash.com/photo-1566073771259-6a6bd1d59d54?w=800&q=80",
@@ -70,7 +84,14 @@ function generateMockHotels(destination: string, budget: string) {
     "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800&q=80",
   ];
 
-  return hotelTypes.map((name, i) => ({
+  const rentalImages = [
+    "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+  ];
+
+  const hotels = hotelTypes.slice(0, 3).map((name, i) => ({
     id: `hotel-${i + 1}`,
     name: `${name} ${destination.split(",")[0]}`,
     image: hotelImages[i % hotelImages.length],
@@ -79,9 +100,28 @@ function generateMockHotels(destination: string, budget: string) {
     pricePerNight: Math.round(basePrice + Math.random() * basePrice),
     currency: "USD",
     distanceFromCenter: `${(0.5 + Math.random() * 3).toFixed(1)} km`,
-    amenities: amenities.slice(0, 3 + Math.floor(Math.random() * 4)),
+    amenities: hotelAmenities.slice(0, 3 + Math.floor(Math.random() * 4)),
     address: `${Math.floor(Math.random() * 200) + 1} ${destination.split(",")[0]} Street`,
-  })).sort((a, b) => b.rating - a.rating);
+    type: "hotel" as const,
+    propertyType: "Hotel",
+  }));
+
+  const rentals = vacationRentalTypes.map((name, i) => ({
+    id: `rental-${i + 1}`,
+    name: `${name} in ${destination.split(",")[0]}`,
+    image: rentalImages[i % rentalImages.length],
+    rating: 4 + Math.random() * 1,
+    reviewCount: Math.floor(20 + Math.random() * 500),
+    pricePerNight: Math.round(rentalBasePrice + Math.random() * rentalBasePrice),
+    currency: "USD",
+    distanceFromCenter: `${(0.3 + Math.random() * 5).toFixed(1)} km`,
+    amenities: rentalAmenities.slice(0, 4 + Math.floor(Math.random() * 4)),
+    address: `${destination.split(",")[0]}`,
+    type: "vacation_rental" as const,
+    propertyType: propertyTypes[i % propertyTypes.length],
+  }));
+
+  return [...hotels, ...rentals].sort((a, b) => b.rating - a.rating);
 }
 
 function generateMockWeather(destination: string, startDate: string) {

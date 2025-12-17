@@ -93,13 +93,13 @@ export function Home() {
           </Badge>
           
           <h1 className="speakable-content font-serif text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-            Discover the Magic of
-            <span className="block text-primary">Puerto Rico</span>
+            Plan Your Perfect Trip
+            <span className="block text-primary">Anywhere in the World</span>
           </h1>
           
           <p className="mx-auto mt-6 max-w-2xl text-lg text-white/80 sm:text-xl">
-            Experience the enchanting island of Puerto Rico. From bioluminescent bays to historic Old San Juan, 
-            plan your Caribbean adventure with AI-powered itineraries.
+            Featured: Discover Puerto Rico's bioluminescent bays and historic charm. 
+            Or explore any destination worldwide with AI-powered itineraries.
           </p>
 
           <div className="mx-auto mt-8 max-w-xl">
@@ -108,7 +108,7 @@ export function Home() {
                 <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-white/60" />
                 <Input
                   type="search"
-                  placeholder="Explore Puerto Rico... Try 'San Juan' or 'Vieques'"
+                  placeholder="Where do you want to go? Try 'San Juan' or 'Paris'"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="h-12 border-0 bg-white/10 pl-10 pr-10 text-white placeholder:text-white/60 focus-visible:ring-white/30"
