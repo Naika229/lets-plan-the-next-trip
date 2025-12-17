@@ -10,123 +10,6 @@ import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integra
 const INQUIRY_EMAIL = process.env.INQUIRY_EMAIL || "contact@tripplanner.com";
 
 // Mock data generators for demo purposes
-function generateMockFlights(origin: string, destination: string, date: string, travelers: number) {
-  const airlines = [
-    { name: "United Airlines", logo: "" },
-    { name: "Delta Air Lines", logo: "" },
-    { name: "American Airlines", logo: "" },
-    { name: "British Airways", logo: "" },
-    { name: "Lufthansa", logo: "" },
-    { name: "Emirates", logo: "" },
-  ];
-
-  const cabinClasses = ["Economy", "Premium Economy", "Business", "First Class"];
-  
-  return Array.from({ length: 6 }, (_, i) => {
-    const airline = airlines[i % airlines.length];
-    const basePrice = 300 + Math.random() * 700;
-    const departureHour = 6 + Math.floor(Math.random() * 14);
-    const flightDuration = 2 + Math.floor(Math.random() * 12);
-    const stops = Math.random() > 0.6 ? 0 : Math.random() > 0.5 ? 1 : 2;
-    
-    const departureTime = new Date(date);
-    departureTime.setHours(departureHour, Math.floor(Math.random() * 60));
-    
-    const arrivalTime = new Date(departureTime);
-    arrivalTime.setHours(arrivalTime.getHours() + flightDuration);
-
-    return {
-      id: `flight-${i + 1}`,
-      airline: airline.name,
-      airlineLogo: airline.logo,
-      departureTime: departureTime.toISOString(),
-      arrivalTime: arrivalTime.toISOString(),
-      departureAirport: origin.substring(0, 3).toUpperCase(),
-      arrivalAirport: destination.substring(0, 3).toUpperCase(),
-      duration: `${flightDuration}h ${Math.floor(Math.random() * 60)}m`,
-      stops,
-      price: Math.round(basePrice * (stops === 0 ? 1.3 : stops === 1 ? 1.1 : 1)),
-      currency: "USD",
-      cabinClass: cabinClasses[Math.floor(Math.random() * 2)],
-    };
-  }).sort((a, b) => a.price - b.price);
-}
-
-function generateMockHotels(destination: string, budget: string) {
-  const hotelTypes = budget === "luxury" 
-    ? ["Grand Hotel", "Palace Resort", "Luxury Suites", "Premium Inn", "Royal Hotel", "Elite Resort"]
-    : budget === "moderate"
-    ? ["City Hotel", "Comfort Inn", "Central Lodge", "Urban Stay", "Metro Hotel", "Plaza Inn"]
-    : ["Budget Inn", "Hostel Central", "Economy Stay", "Backpacker Lodge", "Simple Rooms", "Basic Hotel"];
-
-  const vacationRentalTypes = budget === "luxury"
-    ? ["Beachfront Villa", "Luxury Penthouse", "Private Estate", "Ocean View Mansion"]
-    : budget === "moderate"
-    ? ["Cozy Apartment", "Beach Condo", "Garden Cottage", "Modern Loft"]
-    : ["Studio Apartment", "Guest House", "Private Room", "Shared Space"];
-
-  const propertyTypes = budget === "luxury"
-    ? ["Villa", "Penthouse", "Estate", "Mansion"]
-    : budget === "moderate"
-    ? ["Apartment", "Condo", "Cottage", "Loft"]
-    : ["Studio", "Guest house", "Private room", "Shared room"];
-
-  const priceMultiplier = budget === "luxury" ? 3 : budget === "moderate" ? 1.5 : 1;
-  const basePrice = 80 * priceMultiplier;
-  const rentalBasePrice = 70 * priceMultiplier;
-
-  const hotelAmenities = ["WiFi", "Breakfast", "Pool", "Gym", "Spa", "Parking", "Restaurant", "Bar", "Room Service", "Concierge"];
-  const rentalAmenities = ["WiFi", "Kitchen", "Pool", "Washer", "Beach Access", "Parking", "AC", "Patio", "BBQ Grill", "Ocean View"];
-
-  const hotelImages = [
-    "https://images.unsplash.com/photo-1566073771259-6a6bd1d59d54?w=800&q=80",
-    "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80",
-    "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80",
-    "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
-    "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&q=80",
-    "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800&q=80",
-  ];
-
-  const rentalImages = [
-    "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
-    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
-    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
-    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
-  ];
-
-  const hotels = hotelTypes.slice(0, 3).map((name, i) => ({
-    id: `hotel-${i + 1}`,
-    name: `${name} ${destination.split(",")[0]}`,
-    image: hotelImages[i % hotelImages.length],
-    rating: 3.5 + Math.random() * 1.5,
-    reviewCount: Math.floor(100 + Math.random() * 2000),
-    pricePerNight: Math.round(basePrice + Math.random() * basePrice),
-    currency: "USD",
-    distanceFromCenter: `${(0.5 + Math.random() * 3).toFixed(1)} km`,
-    amenities: hotelAmenities.slice(0, 3 + Math.floor(Math.random() * 4)),
-    address: `${Math.floor(Math.random() * 200) + 1} ${destination.split(",")[0]} Street`,
-    type: "hotel" as const,
-    propertyType: "Hotel",
-  }));
-
-  const rentals = vacationRentalTypes.map((name, i) => ({
-    id: `rental-${i + 1}`,
-    name: `${name} in ${destination.split(",")[0]}`,
-    image: rentalImages[i % rentalImages.length],
-    rating: 4 + Math.random() * 1,
-    reviewCount: Math.floor(20 + Math.random() * 500),
-    pricePerNight: Math.round(rentalBasePrice + Math.random() * rentalBasePrice),
-    currency: "USD",
-    distanceFromCenter: `${(0.3 + Math.random() * 5).toFixed(1)} km`,
-    amenities: rentalAmenities.slice(0, 4 + Math.floor(Math.random() * 4)),
-    address: `${destination.split(",")[0]}`,
-    type: "vacation_rental" as const,
-    propertyType: propertyTypes[i % propertyTypes.length],
-  }));
-
-  return [...hotels, ...rentals].sort((a, b) => b.rating - a.rating);
-}
-
 function generateMockWeather(destination: string, startDate: string) {
   const conditions = ["Clear", "Partly Cloudy", "Cloudy", "Light Rain", "Sunny"];
   const icons = ["sun", "cloud-sun", "cloud", "cloud-rain", "sun"];
@@ -252,38 +135,25 @@ export async function registerRoutes(
     try {
       const preferences = tripPreferencesSchema.parse(req.body);
       
-      // Generate all data in parallel
-      const [flights, hotels, weather, currency, videos, itineraryData] = await Promise.all([
-        Promise.resolve(generateMockFlights(
-          preferences.departureCity,
-          preferences.destination,
-          preferences.startDate,
-          preferences.travelers
-        )),
-        Promise.resolve(generateMockHotels(preferences.destination, preferences.budget)),
+      // Generate all data in parallel (no flights or hotels - focus on attractions only)
+      const [weather, currency, videos, itineraryData] = await Promise.all([
         Promise.resolve(generateMockWeather(preferences.destination, preferences.startDate)),
         Promise.resolve(generateMockCurrency(preferences.destination)),
         Promise.resolve(generateMockVideos(preferences.destination)),
         generateItinerary(preferences),
       ]);
 
-      // Calculate total estimated cost
-      const flightCost = (flights[0]?.price || 0) * preferences.travelers * 2; // Round trip
-      const hotelCost = (hotels[0]?.pricePerNight || 0) * itineraryData.days.length;
-      const activitiesCost = itineraryData.days.reduce((sum, day) => sum + day.dailyBudget, 0);
-      const totalEstimatedCost = flightCost + hotelCost + activitiesCost;
-
       const tripPlan = {
         id: `trip-${Date.now()}`,
         preferences,
-        flights,
-        hotels,
+        flights: [],
+        hotels: [],
         weather,
         currency,
         videos,
         itinerary: itineraryData.days,
         safety: itineraryData.safetyInfo,
-        totalEstimatedCost,
+        totalEstimatedCost: 0,
         createdAt: new Date().toISOString(),
       };
 
@@ -331,28 +201,6 @@ export async function registerRoutes(
     }
   });
 
-  // Search flights
-  app.post("/api/flights/search", async (req, res) => {
-    try {
-      const { origin, destination, date, travelers } = req.body;
-      const flights = generateMockFlights(origin, destination, date, travelers);
-      res.json(flights);
-    } catch (error) {
-      res.status(500).json({ error: "Failed to search flights" });
-    }
-  });
-
-  // Search hotels
-  app.post("/api/hotels/search", async (req, res) => {
-    try {
-      const { destination, budget } = req.body;
-      const hotels = generateMockHotels(destination, budget);
-      res.json(hotels);
-    } catch (error) {
-      res.status(500).json({ error: "Failed to search hotels" });
-    }
-  });
-
   // Export trip as PDF (stub - would use pdfkit in production)
   app.post("/api/export/pdf", async (req, res) => {
     try {
@@ -370,9 +218,7 @@ Trip to ${tripPlan.preferences.destination}
 
 Dates: ${tripPlan.preferences.startDate} to ${tripPlan.preferences.endDate}
 Travelers: ${tripPlan.preferences.travelers}
-Budget: ${tripPlan.preferences.budget}
-
-Estimated Total: $${tripPlan.totalEstimatedCost}
+Travel Style: ${tripPlan.preferences.budget}
 
 Itinerary:
 ${tripPlan.itinerary.map((day: any) => `
