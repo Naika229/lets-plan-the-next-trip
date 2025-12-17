@@ -10,6 +10,11 @@ An AI-powered trip planning platform that aggregates live data from multiple sou
 - Mock data for flights, hotels, weather, currency, and YouTube videos (ready for real API integration)
 
 ## Recent Changes
+- December 17, 2025: Expanded city search to 200+ destinations
+  - Added comprehensive list of cities with airports across USA and globally
+  - Cities organized by region: Puerto Rico (featured), USA, Canada, Mexico/Caribbean, Central/South America, Europe, Middle East, Asia, Australia/Pacific, Africa
+  - Search now supports city name, country, and airport code (e.g., "JFK", "LAX")
+  - Added external comparison links: flights to Google Flights/Skyscanner, hotels to Booking.com/Hotels.com/Airbnb, weather to Weather.com, currency to XE.com
 - December 17, 2025: Initial implementation complete
   - Built all frontend components with Airbnb-inspired design
   - Implemented backend API endpoints for trip planning

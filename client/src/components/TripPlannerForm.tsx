@@ -71,13 +71,15 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
   const filteredDestinations = popularDestinations.filter(
     (dest) =>
       dest.city.toLowerCase().includes(destinationSearch.toLowerCase()) ||
-      dest.country.toLowerCase().includes(destinationSearch.toLowerCase())
+      dest.country.toLowerCase().includes(destinationSearch.toLowerCase()) ||
+      dest.code.toLowerCase().includes(destinationSearch.toLowerCase())
   );
 
   const filteredDepartures = popularDestinations.filter(
     (dest) =>
       dest.city.toLowerCase().includes(departureSearch.toLowerCase()) ||
-      dest.country.toLowerCase().includes(departureSearch.toLowerCase())
+      dest.country.toLowerCase().includes(departureSearch.toLowerCase()) ||
+      dest.code.toLowerCase().includes(departureSearch.toLowerCase())
   );
 
   const toggleInterest = (interest: string) => {
@@ -199,10 +201,10 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                       data-testid="input-departure"
                     />
                     {showDepartureSuggestions && departureSearch && filteredDepartures.length > 0 && (
-                      <div className="absolute z-10 mt-1 w-full rounded-md border border-border bg-popover p-1 shadow-lg">
-                        {filteredDepartures.slice(0, 5).map((dest) => (
+                      <div className="absolute z-10 mt-1 w-full max-h-64 overflow-y-auto rounded-md border border-border bg-popover p-1 shadow-lg">
+                        {filteredDepartures.slice(0, 10).map((dest) => (
                           <button
-                            key={dest.code}
+                            key={`${dest.code}-${dest.city}`}
                             type="button"
                             className="w-full rounded-sm px-3 py-2 text-left text-sm hover-elevate"
                             onClick={() => {
@@ -214,6 +216,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                           >
                             <span className="font-medium">{dest.city}</span>
                             <span className="text-muted-foreground">, {dest.country}</span>
+                            <span className="ml-2 text-xs text-muted-foreground">({dest.code})</span>
                           </button>
                         ))}
                       </div>
@@ -243,10 +246,10 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                       data-testid="input-destination"
                     />
                     {showDestinationSuggestions && destinationSearch && filteredDestinations.length > 0 && (
-                      <div className="absolute z-10 mt-1 w-full rounded-md border border-border bg-popover p-1 shadow-lg">
-                        {filteredDestinations.slice(0, 5).map((dest) => (
+                      <div className="absolute z-10 mt-1 w-full max-h-64 overflow-y-auto rounded-md border border-border bg-popover p-1 shadow-lg">
+                        {filteredDestinations.slice(0, 10).map((dest) => (
                           <button
-                            key={dest.code}
+                            key={`${dest.code}-${dest.city}`}
                             type="button"
                             className="w-full rounded-sm px-3 py-2 text-left text-sm hover-elevate"
                             onClick={() => addDestination(`${dest.city}, ${dest.country}`)}
@@ -255,6 +258,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                             <Plus className="mr-2 inline h-3 w-3" />
                             <span className="font-medium">{dest.city}</span>
                             <span className="text-muted-foreground">, {dest.country}</span>
+                            <span className="ml-2 text-xs text-muted-foreground">({dest.code})</span>
                           </button>
                         ))}
                       </div>
