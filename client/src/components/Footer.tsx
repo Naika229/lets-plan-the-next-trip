@@ -31,6 +31,7 @@ export function Footer() {
     legal: [
       { label: "Terms of Service", href: "/terms" },
       { label: "Privacy Policy", href: "/privacy" },
+      { label: "Cookie Policy", href: "/cookies" },
       { 
         label: "Travel Advisories", 
         href: "https://travel.state.gov/content/travel.html", 
@@ -145,6 +146,9 @@ export function Footer() {
               </li>
               <li>
                 <strong>Travel Advisories:</strong> Please check official government travel advisories for your destination before traveling. Review visa requirements, health recommendations, and travel restrictions that may apply.
+              </li>
+              <li>
+                <strong>Affiliate Disclosure:</strong> Some links on this site may be affiliate links. We may earn a commission if you make a purchase through these links, at no additional cost to you. This helps support our free service.
               </li>
             </ul>
             <p className="mt-3">

@@ -12,6 +12,9 @@ import { Plan } from "@/pages/Plan";
 import { Destinations } from "@/pages/Destinations";
 import { Inspiration } from "@/pages/Inspiration";
 import { FAQs } from "@/pages/FAQs";
+import Privacy from "@/pages/Privacy";
+import Terms from "@/pages/Terms";
+import Cookies from "@/pages/Cookies";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -22,6 +25,9 @@ function Router() {
       <Route path="/destinations" component={Destinations} />
       <Route path="/inspiration" component={Inspiration} />
       <Route path="/faqs" component={FAQs} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/terms" component={Terms} />
+      <Route path="/cookies" component={Cookies} />
       <Route component={NotFound} />
     </Switch>
   );
