@@ -174,6 +174,11 @@ export type InsertSavedTrip = z.infer<typeof insertSavedTripSchema>;
 
 // Popular destinations for autocomplete
 export const popularDestinations = [
+  { city: "San Juan", country: "Puerto Rico", code: "SJU" },
+  { city: "Ponce", country: "Puerto Rico", code: "PSE" },
+  { city: "Rincon", country: "Puerto Rico", code: "RIN" },
+  { city: "Vieques", country: "Puerto Rico", code: "VQS" },
+  { city: "Culebra", country: "Puerto Rico", code: "CPX" },
   { city: "Paris", country: "France", code: "PAR" },
   { city: "Tokyo", country: "Japan", code: "TYO" },
   { city: "New York", country: "USA", code: "NYC" },
@@ -181,14 +186,9 @@ export const popularDestinations = [
   { city: "Rome", country: "Italy", code: "ROM" },
   { city: "Barcelona", country: "Spain", code: "BCN" },
   { city: "Dubai", country: "UAE", code: "DXB" },
-  { city: "Sydney", country: "Australia", code: "SYD" },
-  { city: "Bali", country: "Indonesia", code: "DPS" },
-  { city: "Amsterdam", country: "Netherlands", code: "AMS" },
-  { city: "Bangkok", country: "Thailand", code: "BKK" },
-  { city: "Singapore", country: "Singapore", code: "SIN" },
   { city: "Cancun", country: "Mexico", code: "CUN" },
-  { city: "Santorini", country: "Greece", code: "JTR" },
-  { city: "Maldives", country: "Maldives", code: "MLE" },
+  { city: "Miami", country: "USA", code: "MIA" },
+  { city: "Bali", country: "Indonesia", code: "DPS" },
 ];
 
 // Travel interests options

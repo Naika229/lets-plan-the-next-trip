@@ -80,8 +80,9 @@ export function Home() {
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80')`,
+            backgroundImage: `url('https://images.unsplash.com/photo-1579687196544-08ae57ab5966?w=1920&q=80')`,
           }}
+          aria-label="Beautiful beach in Puerto Rico"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
         
@@ -92,13 +93,13 @@ export function Home() {
           </Badge>
           
           <h1 className="speakable-content font-serif text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-            Help Me Plan My
-            <span className="block text-primary">Next Adventure</span>
+            Discover the Magic of
+            <span className="block text-primary">Puerto Rico</span>
           </h1>
           
           <p className="mx-auto mt-6 max-w-2xl text-lg text-white/80 sm:text-xl">
-            Plan your perfect trip with live flight prices, hotel deals, weather forecasts, 
-            and personalized AI-powered itineraries. All in one place.
+            Experience the enchanting island of Puerto Rico. From bioluminescent bays to historic Old San Juan, 
+            plan your Caribbean adventure with AI-powered itineraries.
           </p>
 
           <div className="mx-auto mt-8 max-w-xl">
@@ -107,7 +108,7 @@ export function Home() {
                 <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-white/60" />
                 <Input
                   type="search"
-                  placeholder="Where do you want to go? Try 'Paris in summer'..."
+                  placeholder="Explore Puerto Rico... Try 'San Juan' or 'Vieques'"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="h-12 border-0 bg-white/10 pl-10 pr-10 text-white placeholder:text-white/60 focus-visible:ring-white/30"
