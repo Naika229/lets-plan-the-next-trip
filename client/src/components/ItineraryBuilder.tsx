@@ -10,16 +10,14 @@ import {
   ShoppingBag, 
   MapPin, 
   Clock, 
-  DollarSign,
-  Calendar,
-  ChevronDown
+  Calendar
 } from "lucide-react";
 import { type ItineraryDay, type Activity } from "@shared/schema";
 import { cn } from "@/lib/utils";
+import { useCurrency } from "@/lib/currency-context";
 
 interface ItineraryBuilderProps {
   itinerary: ItineraryDay[];
-  currency?: string;
 }
 
 const activityIcons: Record<string, typeof Plane> = {
@@ -40,17 +38,10 @@ const activityColors: Record<string, string> = {
   shopping: "bg-yellow-500",
 };
 
-function ActivityItem({ activity, currency = "USD" }: { activity: Activity; currency?: string }) {
+function ActivityItem({ activity }: { activity: Activity }) {
   const Icon = activityIcons[activity.type] || Camera;
   const colorClass = activityColors[activity.type] || "bg-gray-500";
-
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: currency,
-      minimumFractionDigits: 0,
-    }).format(price);
-  };
+  const { formatPrice } = useCurrency();
 
   return (
     <div 
@@ -95,20 +86,10 @@ function ActivityItem({ activity, currency = "USD" }: { activity: Activity; curr
   );
 }
 
-export function ItineraryBuilder({ itinerary, currency = "USD" }: ItineraryBuilderProps) {
+export function ItineraryBuilder({ itinerary }: ItineraryBuilderProps) {
   if (!itinerary || itinerary.length === 0) {
     return null;
   }
-
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: currency,
-      minimumFractionDigits: 0,
-    }).format(price);
-  };
-
-  const totalBudget = itinerary.reduce((sum, day) => sum + day.dailyBudget, 0);
 
   return (
     <Card data-testid="itinerary-builder">
@@ -118,15 +99,9 @@ export function ItineraryBuilder({ itinerary, currency = "USD" }: ItineraryBuild
             <Calendar className="h-5 w-5 text-primary" />
             Must-See Attractions & Itinerary
           </CardTitle>
-          <div className="flex items-center gap-2">
-            <Badge variant="secondary" className="gap-1">
-              <DollarSign className="h-3 w-3" />
-              Est. Total: {formatPrice(totalBudget)}
-            </Badge>
-            <Badge variant="outline">
-              {itinerary.length} days
-            </Badge>
-          </div>
+          <Badge variant="outline">
+            {itinerary.length} days
+          </Badge>
         </div>
       </CardHeader>
       <CardContent>
@@ -149,14 +124,9 @@ export function ItineraryBuilder({ itinerary, currency = "USD" }: ItineraryBuild
                       <p className="text-sm text-muted-foreground">{day.date}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="hidden sm:flex">
+                  <Badge variant="outline" className="hidden sm:flex">
                       {day.activities.length} activities
                     </Badge>
-                    <Badge variant="secondary">
-                      {formatPrice(day.dailyBudget)}
-                    </Badge>
-                  </div>
                 </div>
               </AccordionTrigger>
               <AccordionContent className="pb-4">
@@ -165,7 +135,6 @@ export function ItineraryBuilder({ itinerary, currency = "USD" }: ItineraryBuild
                     <ActivityItem
                       key={activity.id}
                       activity={activity}
-                      currency={currency}
                     />
                   ))}
                 </div>

@@ -1,11 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Separator } from "@/components/ui/separator";
 import {
-  Plane,
-  Hotel,
   Calendar,
   DollarSign,
   Users,
@@ -21,6 +17,7 @@ import {
 } from "lucide-react";
 import { type TripPlan, type SafetyInfo } from "@shared/schema";
 import { cn } from "@/lib/utils";
+import { useCurrency } from "@/lib/currency-context";
 
 interface TripSummaryProps {
   tripPlan: TripPlan;
@@ -129,15 +126,8 @@ function SafetySection({ safety }: { safety: SafetyInfo }) {
 }
 
 export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryProps) {
-  const { preferences, flights, hotels, itinerary, safety, totalEstimatedCost, currency } = tripPlan;
-
-  const formatPrice = (price: number, curr: string = currency?.code || "USD") => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: curr,
-      minimumFractionDigits: 0,
-    }).format(price);
-  };
+  const { preferences, flights, hotels, itinerary, safety, totalEstimatedCost } = tripPlan;
+  const { formatPrice, currency } = useCurrency();
 
   const tripDuration = itinerary.length;
   const selectedFlight = flights[0];
@@ -218,29 +208,7 @@ export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryPro
         </CardContent>
       </Card>
 
-      <Card className="speakable-content trip-summary">
-        <CardHeader className="pb-2">
-          <CardTitle className="text-base">Estimated Activities Cost (USD)</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Attractions & Experiences</span>
-              <span>{formatPrice(itinerary.reduce((sum, day) => sum + day.dailyBudget, 0) * 0.6)}</span>
-            </div>
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Food & Dining</span>
-              <span>{formatPrice(itinerary.reduce((sum, day) => sum + day.dailyBudget, 0) * 0.4)}</span>
-            </div>
-            <Separator />
-            <div className="flex items-center justify-between font-semibold">
-              <span>Estimated Total for {tripDuration} Days</span>
-              <span className="text-lg text-primary">{formatPrice(itinerary.reduce((sum, day) => sum + day.dailyBudget, 0))}</span>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+      </div>
   );
 }
 

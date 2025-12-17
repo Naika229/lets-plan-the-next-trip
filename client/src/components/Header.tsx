@@ -1,11 +1,19 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/lib/theme-context";
+import { useCurrency, currencies } from "@/lib/currency-context";
 import { Plane, Moon, Sun, Menu, X } from "lucide-react";
 import { useState } from "react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
+  const { currency, setCurrency } = useCurrency();
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -44,6 +52,25 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" data-testid="button-currency-selector">
+                  {currency.symbol} {currency.code}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {currencies.map((c) => (
+                  <DropdownMenuItem
+                    key={c.code}
+                    onClick={() => setCurrency(c)}
+                    data-testid={`currency-option-${c.code.toLowerCase()}`}
+                  >
+                    {c.symbol} {c.code} - {c.name}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             <Button
               variant="ghost"
               size="icon"

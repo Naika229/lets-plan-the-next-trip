@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/lib/theme-context";
+import { CurrencyProvider } from "@/lib/currency-context";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
@@ -39,7 +40,8 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <TooltipProvider>
+        <CurrencyProvider>
+          <TooltipProvider>
           <div className="flex min-h-screen flex-col">
             <Header />
             <main className="flex-1">
@@ -48,8 +50,9 @@ function App() {
             <Footer />
           </div>
           <Toaster />
-          <CookieConsent />
-        </TooltipProvider>
+            <CookieConsent />
+          </TooltipProvider>
+        </CurrencyProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );
