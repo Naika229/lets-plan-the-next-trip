@@ -10,6 +10,7 @@ import { YouTubeVideoGrid, YouTubeVideoGridSkeleton } from "@/components/YouTube
 import { ItineraryBuilder, ItineraryBuilderSkeleton } from "@/components/ItineraryBuilder";
 import { TripSummary, TripSummarySkeleton } from "@/components/TripSummary";
 import { SuggestedActivities } from "@/components/SuggestedActivities";
+import { ActivitySelector } from "@/components/ActivitySelector";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -337,6 +338,8 @@ export function Plan() {
               onEmailShare={handleEmailShare}
               onSmsShare={handleSmsShare}
             />
+            
+            <ActivitySelector />
             
             <SuggestedActivities destination={tripPlan.preferences.destination} />
 
