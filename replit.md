@@ -11,6 +11,11 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 18, 2025: Added Admin Dashboard for managing advertising inquiries
+  - New Admin page at /admin route
+  - View all inquiries with date, name, email, subject, message
+  - Update inquiry status (pending, reviewed, responded)
+  - API endpoints: GET /api/admin/inquiries, PATCH /api/admin/inquiries/:id
 - December 17, 2025: Removed flight/hotel comparison, added suggested activities
   - Removed FlightCard and HotelCard components (no booking features)
   - Added SuggestedActivities component with must-try activities, adventures, food, and cultural sites
@@ -60,6 +65,8 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - `GET /api/currency/:destination` - Currency rates
 - `GET /api/videos/:destination` - YouTube videos
 - `POST /api/export/pdf` - Export trip as PDF
+- `GET /api/admin/inquiries` - Get all advertising inquiries
+- `PATCH /api/admin/inquiries/:id` - Update inquiry status
 
 ## User Preferences
 - Design follows Airbnb-inspired visual hierarchy

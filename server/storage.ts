@@ -8,6 +8,8 @@ export interface IStorage {
   createSavedTrip(trip: InsertSavedTrip): Promise<SavedTrip>;
   deleteSavedTrip(id: string): Promise<void>;
   createInquiry(inquiry: InsertInquiry): Promise<Inquiry>;
+  getAllInquiries(): Promise<Inquiry[]>;
+  updateInquiryStatus(id: string, status: string): Promise<Inquiry | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -36,6 +38,22 @@ export class DatabaseStorage implements IStorage {
   async createInquiry(insertInquiry: InsertInquiry): Promise<Inquiry> {
     const [inquiry] = await db.insert(inquiries).values(insertInquiry).returning();
     return inquiry;
+  }
+
+  async getAllInquiries(): Promise<Inquiry[]> {
+    return await db
+      .select()
+      .from(inquiries)
+      .orderBy(desc(inquiries.createdAt));
+  }
+
+  async updateInquiryStatus(id: string, status: string): Promise<Inquiry | undefined> {
+    const [inquiry] = await db
+      .update(inquiries)
+      .set({ status })
+      .where(eq(inquiries.id, id))
+      .returning();
+    return inquiry || undefined;
   }
 }
 
