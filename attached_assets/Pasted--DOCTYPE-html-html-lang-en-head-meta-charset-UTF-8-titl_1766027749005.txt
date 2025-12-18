@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Puerto Rico Trip Planner | Plan the Next Trip</title>
+  <meta name="description" content="Plan your perfect Puerto Rico getaway. Compare flights, book hotels, and explore wellness retreats — simple, fast, and bilingual.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Open Graph for social sharing -->
+  <meta property="og:title" content="Puerto Rico Trip Planner">
+  <meta property="og:description" content="Discover Puerto Rico with ease — flights, hotels, and experiences in one place.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://planthenexttrip.replit.app">
+  <meta property="og:image" content="your-image-link.jpg">
+
+  <style>
+    body {
+      font-family: 'Helvetica Neue', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fdfdfd;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #00bcd4, #ff6f61);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin: 0.5rem 0;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .cta {
+      display: block;
+      margin: 2rem auto;
+      padding: 1rem 2rem;
+      background: #00bcd4;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .wizard {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    .wizard-step {
+      margin-bottom: 1.5rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 768px) {
+      h1 { font-size: 1.6rem; }
+      .cta { width: 90%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Plan Your Puerto Rico Adventure with Ease</h1>
+    <nav>
+      <a href="#">Plan Trip</a>
+      <a href="#">Hotels</a>
+      <a href="#">Flights</a>
+      <a href="#">Experiences</a>
+      <a href="#">Wellness</a>
+    </nav>
+  </header>
+
+  <button class="cta">Start Planning Now</button>
+
+  <section class="wizard">
+    <div class="wizard-step">
+      <label for="dates">Choose Your Dates</label>
+      <input type="date" id="dates">
+    </div>
+    <div class="wizard-step">
+      <label for="flights">Select Departure City</label>
+      <select id="flights">
+        <option>New York</option>
+        <option>Boston</option>
+        <option>Miami</option>
+      </select>
+    </div>
+    <div class="wizard-step">
+      <label for="hotels">
