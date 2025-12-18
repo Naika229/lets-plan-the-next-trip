@@ -18,7 +18,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "San Juan",
     region: "Metro",
-    website: "https://www.sanjuanpuertorico.com/",
+    website: "https://sanjuan.pr.gov/",
     image: "https://images.unsplash.com/photo-1579687196544-08ae57ab5966?w=800",
     description: "Capital city with historic Old San Juan, beaches, and vibrant culture",
     coordinates: [18.4655, -66.1057],
@@ -32,7 +32,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Santa Isabel",
     region: "South",
-    website: "https://www.santaisabelpr.com/",
+    website: "https://santaisabel.pr.gov/",
     image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=800",
     description: "Coastal town known for agriculture and beautiful southern beaches",
     coordinates: [17.9661, -66.4049],
@@ -46,7 +46,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Ponce",
     region: "South",
-    website: "https://www.visitponce.com/",
+    website: "https://ponce.pr.gov/",
     image: "https://images.unsplash.com/photo-1580974928064-f0aeef70895a?w=800",
     description: "Pearl of the South with museums, architecture, and La Guancha boardwalk",
     coordinates: [18.0111, -66.6141],
@@ -88,7 +88,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Rincon",
     region: "West",
-    website: "https://www.rincon.org/",
+    website: "https://rincon.pr.gov/",
     image: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800",
     description: "Surf capital of the Caribbean with world-class waves",
     coordinates: [18.3404, -67.2500],
@@ -102,7 +102,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Fajardo",
     region: "East",
-    website: "https://www.fajardopr.org/",
+    website: "https://fajardo.pr.gov/",
     image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800",
     description: "Gateway to Culebra and Vieques with bioluminescent bay",
     coordinates: [18.3258, -65.6525],
@@ -116,7 +116,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Vieques",
     region: "Islands",
-    website: "https://www.viequespr.com/",
+    website: "https://vieques.pr.gov/",
     image: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=800",
     description: "Island paradise with world's brightest bioluminescent bay",
     coordinates: [18.1263, -65.4401],
@@ -130,7 +130,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Culebra",
     region: "Islands",
-    website: "https://www.culebra-island.com/",
+    website: "https://culebra.pr.gov/",
     image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800",
     description: "Home to Flamenco Beach, rated world's best beach",
     coordinates: [18.3108, -65.3028],
@@ -158,7 +158,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Cabo Rojo",
     region: "Southwest",
-    website: "https://www.caborojopr.net/",
+    website: "https://caborojo.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Salt flats, lighthouse, and pristine beaches",
     coordinates: [18.0866, -67.1457],
@@ -200,7 +200,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Isabela",
     region: "Northwest",
-    website: "https://www.isabelapr.net/",
+    website: "https://isabela.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Dramatic cliffs, caves, and surfing beaches",
     coordinates: [18.5000, -67.0241],
@@ -298,7 +298,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Dorado",
     region: "North",
-    website: "https://www.doradopr.com/",
+    website: "https://dorado.pr.gov/",
     image: "https://images.unsplash.com/photo-1535732759880-bbd5c7265e3f?w=800",
     description: "Luxury resorts and golden beaches",
     coordinates: [18.4588, -66.2677],
@@ -676,7 +676,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Aibonito",
     region: "Central",
-    website: "https://www.aibonitoprgov.com/",
+    website: "https://aibonito.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "City of Flowers with cool mountain climate",
     coordinates: [18.1400, -66.2664],
@@ -774,7 +774,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Yabucoa",
     region: "Southeast",
-    website: "https://www.yabucoaonline.com/",
+    website: "https://yabucoa.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Where the sun rises first with sugar heritage",
     coordinates: [18.0505, -65.8794],
