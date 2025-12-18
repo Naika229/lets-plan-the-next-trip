@@ -216,11 +216,12 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                     <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
                       id="departure"
-                      placeholder="Where are you flying from?"
+                      placeholder="Where are you starting from?"
                       className="pl-10"
                       value={departureSearch}
                       onChange={(e) => {
                         setDepartureSearch(e.target.value);
+                        setValue("departureCity", e.target.value);
                         setShowDepartureSuggestions(true);
                       }}
                       onFocus={() => setShowDepartureSuggestions(true)}
@@ -329,35 +330,52 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label>Start Date</Label>
-                  <Popover open={startDateOpen} onOpenChange={setStartDateOpen}>
-                    <PopoverTrigger asChild>
+                  <div className="flex gap-2">
+                    <Popover open={startDateOpen} onOpenChange={setStartDateOpen}>
+                      <PopoverTrigger asChild>
+                        <Button
+                          variant="outline"
+                          className={cn(
+                            "flex-1 justify-start text-left font-normal",
+                            !startDate && "text-muted-foreground"
+                          )}
+                          data-testid="button-start-date"
+                        >
+                          <CalendarIcon className="mr-2 h-4 w-4" />
+                          {startDate ? format(new Date(startDate), "PPP") : "Pick a date"}
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={startDate ? new Date(startDate) : undefined}
+                          onSelect={(date) => {
+                            if (date) {
+                              setValue("startDate", date.toISOString().split("T")[0]);
+                              setStartDateOpen(false);
+                            }
+                          }}
+                          disabled={(date) => {
+                            const today = new Date();
+                            today.setHours(0, 0, 0, 0);
+                            return date < today;
+                          }}
+                          initialFocus
+                        />
+                      </PopoverContent>
+                    </Popover>
+                    {startDate && (
                       <Button
-                        variant="outline"
-                        className={cn(
-                          "w-full justify-start text-left font-normal",
-                          !startDate && "text-muted-foreground"
-                        )}
-                        data-testid="button-start-date"
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => setValue("startDate", "")}
+                        data-testid="clear-start-date"
                       >
-                        <CalendarIcon className="mr-2 h-4 w-4" />
-                        {startDate ? format(new Date(startDate), "PPP") : "Pick a date"}
+                        <X className="h-4 w-4" />
                       </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={startDate ? new Date(startDate) : undefined}
-                        onSelect={(date) => {
-                          if (date) {
-                            setValue("startDate", date.toISOString().split("T")[0]);
-                            setStartDateOpen(false);
-                          }
-                        }}
-                        disabled={(date) => date < new Date()}
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
+                    )}
+                  </div>
                   {errors.startDate && (
                     <p className="text-sm text-destructive">{errors.startDate.message}</p>
                   )}
@@ -365,38 +383,52 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
 
                 <div className="space-y-2">
                   <Label>End Date</Label>
-                  <Popover open={endDateOpen} onOpenChange={setEndDateOpen}>
-                    <PopoverTrigger asChild>
+                  <div className="flex gap-2">
+                    <Popover open={endDateOpen} onOpenChange={setEndDateOpen}>
+                      <PopoverTrigger asChild>
+                        <Button
+                          variant="outline"
+                          className={cn(
+                            "flex-1 justify-start text-left font-normal",
+                            !endDate && "text-muted-foreground"
+                          )}
+                          data-testid="button-end-date"
+                        >
+                          <CalendarIcon className="mr-2 h-4 w-4" />
+                          {endDate ? format(new Date(endDate), "PPP") : "Pick a date"}
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={endDate ? new Date(endDate) : undefined}
+                          onSelect={(date) => {
+                            if (date) {
+                              setValue("endDate", date.toISOString().split("T")[0]);
+                              setEndDateOpen(false);
+                            }
+                          }}
+                          disabled={(date) => {
+                            const today = new Date();
+                            today.setHours(0, 0, 0, 0);
+                            return date < today || (startDate ? date < new Date(startDate) : false);
+                          }}
+                          initialFocus
+                        />
+                      </PopoverContent>
+                    </Popover>
+                    {endDate && (
                       <Button
-                        variant="outline"
-                        className={cn(
-                          "w-full justify-start text-left font-normal",
-                          !endDate && "text-muted-foreground"
-                        )}
-                        data-testid="button-end-date"
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => setValue("endDate", "")}
+                        data-testid="clear-end-date"
                       >
-                        <CalendarIcon className="mr-2 h-4 w-4" />
-                        {endDate ? format(new Date(endDate), "PPP") : "Pick a date"}
+                        <X className="h-4 w-4" />
                       </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={endDate ? new Date(endDate) : undefined}
-                        onSelect={(date) => {
-                          if (date) {
-                            setValue("endDate", date.toISOString().split("T")[0]);
-                            setEndDateOpen(false);
-                          }
-                        }}
-                        disabled={(date) => 
-                          date < new Date() || 
-                          (startDate ? date < new Date(startDate) : false)
-                        }
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
+                    )}
+                  </div>
                   {errors.endDate && (
                     <p className="text-sm text-destructive">{errors.endDate.message}</p>
                   )}
