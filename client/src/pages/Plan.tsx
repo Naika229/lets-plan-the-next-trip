@@ -30,15 +30,45 @@ import { type TripPreferences, type TripPlan } from "@shared/schema";
 
 type PlanningStep = "preferences" | "loading" | "results";
 
+const TRIP_STORAGE_KEY = "tripplanner_current_trip";
+
 export function Plan() {
   const [, navigate] = useLocation();
   const searchParams = useSearch();
   const { toast } = useToast();
   
-  const [step, setStep] = useState<PlanningStep>("preferences");
-  const [tripPlan, setTripPlan] = useState<TripPlan | null>(null);
+  // Initialize state from localStorage if available
+  const [step, setStep] = useState<PlanningStep>(() => {
+    try {
+      const saved = localStorage.getItem(TRIP_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.tripPlan ? "results" : "preferences";
+      }
+    } catch {}
+    return "preferences";
+  });
+  
+  const [tripPlan, setTripPlan] = useState<TripPlan | null>(() => {
+    try {
+      const saved = localStorage.getItem(TRIP_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.tripPlan || null;
+      }
+    } catch {}
+    return null;
+  });
+  
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [loadingMessage, setLoadingMessage] = useState("");
+
+  // Save trip plan to localStorage whenever it changes
+  useEffect(() => {
+    if (tripPlan) {
+      localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify({ tripPlan, savedAt: Date.now() }));
+    }
+  }, [tripPlan]);
 
   const urlParams = new URLSearchParams(searchParams);
   const destinationFromUrl = urlParams.get("destination") || "";
@@ -167,6 +197,7 @@ export function Plan() {
   const handleStartOver = () => {
     setStep("preferences");
     setTripPlan(null);
+    localStorage.removeItem(TRIP_STORAGE_KEY);
   };
 
   if (step === "loading") {
