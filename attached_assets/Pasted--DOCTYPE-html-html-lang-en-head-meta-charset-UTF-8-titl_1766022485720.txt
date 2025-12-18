@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Puerto Rico Trip Planner</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background:#fafafa; }
+    h1, h2 { color:#006400; }
+    .activity { margin: 10px 0; }
+    .plan { margin-top: 20px; padding: 10px; border: 1px solid #ccc; background:#fff; }
+    button { margin-left: 10px; }
+    footer { margin-top:40px; padding:20px; background:#f5f5f5; font-size:0.9em; text-align:center; }
+    section { margin-top:40px; padding:20px; background:#eef; }
+  </style>
+</head>
+<body>
+  <h1>Plan Your Puerto Rico Adventure</h1>
+  <p>Select activities and build your custom itinerary:</p>
+
+  <!-- Puerto Rico Activities -->
+  <div id="activities">
+    <div class="activity">🌴 El Yunque Rainforest <button onclick="addToPlan('El Yunque Rainforest')">Add</button></div>
+    <div class="activity">🏝️ Vieques Bioluminescent Bay <button onclick="addToPlan('Vieques Bioluminescent Bay')">Add</button></div>
+    <div class="activity">🏰 Old San Juan Walking Tour <button onclick="addToPlan('Old San Juan Walking Tour')">Add</button></div>
+    <div class="activity">🍹 Rum Distillery Tour <button onclick="addToPlan('Rum Distillery Tour')">Add</button></div>
+    <div class="activity">🏖️ Flamenco Beach (Culebra) <button onclick="addToPlan('Flamenco Beach')">Add</button></div>
+    <div class="activity">🎶 Salsa Dancing Night <button onclick="addToPlan('Salsa Dancing Night')">Add</button></div>
+    <div class="activity">🐢 Snorkeling in Fajardo <button onclick="addToPlan('Snorkeling in Fajardo')">Add</button></div>
+  </div>
+
+  <!-- Trip Plan -->
+  <h2>Your Puerto Rico Trip Plan</h2>
+  <div id="plan" class="plan"></div>
+
+  <!-- Advertise With Us -->
+  <section>
+    <h2>Advertise With Us</h2>
+    <p>We welcome proposals from partners focused on Puerto Rico travel and tourism. Send us your proposal below:</p>
+    <form action="mailto:your-email@example.com" method="post" enctype="text/plain">
+      <label for="name">Your Name:</label><br>
+      <input type="text" id="name" name="name" required><br><br>
+      
+      <label for="email">Your Email:</label><br>
+      <input type="email" id="email" name="email" required><br><br>
+      
+      <label for="proposal">Your Proposal:</label><br>
+      <textarea id="proposal" name="proposal" rows="6" required></textarea><br><br>
+      
+      <button type="submit">Send Us Your Proposal</button>
+    </form>
+  </section>
+
+ 

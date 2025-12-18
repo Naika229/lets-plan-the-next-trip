@@ -9,7 +9,7 @@ import { CurrencyConverter, CurrencyConverterSkeleton } from "@/components/Curre
 import { YouTubeVideoGrid, YouTubeVideoGridSkeleton } from "@/components/YouTubeVideoGrid";
 import { ItineraryBuilder, ItineraryBuilderSkeleton } from "@/components/ItineraryBuilder";
 import { TripSummary, TripSummarySkeleton } from "@/components/TripSummary";
-import { SuggestedActivities } from "@/components/SuggestedActivities";
+import { SuggestedActivities, type Activity } from "@/components/SuggestedActivities";
 import { ActivitySelector } from "@/components/ActivitySelector";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -63,6 +63,17 @@ export function Plan() {
   
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [loadingMessage, setLoadingMessage] = useState("");
+  const [addedActivities, setAddedActivities] = useState<string[]>([]);
+
+  const handleAddActivity = (activity: Activity) => {
+    if (!addedActivities.includes(activity.name)) {
+      setAddedActivities(prev => [...prev, activity.name]);
+      toast({
+        title: "Activity added to your plan!",
+        description: `${activity.name} has been added to your trip.`,
+      });
+    }
+  };
 
   // Save trip plan to localStorage whenever it changes
   useEffect(() => {
@@ -341,7 +352,11 @@ export function Plan() {
             
             <ActivitySelector />
             
-            <SuggestedActivities destination={tripPlan.preferences.destination} />
+            <SuggestedActivities 
+              destination={tripPlan.preferences.destination}
+              onAddActivity={handleAddActivity}
+              addedActivities={addedActivities}
+            />
 
             <div className="grid gap-6 lg:grid-cols-3">
               <div className="lg:col-span-2">
