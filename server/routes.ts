@@ -250,26 +250,38 @@ export async function registerRoutes(
     try {
       const { tripPlan } = req.body;
       
-      // For now, return a simple text response
-      // In production, you would use PDFKit to generate a proper PDF
-      res.setHeader("Content-Type", "application/pdf");
-      res.setHeader("Content-Disposition", `attachment; filename="trip-plan.pdf"`);
+      // Generate a nicely formatted text file
+      const destination = tripPlan.preferences.destination.replace(/[^a-zA-Z0-9]/g, "-");
+      res.setHeader("Content-Type", "text/plain; charset=utf-8");
+      res.setHeader("Content-Disposition", `attachment; filename="trip-to-${destination}.txt"`);
       
-      // Simple PDF-like text output for demo
       const content = `
-Trip to ${tripPlan.preferences.destination}
-============================================
+===============================================
+   MY TRIP TO ${tripPlan.preferences.destination.toUpperCase()}
+===============================================
 
+TRIP DETAILS
+------------
 Dates: ${tripPlan.preferences.startDate} to ${tripPlan.preferences.endDate}
 Travelers: ${tripPlan.preferences.travelers}
 Travel Style: ${tripPlan.preferences.budget}
+From: ${tripPlan.preferences.departureCity || "Not specified"}
 
-Itinerary:
+DAILY ITINERARY
+---------------
 ${tripPlan.itinerary.map((day: any) => `
-Day ${day.day}: ${day.title}
-${day.activities.map((a: any) => `  - ${a.time}: ${a.title}`).join("\n")}
+DAY ${day.day}: ${day.title}
+Date: ${day.date}
+${day.activities.map((a: any) => `  ${a.time} - ${a.title}
+           ${a.description}
+           Location: ${a.location}
+           Duration: ${a.duration}${a.estimatedCost ? ` | Est. Cost: $${a.estimatedCost}` : ""}`).join("\n\n")}
 `).join("\n")}
-      `;
+
+===============================================
+   Planned with TripPlanner
+===============================================
+      `.trim();
       
       res.send(content);
     } catch (error) {
