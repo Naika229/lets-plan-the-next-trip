@@ -11,6 +11,14 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 18, 2025: Improved post-plan UX with collapsible sections and editable activities
+  - Added GuidanceCard with clear instructions for users after plan creation
+  - Refactored Plan.tsx to use Accordions for Weather, Currency, Activities, and Videos
+  - Itinerary stays prominent at top, secondary info collapses into dropdowns
+  - Added edit functionality: click pencil icon on any activity to modify details
+  - Edit dialog allows changing title, location, time, duration, category, and description
+  - Both AI-generated activities and custom stops can be edited
+  - Activities re-sort chronologically after time edits
 - December 18, 2025: Fixed Start Planning button and added custom stop feature
   - Start Planning button now uses onClick with navigate for reliable navigation
   - Added "Add Custom Stop" feature to itinerary builder with dialog form

@@ -25,7 +25,16 @@ import {
   RefreshCw,
   Sparkles,
   Info,
+  Lightbulb,
+  Plus,
+  Share2,
+  Download,
+  Edit,
+  Cloud,
+  Coins,
+  MapPin,
 } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { type TripPreferences, type TripPlan } from "@shared/schema";
 
@@ -325,61 +334,116 @@ export function Plan() {
           </AlertDescription>
         </Alert>
 
-        <Tabs defaultValue="overview" className="space-y-4 sm:space-y-6">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="overview" className="gap-2" data-testid="tab-overview">
-              <Calendar className="h-4 w-4" />
-              <span className="text-xs sm:text-sm">Itinerary</span>
-            </TabsTrigger>
-            <TabsTrigger value="inspiration" className="gap-2" data-testid="tab-inspiration">
-              <Play className="h-4 w-4" />
-              <span className="text-xs sm:text-sm">Videos</span>
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="overview" className="space-y-6">
-            <TripSummary
-              tripPlan={tripPlan}
-              onDownloadPDF={handleDownloadPDF}
-              onShare={handleShare}
-              onEmailShare={handleEmailShare}
-              onSmsShare={handleSmsShare}
-            />
-            
-            <ActivitySelector />
-            
-            <SuggestedActivities 
-              destination={tripPlan.preferences.destination}
-              onAddActivity={handleAddActivity}
-              addedActivities={addedActivities}
-            />
-
-            <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
-              <div className="order-2 lg:order-1 lg:col-span-2">
-                <ItineraryBuilder
-                  itinerary={tripPlan.itinerary}
-                />
+        <Card className="mb-6 border-primary/20 bg-primary/5" data-testid="guidance-card">
+          <CardContent className="pt-4 pb-4">
+            <div className="flex items-start gap-3">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
+                <Lightbulb className="h-4 w-4 text-primary" />
               </div>
-              <div className="order-1 lg:order-2 space-y-4 sm:space-y-6">
+              <div className="flex-1 min-w-0">
+                <h3 className="font-medium text-sm mb-2">Your Trip is Ready! Here's What You Can Do:</h3>
+                <div className="grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+                  <div className="flex items-center gap-2">
+                    <Edit className="h-3.5 w-3.5 shrink-0 text-primary" />
+                    <span>Click any activity to edit times or details</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Plus className="h-3.5 w-3.5 shrink-0 text-primary" />
+                    <span>Add custom stops using the "+" button on each day</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Share2 className="h-3.5 w-3.5 shrink-0 text-primary" />
+                    <span>Share your trip via email or message</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Download className="h-3.5 w-3.5 shrink-0 text-primary" />
+                    <span>Download your itinerary to keep offline</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <TripSummary
+          tripPlan={tripPlan}
+          onDownloadPDF={handleDownloadPDF}
+          onShare={handleShare}
+          onEmailShare={handleEmailShare}
+          onSmsShare={handleSmsShare}
+        />
+
+        <div className="mt-6 space-y-6">
+          <ItineraryBuilder
+            itinerary={tripPlan.itinerary}
+          />
+
+          <Accordion type="multiple" className="w-full space-y-4" data-testid="trip-info-accordions">
+            <AccordionItem value="weather" className="border rounded-lg px-4">
+              <AccordionTrigger className="py-4" data-testid="accordion-weather">
+                <div className="flex items-center gap-2">
+                  <Cloud className="h-4 w-4 text-blue-500" />
+                  <span className="font-medium">Weather Forecast</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pb-4">
                 <WeatherWidget
                   weather={tripPlan.weather}
                   destination={tripPlan.preferences.destination.split(",")[0]}
                 />
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="currency" className="border rounded-lg px-4">
+              <AccordionTrigger className="py-4" data-testid="accordion-currency">
+                <div className="flex items-center gap-2">
+                  <Coins className="h-4 w-4 text-green-500" />
+                  <span className="font-medium">Currency Converter</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pb-4">
                 <CurrencyConverter
                   baseCurrency="USD"
                   destinationCurrency={tripPlan.currency}
                 />
-              </div>
-            </div>
-          </TabsContent>
+              </AccordionContent>
+            </AccordionItem>
 
-          <TabsContent value="inspiration" className="space-y-6">
-            <YouTubeVideoGrid
-              videos={tripPlan.videos}
-              destination={tripPlan.preferences.destination.split(",")[0]}
-            />
-          </TabsContent>
-        </Tabs>
+            <AccordionItem value="activities" className="border rounded-lg px-4">
+              <AccordionTrigger className="py-4" data-testid="accordion-activities">
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-red-500" />
+                  <span className="font-medium">Suggested Activities</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pb-4">
+                <ActivitySelector />
+                <div className="mt-4">
+                  <SuggestedActivities 
+                    destination={tripPlan.preferences.destination}
+                    onAddActivity={handleAddActivity}
+                    addedActivities={addedActivities}
+                  />
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="videos" className="border rounded-lg px-4">
+              <AccordionTrigger className="py-4" data-testid="accordion-videos">
+                <div className="flex items-center gap-2">
+                  <Play className="h-4 w-4 text-purple-500" />
+                  <span className="font-medium">Inspiration Videos</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pb-4">
+                <YouTubeVideoGrid
+                  videos={tripPlan.videos}
+                  destination={tripPlan.preferences.destination.split(",")[0]}
+                />
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </div>
       </div>
     );
   }

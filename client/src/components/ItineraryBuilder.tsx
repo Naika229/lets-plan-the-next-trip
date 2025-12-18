@@ -19,7 +19,8 @@ import {
   Eye,
   Plus,
   X,
-  Star
+  Star,
+  Pencil
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { useState } from "react";
@@ -71,7 +72,17 @@ const activityTypes = [
   { value: "custom", label: "Other" },
 ];
 
-function ActivityItem({ activity, isCustom, onRemove }: { activity: Activity | CustomStop; isCustom?: boolean; onRemove?: () => void }) {
+function ActivityItem({ 
+  activity, 
+  isCustom, 
+  onRemove,
+  onEdit 
+}: { 
+  activity: Activity | CustomStop; 
+  isCustom?: boolean; 
+  onRemove?: () => void;
+  onEdit?: () => void;
+}) {
   const Icon = activityIcons[activity.type] || Camera;
   const colorClass = activityColors[activity.type] || "bg-gray-500";
 
@@ -89,8 +100,8 @@ function ActivityItem({ activity, isCustom, onRemove }: { activity: Activity | C
 
       <div className="flex-1 space-y-1 pt-1 min-w-0">
         <div className="flex items-start justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2">
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
               <p className="font-medium text-sm sm:text-base">{activity.title}</p>
               {isCustom && (
                 <Badge variant="secondary" className="text-xs">Custom</Badge>
@@ -98,17 +109,30 @@ function ActivityItem({ activity, isCustom, onRemove }: { activity: Activity | C
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2">{activity.description}</p>
           </div>
-          {isCustom && onRemove && (
-            <Button 
-              variant="ghost" 
-              size="icon" 
-              className="h-6 w-6 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
-              onClick={onRemove}
-              data-testid={`remove-custom-${activity.id}`}
-            >
-              <X className="h-4 w-4" />
-            </Button>
-          )}
+          <div className="flex items-center gap-1 shrink-0">
+            {onEdit && (
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="h-6 w-6 opacity-60 sm:opacity-0 group-hover:opacity-100 transition-opacity"
+                onClick={onEdit}
+                data-testid={`edit-activity-${activity.id}`}
+              >
+                <Pencil className="h-3.5 w-3.5" />
+              </Button>
+            )}
+            {isCustom && onRemove && (
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="h-6 w-6 opacity-60 sm:opacity-0 group-hover:opacity-100 transition-opacity"
+                onClick={onRemove}
+                data-testid={`remove-custom-${activity.id}`}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            )}
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
           <span className="flex items-center gap-1">
@@ -128,11 +152,25 @@ function ActivityItem({ activity, isCustom, onRemove }: { activity: Activity | C
   );
 }
 
+interface EditableActivity {
+  dayNumber: number;
+  activityId: string;
+  isCustom: boolean;
+  title: string;
+  description: string;
+  location: string;
+  time: string;
+  duration: string;
+  type: string;
+}
+
 export function ItineraryBuilder({ itinerary }: ItineraryBuilderProps) {
   const { toast } = useToast();
   const [selectedVideo, setSelectedVideo] = useState<{ id: string; title: string } | null>(null);
   const [customStops, setCustomStops] = useState<Record<number, CustomStop[]>>({});
   const [addStopDialog, setAddStopDialog] = useState<{ dayNumber: number } | null>(null);
+  const [editDialog, setEditDialog] = useState<EditableActivity | null>(null);
+  const [editedActivities, setEditedActivities] = useState<Record<string, Partial<Activity>>>({});
   const [newStop, setNewStop] = useState({
     title: "",
     description: "",
@@ -201,6 +239,67 @@ export function ItineraryBuilder({ itinerary }: ItineraryBuilderProps) {
     });
   };
 
+  const handleEditActivity = (dayNumber: number, activity: Activity | CustomStop, isCustom: boolean) => {
+    setEditDialog({
+      dayNumber,
+      activityId: activity.id,
+      isCustom,
+      title: activity.title,
+      description: activity.description,
+      location: activity.location,
+      time: activity.time,
+      duration: activity.duration,
+      type: activity.type,
+    });
+  };
+
+  const handleSaveEdit = () => {
+    if (!editDialog) return;
+
+    if (editDialog.isCustom) {
+      setCustomStops((prev) => ({
+        ...prev,
+        [editDialog.dayNumber]: (prev[editDialog.dayNumber] || []).map((s) =>
+          s.id === editDialog.activityId
+            ? {
+                ...s,
+                title: editDialog.title,
+                description: editDialog.description,
+                location: editDialog.location,
+                time: editDialog.time,
+                duration: editDialog.duration,
+                type: editDialog.type,
+              }
+            : s
+        ),
+      }));
+    } else {
+      setEditedActivities((prev) => ({
+        ...prev,
+        [editDialog.activityId]: {
+          title: editDialog.title,
+          description: editDialog.description,
+          location: editDialog.location,
+          time: editDialog.time,
+          duration: editDialog.duration,
+          type: editDialog.type as Activity["type"],
+        },
+      }));
+    }
+
+    toast({
+      title: "Activity updated!",
+      description: `"${editDialog.title}" has been saved.`,
+    });
+    setEditDialog(null);
+  };
+
+  const getActivityWithEdits = (activity: Activity): Activity => {
+    const edits = editedActivities[activity.id];
+    if (!edits) return activity;
+    return { ...activity, ...edits } as Activity;
+  };
+
   const parseTimeToMinutes = (timeStr: string): number => {
     const cleaned = timeStr.replace(/[^0-9:apmAPM]/g, '');
     const match = cleaned.match(/(\d{1,2}):?(\d{2})?\s*(am|pm)?/i);
@@ -218,7 +317,8 @@ export function ItineraryBuilder({ itinerary }: ItineraryBuilderProps) {
 
   const getAllActivities = (day: ItineraryDay) => {
     const dayCustomStops = customStops[day.day] || [];
-    const allActivities = [...day.activities, ...dayCustomStops];
+    const editedDayActivities = day.activities.map(getActivityWithEdits);
+    const allActivities = [...editedDayActivities, ...dayCustomStops];
     return allActivities.sort((a, b) => {
       return parseTimeToMinutes(a.time) - parseTimeToMinutes(b.time);
     });
@@ -291,6 +391,7 @@ export function ItineraryBuilder({ itinerary }: ItineraryBuilderProps) {
                               key={activity.id}
                               activity={activity}
                               isCustom={isCustom}
+                              onEdit={() => handleEditActivity(day.day, activity, isCustom)}
                               onRemove={isCustom ? () => handleRemoveStop(day.day, activity.id) : undefined}
                             />
                           );
@@ -471,6 +572,110 @@ export function ItineraryBuilder({ itinerary }: ItineraryBuilderProps) {
             <Button onClick={handleAddStop} data-testid="button-save-stop">
               <Plus className="mr-2 h-4 w-4" />
               Add Stop
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!editDialog} onOpenChange={(open) => {
+        if (!open) setEditDialog(null);
+      }}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Pencil className="h-5 w-5 text-primary" />
+              Edit Activity
+            </DialogTitle>
+          </DialogHeader>
+          {editDialog && (
+            <div className="space-y-4 py-4">
+              <div className="space-y-2">
+                <Label htmlFor="edit-title">Activity Name</Label>
+                <Input
+                  id="edit-title"
+                  value={editDialog.title}
+                  onChange={(e) => setEditDialog({ ...editDialog, title: e.target.value })}
+                  data-testid="input-edit-title"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-location">Location</Label>
+                <Input
+                  id="edit-location"
+                  value={editDialog.location}
+                  onChange={(e) => setEditDialog({ ...editDialog, location: e.target.value })}
+                  data-testid="input-edit-location"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="edit-time">Time</Label>
+                  <Input
+                    id="edit-time"
+                    type="time"
+                    value={editDialog.time}
+                    onChange={(e) => setEditDialog({ ...editDialog, time: e.target.value })}
+                    data-testid="input-edit-time"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit-duration">Duration</Label>
+                  <Select
+                    value={editDialog.duration}
+                    onValueChange={(value) => setEditDialog({ ...editDialog, duration: value })}
+                  >
+                    <SelectTrigger id="edit-duration" data-testid="select-edit-duration">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="30 mins">30 mins</SelectItem>
+                      <SelectItem value="1 hour">1 hour</SelectItem>
+                      <SelectItem value="1.5 hours">1.5 hours</SelectItem>
+                      <SelectItem value="2 hours">2 hours</SelectItem>
+                      <SelectItem value="3 hours">3 hours</SelectItem>
+                      <SelectItem value="Half day">Half day</SelectItem>
+                      <SelectItem value="Full day">Full day</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label>Category</Label>
+                <Select
+                  value={editDialog.type}
+                  onValueChange={(value) => setEditDialog({ ...editDialog, type: value })}
+                >
+                  <SelectTrigger data-testid="select-edit-type">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {activityTypes.map((type) => (
+                      <SelectItem key={type.value} value={type.value}>
+                        {type.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-description">Description</Label>
+                <Textarea
+                  id="edit-description"
+                  value={editDialog.description}
+                  onChange={(e) => setEditDialog({ ...editDialog, description: e.target.value })}
+                  className="resize-none"
+                  rows={2}
+                  data-testid="input-edit-description"
+                />
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setEditDialog(null)}>
+              Cancel
+            </Button>
+            <Button onClick={handleSaveEdit} data-testid="button-save-edit">
+              Save Changes
             </Button>
           </DialogFooter>
         </DialogContent>
