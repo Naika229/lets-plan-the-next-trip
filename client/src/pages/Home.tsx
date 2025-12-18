@@ -96,7 +96,7 @@ export function Home() {
             Enter your destination and get a personalized travel plan instantly.
           </p>
 
-          <div className="mx-auto mt-10 max-w-md">
+          <div className="mx-auto mt-10 max-w-lg">
             <label className="mb-3 block text-sm font-medium text-white/80">
               Where are you going to next?
             </label>
@@ -105,7 +105,7 @@ export function Home() {
                 <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/50" />
                 <Input
                   type="search"
-                  placeholder="Try 'San Juan' or 'Paris'"
+                  placeholder="Enter a destination..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="h-14 rounded-full border-0 bg-white/15 pl-12 pr-12 text-lg text-white placeholder:text-white/50 focus-visible:ring-2 focus-visible:ring-white/40"
@@ -129,6 +129,28 @@ export function Home() {
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
+            </div>
+            
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+              <span className="text-xs text-white/50">Suggestions:</span>
+              {[
+                { name: "Puerto Rico", featured: true },
+                { name: "Paris", featured: false },
+                { name: "Tokyo", featured: false },
+                { name: "Rome", featured: false },
+                { name: "Bali", featured: false },
+              ].map((dest) => (
+                <Link key={dest.name} href={`/plan?destination=${encodeURIComponent(dest.name)}`}>
+                  <Badge 
+                    variant={dest.featured ? "default" : "outline"}
+                    className={`cursor-pointer ${dest.featured ? "bg-primary text-primary-foreground" : "border-white/30 text-white hover:bg-white/10"}`}
+                    data-testid={`suggestion-${dest.name.toLowerCase().replace(/\s+/g, "-")}`}
+                  >
+                    {dest.featured && <Sparkles className="mr-1 h-3 w-3" />}
+                    {dest.name}
+                  </Badge>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
