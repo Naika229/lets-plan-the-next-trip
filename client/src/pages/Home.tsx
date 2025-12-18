@@ -103,6 +103,21 @@ export function Home() {
             Discover must-see attractions, local weather, and curated inspiration for your journey.
           </p>
 
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link href="/plan">
+              <Button size="lg" className="gap-2" data-testid="button-try-it-now">
+                <Sparkles className="h-5 w-5" />
+                Try It Now
+              </Button>
+            </Link>
+            <Link href="/destinations">
+              <Button size="lg" variant="outline" className="gap-2 border-white/30 bg-white/10 text-white backdrop-blur-sm" data-testid="button-explore-destinations">
+                <MapPin className="h-5 w-5" />
+                Explore Destinations
+              </Button>
+            </Link>
+          </div>
+
           <div className="mx-auto mt-8 max-w-xl">
             <div className="flex gap-2 rounded-lg bg-white/10 p-2 backdrop-blur-sm">
               <div className="relative flex-1">
