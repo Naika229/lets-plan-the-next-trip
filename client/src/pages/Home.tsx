@@ -39,7 +39,7 @@ const featuredVideos: YouTubeVideo[] = [
   {
     id: "PR-home-2",
     title: "Molusco Visita Ponce - Aventuras en La Perla del Sur",
-    thumbnail: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=640&h=360&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1580974928064-f0aeef70895a?w=640&h=360&fit=crop",
     channelName: "Molusco TV",
     viewCount: "1.8M",
     duration: "28:50",

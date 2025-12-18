@@ -47,7 +47,7 @@ export const puertoRicoTowns: TownInfo[] = [
     name: "Ponce",
     region: "South",
     website: "https://www.visitponce.com/",
-    image: "https://images.unsplash.com/photo-1584483766114-2cea6facdf57?w=800",
+    image: "https://images.unsplash.com/photo-1580974928064-f0aeef70895a?w=800",
     description: "Pearl of the South with museums, architecture, and La Guancha boardwalk",
     coordinates: [18.0111, -66.6141],
     attractions: [
