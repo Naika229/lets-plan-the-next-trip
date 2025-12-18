@@ -112,6 +112,7 @@ export const itineraryDaySchema = z.object({
   title: z.string(),
   activities: z.array(activitySchema),
   dailyBudget: z.number(),
+  inspirationVideo: youtubeVideoSchema.optional(),
 });
 
 export type ItineraryDay = z.infer<typeof itineraryDaySchema>;

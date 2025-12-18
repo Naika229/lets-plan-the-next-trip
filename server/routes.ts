@@ -181,6 +181,12 @@ export async function registerRoutes(
         generateItinerary(preferences),
       ]);
 
+      // Assign inspiration videos to each itinerary day
+      const itineraryWithVideos = itineraryData.days.map((day: any, index: number) => ({
+        ...day,
+        inspirationVideo: videos[index % videos.length] || null,
+      }));
+
       const tripPlan = {
         id: `trip-${Date.now()}`,
         preferences,
@@ -189,7 +195,7 @@ export async function registerRoutes(
         weather,
         currency,
         videos,
-        itinerary: itineraryData.days,
+        itinerary: itineraryWithVideos,
         safety: itineraryData.safetyInfo,
         totalEstimatedCost: 0,
         createdAt: new Date().toISOString(),
