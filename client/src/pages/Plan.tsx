@@ -11,6 +11,7 @@ import { ItineraryBuilder, ItineraryBuilderSkeleton } from "@/components/Itinera
 import { TripSummary, TripSummarySkeleton } from "@/components/TripSummary";
 import { SuggestedActivities, type Activity } from "@/components/SuggestedActivities";
 import { ActivitySelector } from "@/components/ActivitySelector";
+import { InviteTravelers } from "@/components/InviteTravelers";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -311,10 +312,13 @@ export function Plan() {
             <ChevronLeft className="mr-1 h-4 w-4" />
             Plan Another Trip
           </Button>
-          <Button variant="outline" size="sm" onClick={() => planTripMutation.mutate(tripPlan.preferences)} data-testid="button-refresh">
-            <RefreshCw className="mr-2 h-4 w-4" />
-            Refresh Data
-          </Button>
+          <div className="flex items-center gap-2 flex-wrap">
+            <InviteTravelers tripPlan={tripPlan} />
+            <Button variant="outline" size="sm" onClick={() => planTripMutation.mutate(tripPlan.preferences)} data-testid="button-refresh">
+              <RefreshCw className="mr-2 h-4 w-4" />
+              Refresh Data
+            </Button>
+          </div>
         </div>
 
         <Alert className="mb-6" data-testid="alert-disclaimer">
