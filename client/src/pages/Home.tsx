@@ -99,8 +99,8 @@ export function Home() {
           </h1>
           
           <p className="mx-auto mt-6 max-w-2xl text-lg text-white/80 sm:text-xl">
-            Featured: Discover Puerto Rico's bioluminescent bays and historic charm. 
-            Or explore any destination worldwide with AI-powered itineraries.
+            Enter your destination and interests, and get a personalized travel plan instantly. 
+            Discover must-see attractions, local weather, and curated inspiration for your journey.
           </p>
 
           <div className="mx-auto mt-8 max-w-xl">
