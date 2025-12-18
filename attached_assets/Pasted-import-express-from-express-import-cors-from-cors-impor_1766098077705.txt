@@ -1,0 +1,302 @@
+import express from 'express';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import jwt from 'jsonwebtoken';
+import { Server } from 'socket.io';
+import { createServer } from 'http';
+import Database from 'better-sqlite3';
+import { v4 as uuidv4 } from 'uuid';
+
+const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';
+const PORT = process.env.PORT || 3000;
+
+const db = new Database('trip.db');
+db.pragma('journal_mode = WAL');
+
+// Schema
+db.exec(`
+CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  name TEXT
+);
+
+CREATE TABLE IF NOT EXISTS trips (
+  id TEXT PRIMARY KEY,
+  owner_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  start_date TEXT,
+  end_date TEXT,
+  FOREIGN KEY(owner_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS travelers (
+  id TEXT PRIMARY KEY,
+  trip_id TEXT NOT NULL,
+  user_id TEXT NOT NULL,
+  role TEXT CHECK(role IN ('owner','editor','viewer')) NOT NULL DEFAULT 'editor',
+  invited_email TEXT,
+  FOREIGN KEY(trip_id) REFERENCES trips(id),
+  FOREIGN KEY(user_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS days (
+  id TEXT PRIMARY KEY,
+  trip_id TEXT NOT NULL,
+  day_index INTEGER NOT NULL, -- 0-based
+  UNIQUE(trip_id, day_index),
+  FOREIGN KEY(trip_id) REFERENCES trips(id)
+);
+
+CREATE TABLE IF NOT EXISTS day_towns (
+  id TEXT PRIMARY KEY,
+  day_id TEXT NOT NULL,
+  town TEXT NOT NULL,
+  note TEXT,
+  position INTEGER NOT NULL, -- 0..4
+  UNIQUE(day_id, position),
+  FOREIGN KEY(day_id) REFERENCES days(id)
+);
+
+CREATE TABLE IF NOT EXISTS invites (
+  id TEXT PRIMARY KEY,
+  trip_id TEXT NOT NULL,
+  email TEXT NOT NULL,
+  token TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  FOREIGN KEY(trip_id) REFERENCES trips(id)
+);
+`);
+
+// Basic Puerto Rico suggestions
+const MUNICIPALITIES = [
+  'San Juan','Ponce','Mayagüez','Bayamón','Carolina','Caguas','Arecibo','Fajardo',
+  'Rincón','Culebra','Vieques','Aguadilla','Isabela','Cabo Rojo','Luquillo','Dorado',
+  'Utuado','Adjuntas','Guánica','Guayama','Humacao','Yauco','Camuy','Hatillo','Manatí'
+];
+const ATTRACTIONS = [
+  { town: 'San Juan', name: 'Old San Juan', tag: 'historic' },
+  { town: 'San Juan', name: 'El Morro', tag: 'fort' },
+  { town: 'Fajardo', name: 'Bioluminescent Bay Tour', tag: 'night' },
+  { town: 'El Yunque', name: 'La Mina Falls', tag: 'hike' },
+  { town: 'Ponce', name: 'Parque de Bombas', tag: 'museum' },
+  { town: 'Rincón', name: 'Sandy Beach', tag: 'surf' },
+  { town: 'Vieques', name: 'Mosquito Bay', tag: 'bio bay' },
+  { town: 'Culebra', name: 'Flamenco Beach', tag: 'beach' }
+];
+
+// App + sockets
+const app = express();
+const httpServer = createServer(app);
+const io = new Server(httpServer, {
+  cors: { origin: '*', methods: ['GET','POST','PUT','DELETE'] }
+});
+
+app.use(cors({ origin: '*', credentials: true }));
+app.use(cookieParser());
+app.use(express.json());
+app.use(express.static('public'));
+
+// Auth (simple email sign-in for demo)
+function signToken(user) {
+  return jwt.sign({ uid: user.id, email: user.email }, JWT_SECRET, { expiresIn: '7d' });
+}
+function requireAuth(req, res, next) {
+  const auth = req.headers.authorization || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : null;
+  if (!token) return res.status(401).json({ error: 'Unauthorized' });
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+    req.user = decoded;
+    next();
+  } catch {
+    res.status(401).json({ error: 'Invalid token' });
+  }
+}
+
+// Helpers
+function isEditor(tripId, userId) {
+  const row = db.prepare(`
+    SELECT t.role FROM travelers t
+    WHERE t.trip_id = ? AND t.user_id = ?
+  `).get(tripId, userId);
+  return row && (row.role === 'editor' || row.role === 'owner');
+}
+function isOwner(tripId, userId) {
+  const row = db.prepare(`SELECT owner_id FROM trips WHERE id = ?`).get(tripId);
+  return row && row.owner_id === userId;
+}
+
+// Routes
+
+// Sign up / sign in demo
+app.post('/api/auth/email', (req, res) => {
+  const { email, name } = req.body;
+  if (!email) return res.status(400).json({ error: 'Email required' });
+  let user = db.prepare(`SELECT * FROM users WHERE email = ?`).get(email);
+  if (!user) {
+    const id = uuidv4();
+    db.prepare(`INSERT INTO users(id,email,name) VALUES(?,?,?)`).run(id, email, name || null);
+    user = { id, email, name: name || null };
+  }
+  const token = signToken(user);
+  res.json({ token, user });
+});
+
+// Create trip
+app.post('/api/trips', requireAuth, (req, res) => {
+  const { title, startDate, endDate } = req.body;
+  if (!title) return res.status(400).json({ error: 'Title required' });
+  const id = uuidv4();
+  db.prepare(`INSERT INTO trips(id, owner_id, title, start_date, end_date) VALUES(?,?,?,?,?)`)
+    .run(id, req.user.uid, title, startDate || null, endDate || null);
+  // owner as traveler
+  db.prepare(`INSERT INTO travelers(id, trip_id, user_id, role) VALUES(?,?,?,?)`)
+    .run(uuidv4(), id, req.user.uid, 'owner');
+  res.json({ tripId: id });
+});
+
+// Invite traveler (owner only)
+app.post('/api/trips/:tripId/invite', requireAuth, (req, res) => {
+  const { tripId } = req.params;
+  const { email, role = 'editor' } = req.body;
+  if (!email) return res.status(400).json({ error: 'Email required' });
+  if (!isOwner(tripId, req.user.uid)) return res.status(403).json({ error: 'Only owner can invite' });
+  const token = uuidv4();
+  const id = uuidv4();
+  db.prepare(`INSERT INTO invites(id, trip_id, email, token, created_at) VALUES(?,?,?,?,datetime('now'))`)
+    .run(id, tripId, email, token);
+  // Return accept URL (demo)
+  res.json({ acceptUrl: `/api/invites/accept?token=${token}`, token });
+});
+
+// Accept invite (creates user if needed, adds as traveler)
+app.post('/api/invites/accept', requireAuth, (req, res) => {
+  const { token } = req.body;
+  const inv = db.prepare(`SELECT * FROM invites WHERE token = ?`).get(token);
+  if (!inv) return res.status(404).json({ error: 'Invite not found' });
+  // add traveler
+  const existing = db.prepare(`
+    SELECT * FROM travelers WHERE trip_id = ? AND user_id = ?
+  `).get(inv.trip_id, req.user.uid);
+  if (!existing) {
+    db.prepare(`INSERT INTO travelers(id, trip_id, user_id, role, invited_email)
+                VALUES(?,?,?,?,?)`)
+      .run(uuidv4(), inv.trip_id, req.user.uid, 'editor', inv.email);
+  }
+  res.json({ ok: true, tripId: inv.trip_id });
+});
+
+// Create day
+app.post('/api/trips/:tripId/days', requireAuth, (req, res) => {
+  const { tripId } = req.params;
+  const { dayIndex } = req.body;
+  if (!isEditor(tripId, req.user.uid)) return res.status(403).json({ error: 'No edit permission' });
+  const exists = db.prepare(`SELECT id FROM days WHERE trip_id = ? AND day_index = ?`).get(tripId, dayIndex);
+  if (exists) return res.json({ dayId: exists.id, already: true });
+  const id = uuidv4();
+  db.prepare(`INSERT INTO days(id, trip_id, day_index) VALUES(?,?,?)`).run(id, tripId, dayIndex);
+  io.to(tripId).emit('day_created', { dayId: id, tripId, dayIndex });
+  res.json({ dayId: id });
+});
+
+// Add town to day (max 5)
+app.post('/api/days/:dayId/towns', requireAuth, (req, res) => {
+  const { dayId } = req.params;
+  const { town, note } = req.body;
+  const day = db.prepare(`SELECT * FROM days WHERE id = ?`).get(dayId);
+  if (!day) return res.status(404).json({ error: 'Day not found' });
+  if (!isEditor(day.trip_id, req.user.uid)) return res.status(403).json({ error: 'No edit permission' });
+
+  const countRow = db.prepare(`SELECT COUNT(*) as c FROM day_towns WHERE day_id = ?`).get(dayId);
+  if (countRow.c >= 5) return res.status(400).json({ error: 'Max 5 towns per day' });
+
+  const position = countRow.c; // next slot 0..4
+  const id = uuidv4();
+  db.prepare(`INSERT INTO day_towns(id, day_id, town, note, position) VALUES(?,?,?,?,?)`)
+    .run(id, dayId, town, note || null, position);
+
+  io.to(day.trip_id).emit('town_added', { dayId, id, town, note, position });
+  res.json({ id, position });
+});
+
+// Reorder or remove town
+app.put('/api/days/:dayId/towns/:id', requireAuth, (req, res) => {
+  const { dayId, id } = req.params;
+  const { position, note } = req.body;
+  const day = db.prepare(`SELECT * FROM days WHERE id = ?`).get(dayId);
+  if (!day) return res.status(404).json({ error: 'Day not found' });
+  if (!isEditor(day.trip_id, req.user.uid)) return res.status(403).json({ error: 'No edit permission' });
+
+  if (position !== undefined) {
+    if (position < 0 || position > 4) return res.status(400).json({ error: 'Position must be 0..4' });
+    const occupied = db.prepare(`SELECT id FROM day_towns WHERE day_id = ? AND position = ?`).get(dayId, position);
+    if (occupied && occupied.id !== id) return res.status(400).json({ error: 'Position already taken' });
+    db.prepare(`UPDATE day_towns SET position = ? WHERE id = ?`).run(position, id);
+  }
+  if (note !== undefined) {
+    db.prepare(`UPDATE day_towns SET note = ? WHERE id = ?`).run(note, id);
+  }
+
+  io.to(day.trip_id).emit('town_updated', { dayId, id, position, note });
+  res.json({ ok: true });
+});
+
+app.delete('/api/days/:dayId/towns/:id', requireAuth, (req, res) => {
+  const { dayId, id } = req.params;
+  const day = db.prepare(`SELECT * FROM days WHERE id = ?`).get(dayId);
+  if (!day) return res.status(404).json({ error: 'Day not found' });
+  if (!isEditor(day.trip_id, req.user.uid)) return res.status(403).json({ error: 'No edit permission' });
+
+  db.prepare(`DELETE FROM day_towns WHERE id = ?`).run(id);
+  io.to(day.trip_id).emit('town_removed', { dayId, id });
+  res.json({ ok: true });
+});
+
+// List trip
+app.get('/api/trips/:tripId', requireAuth, (req, res) => {
+  const { tripId } = req.params;
+  const trip = db.prepare(`SELECT * FROM trips WHERE id = ?`).get(tripId);
+  if (!trip) return res.status(404).json({ error: 'Trip not found' });
+  const canView = db.prepare(`SELECT 1 FROM travelers WHERE trip_id = ? AND user_id = ?`).get(tripId, req.user.uid);
+  if (!canView) return res.status(403).json({ error: 'No access' });
+
+  const days = db.prepare(`SELECT * FROM days WHERE trip_id = ? ORDER BY day_index`).all(tripId);
+  const townsByDay = {};
+  for (const d of days) {
+    townsByDay[d.id] = db.prepare(`
+      SELECT id, town, note, position FROM day_towns WHERE day_id = ?
+      ORDER BY position
+    `).all(d.id);
+  }
+  const travelers = db.prepare(`
+    SELECT u.id as user_id, u.email, u.name, t.role
+    FROM travelers t JOIN users u ON u.id = t.user_id
+    WHERE t.trip_id = ?
+  `).all(tripId);
+
+  res.json({ trip, days, townsByDay, travelers });
+});
+
+// Suggestions
+app.get('/api/suggestions', (req, res) => {
+  const q = (req.query.q || '').toString().toLowerCase();
+  const towns = MUNICIPALITIES
+    .filter(t => t.toLowerCase().includes(q))
+    .map(t => ({ town: t }));
+  const attractions = ATTRACTIONS
+    .filter(a => a.name.toLowerCase().includes(q) || a.town.toLowerCase().includes(q))
+    .map(a => ({ town: a.town, name: a.name, tag: a.tag }));
+  res.json({ towns, attractions });
+});
+
+// Socket rooms per trip for live edits
+io.on('connection', socket => {
+  socket.on('join_trip', ({ tripId }) => {
+    socket.join(tripId);
+  });
+});
+
+httpServer.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});

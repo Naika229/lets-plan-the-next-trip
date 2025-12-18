@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Puerto Rico Trip Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 20px; }
+    input, button, select { padding: 8px; margin: 4px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-top: 10px; }
+    .town { padding: 6px 8px; background: #f7f7f7; border-radius: 6px; margin: 4px 0; display: flex; justify-content: space-between; }
+    .muted { color: #666; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Puerto Rico Trip Planner</h1>
+
+  <div class="card">
+    <h3>Sign in (demo)</h3>
+    <input id="email" type="email" placeholder="your@email.com" />
+    <input id="name" type="text" placeholder="Your name" />
+    <button id="signin">Sign in</button>
+    <div id="authStatus" class="muted"></div>
+  </div>
+
+  <div class="card">
+    <h3>Create a trip</h3>
+    <input id="tripTitle" placeholder="Trip title" />
+    <input id="startDate" type="date" />
+    <input id="endDate" type="date" />
+    <button id="createTrip">Create</button>
+    <div id="tripIdWrap" class="muted"></div>
+  </div>
+
+  <div class="card">
+    <h3>Invite traveler</h3>
+    <input id="inviteEmail" type="email" placeholder="friend@email.com" />
+    <button id="inviteBtn">Invite</button>
+    <div id="inviteStatus" class="muted"></div>
+  </div>
+
+  <div class="card">
+    <h3>Days and towns</h3>
+    <div class="row">
+      <input id="dayIndex" type="number" min="0" placeholder="Day index (0..)" />
+      <button id="addDay">Add day</button>
+    </div>
+    <div class="row">
+      <input id="townInput" placeholder="Add town (max 5 per day)" />
+      <input id="noteInput" placeholder="Note (optional)" />
+      <button id="addTown">Add town</button>
+    </div>
+    <div id="daysList"></div>
+  </div>
+
+  <div class="card">
+    <h3>Suggestions</h3>
+    <input id="q" placeholder="Search (e.g., San, beach)" />
+    <button id="searchSug">Search</button>
+    <div id="sug"></div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script>
+    let token = null;
+    let tripId = null;
+    let currentDayId = null;
+    const base = '';
+
+    const authHeaders = () => token ? { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' };
+
+    document.getElementById('signin').onclick = async () => {
+      const email = document.getElementById('email').value;
+      const name = document.getElementById('name').value;
+      const res = await fetch('/api/auth/email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, name })
+      });
+      const data = await res.json();
+      token = data.token;
+      document.getElementById('authStatus').textContent = 'Signed in as ' + data.user.email;
+    };
+
+    document.getElementById('createTrip').onclick = async () => {
+      const title = document.getElementById('tripTitle').value;
+      const startDate = document.getElementById('startDate').value;
+      const endDate = document.getElementById('endDate').value;
+      const res = await fetch('/api/trips', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ title, startDate, endDate })
+      });
+      const data = await res.json();
+      tripId = data.tripId;
+      document.getElementById('tripIdWrap').textContent = 'Trip ID: ' + tripId;
+      connectSocket();
+      refreshTrip();
+    };
+
+    document.getElementById('inviteBtn').onclick = async () => {
+      if (!tripId) return alert('Create a trip first.');
+      const email = document.getElementById('inviteEmail').value;
+      const res = await fetch(`/api/trips/${tripId}/invite`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      document.getElementById('inviteStatus').textContent = 'Invite created. Token: ' + data.token;
+    };
+
+    document.getElementById('addDay').onclick = async () => {
+      if (!tripId) return alert('Create a trip first.');
+      const dayIndex = Number(document.getElementById('dayIndex').value);
+      const res = await fetch(`/api/trips/${tripId}/days`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ dayIndex })
+      });
+      const data = await res.json();
+      currentDayId = data.dayId;
+      refreshTrip();
+    };
+
+    document.getElementById('addTown').onclick = async () => {
+      if (!currentDayId) return alert('Add/select a day first.');
+      const town = document.getElementById('townInput').value;
+      const note = document.getElementById('noteInput').value;
+      const res = await fetch(`/api/days/${currentDayId}/towns`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ town, note })
+      });
+      const data = await res.json();
+      if (data.error) alert(data.error);
+      refreshTrip();
+    };
+
+    document.getElementById('searchSug').onclick = async () => {
+      const q = document.getElementById('q').value;
+      const res = await fetch(`/api/suggestions?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      const sug = document.getElementById('sug');
+      sug.innerHTML = '<strong>Towns:</strong><br>' + data.towns.map(t => '- ' + t.town).join('<br>')
+        + '<br><br><strong>Attractions:</strong><br>' + data.attractions.map(a => `- ${a.name} (${a.town})`).join('<br>');
+    };
+
+    async function refreshTrip() {
+      if (!tripId || !token) return;
+      const res = await fetch(`/api/trips/${tripId}`, { headers: { 'Authorization': 'Bearer ' + token } });
+      const data = await res.json();
+      const list = document.getElementById('daysList');
+      list.innerHTML = '';
+      data.days.forEach(d => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        const title = document.createElement('div');
+        title.innerHTML = `<strong>Day ${d.day_index}</strong>`;
+        const towns = document.createElement('div');
+        (data.townsByDay[d.id] || []).forEach(t => {
+          const row = document.createElement('div');
+          row.className = 'town';
+          row.innerHTML = `<span>${t.position + 1}. ${t.town} ${t.note ? '— ' + t.note : ''}</span>
+                           <span>
+                             <button data-id="${t.id}" data-day="${d.id}" class="remove">Remove</button>
+                           </span>`;
+          towns.appendChild(row);
+        });
+        div.appendChild(title);
+        div.appendChild(towns);
+        const selectBtn = document.createElement('button');
+        selectBtn.textContent = 'Select this day';
+        selectBtn.onclick = () => { currentDayId = d.id; };
+        div.appendChild(selectBtn);
+        list.appendChild(div);
+      });
+      [...document.querySelectorAll('.remove')].forEach(btn => {
+        btn.onclick = async (e) => {
+          const id = e.target.getAttribute('data-id');
+          const dayId = e.target.getAttribute('data-day');
+          await fetch(`/api/days/${dayId}/towns/${id}`, { method: 'DELETE', headers: authHeaders() });
+          refreshTrip();
+        };
+      });
+    }
+
+    function connectSocket() {
+      const socket = io();
+      socket.emit('join_trip', { tripId });
+      socket.on('day_created', refreshTrip);
+      socket.on('town_added', refreshTrip);
+      socket.on('town_updated', refreshTrip);
+      socket.on('town_removed', refreshTrip);
+    }
+  </script>
+</body>
+</html>
