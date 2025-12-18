@@ -3,90 +3,8 @@ import { Icon } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Star, Globe } from "lucide-react";
-
-const topAttractions = [
-  {
-    id: 1,
-    name: "El Morro",
-    location: "San Juan, Puerto Rico",
-    coordinates: [18.4702, -66.1214] as [number, number],
-    visitors: "1.2M/year",
-    description: "16th-century Spanish fortress guarding San Juan Bay",
-  },
-  {
-    id: 2,
-    name: "Eiffel Tower",
-    location: "Paris, France",
-    coordinates: [48.8584, 2.2945] as [number, number],
-    visitors: "7M/year",
-    description: "Iconic iron lattice tower on the Champ de Mars",
-  },
-  {
-    id: 3,
-    name: "Colosseum",
-    location: "Rome, Italy",
-    coordinates: [41.8902, 12.4922] as [number, number],
-    visitors: "7.6M/year",
-    description: "Ancient Roman amphitheater and gladiatorial arena",
-  },
-  {
-    id: 4,
-    name: "Machu Picchu",
-    location: "Cusco, Peru",
-    coordinates: [-13.1631, -72.545] as [number, number],
-    visitors: "1.5M/year",
-    description: "15th-century Incan citadel in the Andes Mountains",
-  },
-  {
-    id: 5,
-    name: "Great Wall of China",
-    location: "Beijing, China",
-    coordinates: [40.4319, 116.5704] as [number, number],
-    visitors: "10M/year",
-    description: "Ancient fortification stretching 13,000+ miles",
-  },
-  {
-    id: 6,
-    name: "Taj Mahal",
-    location: "Agra, India",
-    coordinates: [27.1751, 78.0421] as [number, number],
-    visitors: "8M/year",
-    description: "Ivory-white marble mausoleum and UNESCO World Heritage Site",
-  },
-  {
-    id: 7,
-    name: "Grand Canyon",
-    location: "Arizona, USA",
-    coordinates: [36.0544, -112.1401] as [number, number],
-    visitors: "6M/year",
-    description: "Steep-sided canyon carved by the Colorado River",
-  },
-  {
-    id: 8,
-    name: "Christ the Redeemer",
-    location: "Rio de Janeiro, Brazil",
-    coordinates: [-22.9519, -43.2105] as [number, number],
-    visitors: "2M/year",
-    description: "Art Deco statue of Jesus Christ atop Corcovado mountain",
-  },
-  {
-    id: 9,
-    name: "Petra",
-    location: "Ma'an, Jordan",
-    coordinates: [30.3285, 35.4444] as [number, number],
-    visitors: "1M/year",
-    description: "Ancient city carved into rose-red cliffs",
-  },
-  {
-    id: 10,
-    name: "Sydney Opera House",
-    location: "Sydney, Australia",
-    coordinates: [-33.8568, 151.2153] as [number, number],
-    visitors: "10.9M/year",
-    description: "Iconic performing arts venue with distinctive sail design",
-  },
-];
+import { MapPin, Palmtree, ExternalLink } from "lucide-react";
+import { puertoRicoTowns } from "@/data/puertoRicoTowns";
 
 const customIcon = new Icon({
   iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
@@ -98,20 +16,36 @@ const customIcon = new Icon({
   shadowSize: [41, 41],
 });
 
+const getRegionColor = (region: string) => {
+  switch (region) {
+    case "Metro": return "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200";
+    case "North": return "bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-200";
+    case "South": return "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200";
+    case "East": return "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200";
+    case "West": return "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200";
+    case "Islands": return "bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200";
+    case "Central": case "Central Mountains": return "bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200";
+    default: return "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200";
+  }
+};
+
 export function WorldAttractionsMap() {
   return (
-    <Card className="overflow-hidden" data-testid="world-attractions-map">
+    <Card className="overflow-hidden" data-testid="puerto-rico-attractions-map">
       <CardHeader className="pb-2">
         <CardTitle className="text-lg flex items-center gap-2">
-          <Globe className="h-5 w-5 text-primary" />
-          Top 10 Tourist Attractions in the World
+          <Palmtree className="h-5 w-5 text-primary" />
+          Explore All 78 Puerto Rico Municipalities
         </CardTitle>
+        <p className="text-sm text-muted-foreground">
+          Click any pin to discover attractions, beaches, and things to do
+        </p>
       </CardHeader>
       <CardContent className="p-0">
-        <div className="h-[400px] w-full">
+        <div className="h-[450px] w-full">
           <MapContainer
-            center={[20, 0]}
-            zoom={2}
+            center={[18.22, -66.45]}
+            zoom={9}
             scrollWheelZoom={true}
             className="h-full w-full"
             style={{ background: "hsl(var(--muted))" }}
@@ -120,26 +54,58 @@ export function WorldAttractionsMap() {
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-            {topAttractions.map((attraction) => (
+            {puertoRicoTowns.map((town) => (
               <Marker
-                key={attraction.id}
-                position={attraction.coordinates}
+                key={town.name}
+                position={town.coordinates}
                 icon={customIcon}
               >
                 <Popup>
-                  <div className="min-w-[200px] p-1">
+                  <div className="min-w-[240px] p-1">
                     <div className="flex items-start gap-2 mb-2">
                       <MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                       <div>
-                        <h3 className="font-semibold text-sm">{attraction.name}</h3>
-                        <p className="text-xs text-muted-foreground">{attraction.location}</p>
+                        <h3 className="font-semibold text-sm">{town.name}</h3>
+                        <Badge variant="outline" className={`text-xs mt-1 ${getRegionColor(town.region)}`}>
+                          {town.region}
+                        </Badge>
                       </div>
                     </div>
-                    <p className="text-xs text-foreground/80 mb-2">{attraction.description}</p>
-                    <div className="flex items-center gap-1 text-xs">
-                      <Star className="h-3 w-3 text-yellow-500" />
-                      <span className="text-muted-foreground">{attraction.visitors} visitors</span>
+                    <p className="text-xs text-foreground/80 mb-2">{town.description}</p>
+                    
+                    <div className="mb-2">
+                      <p className="text-xs font-medium mb-1">Top Attractions:</p>
+                      <ul className="text-xs text-muted-foreground space-y-0.5">
+                        {town.attractions.slice(0, 3).map((attr, i) => (
+                          <li key={i} className="flex items-center gap-1">
+                            <span className="w-1 h-1 rounded-full bg-primary shrink-0" />
+                            {attr.url ? (
+                              <a 
+                                href={attr.url} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="hover:text-primary hover:underline"
+                              >
+                                {attr.name}
+                              </a>
+                            ) : (
+                              attr.name
+                            )}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
+
+                    {town.website && (
+                      <a 
+                        href={town.website} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                      >
+                        Visit Official Website <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
                   </div>
                 </Popup>
               </Marker>
@@ -147,15 +113,23 @@ export function WorldAttractionsMap() {
           </MapContainer>
         </div>
         <div className="p-4 border-t border-border">
+          <p className="text-xs text-muted-foreground mb-3">Featured destinations:</p>
           <div className="flex flex-wrap gap-2">
-            {topAttractions.slice(0, 5).map((attraction) => (
-              <Badge key={attraction.id} variant="outline" className="text-xs">
-                <MapPin className="mr-1 h-3 w-3" />
-                {attraction.name}
-              </Badge>
+            {puertoRicoTowns.slice(0, 8).map((town) => (
+              <a 
+                key={town.name}
+                href={town.website}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Badge variant="outline" className="text-xs hover-elevate cursor-pointer">
+                  <MapPin className="mr-1 h-3 w-3" />
+                  {town.name}
+                </Badge>
+              </a>
             ))}
             <Badge variant="secondary" className="text-xs">
-              +5 more
+              +{puertoRicoTowns.length - 8} more on map
             </Badge>
           </div>
         </div>
@@ -163,3 +137,5 @@ export function WorldAttractionsMap() {
     </Card>
   );
 }
+
+export { puertoRicoTowns };

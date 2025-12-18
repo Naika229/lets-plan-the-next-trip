@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/lib/theme-context";
 import { useCurrency, currencies } from "@/lib/currency-context";
-import { Plane, Moon, Sun, Menu, X } from "lucide-react";
+import { Moon, Sun, Menu, X, Palmtree } from "lucide-react";
 import { useState } from "react";
 import {
   DropdownMenu,
@@ -26,15 +26,21 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="h-1 w-full bg-gradient-to-r from-[hsl(355,92%,49%)] via-white to-[hsl(220,100%,47%)]" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2" data-testid="link-home">
             <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary">
-              <Plane className="h-5 w-5 text-primary-foreground" />
+              <Palmtree className="h-5 w-5 text-primary-foreground" />
             </div>
-            <span className="font-serif text-xl font-semibold tracking-tight">
-              TripPlanner
-            </span>
+            <div className="flex flex-col">
+              <span className="font-serif text-lg font-semibold tracking-tight leading-tight">
+                Plan The Next Trip
+              </span>
+              <span className="text-xs text-muted-foreground leading-none">
+                Puerto Rico
+              </span>
+            </div>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex" role="navigation" aria-label="Main navigation">

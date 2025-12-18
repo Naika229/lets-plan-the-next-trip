@@ -89,11 +89,11 @@ export function Home() {
         
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <h1 className="speakable-content font-serif text-5xl font-bold tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
-            Plan Your Perfect Trip
+            Discover Puerto Rico
           </h1>
           
           <p className="mx-auto mt-6 max-w-xl text-base text-white/70 sm:text-lg">
-            Enter your destination and get a personalized travel plan instantly.
+            The Island of Enchantment awaits. Plan your adventure to rainforests, beaches, and bioluminescent bays.
           </p>
 
           <div className="mx-auto mt-10 max-w-lg">
@@ -147,8 +147,8 @@ export function Home() {
               </Link>
               
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                <span className="text-xs text-white/50">More:</span>
-                {["Paris", "Tokyo", "Rome", "Bali"].map((dest) => (
+                <span className="text-xs text-white/50">Popular:</span>
+                {["Vieques", "Culebra", "Ponce", "Rincon", "Fajardo", "Cabo Rojo"].map((dest) => (
                   <Link key={dest} href={`/plan?destination=${encodeURIComponent(dest)}`}>
                     <Badge 
                       variant="outline"
@@ -196,10 +196,10 @@ export function Home() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
-              World's Top Attractions
+              Explore All 78 Puerto Rico Municipalities
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-              Discover iconic landmarks and must-see destinations.
+              Discover beaches, rainforests, bioluminescent bays, and historic sites.
             </p>
           </div>
           <WorldAttractionsMap />

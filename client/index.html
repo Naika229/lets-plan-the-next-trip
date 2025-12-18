@@ -6,34 +6,40 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     
     <!-- SEO Meta Tags -->
-    <title>Help Me Plan My Next Trip | AI-Powered Travel Planning</title>
-    <meta name="description" content="Plan your perfect trip with AI-powered recommendations. Get live flight prices, hotel deals, weather forecasts, currency rates, and curated travel videos. Create your personalized itinerary in minutes." />
-    <meta name="keywords" content="trip planner, travel planning, AI travel, flight search, hotel booking, vacation planner, itinerary builder" />
-    <meta name="author" content="Help Me Plan My Next Trip" />
+    <title>Plan The Next Trip | Puerto Rico Travel Planner - Beaches, Rainforests & Culture</title>
+    <meta name="description" content="Plan your perfect Puerto Rico adventure with AI-powered recommendations. Discover El Yunque Rainforest, bioluminescent bays, Old San Juan, beautiful beaches, and authentic Puerto Rican cuisine. Get weather forecasts, currency rates, and personalized itineraries." />
+    <meta name="keywords" content="Puerto Rico travel, Puerto Rico trip planner, San Juan travel, El Yunque, Vieques, Culebra, Flamenco Beach, bioluminescent bay, Puerto Rico vacation, Old San Juan, Puerto Rico beaches, Caribbean travel, Puerto Rico tourism, island getaway, tropical vacation" />
+    <meta name="author" content="Plan The Next Trip" />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="PR" />
+    <meta name="geo.placename" content="Puerto Rico" />
     
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Help Me Plan My Next Trip | AI-Powered Travel Planning" />
-    <meta property="og:description" content="Plan your perfect trip with AI-powered recommendations. Get live flight prices, hotel deals, weather forecasts, and personalized itineraries." />
+    <meta property="og:title" content="Plan The Next Trip | Your Puerto Rico Adventure Awaits" />
+    <meta property="og:description" content="Discover the enchanting island of Puerto Rico. Plan your trip to explore rainforests, bioluminescent bays, historic forts, pristine beaches, and vibrant culture with AI-powered itineraries." />
     <meta property="og:image" content="/og-image.png" />
-    <meta property="og:url" content="https://helpmytrip.replit.app" />
+    <meta property="og:url" content="https://planthenexttrip.replit.app" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Plan The Next Trip" />
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Help Me Plan My Next Trip | AI-Powered Travel Planning" />
-    <meta name="twitter:description" content="Plan your perfect trip with AI-powered recommendations." />
+    <meta name="twitter:title" content="Plan The Next Trip | Puerto Rico Travel Planner" />
+    <meta name="twitter:description" content="Plan your Puerto Rico adventure - beaches, rainforests, bioluminescent bays, and rich culture await." />
     
     <!-- Voice Search Optimization -->
     <meta name="google" content="notranslate" />
-    <link rel="canonical" href="https://helpmytrip.replit.app" />
+    <link rel="canonical" href="https://planthenexttrip.replit.app" />
     
-    <!-- Structured Data for Voice Search -->
+    <!-- Structured Data for Voice Search & Rich Snippets -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Help Me Plan My Next Trip",
-      "description": "AI-powered travel planning assistant that helps you plan your perfect vacation with live flight, hotel, weather, and currency data.",
+      "name": "Plan The Next Trip",
+      "alternateName": "Puerto Rico Trip Planner",
+      "description": "AI-powered Puerto Rico travel planning assistant. Discover El Yunque Rainforest, bioluminescent bays, Old San Juan, Flamenco Beach, and more. Get personalized itineraries, weather forecasts, and local recommendations.",
       "applicationCategory": "TravelApplication",
       "operatingSystem": "Any",
       "offers": {
@@ -43,9 +49,51 @@
       },
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://helpmytrip.replit.app/plan?destination={destination}",
+        "target": "https://planthenexttrip.replit.app/plan?destination={destination}",
         "query-input": "required name=destination"
+      },
+      "audience": {
+        "@type": "TouristAudience",
+        "audienceType": "Travelers interested in Puerto Rico"
       }
+    }
+    </script>
+    
+    <!-- Local Business / Tourism Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TouristDestination",
+      "name": "Puerto Rico",
+      "description": "The Island of Enchantment - discover tropical rainforests, bioluminescent bays, historic Spanish colonial architecture, world-class beaches, and vibrant Puerto Rican culture.",
+      "touristType": ["Adventure Travelers", "Beach Lovers", "Culture Enthusiasts", "Foodies", "Nature Lovers"],
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "18.2208",
+        "longitude": "-66.5901"
+      },
+      "containsPlace": [
+        {
+          "@type": "TouristAttraction",
+          "name": "El Yunque National Forest",
+          "description": "The only tropical rainforest in the US National Forest System"
+        },
+        {
+          "@type": "TouristAttraction",
+          "name": "Bioluminescent Bays",
+          "description": "Rare natural phenomenon where waters glow at night"
+        },
+        {
+          "@type": "TouristAttraction",
+          "name": "Old San Juan",
+          "description": "Historic colonial city with colorful buildings and Spanish forts"
+        },
+        {
+          "@type": "TouristAttraction",
+          "name": "Flamenco Beach",
+          "description": "Consistently rated one of the best beaches in the world"
+        }
+      ]
     }
     </script>
     
@@ -54,12 +102,48 @@
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
+      "name": "Puerto Rico Trip Planner",
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [".speakable-content", "h1", ".trip-summary"]
       }
     }
     </script>
+    
+    <!-- FAQ Schema for Voice Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are the best places to visit in Puerto Rico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Top Puerto Rico destinations include Old San Juan, El Yunque Rainforest, Vieques and Culebra islands, Flamenco Beach, bioluminescent bays, and the historic city of Ponce."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is the best time to visit Puerto Rico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The best time to visit Puerto Rico is from mid-December to April when the weather is pleasant and there's less rain. However, Puerto Rico enjoys warm tropical weather year-round."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a passport to visit Puerto Rico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, US citizens do not need a passport to visit Puerto Rico as it is a US territory. You can travel with just a valid government-issued ID."
+          }
+        }
+      ]
+    }
+    </script>
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Oxanium:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">

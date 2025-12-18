@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,8 @@ import {
   Utensils,
   Camera,
   Plane,
+  Star,
+  Users,
 } from "lucide-react";
 import { type YouTubeVideo, popularDestinations } from "@shared/schema";
 
@@ -26,12 +28,115 @@ const trendingCities = [
   "Vieques",
   "Culebra",
   "El Yunque",
-  "Paris",
-  "Tokyo",
-  "Bali",
-  "Rome",
-  "Barcelona",
-  "New York",
+  "Ponce",
+  "Rincon",
+  "Cabo Rojo",
+  "Fajardo",
+  "Arecibo",
+  "Mayaguez",
+];
+
+// Featured Puerto Rico content from top influencers and channels
+const featuredPuertoRicoVideos: YouTubeVideo[] = [
+  {
+    id: "PR-featured-1",
+    title: "Ultimate Puerto Rico Travel Guide - Best Things to Do",
+    thumbnail: "https://images.unsplash.com/photo-1579687196544-39c92a7e79e4?w=640&h=360&fit=crop",
+    channelName: "Discover Puerto Rico",
+    viewCount: "2.5M",
+    duration: "18:32",
+    publishedAt: "2024-06-15",
+    category: "travel",
+  },
+  {
+    id: "PR-featured-2",
+    title: "Bioluminescent Bay Kayaking in Vieques - AMAZING Experience",
+    thumbnail: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=640&h=360&fit=crop",
+    channelName: "Lost LeBlanc",
+    viewCount: "1.8M",
+    duration: "14:45",
+    publishedAt: "2024-05-20",
+    category: "travel",
+  },
+  {
+    id: "PR-featured-3",
+    title: "El Yunque Rainforest - Complete Hiking Guide Puerto Rico",
+    thumbnail: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=640&h=360&fit=crop",
+    channelName: "Kara and Nate",
+    viewCount: "1.2M",
+    duration: "22:10",
+    publishedAt: "2024-04-10",
+    category: "places",
+  },
+  {
+    id: "PR-featured-4",
+    title: "Old San Juan Food Tour - Best Puerto Rican Cuisine",
+    thumbnail: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=640&h=360&fit=crop",
+    channelName: "Mark Wiens",
+    viewCount: "3.1M",
+    duration: "25:18",
+    publishedAt: "2024-03-25",
+    category: "food",
+  },
+  {
+    id: "PR-featured-5",
+    title: "Flamenco Beach Culebra - Top 10 Beach in the World",
+    thumbnail: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=640&h=360&fit=crop",
+    channelName: "The Bucket List Family",
+    viewCount: "980K",
+    duration: "12:33",
+    publishedAt: "2024-07-01",
+    category: "places",
+  },
+  {
+    id: "PR-featured-6",
+    title: "Mofongo, Lechon & More - Puerto Rico Street Food Tour",
+    thumbnail: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=640&h=360&fit=crop",
+    channelName: "Best Ever Food Review Show",
+    viewCount: "2.8M",
+    duration: "28:45",
+    publishedAt: "2024-02-14",
+    category: "food",
+  },
+  {
+    id: "PR-featured-7",
+    title: "Surfing in Rincon Puerto Rico - Epic Waves",
+    thumbnail: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=640&h=360&fit=crop",
+    channelName: "Surfline",
+    viewCount: "750K",
+    duration: "10:22",
+    publishedAt: "2024-01-30",
+    category: "travel",
+  },
+  {
+    id: "PR-featured-8",
+    title: "Ponce History & Architecture Tour - La Perla del Sur",
+    thumbnail: "https://images.unsplash.com/photo-1533929736458-ca588d08c8be?w=640&h=360&fit=crop",
+    channelName: "Rick Steves Europe",
+    viewCount: "620K",
+    duration: "16:50",
+    publishedAt: "2024-08-05",
+    category: "places",
+  },
+  {
+    id: "PR-featured-9",
+    title: "Cabo Rojo Salt Flats & Lighthouse - Hidden Gem",
+    thumbnail: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=640&h=360&fit=crop",
+    channelName: "Hey Nadine",
+    viewCount: "450K",
+    duration: "13:15",
+    publishedAt: "2024-09-12",
+    category: "places",
+  },
+];
+
+// Top Puerto Rico influencers and channels
+const topInfluencers = [
+  { name: "Discover Puerto Rico", subscribers: "500K+", specialty: "Official Tourism" },
+  { name: "Mark Wiens", subscribers: "10M+", specialty: "Food & Culture" },
+  { name: "Lost LeBlanc", subscribers: "3M+", specialty: "Travel & Adventure" },
+  { name: "Kara and Nate", subscribers: "4M+", specialty: "Travel Vlogs" },
+  { name: "The Bucket List Family", subscribers: "2.5M+", specialty: "Family Travel" },
 ];
 
 function VideoCard({ video, onClick }: { video: YouTubeVideo; onClick: () => void }) {
@@ -154,18 +259,118 @@ export function Inspiration() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 lg:py-16">
-      <div className="mb-8 text-center">
-        <Badge variant="outline" className="mb-4">
-          <Play className="mr-1 h-3 w-3" />
-          Video Inspiration
+      {/* Hero Section */}
+      <div className="mb-12 text-center">
+        <Badge className="mb-4 bg-[#DC143C] text-white">
+          <Star className="mr-1 h-3 w-3" />
+          Puerto Rico Video Guide
         </Badge>
-        <h1 className="font-serif text-3xl font-bold sm:text-4xl">
-          Get Inspired for Your Next Trip
+        <h1 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
+          Discover Puerto Rico Through Video
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-          Watch curated travel videos from top creators. Featured: Puerto Rico's bioluminescent bays and rainforests. 
-          Or search any destination worldwide.
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+          Watch curated videos from top travel influencers featuring bioluminescent bays, 
+          El Yunque rainforest, historic Old San Juan, and authentic Puerto Rican cuisine.
         </p>
+      </div>
+
+      {/* Featured Videos Section - Large and Prominent */}
+      <section className="mb-12">
+        <div className="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 className="font-serif text-2xl font-bold flex items-center gap-2">
+              <Play className="h-6 w-6 text-[#DC143C]" />
+              Featured Puerto Rico Videos
+            </h2>
+            <p className="text-muted-foreground mt-1">
+              Hand-picked content from top travel creators
+            </p>
+          </div>
+          <Badge variant="outline" className="hidden sm:flex">
+            {featuredPuertoRicoVideos.length} Videos
+          </Badge>
+        </div>
+        
+        {/* Large Featured Video Grid */}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {featuredPuertoRicoVideos.slice(0, 6).map((video) => (
+            <div
+              key={video.id}
+              className="group cursor-pointer overflow-hidden rounded-xl border-2 border-border transition-all hover-elevate"
+              onClick={() => setSelectedVideo(video)}
+              data-testid={`featured-video-${video.id}`}
+            >
+              <div className="relative aspect-video w-full overflow-hidden">
+                <img
+                  src={video.thumbnail}
+                  alt={video.title}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#DC143C] text-white shadow-lg">
+                    <Play className="h-8 w-8 fill-current" />
+                  </div>
+                </div>
+                <Badge className="absolute top-3 left-3 bg-[#0039A6] text-white">
+                  <Star className="mr-1 h-3 w-3" />
+                  Featured
+                </Badge>
+                <Badge className="absolute bottom-3 right-3 bg-black/80 text-white">
+                  <Clock className="mr-1 h-3 w-3" />
+                  {video.duration}
+                </Badge>
+              </div>
+              <div className="p-4">
+                <h4 className="line-clamp-2 text-base font-semibold leading-snug">
+                  {video.title}
+                </h4>
+                <div className="mt-3 flex items-center justify-between gap-2 text-sm text-muted-foreground">
+                  <span className="truncate font-medium">{video.channelName}</span>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <Eye className="h-4 w-4" />
+                    {video.viewCount}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Show More Featured */}
+        {featuredPuertoRicoVideos.length > 6 && (
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {featuredPuertoRicoVideos.slice(6).map((video) => (
+              <VideoCard key={video.id} video={video} onClick={() => setSelectedVideo(video)} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Top Influencers Section */}
+      <section className="mb-12 rounded-xl bg-muted/50 p-6">
+        <h3 className="font-serif text-xl font-bold mb-4 flex items-center gap-2">
+          <Users className="h-5 w-5 text-[#DC143C]" />
+          Top Puerto Rico Content Creators
+        </h3>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {topInfluencers.map((influencer, i) => (
+            <div key={i} className="flex items-center gap-3 rounded-lg bg-background p-3 border border-border">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DC143C]/10 text-[#DC143C] font-bold">
+                {influencer.name.charAt(0)}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="font-medium text-sm truncate">{influencer.name}</p>
+                <p className="text-xs text-muted-foreground">{influencer.subscribers}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Search Section */}
+      <div className="mb-8 text-center">
+        <h2 className="font-serif text-xl font-bold mb-4">Search More Destinations</h2>
       </div>
 
       <form onSubmit={handleSearch} className="mx-auto mb-8 max-w-xl">
@@ -174,7 +379,7 @@ export function Inspiration() {
             <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search any destination... (e.g., San Juan, Paris, Tokyo)"
+              placeholder="Search Puerto Rico destinations... (e.g., San Juan, Vieques, Rincon)"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="h-12 pl-10"
@@ -302,42 +507,36 @@ export function Inspiration() {
       )}
 
       {!selectedCity && (
-        <Card className="text-center py-12">
+        <Card className="text-center py-12 border-2 border-dashed">
           <CardContent>
-            <Play className="mx-auto h-12 w-12 text-muted-foreground/50 mb-4" />
-            <h3 className="text-lg font-semibold mb-2">Search for a destination</h3>
+            <MapPin className="mx-auto h-12 w-12 text-[#DC143C]/50 mb-4" />
+            <h3 className="text-lg font-semibold mb-2">Explore a Municipality</h3>
             <p className="text-muted-foreground">
-              Enter a city name above or click on a trending destination to discover travel videos.
+              Click on a trending destination above or search for any of Puerto Rico's 78 municipalities.
             </p>
           </CardContent>
         </Card>
       )}
 
       <div className="mt-12">
-        <h2 className="font-serif text-2xl font-bold mb-6 text-center">
-          Explore All Destinations
+        <h2 className="font-serif text-2xl font-bold mb-2 text-center">
+          All 78 Puerto Rico Municipalities
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {popularDestinations.map((dest, index) => (
-            <Card
-              key={`${dest.code}-${index}`}
-              className="cursor-pointer hover-elevate overflow-hidden"
+        <p className="text-center text-muted-foreground mb-6">
+          Click any municipality to discover video content
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {popularDestinations.map((dest) => (
+            <div
+              key={dest.code}
+              className="cursor-pointer rounded-lg border border-border p-3 hover-elevate flex items-center gap-2"
               onClick={() => handleCityClick(dest.city)}
-              data-testid={`destination-card-${dest.code}-${index}`}
+              data-testid={`destination-${dest.code}`}
             >
-              <CardContent className="p-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-                    <MapPin className="h-5 w-5 text-primary" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-medium truncate">{dest.city}</p>
-                    <p className="text-sm text-muted-foreground truncate">{dest.country}</p>
-                  </div>
-                  <Play className="h-5 w-5 text-muted-foreground shrink-0" />
-                </div>
-              </CardContent>
-            </Card>
+              <MapPin className="h-4 w-4 text-[#DC143C] shrink-0" />
+              <span className="font-medium text-sm truncate">{dest.city}</span>
+              <Play className="h-3 w-3 text-muted-foreground shrink-0 ml-auto" />
+            </div>
           ))}
         </div>
       </div>
