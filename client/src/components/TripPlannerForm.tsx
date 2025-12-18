@@ -50,6 +50,8 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
   const [showDepartureSuggestions, setShowDepartureSuggestions] = useState(false);
   const [destinations, setDestinations] = useState<string[]>([]);
   const [showStats, setShowStats] = useState<{ city: string; country: string } | null>(null);
+  const [startDateOpen, setStartDateOpen] = useState(false);
+  const [endDateOpen, setEndDateOpen] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -314,7 +316,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label>Start Date</Label>
-                  <Popover>
+                  <Popover open={startDateOpen} onOpenChange={setStartDateOpen}>
                     <PopoverTrigger asChild>
                       <Button
                         variant="outline"
@@ -332,7 +334,12 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                       <Calendar
                         mode="single"
                         selected={startDate ? new Date(startDate) : undefined}
-                        onSelect={(date) => date && setValue("startDate", date.toISOString().split("T")[0])}
+                        onSelect={(date) => {
+                          if (date) {
+                            setValue("startDate", date.toISOString().split("T")[0]);
+                            setStartDateOpen(false);
+                          }
+                        }}
                         disabled={(date) => date < new Date()}
                         initialFocus
                       />
@@ -345,7 +352,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
 
                 <div className="space-y-2">
                   <Label>End Date</Label>
-                  <Popover>
+                  <Popover open={endDateOpen} onOpenChange={setEndDateOpen}>
                     <PopoverTrigger asChild>
                       <Button
                         variant="outline"
@@ -363,7 +370,12 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                       <Calendar
                         mode="single"
                         selected={endDate ? new Date(endDate) : undefined}
-                        onSelect={(date) => date && setValue("endDate", date.toISOString().split("T")[0])}
+                        onSelect={(date) => {
+                          if (date) {
+                            setValue("endDate", date.toISOString().split("T")[0]);
+                            setEndDateOpen(false);
+                          }
+                        }}
                         disabled={(date) => 
                           date < new Date() || 
                           (startDate ? date < new Date(startDate) : false)
