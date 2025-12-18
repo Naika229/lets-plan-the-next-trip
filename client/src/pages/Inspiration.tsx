@@ -298,40 +298,34 @@ export function Inspiration() {
           {featuredPuertoRicoVideos.slice(0, 6).map((video) => (
             <div
               key={video.id}
-              className="group cursor-pointer overflow-hidden rounded-xl border-2 border-border transition-all hover-elevate"
+              className="group cursor-pointer rounded-xl border-2 border-border p-5 transition-all hover-elevate"
               onClick={() => setSelectedVideo(video)}
               data-testid={`featured-video-${video.id}`}
             >
-              <div className="relative aspect-video w-full overflow-hidden">
-                <img
-                  src={video.thumbnail}
-                  alt={video.title}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#DC143C] text-white shadow-lg">
-                    <Play className="h-8 w-8 fill-current" />
-                  </div>
+              <div className="flex items-start gap-4">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#DC143C]/10 text-[#DC143C]">
+                  <Play className="h-7 w-7" />
                 </div>
-                <Badge className="absolute top-3 left-3 bg-[#0039A6] text-white">
-                  <Star className="mr-1 h-3 w-3" />
-                  Featured
-                </Badge>
-                <Badge className="absolute bottom-3 right-3 bg-black/80 text-white">
-                  <Clock className="mr-1 h-3 w-3" />
-                  {video.duration}
-                </Badge>
-              </div>
-              <div className="p-4">
-                <h4 className="line-clamp-2 text-base font-semibold leading-snug">
-                  {video.title}
-                </h4>
-                <div className="mt-3 flex items-center justify-between gap-2 text-sm text-muted-foreground">
-                  <span className="truncate font-medium">{video.channelName}</span>
-                  <div className="flex items-center gap-1 shrink-0">
-                    <Eye className="h-4 w-4" />
-                    {video.viewCount}
+                <div className="flex-1 min-w-0">
+                  <Badge className="mb-2 bg-[#0039A6] text-white">
+                    <Star className="mr-1 h-3 w-3" />
+                    Featured
+                  </Badge>
+                  <h4 className="line-clamp-2 text-base font-semibold leading-snug">
+                    {video.title}
+                  </h4>
+                  <p className="mt-1 text-sm text-muted-foreground truncate font-medium">
+                    {video.channelName}
+                  </p>
+                  <div className="mt-2 flex items-center gap-4 text-sm text-muted-foreground">
+                    <span className="flex items-center gap-1">
+                      <Clock className="h-3 w-3" />
+                      {video.duration}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Eye className="h-4 w-4" />
+                      {video.viewCount}
+                    </span>
                   </div>
                 </div>
               </div>
