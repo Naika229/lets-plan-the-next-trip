@@ -173,25 +173,78 @@ export function Plan() {
     }
   };
 
+  const generateShareText = () => {
+    if (!tripPlan) return "";
+    
+    const { preferences, itinerary } = tripPlan;
+    let text = `My ${itinerary.length}-Day Trip to ${preferences.destination}\n`;
+    text += `${preferences.startDate} to ${preferences.endDate}\n`;
+    text += `Travelers: ${preferences.travelers}\n\n`;
+    
+    itinerary.forEach((day) => {
+      text += `Day ${day.day}: ${day.title}\n`;
+      day.activities.forEach((activity) => {
+        text += `  - ${activity.time}: ${activity.title}\n`;
+      });
+      text += "\n";
+    });
+    
+    text += `\nPlanned with TripPlanner`;
+    return text;
+  };
+
   const handleShare = async () => {
     if (!tripPlan) return;
 
+    const shareText = generateShareText();
+    
     const shareData = {
       title: `Trip to ${tripPlan.preferences.destination}`,
-      text: `Check out my ${tripPlan.itinerary.length}-day trip plan to ${tripPlan.preferences.destination}!`,
-      url: window.location.href,
+      text: shareText,
     };
 
     if (navigator.share) {
       try {
         await navigator.share(shareData);
+        toast({ title: "Shared successfully!" });
       } catch (error) {
-        // User cancelled or share failed
+        // User cancelled - try clipboard fallback
+        try {
+          await navigator.clipboard.writeText(shareText);
+          toast({ title: "Trip copied to clipboard!" });
+        } catch {
+          // Clipboard failed too
+        }
       }
     } else {
-      await navigator.clipboard.writeText(window.location.href);
-      toast({ title: "Link copied to clipboard!" });
+      // Fallback: copy to clipboard
+      try {
+        await navigator.clipboard.writeText(shareText);
+        toast({ title: "Trip copied to clipboard! Paste it in your message." });
+      } catch {
+        toast({ 
+          title: "Could not copy", 
+          description: "Please manually copy your trip details.",
+          variant: "destructive" 
+        });
+      }
     }
+  };
+
+  const handleEmailShare = () => {
+    if (!tripPlan) return;
+    
+    const subject = encodeURIComponent(`My Trip to ${tripPlan.preferences.destination}`);
+    const body = encodeURIComponent(generateShareText());
+    window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
+  };
+
+  const handleSmsShare = () => {
+    if (!tripPlan) return;
+    
+    const text = encodeURIComponent(generateShareText());
+    // Use sms: protocol - works on mobile
+    window.open(`sms:?body=${text}`, "_blank");
   };
 
   const handleStartOver = () => {
@@ -291,6 +344,8 @@ export function Plan() {
               tripPlan={tripPlan}
               onDownloadPDF={handleDownloadPDF}
               onShare={handleShare}
+              onEmailShare={handleEmailShare}
+              onSmsShare={handleSmsShare}
             />
             
             <SuggestedActivities destination={tripPlan.preferences.destination} />

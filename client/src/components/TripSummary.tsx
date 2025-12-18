@@ -13,7 +13,10 @@ import {
   Stethoscope,
   Info,
   CheckCircle,
+  Mail,
+  MessageCircle,
 } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { type TripPlan, type SafetyInfo } from "@shared/schema";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +24,8 @@ interface TripSummaryProps {
   tripPlan: TripPlan;
   onDownloadPDF?: () => void;
   onShare?: () => void;
+  onEmailShare?: () => void;
+  onSmsShare?: () => void;
 }
 
 const riskColors: Record<string, string> = {
@@ -123,7 +128,7 @@ function SafetySection({ safety }: { safety: SafetyInfo }) {
   );
 }
 
-export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryProps) {
+export function TripSummary({ tripPlan, onDownloadPDF, onShare, onEmailShare, onSmsShare }: TripSummaryProps) {
   const { preferences, itinerary, safety } = tripPlan;
 
   const tripDuration = itinerary.length;
@@ -145,15 +150,37 @@ export function TripSummary({ tripPlan, onDownloadPDF, onShare }: TripSummaryPro
               {onDownloadPDF && (
                 <Button variant="outline" size="sm" onClick={onDownloadPDF} data-testid="button-download-pdf">
                   <Download className="mr-2 h-4 w-4" />
-                  Download PDF
+                  Download
                 </Button>
               )}
-              {onShare && (
-                <Button variant="outline" size="sm" onClick={onShare} data-testid="button-share">
-                  <Share2 className="mr-2 h-4 w-4" />
-                  Share
-                </Button>
-              )}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="sm" data-testid="button-share">
+                    <Share2 className="mr-2 h-4 w-4" />
+                    Share
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  {onShare && (
+                    <DropdownMenuItem onClick={onShare} data-testid="button-share-copy">
+                      <Share2 className="mr-2 h-4 w-4" />
+                      Copy to Clipboard
+                    </DropdownMenuItem>
+                  )}
+                  {onEmailShare && (
+                    <DropdownMenuItem onClick={onEmailShare} data-testid="button-share-email">
+                      <Mail className="mr-2 h-4 w-4" />
+                      Share via Email
+                    </DropdownMenuItem>
+                  )}
+                  {onSmsShare && (
+                    <DropdownMenuItem onClick={onSmsShare} data-testid="button-share-sms">
+                      <MessageCircle className="mr-2 h-4 w-4" />
+                      Share via Text
+                    </DropdownMenuItem>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
         </CardHeader>
