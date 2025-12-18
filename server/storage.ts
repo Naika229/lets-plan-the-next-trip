@@ -1,6 +1,13 @@
-import { savedTrips, type SavedTrip, type InsertSavedTrip, inquiries, type Inquiry, type InsertInquiry } from "@shared/schema";
+import { 
+  savedTrips, type SavedTrip, type InsertSavedTrip, 
+  inquiries, type Inquiry, type InsertInquiry,
+  tripInvites, type TripInvite, type InsertTripInvite,
+  tripTravelers, type TripTraveler, type InsertTripTraveler,
+  tripDays, type TripDay, type InsertTripDay
+} from "@shared/schema";
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
+import { randomBytes } from "crypto";
 
 export interface IStorage {
   getSavedTrip(id: string): Promise<SavedTrip | undefined>;
@@ -10,6 +17,25 @@ export interface IStorage {
   createInquiry(inquiry: InsertInquiry): Promise<Inquiry>;
   getAllInquiries(): Promise<Inquiry[]>;
   updateInquiryStatus(id: string, status: string): Promise<Inquiry | undefined>;
+  // Trip invites with role
+  createTripInvite(tripId: string, email: string, role: string): Promise<TripInvite>;
+  getTripInviteByToken(token: string): Promise<TripInvite | undefined>;
+  acceptTripInvite(token: string, userId: string): Promise<TripTraveler | undefined>;
+  getTripInvitesByTrip(tripId: string): Promise<TripInvite[]>;
+  // Trip travelers
+  getTripTravelers(tripId: string): Promise<TripTraveler[]>;
+  addTripTraveler(traveler: InsertTripTraveler): Promise<TripTraveler>;
+  updateTravelerRole(tripId: string, travelerId: string, role: string): Promise<TripTraveler | undefined>;
+  // Trip days with dates
+  createTripDay(day: InsertTripDay): Promise<TripDay>;
+  getTripDays(tripId: string): Promise<TripDay[]>;
+  getTripDayById(dayId: string): Promise<TripDay | undefined>;
+  updateTripDayTowns(dayId: string, towns: any[]): Promise<TripDay | undefined>;
+  calculateTripLength(startDate: string, endDate: string): number;
+  generateTripDays(tripId: string, startDate: string, endDate: string): Promise<TripDay[]>;
+  // Authorization helpers
+  canViewTrip(tripId: string, userId: string): Promise<boolean>;
+  canEditTrip(tripId: string, userId: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -54,6 +80,158 @@ export class DatabaseStorage implements IStorage {
       .where(eq(inquiries.id, id))
       .returning();
     return inquiry || undefined;
+  }
+
+  // Trip invite methods with role persistence
+  async createTripInvite(tripId: string, email: string, role: string): Promise<TripInvite> {
+    const token = randomBytes(32).toString('hex');
+    const expiresAt = new Date();
+    expiresAt.setDate(expiresAt.getDate() + 7); // 7 days expiry
+    
+    const [invite] = await db.insert(tripInvites).values({
+      tripId,
+      email,
+      role,
+      token,
+      expiresAt,
+    }).returning();
+    return invite;
+  }
+
+  async getTripInviteByToken(token: string): Promise<TripInvite | undefined> {
+    const [invite] = await db.select().from(tripInvites).where(eq(tripInvites.token, token));
+    return invite || undefined;
+  }
+
+  async acceptTripInvite(token: string, userId: string): Promise<TripTraveler | undefined> {
+    const invite = await this.getTripInviteByToken(token);
+    if (!invite || invite.acceptedAt) return undefined;
+    
+    // Mark invite as accepted
+    await db.update(tripInvites)
+      .set({ acceptedAt: new Date() })
+      .where(eq(tripInvites.token, token));
+    
+    // Create traveler with the role from the invite
+    const [traveler] = await db.insert(tripTravelers).values({
+      tripId: invite.tripId,
+      userId,
+      email: invite.email,
+      role: invite.role,
+      acceptedAt: new Date(),
+    }).returning();
+    
+    return traveler;
+  }
+
+  async getTripInvitesByTrip(tripId: string): Promise<TripInvite[]> {
+    return await db.select().from(tripInvites)
+      .where(eq(tripInvites.tripId, tripId))
+      .orderBy(desc(tripInvites.createdAt));
+  }
+
+  // Trip traveler methods
+  async getTripTravelers(tripId: string): Promise<TripTraveler[]> {
+    return await db.select().from(tripTravelers)
+      .where(eq(tripTravelers.tripId, tripId))
+      .orderBy(tripTravelers.invitedAt);
+  }
+
+  async addTripTraveler(traveler: InsertTripTraveler): Promise<TripTraveler> {
+    const [newTraveler] = await db.insert(tripTravelers).values(traveler).returning();
+    return newTraveler;
+  }
+
+  async updateTravelerRole(tripId: string, travelerId: string, role: string): Promise<TripTraveler | undefined> {
+    const [traveler] = await db.update(tripTravelers)
+      .set({ role })
+      .where(and(eq(tripTravelers.tripId, tripId), eq(tripTravelers.id, travelerId)))
+      .returning();
+    return traveler || undefined;
+  }
+
+  // Trip day methods with date calculation
+  async createTripDay(day: InsertTripDay): Promise<TripDay> {
+    const [newDay] = await db.insert(tripDays).values(day).returning();
+    return newDay;
+  }
+
+  async getTripDays(tripId: string): Promise<TripDay[]> {
+    return await db.select().from(tripDays)
+      .where(eq(tripDays.tripId, tripId))
+      .orderBy(tripDays.dayIndex);
+  }
+
+  async updateTripDayTowns(dayId: string, towns: any[]): Promise<TripDay | undefined> {
+    const [day] = await db.update(tripDays)
+      .set({ towns })
+      .where(eq(tripDays.id, dayId))
+      .returning();
+    return day || undefined;
+  }
+
+  calculateTripLength(startDate: string, endDate: string): number {
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    const diffTime = Math.abs(end.getTime() - start.getTime());
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays + 1; // Include both start and end days
+  }
+
+  async generateTripDays(tripId: string, startDate: string, endDate: string): Promise<TripDay[]> {
+    // Check if days already exist for this trip (idempotent)
+    const existingDays = await this.getTripDays(tripId);
+    if (existingDays.length > 0) {
+      return existingDays;
+    }
+    
+    const tripLength = this.calculateTripLength(startDate, endDate);
+    const start = new Date(startDate);
+    const days: TripDay[] = [];
+
+    for (let i = 0; i < tripLength; i++) {
+      const dayDate = new Date(start);
+      dayDate.setDate(dayDate.getDate() + i);
+      const dateStr = dayDate.toISOString().split('T')[0];
+      
+      const day = await this.createTripDay({
+        tripId,
+        dayIndex: i,
+        date: dateStr,
+        towns: [],
+      });
+      days.push(day);
+    }
+    
+    return days;
+  }
+  
+  // Check if user can view trip
+  async canViewTrip(tripId: string, userId: string): Promise<boolean> {
+    const trip = await this.getSavedTrip(tripId);
+    if (!trip) return false;
+    if (trip.userId === userId) return true;
+    
+    // Check if user is a traveler
+    const travelers = await this.getTripTravelers(tripId);
+    return travelers.some(t => t.userId === userId);
+  }
+  
+  // Check if user can edit trip
+  async canEditTrip(tripId: string, userId: string): Promise<boolean> {
+    const trip = await this.getSavedTrip(tripId);
+    if (!trip) return false;
+    if (trip.userId === userId) return true;
+    
+    // Check if user is an editor or owner
+    const travelers = await this.getTripTravelers(tripId);
+    return travelers.some(t => t.userId === userId && (t.role === 'editor' || t.role === 'owner'));
+  }
+  
+  // Get trip day by ID with trip info
+  async getTripDayById(dayId: string): Promise<TripDay | undefined> {
+    const [day] = await db.select().from(tripDays).where(eq(tripDays.id, dayId));
+    return day || undefined;
   }
 }
 

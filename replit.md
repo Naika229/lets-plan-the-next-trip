@@ -11,6 +11,19 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 18, 2025: Added collaborative trip planning features
+  - Trip invites with role persistence (viewer/editor) in invite body
+  - New tables: trip_travelers, trip_invites, trip_days
+  - API endpoints: POST /api/trips/:tripId/invite, POST /api/invites/accept, GET /api/trips/:tripId/travelers
+  - Role-based access control for trip editing
+- December 18, 2025: Added /api/suggestions endpoint with municipality catalog
+  - Full 78 Puerto Rico municipality catalog with tagged attractions
+  - Filter by tags: beach, hike, history, nature, culture, food, adventure
+  - Search by municipality name, region, or attraction
+- December 18, 2025: Added trip day date calculation
+  - Dates attached to days based on start_date
+  - Auto-generate trip length from start/end dates
+  - API endpoints: GET/POST /api/trips/:tripId/days, PUT /api/days/:dayId/towns
 - December 18, 2025: Added Admin Dashboard for managing advertising inquiries
   - New Admin page at /admin route
   - View all inquiries with date, name, email, subject, message

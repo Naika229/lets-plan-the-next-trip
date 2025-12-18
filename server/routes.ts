@@ -417,6 +417,496 @@ ${day.activities.map((a: any) => `  ${a.time} - ${a.title}
     }
   });
 
+  // ==============================================
+  // TRIP INVITES WITH ROLE PERSISTENCE
+  // ==============================================
+  
+  // Invite traveler to trip (owner only)
+  app.post("/api/trips/:tripId/invite", isAuthenticated, async (req: any, res) => {
+    try {
+      const { tripId } = req.params;
+      const { email, role = "editor" } = req.body;
+      
+      if (!email) {
+        res.status(400).json({ error: "Email is required" });
+        return;
+      }
+      
+      if (!["editor", "viewer"].includes(role)) {
+        res.status(400).json({ error: "Role must be 'editor' or 'viewer'" });
+        return;
+      }
+      
+      // Verify trip exists and user is owner
+      const trip = await storage.getSavedTrip(tripId);
+      if (!trip) {
+        res.status(404).json({ error: "Trip not found" });
+        return;
+      }
+      
+      if (trip.userId !== req.user?.claims?.sub) {
+        res.status(403).json({ error: "Only trip owner can invite travelers" });
+        return;
+      }
+      
+      const invite = await storage.createTripInvite(tripId, email, role);
+      res.json({ 
+        success: true, 
+        inviteId: invite.id,
+        token: invite.token,
+        role: invite.role,
+        acceptUrl: `/api/invites/accept?token=${invite.token}` 
+      });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to create invite" });
+    }
+  });
+
+  // Accept trip invite
+  app.post("/api/invites/accept", isAuthenticated, async (req: any, res) => {
+    try {
+      const { token } = req.body;
+      
+      if (!token) {
+        res.status(400).json({ error: "Token is required" });
+        return;
+      }
+      
+      const userId = req.user?.claims?.sub;
+      const traveler = await storage.acceptTripInvite(token, userId);
+      
+      if (!traveler) {
+        res.status(404).json({ error: "Invite not found or already accepted" });
+        return;
+      }
+      
+      res.json({ 
+        success: true, 
+        tripId: traveler.tripId,
+        role: traveler.role 
+      });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to accept invite" });
+    }
+  });
+
+  // Get trip travelers (only for trip owner or travelers)
+  app.get("/api/trips/:tripId/travelers", isAuthenticated, async (req: any, res) => {
+    try {
+      const { tripId } = req.params;
+      const userId = req.user?.claims?.sub;
+      
+      // Verify user can view this trip
+      const canView = await storage.canViewTrip(tripId, userId);
+      if (!canView) {
+        res.status(403).json({ error: "No access to this trip" });
+        return;
+      }
+      
+      const travelers = await storage.getTripTravelers(tripId);
+      res.json(travelers);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get travelers" });
+    }
+  });
+
+  // Update traveler role
+  app.patch("/api/trips/:tripId/travelers/:travelerId", isAuthenticated, async (req: any, res) => {
+    try {
+      const { tripId, travelerId } = req.params;
+      const { role } = req.body;
+      
+      if (!role || !["owner", "editor", "viewer"].includes(role)) {
+        res.status(400).json({ error: "Invalid role" });
+        return;
+      }
+      
+      // Verify user is trip owner
+      const trip = await storage.getSavedTrip(tripId);
+      if (!trip || trip.userId !== req.user?.claims?.sub) {
+        res.status(403).json({ error: "Only trip owner can update roles" });
+        return;
+      }
+      
+      const traveler = await storage.updateTravelerRole(tripId, travelerId, role);
+      if (!traveler) {
+        res.status(404).json({ error: "Traveler not found" });
+        return;
+      }
+      
+      res.json(traveler);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update traveler role" });
+    }
+  });
+
+  // ==============================================
+  // SUGGESTIONS WITH MUNICIPALITY CATALOG + TAGS
+  // ==============================================
+  
+  // Get municipality suggestions with filtering by tags (beach/hike/history)
+  app.get("/api/suggestions", async (req, res) => {
+    try {
+      const q = (req.query.q || "").toString().toLowerCase();
+      const tags = req.query.tags ? (req.query.tags as string).split(",") : [];
+      
+      // Full Puerto Rico municipality catalog with attraction tags
+      const municipalities = [
+        { name: "San Juan", region: "Metro", tags: ["beach", "history", "culture"], attractions: [
+          { name: "El Morro Fortress", type: "historic", description: "16th-century Spanish fortress" },
+          { name: "Old San Juan", type: "culture", description: "Colorful colonial streets" },
+          { name: "Condado Beach", type: "beach", description: "Popular urban beach" }
+        ]},
+        { name: "Santa Isabel", region: "South", tags: ["beach", "nature", "culture"], attractions: [
+          { name: "Playa Jauca", type: "beach", description: "Tranquil beach with calm waters" },
+          { name: "Central Aguirre", type: "historic", description: "Historic sugar mill complex" },
+          { name: "Bahia de Rincon", type: "nature", description: "Protected bay with mangroves" }
+        ]},
+        { name: "Ponce", region: "South", tags: ["history", "culture", "beach"], attractions: [
+          { name: "Parque de Bombas", type: "historic", description: "Iconic red and black firehouse" },
+          { name: "Museo de Arte de Ponce", type: "culture", description: "World-class art museum" },
+          { name: "La Guancha", type: "culture", description: "Waterfront boardwalk" }
+        ]},
+        { name: "Rincon", region: "West", tags: ["beach", "adventure", "nature"], attractions: [
+          { name: "Domes Beach", type: "beach", description: "World-famous surf spot" },
+          { name: "Steps Beach", type: "beach", description: "Snorkeling with sea turtles" },
+          { name: "Whale Watching", type: "nature", description: "Humpback whales Jan-Mar" }
+        ]},
+        { name: "Fajardo", region: "East", tags: ["beach", "nature", "adventure"], attractions: [
+          { name: "Seven Seas Beach", type: "beach", description: "Calm family beach" },
+          { name: "Laguna Grande Bio Bay", type: "nature", description: "Bioluminescent bay" },
+          { name: "Las Cabezas de San Juan", type: "nature", description: "Nature reserve" }
+        ]},
+        { name: "Vieques", region: "Islands", tags: ["beach", "nature", "adventure"], attractions: [
+          { name: "Mosquito Bay", type: "nature", description: "Brightest bio bay in world" },
+          { name: "Sun Bay Beach", type: "beach", description: "Half-moon public beach" },
+          { name: "Wild Horses", type: "nature", description: "Free-roaming horses" }
+        ]},
+        { name: "Culebra", region: "Islands", tags: ["beach", "nature", "adventure"], attractions: [
+          { name: "Flamenco Beach", type: "beach", description: "World's best beach" },
+          { name: "Carlos Rosario Beach", type: "beach", description: "Best snorkeling" },
+          { name: "Culebrita Island", type: "nature", description: "Uninhabited paradise" }
+        ]},
+        { name: "Rio Grande", region: "East", tags: ["hike", "nature", "adventure"], attractions: [
+          { name: "El Yunque Rainforest", type: "nature", description: "Only US tropical rainforest" },
+          { name: "La Mina Falls", type: "hike", description: "Iconic waterfall hike" },
+          { name: "Yokahu Tower", type: "nature", description: "Observation tower" }
+        ]},
+        { name: "Arecibo", region: "North", tags: ["hike", "nature", "history"], attractions: [
+          { name: "Cueva Ventana", type: "hike", description: "Cave with valley view" },
+          { name: "Rio Camuy Caves", type: "nature", description: "Underground river caves" },
+          { name: "Arecibo Lighthouse", type: "historic", description: "Lighthouse park" }
+        ]},
+        { name: "Cabo Rojo", region: "Southwest", tags: ["beach", "nature", "history"], attractions: [
+          { name: "Los Morrillos Lighthouse", type: "historic", description: "Clifftop lighthouse" },
+          { name: "Playa Sucia", type: "beach", description: "Pristine hidden beach" },
+          { name: "Salt Flats", type: "nature", description: "Pink salt harvesting pools" }
+        ]},
+        { name: "Guanica", region: "South", tags: ["hike", "nature", "beach", "history"], attractions: [
+          { name: "Guanica Dry Forest", type: "hike", description: "UNESCO Biosphere Reserve" },
+          { name: "Gilligan's Island", type: "beach", description: "Mangrove cay paradise" },
+          { name: "US Landing Site", type: "historic", description: "1898 Spanish-American War" }
+        ]},
+        { name: "Utuado", region: "Central Mountains", tags: ["hike", "history", "adventure"], attractions: [
+          { name: "Caguana Ceremonial Park", type: "historic", description: "Taino sacred site" },
+          { name: "Tanama River", type: "adventure", description: "Cave tubing and rappelling" },
+          { name: "Lake Dos Bocas", type: "nature", description: "Scenic boat ride" }
+        ]},
+        { name: "Jayuya", region: "Central Mountains", tags: ["hike", "history", "nature"], attractions: [
+          { name: "Cerro Punta", type: "hike", description: "Highest peak in PR" },
+          { name: "La Piedra Escrita", type: "historic", description: "Taino rock art" },
+          { name: "Taino Petroglyphs", type: "historic", description: "Ancient rock carvings" }
+        ]},
+        { name: "Adjuntas", region: "Central Mountains", tags: ["hike", "nature", "culture"], attractions: [
+          { name: "Casa Pueblo", type: "culture", description: "Environmental center" },
+          { name: "Guilarte Forest", type: "hike", description: "Mountain hiking" },
+          { name: "Sleeping Giant", type: "nature", description: "Mountain formation" }
+        ]},
+        { name: "San German", region: "Southwest", tags: ["history", "culture"], attractions: [
+          { name: "Porta Coeli Church", type: "historic", description: "Oldest church US territory" },
+          { name: "Historic District", type: "historic", description: "Colonial architecture" },
+          { name: "San German de Auxerre", type: "historic", description: "Parish church" }
+        ]},
+        { name: "Lajas", region: "Southwest", tags: ["nature", "beach", "food"], attractions: [
+          { name: "La Parguera", type: "nature", description: "Bio bay and mangroves" },
+          { name: "Mata de la Gata", type: "beach", description: "Offshore cay beach" },
+          { name: "Seafood Restaurants", type: "food", description: "Fresh local catches" }
+        ]},
+        { name: "Isabela", region: "Northwest", tags: ["beach", "hike", "nature"], attractions: [
+          { name: "Jobos Beach", type: "beach", description: "Surfing and sunset spot" },
+          { name: "Guajataca Forest", type: "hike", description: "Hiking trails" },
+          { name: "Blue Hole", type: "nature", description: "Natural swimming pool" }
+        ]},
+        { name: "Aguadilla", region: "Northwest", tags: ["beach", "adventure", "history"], attractions: [
+          { name: "Crash Boat Beach", type: "beach", description: "Famous beach with colorful boats" },
+          { name: "Survival Beach", type: "beach", description: "Secluded hiking beach" },
+          { name: "Punta Borinquen Lighthouse", type: "historic", description: "Historic lighthouse" }
+        ]},
+        { name: "Mayaguez", region: "West", tags: ["nature", "culture", "history"], attractions: [
+          { name: "Mayaguez Zoo", type: "nature", description: "Caribbean's second largest zoo" },
+          { name: "Tropical Agriculture Station", type: "nature", description: "Botanical gardens" },
+          { name: "Yaguez Theater", type: "culture", description: "Art Deco theater" }
+        ]},
+        { name: "Luquillo", region: "East", tags: ["beach", "food", "nature"], attractions: [
+          { name: "Luquillo Beach", type: "beach", description: "Palm-lined public beach" },
+          { name: "Luquillo Kiosks", type: "food", description: "Famous food stalls" },
+          { name: "La Pared Beach", type: "beach", description: "Surfing beach" }
+        ]},
+        { name: "Manati", region: "North", tags: ["beach", "nature", "culture"], attractions: [
+          { name: "Mar Chiquita", type: "beach", description: "Natural rock pool beach" },
+          { name: "Hacienda La Esperanza", type: "nature", description: "Nature reserve" },
+          { name: "Historic Downtown", type: "culture", description: "Colonial architecture" }
+        ]},
+        { name: "Camuy", region: "North", tags: ["nature", "hike", "adventure"], attractions: [
+          { name: "Rio Camuy Cave Park", type: "nature", description: "Underground river caves" },
+          { name: "Cave Trails", type: "hike", description: "Cave exploration" },
+          { name: "Cueva de Camuy", type: "adventure", description: "Cave adventures" }
+        ]},
+        { name: "Coamo", region: "South-Central", tags: ["nature", "history", "culture"], attractions: [
+          { name: "Coamo Hot Springs", type: "nature", description: "Natural thermal baths" },
+          { name: "San Blas Church", type: "historic", description: "One of oldest churches" },
+          { name: "Coamo Marathon", type: "culture", description: "Famous half-marathon" }
+        ]},
+        { name: "Yauco", region: "South", tags: ["food", "culture", "nature"], attractions: [
+          { name: "Yauco Coffee", type: "food", description: "Famous PR coffee region" },
+          { name: "Painted Stairs", type: "culture", description: "Colorful street art" },
+          { name: "Coffee Haciendas", type: "culture", description: "Historic plantations" }
+        ]},
+        { name: "Guayama", region: "Southeast", tags: ["history", "beach", "culture"], attractions: [
+          { name: "Casa Cautino", type: "historic", description: "19th-century mansion" },
+          { name: "Pozuelo Beach", type: "beach", description: "Calm southern beach" },
+          { name: "Bomba y Plena", type: "culture", description: "Afro-PR music heritage" }
+        ]},
+        { name: "Humacao", region: "East", tags: ["nature", "beach", "culture"], attractions: [
+          { name: "Humacao Nature Reserve", type: "nature", description: "Coastal wetlands" },
+          { name: "Punta Santiago", type: "beach", description: "Calm bay beach" },
+          { name: "Casa Roig Museum", type: "culture", description: "Historic home museum" }
+        ]},
+        { name: "Salinas", region: "South", tags: ["beach", "food", "nature"], attractions: [
+          { name: "Playa Salinas", type: "beach", description: "Southern coast beach" },
+          { name: "Mojo Isleno", type: "food", description: "Famous local sauce" },
+          { name: "Mangrove Kayaking", type: "nature", description: "Coastal exploration" }
+        ]},
+        { name: "Caguas", region: "Central", tags: ["nature", "culture", "history"], attractions: [
+          { name: "Botanical Garden", type: "nature", description: "Tropical gardens" },
+          { name: "Tobacco Museum", type: "culture", description: "Cigar history" },
+          { name: "Plaza Palmer", type: "culture", description: "Historic town center" }
+        ]},
+        { name: "Bayamon", region: "Metro", tags: ["culture", "nature", "history"], attractions: [
+          { name: "Parque de las Ciencias", type: "culture", description: "Science museum" },
+          { name: "Central Park", type: "nature", description: "Urban park" },
+          { name: "Old Sugar Train", type: "historic", description: "Historic railway" }
+        ]},
+        { name: "Carolina", region: "Metro", tags: ["beach", "food", "culture"], attractions: [
+          { name: "Isla Verde Beach", type: "beach", description: "Resort beach" },
+          { name: "Pinones", type: "food", description: "Beachside food kiosks" },
+          { name: "Julia de Burgos Park", type: "nature", description: "Linear park" }
+        ]},
+        { name: "Dorado", region: "North", tags: ["beach", "nature", "culture"], attractions: [
+          { name: "Dorado Beach", type: "beach", description: "Pristine golden sand" },
+          { name: "El Ojo del Buey", type: "nature", description: "Natural pool" },
+          { name: "Playa Sardinera", type: "beach", description: "Public beach" }
+        ]},
+        { name: "Catano", region: "Metro", tags: ["culture", "history", "adventure"], attractions: [
+          { name: "Casa Bacardi", type: "culture", description: "Rum distillery tour" },
+          { name: "Ferry to Old San Juan", type: "adventure", description: "Bay crossing" },
+          { name: "Bay Views", type: "nature", description: "San Juan Bay vistas" }
+        ]},
+        { name: "Guaynabo", region: "Metro", tags: ["history", "culture", "nature"], attractions: [
+          { name: "Caparra Ruins", type: "historic", description: "First Spanish settlement" },
+          { name: "Caparra Museum", type: "culture", description: "Colonial history" },
+          { name: "Parque Luis Munoz Marin", type: "nature", description: "Urban park" }
+        ]},
+        { name: "Loiza", region: "Northeast", tags: ["beach", "culture", "food"], attractions: [
+          { name: "La Posita Beach", type: "beach", description: "Local beach" },
+          { name: "Afro-Caribbean Culture", type: "culture", description: "Bomba heritage" },
+          { name: "Coconut Cuisine", type: "food", description: "Traditional dishes" }
+        ]},
+        { name: "Naguabo", region: "East", tags: ["beach", "nature", "food"], attractions: [
+          { name: "Playa Hucares", type: "beach", description: "Quiet eastern beach" },
+          { name: "Monkey Island View", type: "nature", description: "Cayo Santiago views" },
+          { name: "Malecón de Naguabo", type: "food", description: "Waterfront dining" }
+        ]},
+        { name: "Ceiba", region: "East", tags: ["nature", "adventure", "beach"], attractions: [
+          { name: "Roosevelt Roads", type: "nature", description: "Former naval base" },
+          { name: "Ceiba Ferry Terminal", type: "adventure", description: "Gateway to islands" },
+          { name: "Playa Sardinas", type: "beach", description: "Quiet beach" }
+        ]},
+      ];
+
+      // Filter by search query
+      let filtered = municipalities;
+      if (q) {
+        filtered = filtered.filter(m => 
+          m.name.toLowerCase().includes(q) || 
+          m.region.toLowerCase().includes(q) ||
+          m.attractions.some(a => a.name.toLowerCase().includes(q))
+        );
+      }
+
+      // Filter by tags if provided
+      if (tags.length > 0) {
+        filtered = filtered.filter(m => 
+          tags.some(tag => m.tags.includes(tag as any))
+        );
+      }
+
+      // Also extract individual attractions that match
+      const attractions = municipalities
+        .flatMap(m => m.attractions.map(a => ({ 
+          ...a, 
+          town: m.name, 
+          region: m.region 
+        })))
+        .filter(a => {
+          if (q && !a.name.toLowerCase().includes(q) && !a.town.toLowerCase().includes(q)) {
+            return false;
+          }
+          if (tags.length > 0 && !tags.includes(a.type)) {
+            return false;
+          }
+          return true;
+        })
+        .slice(0, 20);
+
+      res.json({ 
+        municipalities: filtered,
+        attractions,
+        totalMunicipalities: municipalities.length,
+        filters: { query: q, tags }
+      });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch suggestions" });
+    }
+  });
+
+  // ==============================================
+  // TRIP DAYS WITH DATE CALCULATION
+  // ==============================================
+
+  // Create trip days with auto-calculated dates (only for trip owner or editors)
+  app.post("/api/trips/:tripId/days", isAuthenticated, async (req: any, res) => {
+    try {
+      const { tripId } = req.params;
+      const userId = req.user?.claims?.sub;
+      
+      const trip = await storage.getSavedTrip(tripId);
+      if (!trip) {
+        res.status(404).json({ error: "Trip not found" });
+        return;
+      }
+      
+      // Verify user can edit this trip
+      const canEdit = await storage.canEditTrip(tripId, userId);
+      if (!canEdit) {
+        res.status(403).json({ error: "No permission to modify this trip" });
+        return;
+      }
+      
+      // Generate days based on trip start and end dates (idempotent)
+      const days = await storage.generateTripDays(tripId, trip.startDate, trip.endDate);
+      const tripLength = storage.calculateTripLength(trip.startDate, trip.endDate);
+      
+      res.json({ 
+        days,
+        tripLength,
+        startDate: trip.startDate,
+        endDate: trip.endDate
+      });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to create trip days" });
+    }
+  });
+
+  // Get trip days (only for trip owner or travelers)
+  app.get("/api/trips/:tripId/days", isAuthenticated, async (req: any, res) => {
+    try {
+      const { tripId } = req.params;
+      const userId = req.user?.claims?.sub;
+      
+      // Verify user can view this trip
+      const canView = await storage.canViewTrip(tripId, userId);
+      if (!canView) {
+        res.status(403).json({ error: "No access to this trip" });
+        return;
+      }
+      
+      const days = await storage.getTripDays(tripId);
+      
+      const trip = await storage.getSavedTrip(tripId);
+      const tripLength = trip ? storage.calculateTripLength(trip.startDate, trip.endDate) : 0;
+      
+      res.json({ 
+        days,
+        tripLength,
+        startDate: trip?.startDate,
+        endDate: trip?.endDate
+      });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get trip days" });
+    }
+  });
+
+  // Add/update towns for a day (max 5) - only for editors
+  app.put("/api/days/:dayId/towns", isAuthenticated, async (req: any, res) => {
+    try {
+      const { dayId } = req.params;
+      const { towns } = req.body;
+      const userId = req.user?.claims?.sub;
+      
+      if (!Array.isArray(towns)) {
+        res.status(400).json({ error: "Towns must be an array" });
+        return;
+      }
+      
+      if (towns.length > 5) {
+        res.status(400).json({ error: "Maximum 5 towns per day" });
+        return;
+      }
+      
+      // Get the day to find the trip
+      const dayInfo = await storage.getTripDayById(dayId);
+      if (!dayInfo) {
+        res.status(404).json({ error: "Day not found" });
+        return;
+      }
+      
+      // Verify user can edit this trip
+      const canEdit = await storage.canEditTrip(dayInfo.tripId, userId);
+      if (!canEdit) {
+        res.status(403).json({ error: "No permission to modify this trip" });
+        return;
+      }
+      
+      const day = await storage.updateTripDayTowns(dayId, towns);
+      if (!day) {
+        res.status(404).json({ error: "Day not found" });
+        return;
+      }
+      
+      res.json(day);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update day towns" });
+    }
+  });
+
+  // Calculate trip length utility endpoint
+  app.get("/api/trips/calculate-length", async (req, res) => {
+    try {
+      const { startDate, endDate } = req.query;
+      
+      if (!startDate || !endDate) {
+        res.status(400).json({ error: "Start and end dates required" });
+        return;
+      }
+      
+      const tripLength = storage.calculateTripLength(startDate as string, endDate as string);
+      res.json({ tripLength, startDate, endDate });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to calculate trip length" });
+    }
+  });
+
   // WebSocket server for collaborative trip planning
   const wss = new WebSocketServer({ server: httpServer, path: "/ws/collaborate" });
 

@@ -197,6 +197,79 @@ export const insertInquirySchema = createInsertSchema(inquiries).omit({
 export type Inquiry = typeof inquiries.$inferSelect;
 export type InsertInquiry = z.infer<typeof insertInquirySchema>;
 
+// Trip travelers table for collaborative trips with roles
+export const tripTravelers = pgTable("trip_travelers", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  tripId: varchar("trip_id").references(() => savedTrips.id).notNull(),
+  userId: varchar("user_id").references(() => users.id),
+  email: text("email").notNull(),
+  role: text("role").notNull().default("viewer"), // "owner", "editor", "viewer"
+  invitedAt: timestamp("invited_at").defaultNow(),
+  acceptedAt: timestamp("accepted_at"),
+});
+
+export const insertTripTravelerSchema = createInsertSchema(tripTravelers).omit({
+  id: true,
+  invitedAt: true,
+  acceptedAt: true,
+});
+
+export type TripTraveler = typeof tripTravelers.$inferSelect;
+export type InsertTripTraveler = z.infer<typeof insertTripTravelerSchema>;
+
+// Trip invites table for pending invitations with role
+export const tripInvites = pgTable("trip_invites", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  tripId: varchar("trip_id").references(() => savedTrips.id).notNull(),
+  email: text("email").notNull(),
+  role: text("role").notNull().default("editor"), // "editor" or "viewer"
+  token: text("token").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+  expiresAt: timestamp("expires_at"),
+  acceptedAt: timestamp("accepted_at"),
+});
+
+export const insertTripInviteSchema = createInsertSchema(tripInvites).omit({
+  id: true,
+  token: true,
+  createdAt: true,
+  expiresAt: true,
+  acceptedAt: true,
+});
+
+export type TripInvite = typeof tripInvites.$inferSelect;
+export type InsertTripInvite = z.infer<typeof insertTripInviteSchema>;
+
+// Trip days table for collaborative day planning with dates
+export const tripDays = pgTable("trip_days", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  tripId: varchar("trip_id").references(() => savedTrips.id).notNull(),
+  dayIndex: integer("day_index").notNull(), // 0-based
+  date: text("date").notNull(), // calculated from trip start_date + dayIndex
+  towns: jsonb("towns").default([]), // array of towns with notes
+});
+
+export const insertTripDaySchema = createInsertSchema(tripDays).omit({
+  id: true,
+});
+
+export type TripDay = typeof tripDays.$inferSelect;
+export type InsertTripDay = z.infer<typeof insertTripDaySchema>;
+
+// Municipality suggestion types with tags
+export const municipalitySuggestionSchema = z.object({
+  name: z.string(),
+  region: z.string(),
+  tags: z.array(z.enum(["beach", "hike", "history", "nature", "culture", "food", "adventure"])),
+  attractions: z.array(z.object({
+    name: z.string(),
+    type: z.string(),
+    description: z.string(),
+  })),
+});
+
+export type MunicipalitySuggestion = z.infer<typeof municipalitySuggestionSchema>;
+
 // Popular destinations for autocomplete - Puerto Rico municipalities only
 export const popularDestinations = [
   // Puerto Rico - All Major Cities & Municipalities (Featured)
