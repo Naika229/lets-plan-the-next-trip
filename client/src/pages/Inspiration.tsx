@@ -150,36 +150,30 @@ const topInfluencers = [
 function VideoCard({ video, onClick }: { video: YouTubeVideo; onClick: () => void }) {
   return (
     <div
-      className="group cursor-pointer overflow-hidden rounded-lg border border-border transition-all hover-elevate"
+      className="group cursor-pointer rounded-lg border border-border p-4 transition-all hover-elevate"
       onClick={onClick}
       data-testid={`video-card-${video.id}`}
     >
-      <div className="relative aspect-video w-full overflow-hidden">
-        <img
-          src={video.thumbnail}
-          alt={video.title}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <Play className="h-6 w-6 fill-current" />
-          </div>
+      <div className="flex items-start gap-3">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <Play className="h-5 w-5" />
         </div>
-        <Badge className="absolute bottom-2 right-2 bg-black/80 text-white">
-          <Clock className="mr-1 h-3 w-3" />
-          {video.duration}
-        </Badge>
-      </div>
-      <div className="p-3">
-        <h4 className="line-clamp-2 text-sm font-medium leading-snug">
-          {video.title}
-        </h4>
-        <div className="mt-2 flex items-center justify-between gap-2 text-xs text-muted-foreground">
-          <span className="truncate">{video.channelName}</span>
-          <div className="flex items-center gap-1 shrink-0">
-            <Eye className="h-3 w-3" />
-            {video.viewCount}
+        <div className="flex-1 min-w-0">
+          <h4 className="line-clamp-2 text-sm font-medium leading-snug">
+            {video.title}
+          </h4>
+          <p className="mt-1 text-xs text-muted-foreground truncate">
+            {video.channelName}
+          </p>
+          <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1">
+              <Clock className="h-3 w-3" />
+              {video.duration}
+            </span>
+            <span className="flex items-center gap-1">
+              <Eye className="h-3 w-3" />
+              {video.viewCount}
+            </span>
           </div>
         </div>
       </div>

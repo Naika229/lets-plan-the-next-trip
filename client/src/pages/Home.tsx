@@ -293,27 +293,21 @@ export function Home() {
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {featuredVideos.map((video) => (
-              <Card key={video.id} className="group overflow-hidden hover-elevate" data-testid={`video-card-${video.id}`}>
-                <div className="relative aspect-video overflow-hidden">
-                  <img
-                    src={video.thumbnail}
-                    alt={video.title}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90">
-                      <Play className="h-6 w-6 text-primary" />
+              <Card key={video.id} className="hover-elevate" data-testid={`video-card-${video.id}`}>
+                <CardContent className="p-4">
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <Play className="h-5 w-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="line-clamp-2 font-medium text-sm">{video.title}</h3>
+                      <p className="mt-1 text-xs text-muted-foreground truncate">{video.channelName}</p>
+                      <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
+                        <span>{video.duration}</span>
+                        <span>{video.viewCount} views</span>
+                      </div>
                     </div>
                   </div>
-                  <Badge className="absolute bottom-2 right-2 bg-black/80 text-white">
-                    {video.duration}
-                  </Badge>
-                </div>
-                <CardContent className="p-4">
-                  <h3 className="line-clamp-2 font-medium text-sm">{video.title}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">{video.channelName}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{video.viewCount} views</p>
                 </CardContent>
               </Card>
             ))}
