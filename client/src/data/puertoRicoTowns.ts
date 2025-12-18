@@ -1107,4 +1107,4 @@ export const getTownsByRegion = (region: string) =>
   puertoRicoTowns.filter(t => t.region === region);
 
 // Get all unique regions
-export const getAllRegions = () => [...new Set(puertoRicoTowns.map(t => t.region))];
+export const getAllRegions = () => Array.from(new Set(puertoRicoTowns.map(t => t.region)));

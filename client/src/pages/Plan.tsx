@@ -12,6 +12,7 @@ import { TripSummary, TripSummarySkeleton } from "@/components/TripSummary";
 import { SuggestedActivities, type Activity } from "@/components/SuggestedActivities";
 import { ActivitySelector } from "@/components/ActivitySelector";
 import { InviteTravelers } from "@/components/InviteTravelers";
+import { PlaceSearch } from "@/components/PlaceSearch";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -74,6 +75,24 @@ export function Plan() {
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [loadingMessage, setLoadingMessage] = useState("");
   const [addedActivities, setAddedActivities] = useState<string[]>([]);
+  const [searchedPlaces, setSearchedPlaces] = useState<Array<{
+    title: string;
+    description: string;
+    location: string;
+    time: string;
+    duration: string;
+    type: string;
+    dayNumber: number;
+  }>>(() => {
+    try {
+      const saved = localStorage.getItem(TRIP_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.searchedPlaces || [];
+      }
+    } catch {}
+    return [];
+  });
 
   const handleAddActivity = (activity: Activity) => {
     if (!addedActivities.includes(activity.name)) {
@@ -85,12 +104,28 @@ export function Plan() {
     }
   };
 
-  // Save trip plan to localStorage whenever it changes
+  const handleAddSearchedPlace = (place: {
+    title: string;
+    description: string;
+    location: string;
+    time: string;
+    duration: string;
+    type: string;
+    dayNumber: number;
+  }) => {
+    setSearchedPlaces(prev => [...prev, place]);
+  };
+
+  // Save trip plan and searched places to localStorage whenever they change
   useEffect(() => {
     if (tripPlan) {
-      localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify({ tripPlan, savedAt: Date.now() }));
+      localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify({ 
+        tripPlan, 
+        searchedPlaces,
+        savedAt: Date.now() 
+      }));
     }
-  }, [tripPlan]);
+  }, [tripPlan, searchedPlaces]);
 
   const urlParams = new URLSearchParams(searchParams);
   const destinationFromUrl = urlParams.get("destination") || "";
@@ -378,8 +413,20 @@ export function Plan() {
         />
 
         <div className="mt-6 space-y-6">
+          <Card className="p-4">
+            <div className="flex items-center gap-2 mb-3">
+              <MapPin className="h-4 w-4 text-primary" />
+              <span className="font-medium text-sm">Search Places to Add</span>
+            </div>
+            <PlaceSearch 
+              onAddPlace={handleAddSearchedPlace}
+              availableDays={tripPlan.itinerary.map(day => day.day)}
+            />
+          </Card>
+
           <ItineraryBuilder
             itinerary={tripPlan.itinerary}
+            externalPlaces={searchedPlaces}
           />
 
           <Accordion type="multiple" className="w-full space-y-4" data-testid="trip-info-accordions">

@@ -23,13 +23,24 @@ import {
   Pencil
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { type ItineraryDay, type Activity } from "@shared/schema";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
+interface ExternalPlace {
+  title: string;
+  description: string;
+  location: string;
+  time: string;
+  duration: string;
+  type: string;
+  dayNumber: number;
+}
+
 interface ItineraryBuilderProps {
   itinerary: ItineraryDay[];
+  externalPlaces?: ExternalPlace[];
 }
 
 interface CustomStop {
@@ -164,7 +175,7 @@ interface EditableActivity {
   type: string;
 }
 
-export function ItineraryBuilder({ itinerary }: ItineraryBuilderProps) {
+export function ItineraryBuilder({ itinerary, externalPlaces = [] }: ItineraryBuilderProps) {
   const { toast } = useToast();
   const [selectedVideo, setSelectedVideo] = useState<{ id: string; title: string } | null>(null);
   const [customStops, setCustomStops] = useState<Record<number, CustomStop[]>>({});
@@ -179,6 +190,25 @@ export function ItineraryBuilder({ itinerary }: ItineraryBuilderProps) {
     duration: "1 hour",
     type: "sightseeing",
   });
+
+  const externalStopsById = useMemo(() => {
+    return externalPlaces.reduce((acc, place) => {
+      const dayNum = place.dayNumber;
+      if (!acc[dayNum]) acc[dayNum] = [];
+      const stableId = `external-${place.title.replace(/\s+/g, '-').toLowerCase()}-${place.dayNumber}-${place.time.replace(/\s+/g, '')}`;
+      acc[dayNum].push({
+        id: stableId,
+        title: place.title,
+        description: place.description,
+        location: place.location,
+        time: place.time,
+        duration: place.duration,
+        type: place.type,
+        isCustom: true as const,
+      });
+      return acc;
+    }, {} as Record<number, CustomStop[]>);
+  }, [externalPlaces]);
 
   if (!itinerary || itinerary.length === 0) {
     return null;
@@ -317,8 +347,9 @@ export function ItineraryBuilder({ itinerary }: ItineraryBuilderProps) {
 
   const getAllActivities = (day: ItineraryDay) => {
     const dayCustomStops = customStops[day.day] || [];
+    const dayExternalStops = externalStopsById[day.day] || [];
     const editedDayActivities = day.activities.map(getActivityWithEdits);
-    const allActivities = [...editedDayActivities, ...dayCustomStops];
+    const allActivities = [...editedDayActivities, ...dayCustomStops, ...dayExternalStops];
     return allActivities.sort((a, b) => {
       return parseTimeToMinutes(a.time) - parseTimeToMinutes(b.time);
     });
