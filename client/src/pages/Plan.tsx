@@ -108,17 +108,30 @@ export function Plan() {
       if (response.ok) {
         const blob = await response.blob();
         const url = URL.createObjectURL(blob);
+        const filename = `trip-to-${tripPlan.preferences.destination.replace(/\s+/g, "-")}.txt`;
+        
+        // Mobile-friendly download approach
         const a = document.createElement("a");
         a.href = url;
-        a.download = `trip-to-${tripPlan.preferences.destination.replace(/\s+/g, "-")}.pdf`;
+        a.download = filename;
+        a.style.display = "none";
+        document.body.appendChild(a);
         a.click();
-        URL.revokeObjectURL(url);
-        toast({ title: "PDF downloaded successfully!" });
+        
+        // Clean up after a short delay for mobile browsers
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 100);
+        
+        toast({ title: "Trip plan downloaded!" });
+      } else {
+        throw new Error("Download failed");
       }
     } catch (error) {
       toast({
         title: "Download failed",
-        description: "Could not generate PDF. Please try again.",
+        description: "Could not generate file. Please try again.",
         variant: "destructive",
       });
     }
