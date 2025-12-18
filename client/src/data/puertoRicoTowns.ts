@@ -1079,6 +1079,20 @@ export const puertoRicoTowns: TownInfo[] = [
       { name: "Pineapple Fields", type: "nature", description: "Agricultural tours" },
     ],
   },
+  {
+    name: "Guayanilla",
+    region: "South",
+    website: "https://www.guayanillapr.gov/",
+    image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=800",
+    description: "Coastal town known for petrochemical industry and beautiful bays",
+    coordinates: [18.0192, -66.7919],
+    attractions: [
+      { name: "Guayanilla Bay", type: "nature", description: "Protected bay with mangroves" },
+      { name: "Punta Verraco", type: "nature", description: "Coastal views and fishing" },
+      { name: "Plaza de Recreo", type: "culture", description: "Historic town square" },
+      { name: "Local Beaches", type: "beach", description: "Secluded coastal areas" },
+    ],
+  },
 ];
 
 // Get all town names for autocomplete
