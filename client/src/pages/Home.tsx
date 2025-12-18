@@ -215,12 +215,12 @@ export function Home() {
                   {
                     step: "2",
                     title: "We Gather Real-Time Data",
-                    description: "Our system fetches live prices, weather, and curated content.",
+                    description: "Our system fetches weather forecasts, currency rates, and curated content.",
                   },
                   {
                     step: "3",
                     title: "Get Your AI-Powered Plan",
-                    description: "Receive a complete itinerary with safety notes and cost estimates.",
+                    description: "Receive a complete itinerary with must-see attractions and safety notes.",
                   },
                 ].map((item) => (
                   <div key={item.step} className="flex gap-4">

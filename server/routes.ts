@@ -275,7 +275,7 @@ Date: ${day.date}
 ${day.activities.map((a: any) => `  ${a.time} - ${a.title}
            ${a.description}
            Location: ${a.location}
-           Duration: ${a.duration}${a.estimatedCost && a.type !== "food" ? ` | Est. Cost: $${a.estimatedCost}` : ""}`).join("\n\n")}
+           Duration: ${a.duration}`).join("\n\n")}
 `).join("\n")}
 
 ===============================================

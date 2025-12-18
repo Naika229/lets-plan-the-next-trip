@@ -18,7 +18,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { useState } from "react";
 import { type ItineraryDay, type Activity } from "@shared/schema";
 import { cn } from "@/lib/utils";
-import { useCurrency } from "@/lib/currency-context";
 
 interface ItineraryBuilderProps {
   itinerary: ItineraryDay[];
@@ -45,7 +44,6 @@ const activityColors: Record<string, string> = {
 function ActivityItem({ activity }: { activity: Activity }) {
   const Icon = activityIcons[activity.type] || Camera;
   const colorClass = activityColors[activity.type] || "bg-gray-500";
-  const { formatPrice } = useCurrency();
 
   return (
     <div 
@@ -60,17 +58,10 @@ function ActivityItem({ activity }: { activity: Activity }) {
       </div>
 
       <div className="flex-1 space-y-1 pt-1">
-        <div className="flex items-start justify-between gap-2">
-          <div>
+        <div>
             <p className="font-medium">{activity.title}</p>
             <p className="text-sm text-muted-foreground">{activity.description}</p>
           </div>
-          {activity.estimatedCost && activity.estimatedCost > 0 && activity.type !== "food" && (
-            <Badge variant="outline" className="shrink-0">
-              Est. {formatPrice(activity.estimatedCost)}
-            </Badge>
-          )}
-        </div>
         <div className="flex items-center gap-4 text-sm text-muted-foreground">
           <span className="flex items-center gap-1">
             <Clock className="h-3 w-3" />

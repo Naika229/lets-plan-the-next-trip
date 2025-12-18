@@ -16,11 +16,11 @@ const faqs = [
     questions: [
       {
         q: "How does TripPlanner work?",
-        a: "TripPlanner uses AI to aggregate real-time data from multiple sources including flight prices, hotel availability, weather forecasts, and currency rates. Simply enter your destination, travel dates, and preferences, and we'll generate a comprehensive trip plan with personalized itineraries.",
+        a: "TripPlanner uses AI to aggregate real-time data from multiple sources including weather forecasts, currency rates, and curated travel content. Simply enter your destination, travel dates, and preferences, and we'll generate a comprehensive trip plan with personalized itineraries.",
       },
       {
         q: "Is TripPlanner free to use?",
-        a: "Yes! TripPlanner is completely free to use. You can plan unlimited trips, compare prices, and generate AI-powered itineraries at no cost.",
+        a: "Yes! TripPlanner is completely free to use. You can plan unlimited trips and generate AI-powered itineraries at no cost.",
       },
       {
         q: "Do I need to create an account?",
@@ -29,20 +29,16 @@ const faqs = [
     ],
   },
   {
-    category: "Flights & Hotels",
+    category: "Trip Planning",
     icon: Plane,
     questions: [
       {
-        q: "Are the flight and hotel prices accurate?",
-        a: "We display real-time prices from third-party providers. However, prices can change frequently based on availability and demand. We recommend booking directly with airlines or hotels after confirming the final price.",
+        q: "Can I plan multi-city trips?",
+        a: "Yes! You can plan trips with multiple destinations. Simply add additional cities to your itinerary and we'll help you discover the best attractions and activities for each stop.",
       },
       {
-        q: "Can I book flights and hotels through TripPlanner?",
-        a: "TripPlanner is an informational platform that helps you compare options. To book, you'll be directed to the airline's or hotel's official website or trusted booking partners like Google Flights, Trivago, and others.",
-      },
-      {
-        q: "Can I search for multi-city trips?",
-        a: "Yes! You can plan trips with multiple destinations. Simply add additional cities to your itinerary and we'll help you find the best routes and accommodations for each stop.",
+        q: "Where can I book flights and hotels?",
+        a: "TripPlanner focuses on discovering attractions and creating itineraries. For booking flights and hotels, we provide links to trusted partners like Google Flights, Booking.com, and Airbnb where you can compare options and make reservations.",
       },
     ],
   },

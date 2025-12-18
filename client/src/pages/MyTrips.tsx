@@ -170,13 +170,6 @@ export function MyTrips() {
                     </div>
                   </div>
 
-                  {tripData?.totalEstimatedCost && (
-                    <Badge variant="secondary" className="gap-1">
-                      <DollarSign className="h-3 w-3" />
-                      Est. ${tripData.totalEstimatedCost.toLocaleString()}
-                    </Badge>
-                  )}
-
                   <div className="flex gap-2 pt-2">
                     <Link href={`/plan?load=${trip.id}`} className="flex-1">
                       <Button variant="outline" className="w-full" data-testid={`button-view-trip-${trip.id}`}>
