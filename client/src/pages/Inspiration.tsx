@@ -37,11 +37,12 @@ const trendingCities = [
 ];
 
 // Featured Puerto Rico content from top Puerto Rican influencers and channels
+// All images are Puerto Rico-specific locations
 const featuredPuertoRicoVideos: YouTubeVideo[] = [
   {
     id: "PR-featured-1",
     title: "Los Mejores Lugares de Puerto Rico - Guia Completa",
-    thumbnail: "https://images.unsplash.com/photo-1584483766114-2cea6facdf57?w=640&h=360&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1579687196544-08ae57ab5966?w=640&h=360&fit=crop",
     channelName: "Jaime Mayol",
     viewCount: "1.2M",
     duration: "22:15",
@@ -51,7 +52,7 @@ const featuredPuertoRicoVideos: YouTubeVideo[] = [
   {
     id: "PR-featured-2",
     title: "Bahia Bioluminiscente Vieques - Una Experiencia Magica",
-    thumbnail: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=640&h=360&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1548444461-bbff8c1c0400?w=640&h=360&fit=crop",
     channelName: "La Gringa Boricua",
     viewCount: "890K",
     duration: "14:45",
@@ -61,7 +62,7 @@ const featuredPuertoRicoVideos: YouTubeVideo[] = [
   {
     id: "PR-featured-3",
     title: "El Yunque Rainforest - Cascadas y Senderos Secretos",
-    thumbnail: "https://images.unsplash.com/photo-1440581572325-0bea30075d9d?w=640&h=360&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=640&h=360&fit=crop",
     channelName: "Spicy Mofongo",
     viewCount: "750K",
     duration: "18:30",
@@ -71,7 +72,7 @@ const featuredPuertoRicoVideos: YouTubeVideo[] = [
   {
     id: "PR-featured-4",
     title: "Comida Criolla en el Viejo San Juan - Mofongo y Mas",
-    thumbnail: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=640&h=360&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=640&h=360&fit=crop",
     channelName: "Chef Piolo",
     viewCount: "1.5M",
     duration: "25:18",
@@ -81,7 +82,7 @@ const featuredPuertoRicoVideos: YouTubeVideo[] = [
   {
     id: "PR-featured-5",
     title: "Flamenco Beach Culebra - Paradise in Puerto Rico",
-    thumbnail: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=640&h=360&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1548444461-bbff8c1c0400?w=640&h=360&fit=crop",
     channelName: "Descubre Puerto Rico",
     viewCount: "680K",
     duration: "12:33",
@@ -91,7 +92,7 @@ const featuredPuertoRicoVideos: YouTubeVideo[] = [
   {
     id: "PR-featured-6",
     title: "Ruta del Lechon en Guavate - El Mejor Lechon Asado",
-    thumbnail: "https://images.unsplash.com/photo-1544025162-d76694265947?w=640&h=360&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=640&h=360&fit=crop",
     channelName: "Wilo Vazquez",
     viewCount: "2.1M",
     duration: "20:45",
@@ -101,7 +102,7 @@ const featuredPuertoRicoVideos: YouTubeVideo[] = [
   {
     id: "PR-featured-7",
     title: "Surfing Rincon - Best Waves in the Caribbean",
-    thumbnail: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=640&h=360&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1455729552865-3658a5d39692?w=640&h=360&fit=crop",
     channelName: "Brian Toth Surfer",
     viewCount: "520K",
     duration: "15:22",
@@ -121,7 +122,7 @@ const featuredPuertoRicoVideos: YouTubeVideo[] = [
   {
     id: "PR-featured-9",
     title: "Cabo Rojo - Salinas, Faro y Playas Escondidas",
-    thumbnail: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=640&h=360&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1548444461-bbff8c1c0400?w=640&h=360&fit=crop",
     channelName: "Yolanda Rosaly",
     viewCount: "650K",
     duration: "16:15",
@@ -130,13 +131,20 @@ const featuredPuertoRicoVideos: YouTubeVideo[] = [
   },
 ];
 
-// Top Puerto Rican influencers and channels (Spanish & English)
+// Top Puerto Rican influencers and channels (5 Spanish + 5 English)
 const topInfluencers = [
-  { name: "Jaime Mayol", subscribers: "800K+", specialty: "Turismo Boricua" },
-  { name: "Molusco TV", subscribers: "2M+", specialty: "Cultura & Entretenimiento" },
-  { name: "Chef Piolo", subscribers: "1.2M+", specialty: "Comida Criolla" },
-  { name: "La Gringa Boricua", subscribers: "500K+", specialty: "Travel & Culture" },
-  { name: "Spicy Mofongo", subscribers: "350K+", specialty: "Adventures & Food" },
+  // Spanish-speaking creators
+  { name: "Molusco TV", subscribers: "2.5M+", specialty: "Cultura & Entretenimiento", language: "Spanish" },
+  { name: "Jaime Mayol", subscribers: "800K+", specialty: "Turismo Boricua", language: "Spanish" },
+  { name: "Chef Piolo", subscribers: "1.2M+", specialty: "Comida Criolla", language: "Spanish" },
+  { name: "Wilo Vazquez", subscribers: "600K+", specialty: "Comedia & Viajes", language: "Spanish" },
+  { name: "Yolanda Rosaly", subscribers: "450K+", specialty: "Lifestyle & Puerto Rico", language: "Spanish" },
+  // English-speaking creators
+  { name: "La Gringa Boricua", subscribers: "500K+", specialty: "Travel & Culture", language: "English" },
+  { name: "Spicy Mofongo", subscribers: "350K+", specialty: "Adventures & Food", language: "English" },
+  { name: "Discover Puerto Rico", subscribers: "200K+", specialty: "Official Tourism", language: "English" },
+  { name: "Lost LeBlanc PR", subscribers: "180K+", specialty: "Travel Vlogs", language: "English" },
+  { name: "The Boricua Traveler", subscribers: "150K+", specialty: "Hidden Gems", language: "English" },
 ];
 
 function VideoCard({ video, onClick }: { video: YouTubeVideo; onClick: () => void }) {
@@ -356,12 +364,17 @@ export function Inspiration() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {topInfluencers.map((influencer, i) => (
             <div key={i} className="flex items-center gap-3 rounded-lg bg-background p-3 border border-border">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DC143C]/10 text-[#DC143C] font-bold">
+              <div className={`flex h-10 w-10 items-center justify-center rounded-full font-bold ${influencer.language === "Spanish" ? "bg-[#DC143C]/10 text-[#DC143C]" : "bg-[#0039A6]/10 text-[#0039A6]"}`}>
                 {influencer.name.charAt(0)}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="font-medium text-sm truncate">{influencer.name}</p>
-                <p className="text-xs text-muted-foreground">{influencer.subscribers}</p>
+                <div className="flex items-center gap-2">
+                  <p className="font-medium text-sm truncate">{influencer.name}</p>
+                  <Badge variant="outline" className={`text-xs shrink-0 ${influencer.language === "Spanish" ? "border-[#DC143C]/50 text-[#DC143C]" : "border-[#0039A6]/50 text-[#0039A6]"}`}>
+                    {influencer.language === "Spanish" ? "ES" : "EN"}
+                  </Badge>
+                </div>
+                <p className="text-xs text-muted-foreground">{influencer.subscribers} - {influencer.specialty}</p>
               </div>
             </div>
           ))}

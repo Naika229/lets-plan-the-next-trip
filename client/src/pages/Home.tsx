@@ -25,11 +25,12 @@ import { WorldAttractionsMap } from "@/components/WorldAttractionsMap";
 import { PuertoRicoFlag } from "@/components/PuertoRicoFlag";
 import { Link as WouterLink } from "wouter";
 
+// All images are Puerto Rico-specific locations
 const featuredVideos: YouTubeVideo[] = [
   {
     id: "PR-home-1",
     title: "Los Mejores Lugares de Puerto Rico - Guia Completa",
-    thumbnail: "https://images.unsplash.com/photo-1584483766114-2cea6facdf57?w=640&h=360&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1579687196544-08ae57ab5966?w=640&h=360&fit=crop",
     channelName: "Jaime Mayol",
     viewCount: "1.2M",
     duration: "22:15",
@@ -49,7 +50,7 @@ const featuredVideos: YouTubeVideo[] = [
   {
     id: "PR-home-3",
     title: "Comida Criolla en el Viejo San Juan - Mofongo y Mas",
-    thumbnail: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=640&h=360&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=640&h=360&fit=crop",
     channelName: "Chef Piolo",
     viewCount: "1.5M",
     duration: "25:18",
@@ -59,7 +60,7 @@ const featuredVideos: YouTubeVideo[] = [
   {
     id: "PR-home-4",
     title: "Bahia Bioluminiscente Vieques - Una Experiencia Magica",
-    thumbnail: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=640&h=360&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1548444461-bbff8c1c0400?w=640&h=360&fit=crop",
     channelName: "La Gringa Boricua",
     viewCount: "890K",
     duration: "14:45",
