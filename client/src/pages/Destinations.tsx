@@ -92,27 +92,13 @@ export function Destinations() {
         Showing {filteredDestinations.length} of {puertoRicoTowns.length} municipalities
       </p>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {filteredDestinations.map((town) => (
           <Card 
             key={town.name}
-            className="group cursor-pointer overflow-hidden transition-all hover-elevate"
+            className="group cursor-pointer transition-all hover-elevate"
             data-testid={`destination-card-${town.name.toLowerCase().replace(/\s+/g, '-')}`}
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden">
-              <img
-                src={town.image}
-                alt={town.name}
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3">
-                <Badge className="bg-primary/90 text-primary-foreground">
-                  {town.region}
-                </Badge>
-              </div>
-            </div>
             <CardContent className="p-4">
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
@@ -120,6 +106,9 @@ export function Destinations() {
                     <h3 className="font-semibold">{town.name}</h3>
                     <p className="text-sm text-muted-foreground">Puerto Rico</p>
                   </div>
+                  <Badge variant="outline" className="shrink-0">
+                    {town.region}
+                  </Badge>
                 </div>
                 <p className="line-clamp-2 text-sm text-muted-foreground">
                   {town.description}
