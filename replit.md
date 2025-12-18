@@ -11,6 +11,10 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 18, 2025: Standardized all 78 municipality official website links
+  - All websites now use consistent format: https://townname.pr.gov/
+  - Fixed inconsistent URL formats (www., .gov.pr, etc.)
+  - Links open in new tab with proper rel="noopener noreferrer"
 - December 18, 2025: Added collaborative trip planning features
   - Trip invites with role persistence (viewer/editor) in invite body
   - New tables: trip_travelers, trip_invites, trip_days

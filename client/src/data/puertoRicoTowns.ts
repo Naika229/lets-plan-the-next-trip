@@ -60,7 +60,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Mayaguez",
     region: "West",
-    website: "https://www.mayaguezpr.gov/",
+    website: "https://mayaguez.pr.gov/",
     image: "https://images.unsplash.com/photo-1548013146-72479768bada?w=800",
     description: "Sultan of the West with zoo, university, and tropical gardens",
     coordinates: [18.2013, -67.1397],
@@ -74,7 +74,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Aguadilla",
     region: "Northwest",
-    website: "https://www.aguadilla.gov.pr/",
+    website: "https://aguadilla.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Known for surfing beaches and Crash Boat Beach",
     coordinates: [18.4274, -67.1541],
@@ -144,7 +144,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Arecibo",
     region: "North",
-    website: "https://www.arecibopr.gov/",
+    website: "https://arecibo.pr.gov/",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
     description: "Home to famous caves and former radio telescope",
     coordinates: [18.4725, -66.7157],
@@ -172,7 +172,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Guanica",
     region: "South",
-    website: "https://www.guanicapr.gov/",
+    website: "https://guanica.pr.gov/",
     image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800",
     description: "UNESCO Biosphere dry forest and historic landing site",
     coordinates: [17.9714, -66.9080],
@@ -186,7 +186,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Lajas",
     region: "Southwest",
-    website: "https://www.lajaspr.gov/",
+    website: "https://lajas.pr.gov/",
     image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800",
     description: "La Parguera bioluminescent bay and mangrove channels",
     coordinates: [18.0500, -67.0597],
@@ -214,7 +214,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Luquillo",
     region: "East",
-    website: "https://www.luquillopr.gov/",
+    website: "https://luquillo.pr.gov/",
     image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800",
     description: "Famous for kiosks and palm-lined Balneario beach",
     coordinates: [18.3725, -65.7166],
@@ -228,7 +228,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Rio Grande",
     region: "East",
-    website: "https://www.riograndepr.gov/",
+    website: "https://riogrande.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Gateway to El Yunque National Forest",
     coordinates: [18.3802, -65.8313],
@@ -242,7 +242,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Humacao",
     region: "East",
-    website: "https://www.humacaopr.gov/",
+    website: "https://humacao.pr.gov/",
     image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800",
     description: "Nature reserve and wildlife refuge",
     coordinates: [18.1497, -65.8274],
@@ -256,7 +256,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Caguas",
     region: "Central",
-    website: "https://www.caguas.gov.pr/",
+    website: "https://caguas.pr.gov/",
     image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800",
     description: "Heart of Puerto Rico with botanical garden",
     coordinates: [18.2341, -66.0485],
@@ -270,7 +270,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Bayamon",
     region: "Metro",
-    website: "https://www.bayamon.pr.gov/",
+    website: "https://bayamon.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Historic city with science park and sports culture",
     coordinates: [18.3994, -66.1553],
@@ -284,7 +284,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Carolina",
     region: "Metro",
-    website: "https://www.carolina.pr.gov/",
+    website: "https://carolina.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Home to Isla Verde beach and airport",
     coordinates: [18.3811, -65.9574],
@@ -312,7 +312,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Catano",
     region: "Metro",
-    website: "https://www.catanopr.gov/",
+    website: "https://catano.pr.gov/",
     image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800",
     description: "Home to Bacardi rum distillery",
     coordinates: [18.4413, -66.1172],
@@ -326,7 +326,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Guaynabo",
     region: "Metro",
-    website: "https://www.guaynabo.pr.gov/",
+    website: "https://guaynabo.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Suburban city with historic Caparra Ruins",
     coordinates: [18.3566, -66.1108],
@@ -340,7 +340,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Coamo",
     region: "South-Central",
-    website: "https://www.coamopr.gov/",
+    website: "https://coamo.pr.gov/",
     image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800",
     description: "Historic thermal springs and oldest town interior",
     coordinates: [18.0799, -66.3579],
@@ -354,7 +354,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Salinas",
     region: "South",
-    website: "https://www.salinaspr.gov/",
+    website: "https://salinas.pr.gov/",
     image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800",
     description: "Known for mojo isleño sauce and fishing village",
     coordinates: [17.9777, -66.2986],
@@ -368,7 +368,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Guayama",
     region: "Southeast",
-    website: "https://www.guayamapr.gov/",
+    website: "https://guayama.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "City of Witches with rich Afro-Puerto Rican heritage",
     coordinates: [17.9841, -66.1138],
@@ -382,7 +382,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Yauco",
     region: "South",
-    website: "https://www.yaucopr.gov/",
+    website: "https://yauco.pr.gov/",
     image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800",
     description: "Coffee capital with colorful painted streets",
     coordinates: [18.0350, -66.8497],
@@ -396,7 +396,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "San German",
     region: "Southwest",
-    website: "https://www.sangermanpr.gov/",
+    website: "https://sangerman.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Second oldest city with Porta Coeli church",
     coordinates: [18.0833, -67.0400],
@@ -410,7 +410,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Utuado",
     region: "Central Mountains",
-    website: "https://www.utuadopr.gov/",
+    website: "https://utuado.pr.gov/",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
     description: "Taino ceremonial center and mountain adventures",
     coordinates: [18.2655, -66.7008],
@@ -424,7 +424,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Jayuya",
     region: "Central Mountains",
-    website: "https://www.jayuyapr.gov/",
+    website: "https://jayuya.pr.gov/",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
     description: "Taino heritage capital with highest peaks",
     coordinates: [18.2186, -66.5916],
@@ -438,7 +438,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Adjuntas",
     region: "Central Mountains",
-    website: "https://www.adjuntaspr.gov/",
+    website: "https://adjuntas.pr.gov/",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
     description: "Town of the Sleeping Giant with cool climate",
     coordinates: [18.1627, -66.7222],
@@ -452,7 +452,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Manati",
     region: "North",
-    website: "https://www.manatipr.gov/",
+    website: "https://manati.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Athens of Puerto Rico with Mar Chiquita beach",
     coordinates: [18.4300, -66.4821],
@@ -466,7 +466,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Camuy",
     region: "North",
-    website: "https://www.camuypr.gov/",
+    website: "https://camuy.pr.gov/",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
     description: "Famous for underground river cave system",
     coordinates: [18.4838, -66.8449],
@@ -480,7 +480,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Hatillo",
     region: "North",
-    website: "https://www.hatillopr.gov/",
+    website: "https://hatillo.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Mask capital famous for Festival de Mascaras",
     coordinates: [18.4866, -66.8255],
@@ -494,7 +494,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Quebradillas",
     region: "Northwest",
-    website: "https://www.quebradillaspr.gov/",
+    website: "https://quebradillas.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Pirate town with dramatic cliff formations",
     coordinates: [18.4738, -66.9386],
@@ -508,7 +508,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Hormigueros",
     region: "West",
-    website: "https://www.hormiguerospr.gov/",
+    website: "https://hormigueros.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Pilgrimage site with hilltop sanctuary",
     coordinates: [18.1397, -67.1275],
@@ -522,7 +522,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Moca",
     region: "Northwest",
-    website: "https://www.mocapr.gov/",
+    website: "https://moca.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Lace capital with traditional mundillo craft",
     coordinates: [18.3947, -67.1133],
@@ -536,7 +536,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Aguada",
     region: "West",
-    website: "https://www.aguadapr.gov/",
+    website: "https://aguada.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Where Columbus may have landed in 1493",
     coordinates: [18.3797, -67.1883],
@@ -550,7 +550,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Anasco",
     region: "West",
-    website: "https://www.anascopr.gov/",
+    website: "https://anasco.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Gateway to western beaches and rivers",
     coordinates: [18.2833, -67.1394],
@@ -564,7 +564,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Las Marias",
     region: "West",
-    website: "https://www.lasmariaspr.gov/",
+    website: "https://lasmarias.pr.gov/",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
     description: "Coffee town in western mountains",
     coordinates: [18.2519, -66.9914],
@@ -578,7 +578,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Maricao",
     region: "West",
-    website: "https://www.maricaopr.gov/",
+    website: "https://maricao.pr.gov/",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
     description: "Coffee capital with state forest and fish hatchery",
     coordinates: [18.1808, -66.9797],
@@ -592,7 +592,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Sabana Grande",
     region: "Southwest",
-    website: "https://www.sabanagrande.pr.gov/",
+    website: "https://sabanagrande.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "City of Hammocks with traditional craft",
     coordinates: [18.0783, -66.9608],
@@ -606,7 +606,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "San Sebastian",
     region: "Northwest",
-    website: "https://www.sansebastianpr.gov/",
+    website: "https://sansebastian.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Hammock capital with mountain coffee culture",
     coordinates: [18.3366, -66.9900],
@@ -620,7 +620,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Lares",
     region: "Central",
-    website: "https://www.larespr.gov/",
+    website: "https://lares.pr.gov/",
     image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800",
     description: "Birthplace of Puerto Rican flag, famous for ice cream",
     coordinates: [18.2947, -66.8783],
@@ -634,7 +634,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Orocovis",
     region: "Central Mountains",
-    website: "https://www.orocovispr.gov/",
+    website: "https://orocovis.pr.gov/",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
     description: "Heart of Puerto Rico with Toro Verde zipline",
     coordinates: [18.2269, -66.3908],
@@ -648,7 +648,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Villalba",
     region: "Central Mountains",
-    website: "https://www.villalbapr.gov/",
+    website: "https://villalba.pr.gov/",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
     description: "Mountain town near Toro Negro Forest",
     coordinates: [18.1277, -66.4922],
@@ -662,7 +662,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Barranquitas",
     region: "Central",
-    website: "https://www.barranquitaspr.gov/",
+    website: "https://barranquitas.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Birthplace of Luis Munoz Rivera",
     coordinates: [18.1866, -66.3063],
@@ -690,7 +690,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Cidra",
     region: "Central",
-    website: "https://www.cidrapr.gov/",
+    website: "https://cidra.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "City of Eternal Spring with pleasant climate",
     coordinates: [18.1758, -66.1614],
@@ -704,7 +704,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Comerio",
     region: "Central",
-    website: "https://www.comeriopr.gov/",
+    website: "https://comerio.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Mountain town with river swimming",
     coordinates: [18.2194, -66.2258],
@@ -718,7 +718,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Aguas Buenas",
     region: "Central",
-    website: "https://www.aguasbuenaspr.gov/",
+    website: "https://aguasbuenas.pr.gov/",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
     description: "City of Crystal Clear Waters with caves",
     coordinates: [18.2572, -66.1019],
@@ -732,7 +732,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Juncos",
     region: "East",
-    website: "https://www.juncospr.gov/",
+    website: "https://juncos.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "City of Brave People with agricultural heritage",
     coordinates: [18.2275, -65.9208],
@@ -746,7 +746,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Las Piedras",
     region: "East",
-    website: "https://www.laspiedraspr.gov/",
+    website: "https://laspiedras.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Eastern mountain town with caves",
     coordinates: [18.1830, -65.8664],
@@ -760,7 +760,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "San Lorenzo",
     region: "East",
-    website: "https://www.sanlorenzopr.gov/",
+    website: "https://sanlorenzo.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Eastern mountain town with agricultural roots",
     coordinates: [18.1894, -65.9614],
@@ -788,7 +788,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Maunabo",
     region: "Southeast",
-    website: "https://www.maunabopr.gov/",
+    website: "https://maunabo.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Southeastern corner with lighthouse and beaches",
     coordinates: [18.0072, -65.8994],
@@ -802,7 +802,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Patillas",
     region: "Southeast",
-    website: "https://www.patillaspr.gov/",
+    website: "https://patillas.pr.gov/",
     image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800",
     description: "Emerald of the South with lake and waterfall",
     coordinates: [18.0036, -66.0136],
@@ -816,7 +816,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Arroyo",
     region: "Southeast",
-    website: "https://www.arroyopr.gov/",
+    website: "https://arroyo.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Coastal town with trolley and Samuel Morse history",
     coordinates: [17.9658, -66.0614],
@@ -830,7 +830,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Juana Diaz",
     region: "South",
-    website: "https://www.juanadiazpr.gov/",
+    website: "https://juanadiaz.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "City of Three Wise Men with artisan traditions",
     coordinates: [18.0533, -66.5066],
@@ -844,7 +844,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Peñuelas",
     region: "South",
-    website: "https://www.penuelaspr.gov/",
+    website: "https://penuelas.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Valley of the Owls with petrochemical heritage",
     coordinates: [18.0586, -66.7261],
@@ -858,7 +858,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Vega Baja",
     region: "North",
-    website: "https://www.vegabajapr.gov/",
+    website: "https://vegabaja.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Puerto Rico's melting pot with beautiful beaches",
     coordinates: [18.4463, -66.3872],
@@ -872,7 +872,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Vega Alta",
     region: "North",
-    website: "https://www.vegaaltapr.gov/",
+    website: "https://vegaalta.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Northern coast town with Cerro Gordo beach",
     coordinates: [18.4122, -66.3314],
@@ -886,7 +886,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Toa Baja",
     region: "Metro",
-    website: "https://www.toabajapr.gov/",
+    website: "https://toabaja.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Northern metro area with Levittown and beaches",
     coordinates: [18.4439, -66.2541],
@@ -900,7 +900,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Toa Alta",
     region: "Metro",
-    website: "https://www.toaaltapr.gov/",
+    website: "https://toaalta.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Inland metro town with suburban character",
     coordinates: [18.3883, -66.2483],
@@ -914,7 +914,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Canovanas",
     region: "East",
-    website: "https://www.canovanaspr.gov/",
+    website: "https://canovanas.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Gateway to El Yunque from the north",
     coordinates: [18.3794, -65.9014],
@@ -928,7 +928,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Loiza",
     region: "Northeast",
-    website: "https://www.loizapr.gov/",
+    website: "https://loiza.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Heart of Afro-Puerto Rican culture with beautiful beaches",
     coordinates: [18.4314, -65.8800],
@@ -942,7 +942,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Trujillo Alto",
     region: "Metro",
-    website: "https://www.trujilloaltopr.gov/",
+    website: "https://trujilloalto.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Suburban town with Carraizo Lake",
     coordinates: [18.3547, -66.0075],
@@ -956,7 +956,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Gurabo",
     region: "East",
-    website: "https://www.gurabopr.gov/",
+    website: "https://gurabo.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "City of Stairs with university town character",
     coordinates: [18.2544, -65.9728],
@@ -970,7 +970,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Naguabo",
     region: "East",
-    website: "https://www.naguabopr.gov/",
+    website: "https://naguabo.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Eastern coast town with Cayo Santiago nearby",
     coordinates: [18.2116, -65.7347],
@@ -984,7 +984,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Ceiba",
     region: "East",
-    website: "https://www.ceibapr.gov/",
+    website: "https://ceiba.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Former Roosevelt Roads naval base area",
     coordinates: [18.2638, -65.6486],
@@ -998,7 +998,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Corozal",
     region: "Central",
-    website: "https://www.corozalpr.gov/",
+    website: "https://corozal.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Heart of Puerto Rico with oranges and agriculture",
     coordinates: [18.3411, -66.3169],
@@ -1012,7 +1012,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Naranjito",
     region: "Central",
-    website: "https://www.naranjitopr.gov/",
+    website: "https://naranjito.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Orange town in the central mountains",
     coordinates: [18.3008, -66.2450],
@@ -1026,7 +1026,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Morovis",
     region: "Central",
-    website: "https://www.morovispr.gov/",
+    website: "https://morovis.pr.gov/",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
     description: "Mountain town with caves and nature",
     coordinates: [18.3247, -66.4058],
@@ -1040,7 +1040,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Ciales",
     region: "Central",
-    website: "https://www.cialespr.gov/",
+    website: "https://ciales.pr.gov/",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
     description: "Mountain town with rich agricultural heritage",
     coordinates: [18.3361, -66.4689],
@@ -1054,7 +1054,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Florida",
     region: "North",
-    website: "https://www.floridapr.gov/",
+    website: "https://florida.pr.gov/",
     image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
     description: "Named after flowers, agricultural community",
     coordinates: [18.3633, -66.5719],
@@ -1068,7 +1068,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Barceloneta",
     region: "North",
-    website: "https://www.barcelonetapr.gov/",
+    website: "https://barceloneta.pr.gov/",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
     description: "Pineapple capital of Puerto Rico",
     coordinates: [18.4508, -66.5386],
@@ -1082,7 +1082,7 @@ export const puertoRicoTowns: TownInfo[] = [
   {
     name: "Guayanilla",
     region: "South",
-    website: "https://www.guayanillapr.gov/",
+    website: "https://guayanilla.pr.gov/",
     image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=800",
     description: "Coastal town known for petrochemical industry and beautiful bays",
     coordinates: [18.0192, -66.7919],
