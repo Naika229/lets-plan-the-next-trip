@@ -57,22 +57,21 @@ function ActivityItem({ activity }: { activity: Activity }) {
         <div className="absolute top-10 h-[calc(100%-10px)] w-0.5 bg-border group-last:hidden" />
       </div>
 
-      <div className="flex-1 space-y-1 pt-1">
+      <div className="flex-1 space-y-1 pt-1 min-w-0">
         <div>
-            <p className="font-medium">{activity.title}</p>
-            <p className="text-sm text-muted-foreground">{activity.description}</p>
-          </div>
-        <div className="flex items-center gap-4 text-sm text-muted-foreground">
+          <p className="font-medium text-sm sm:text-base">{activity.title}</p>
+          <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2">{activity.description}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
           <span className="flex items-center gap-1">
             <Clock className="h-3 w-3" />
             {activity.time}
           </span>
-          <span className="flex items-center gap-1">
-            <MapPin className="h-3 w-3" />
-            {activity.location}
+          <span className="flex items-center gap-1 truncate max-w-[120px] sm:max-w-none">
+            <MapPin className="h-3 w-3 shrink-0" />
+            <span className="truncate">{activity.location}</span>
           </span>
           <span className="flex items-center gap-1">
-            <span className="text-xs">Duration:</span>
             {activity.duration}
           </span>
         </div>

@@ -436,7 +436,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
 
               <div className="space-y-4">
                 <Label>Budget Level</Label>
-                <div className="grid gap-3 sm:grid-cols-3">
+                <div className="grid gap-2 sm:gap-3 grid-cols-1 sm:grid-cols-3">
                   {budgetOptions.map((option) => (
                     <button
                       key={option.value}
@@ -463,7 +463,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
 
               <div className="space-y-4">
                 <Label>Travel Style (select up to 2)</Label>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
                   {travelStyleOptions.map((style) => {
                     const selectedStyles = watch("travelStyle") || [];
                     const isSelected = selectedStyles.includes(style.value as any);
@@ -472,7 +472,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                       key={style.value}
                       type="button"
                       className={cn(
-                        "flex items-center gap-2 rounded-md border p-3 text-left transition-colors hover-elevate",
+                        "flex items-center justify-center gap-2 rounded-md border p-2 sm:p-3 text-center transition-colors hover-elevate",
                         isSelected
                           ? "border-primary bg-primary/5"
                           : "border-border"
@@ -488,7 +488,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                       data-testid={`style-${style.value}`}
                     >
                       <span className={cn(
-                        "text-sm font-medium",
+                        "text-xs sm:text-sm font-medium",
                         isSelected && "text-primary"
                       )}>
                         {style.label}
@@ -511,13 +511,13 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                 Select all that apply to personalize your recommendations
               </CardDescription>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5 sm:gap-2">
                 {travelInterests.map((interest) => (
                   <Badge
                     key={interest}
                     variant={selectedInterests.includes(interest) ? "default" : "outline"}
                     className={cn(
-                      "cursor-pointer px-4 py-2 text-sm transition-colors",
+                      "cursor-pointer px-2 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm transition-colors",
                       selectedInterests.includes(interest) && "bg-primary text-primary-foreground"
                     )}
                     onClick={() => toggleInterest(interest)}

@@ -296,20 +296,16 @@ export function Plan() {
 
   if (step === "results" && tripPlan) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-8">
-        <div className="mb-8 flex items-center justify-between gap-4 flex-wrap">
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" size="sm" onClick={handleStartOver} data-testid="button-start-over">
-              <ChevronLeft className="mr-1 h-4 w-4" />
-              Plan Another Trip
-            </Button>
-          </div>
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={() => planTripMutation.mutate(tripPlan.preferences)} data-testid="button-refresh">
-              <RefreshCw className="mr-2 h-4 w-4" />
-              Refresh Data
-            </Button>
-          </div>
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:py-8">
+        <div className="mb-4 sm:mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+          <Button variant="ghost" size="sm" onClick={handleStartOver} data-testid="button-start-over">
+            <ChevronLeft className="mr-1 h-4 w-4" />
+            Plan Another Trip
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => planTripMutation.mutate(tripPlan.preferences)} data-testid="button-refresh">
+            <RefreshCw className="mr-2 h-4 w-4" />
+            Refresh Data
+          </Button>
         </div>
 
         <Alert className="mb-6" data-testid="alert-disclaimer">
@@ -329,15 +325,15 @@ export function Plan() {
           </AlertDescription>
         </Alert>
 
-        <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 lg:w-auto lg:grid-cols-none lg:flex">
+        <Tabs defaultValue="overview" className="space-y-4 sm:space-y-6">
+          <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="overview" className="gap-2" data-testid="tab-overview">
               <Calendar className="h-4 w-4" />
-              <span className="hidden sm:inline">Attractions & Itinerary</span>
+              <span className="text-xs sm:text-sm">Itinerary</span>
             </TabsTrigger>
             <TabsTrigger value="inspiration" className="gap-2" data-testid="tab-inspiration">
               <Play className="h-4 w-4" />
-              <span className="hidden sm:inline">Inspiration Videos</span>
+              <span className="text-xs sm:text-sm">Videos</span>
             </TabsTrigger>
           </TabsList>
 
@@ -358,13 +354,13 @@ export function Plan() {
               addedActivities={addedActivities}
             />
 
-            <div className="grid gap-6 lg:grid-cols-3">
-              <div className="lg:col-span-2">
+            <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
+              <div className="order-2 lg:order-1 lg:col-span-2">
                 <ItineraryBuilder
                   itinerary={tripPlan.itinerary}
                 />
               </div>
-              <div className="space-y-6">
+              <div className="order-1 lg:order-2 space-y-4 sm:space-y-6">
                 <WeatherWidget
                   weather={tripPlan.weather}
                   destination={tripPlan.preferences.destination.split(",")[0]}
