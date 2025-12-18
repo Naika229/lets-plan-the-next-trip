@@ -165,6 +165,43 @@ export function Home() {
         </div>
       </section>
 
+      {/* Featured Municipality: Santa Isabel */}
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#DC143C] to-[#0039A6] py-8">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
+                <MapPin className="h-8 w-8 text-white" />
+              </div>
+              <div className="text-white">
+                <Badge className="mb-2 bg-white/20 text-white border-white/30">
+                  <Sparkles className="mr-1 h-3 w-3" />
+                  Featured Municipality
+                </Badge>
+                <h2 className="font-serif text-2xl font-bold sm:text-3xl">Santa Isabel</h2>
+                <p className="text-white/80 text-sm sm:text-base max-w-md">
+                  Known as "La Ciudad de los Potros" - home to pristine beaches, sugar cane history, and authentic Puerto Rican culture.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link href="/plan?destination=Santa%20Isabel">
+                <Button size="lg" className="bg-white text-[#DC143C] hover:bg-white/90" data-testid="button-explore-santa-isabel">
+                  <Compass className="mr-2 h-5 w-5" />
+                  Plan Your Visit
+                </Button>
+              </Link>
+              <Link href="/destinations">
+                <Button size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/10" data-testid="button-view-destinations">
+                  View All Towns
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-20 lg:py-32">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
