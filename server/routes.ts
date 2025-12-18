@@ -1,10 +1,20 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { tripPreferencesSchema, insertInquirySchema } from "@shared/schema";
 import { generateItinerary } from "./openai-helper";
 import { z } from "zod";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
+
+// Collaborative trip planning rooms
+interface TripRoom {
+  id: string;
+  activities: string[];
+  travelers: Set<WebSocket>;
+}
+
+const tripRooms = new Map<string, TripRoom>();
 
 // Destination email for inquiries (stored in environment variable)
 const INQUIRY_EMAIL = process.env.INQUIRY_EMAIL || "contact@tripplanner.com";
@@ -372,6 +382,122 @@ ${day.activities.map((a: any) => `  ${a.time} - ${a.title}
         res.status(500).json({ error: "Failed to submit inquiry" });
       }
     }
+  });
+
+  // WebSocket server for collaborative trip planning
+  const wss = new WebSocketServer({ server: httpServer, path: "/ws/collaborate" });
+
+  wss.on("connection", (socket) => {
+    console.log("Traveler connected for collaborative planning");
+    let currentRoomId: string | null = null;
+
+    socket.on("message", (data) => {
+      try {
+        const message = JSON.parse(data.toString());
+
+        switch (message.type) {
+          case "joinRoom": {
+            const roomId = message.roomId || `room-${Date.now()}`;
+            currentRoomId = roomId;
+            
+            if (!tripRooms.has(roomId)) {
+              tripRooms.set(roomId, {
+                id: roomId,
+                activities: [],
+                travelers: new Set(),
+              });
+            }
+            
+            const room = tripRooms.get(roomId)!;
+            room.travelers.add(socket);
+            
+            socket.send(JSON.stringify({
+              type: "roomJoined",
+              roomId,
+              activities: room.activities,
+              travelerCount: room.travelers.size,
+            }));
+            
+            // Notify others
+            room.travelers.forEach((traveler) => {
+              if (traveler !== socket && traveler.readyState === WebSocket.OPEN) {
+                traveler.send(JSON.stringify({
+                  type: "travelerJoined",
+                  travelerCount: room.travelers.size,
+                }));
+              }
+            });
+            break;
+          }
+
+          case "addActivity": {
+            if (!currentRoomId || !tripRooms.has(currentRoomId)) return;
+            const room = tripRooms.get(currentRoomId)!;
+            
+            if (!room.activities.includes(message.activity)) {
+              room.activities.push(message.activity);
+              
+              // Broadcast to all travelers in the room
+              room.travelers.forEach((traveler) => {
+                if (traveler.readyState === WebSocket.OPEN) {
+                  traveler.send(JSON.stringify({
+                    type: "updatePlan",
+                    activities: room.activities,
+                  }));
+                }
+              });
+            }
+            break;
+          }
+
+          case "removeActivity": {
+            if (!currentRoomId || !tripRooms.has(currentRoomId)) return;
+            const room = tripRooms.get(currentRoomId)!;
+            
+            const index = room.activities.indexOf(message.activity);
+            if (index > -1) {
+              room.activities.splice(index, 1);
+              
+              // Broadcast to all travelers in the room
+              room.travelers.forEach((traveler) => {
+                if (traveler.readyState === WebSocket.OPEN) {
+                  traveler.send(JSON.stringify({
+                    type: "updatePlan",
+                    activities: room.activities,
+                  }));
+                }
+              });
+            }
+            break;
+          }
+        }
+      } catch (error) {
+        console.error("WebSocket message error:", error);
+      }
+    });
+
+    socket.on("close", () => {
+      if (currentRoomId && tripRooms.has(currentRoomId)) {
+        const room = tripRooms.get(currentRoomId)!;
+        room.travelers.delete(socket);
+        
+        // Notify remaining travelers
+        room.travelers.forEach((traveler) => {
+          if (traveler.readyState === WebSocket.OPEN) {
+            traveler.send(JSON.stringify({
+              type: "travelerLeft",
+              travelerCount: room.travelers.size,
+            }));
+          }
+        });
+        
+        // Clean up empty rooms
+        if (room.travelers.size === 0) {
+          tripRooms.delete(currentRoomId);
+        }
+      }
+      console.log("Traveler disconnected");
+    });
   });
 
   return httpServer;

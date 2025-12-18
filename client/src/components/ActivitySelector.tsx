@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import { 
   Mountain, 
   UtensilsCrossed, 
@@ -13,8 +14,12 @@ import {
   Waves,
   Plus,
   X,
-  Sparkles
+  Users,
+  Share2,
+  Copy,
+  Check
 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 interface Activity {
   id: string;
@@ -36,23 +41,102 @@ const availableActivities: Activity[] = [
 
 interface ActivitySelectorProps {
   onActivitiesChange?: (activities: string[]) => void;
+  collaborative?: boolean;
+  roomId?: string;
 }
 
-export function ActivitySelector({ onActivitiesChange }: ActivitySelectorProps) {
+export function ActivitySelector({ onActivitiesChange, collaborative = true, roomId: initialRoomId }: ActivitySelectorProps) {
   const [selectedActivities, setSelectedActivities] = useState<string[]>([]);
+  const [travelerCount, setTravelerCount] = useState(1);
+  const [isConnected, setIsConnected] = useState(false);
+  const [currentRoomId, setCurrentRoomId] = useState(initialRoomId || "");
+  const [copied, setCopied] = useState(false);
+  const wsRef = useRef<WebSocket | null>(null);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (!collaborative) return;
+
+    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    const ws = new WebSocket(`${protocol}//${window.location.host}/ws/collaborate`);
+    wsRef.current = ws;
+
+    ws.onopen = () => {
+      setIsConnected(true);
+      const roomToJoin = initialRoomId || `trip-${Date.now()}`;
+      ws.send(JSON.stringify({ type: "joinRoom", roomId: roomToJoin }));
+    };
+
+    ws.onmessage = (event) => {
+      try {
+        const message = JSON.parse(event.data);
+        
+        switch (message.type) {
+          case "roomJoined":
+            setCurrentRoomId(message.roomId);
+            setSelectedActivities(message.activities || []);
+            setTravelerCount(message.travelerCount);
+            break;
+          case "updatePlan":
+            setSelectedActivities(message.activities || []);
+            onActivitiesChange?.(message.activities || []);
+            break;
+          case "travelerJoined":
+            setTravelerCount(message.travelerCount);
+            toast({
+              title: "New traveler joined!",
+              description: "Someone joined your trip planning session.",
+            });
+            break;
+          case "travelerLeft":
+            setTravelerCount(message.travelerCount);
+            break;
+        }
+      } catch (error) {
+        console.error("WebSocket message error:", error);
+      }
+    };
+
+    ws.onclose = () => {
+      setIsConnected(false);
+    };
+
+    return () => {
+      ws.close();
+    };
+  }, [collaborative, initialRoomId]);
 
   const addActivity = (activityId: string) => {
-    if (!selectedActivities.includes(activityId)) {
-      const newActivities = [...selectedActivities, activityId];
+    if (collaborative && wsRef.current?.readyState === WebSocket.OPEN) {
+      wsRef.current.send(JSON.stringify({ type: "addActivity", activity: activityId }));
+    } else {
+      if (!selectedActivities.includes(activityId)) {
+        const newActivities = [...selectedActivities, activityId];
+        setSelectedActivities(newActivities);
+        onActivitiesChange?.(newActivities);
+      }
+    }
+  };
+
+  const removeActivity = (activityId: string) => {
+    if (collaborative && wsRef.current?.readyState === WebSocket.OPEN) {
+      wsRef.current.send(JSON.stringify({ type: "removeActivity", activity: activityId }));
+    } else {
+      const newActivities = selectedActivities.filter((id) => id !== activityId);
       setSelectedActivities(newActivities);
       onActivitiesChange?.(newActivities);
     }
   };
 
-  const removeActivity = (activityId: string) => {
-    const newActivities = selectedActivities.filter((id) => id !== activityId);
-    setSelectedActivities(newActivities);
-    onActivitiesChange?.(newActivities);
+  const copyShareLink = () => {
+    const shareUrl = `${window.location.origin}/plan?collaborate=${currentRoomId}`;
+    navigator.clipboard.writeText(shareUrl);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+    toast({
+      title: "Link copied!",
+      description: "Share this link with friends to plan together.",
+    });
   };
 
   const selectedActivityDetails = selectedActivities
@@ -62,10 +146,35 @@ export function ActivitySelector({ onActivitiesChange }: ActivitySelectorProps) 
   return (
     <Card data-testid="activity-selector">
       <CardHeader className="pb-4">
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <Sparkles className="h-5 w-5 text-primary" />
-          Build Your Trip Plan
-        </CardTitle>
+        <div className="flex items-center justify-between gap-4 flex-wrap">
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <Users className="h-5 w-5 text-primary" />
+            Build Your Trip Plan
+          </CardTitle>
+          {collaborative && isConnected && (
+            <div className="flex items-center gap-2">
+              <Badge variant="outline" className="gap-1">
+                <Users className="h-3 w-3" />
+                {travelerCount} {travelerCount === 1 ? "traveler" : "travelers"}
+              </Badge>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={copyShareLink}
+                className="gap-1"
+                data-testid="button-share-room"
+              >
+                {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                {copied ? "Copied" : "Invite"}
+              </Button>
+            </div>
+          )}
+        </div>
+        {collaborative && (
+          <p className="text-xs text-muted-foreground mt-2">
+            Plan together in real-time! Share the link to invite friends.
+          </p>
+        )}
       </CardHeader>
       <CardContent className="space-y-6">
         <div>
@@ -100,7 +209,7 @@ export function ActivitySelector({ onActivitiesChange }: ActivitySelectorProps) 
           <div>
             <h3 className="font-medium mb-3">Your Trip Plan</h3>
             <div className="space-y-2">
-              {selectedActivityDetails.map((activity, index) => (
+              {selectedActivityDetails.map((activity) => (
                 <div
                   key={activity.id}
                   className="flex items-center justify-between rounded-lg border p-3"
