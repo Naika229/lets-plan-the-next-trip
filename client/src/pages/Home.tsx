@@ -87,54 +87,35 @@ export function Home() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
         
-        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center">
-          <Badge variant="secondary" className="mb-6 gap-2 bg-white/10 text-white backdrop-blur-sm">
-            <Sparkles className="h-3 w-3" />
-            AI-Powered Trip Planning
-          </Badge>
-          
-          <h1 className="speakable-content font-serif text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+        <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
+          <h1 className="speakable-content font-serif text-5xl font-bold tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
             Plan Your Perfect Trip
-            <span className="block text-primary">Anywhere in the World</span>
           </h1>
           
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/80 sm:text-xl">
-            Enter your destination and interests, and get a personalized travel plan instantly. 
-            Discover must-see attractions, local weather, and curated inspiration for your journey.
+          <p className="mx-auto mt-6 max-w-xl text-base text-white/70 sm:text-lg">
+            Enter your destination and get a personalized travel plan instantly.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/plan">
-              <Button size="lg" className="gap-2" data-testid="button-try-it-now">
-                <Sparkles className="h-5 w-5" />
-                Try It Now
-              </Button>
-            </Link>
-            <Link href="/destinations">
-              <Button size="lg" variant="outline" className="gap-2 border-white/30 bg-white/10 text-white backdrop-blur-sm" data-testid="button-explore-destinations">
-                <MapPin className="h-5 w-5" />
-                Explore Destinations
-              </Button>
-            </Link>
-          </div>
-
-          <div className="mx-auto mt-8 max-w-xl">
-            <div className="flex gap-2 rounded-lg bg-white/10 p-2 backdrop-blur-sm">
+          <div className="mx-auto mt-10 max-w-md">
+            <label className="mb-3 block text-sm font-medium text-white/80">
+              Where are you going to next?
+            </label>
+            <div className="flex flex-col gap-3 sm:flex-row">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-white/60" />
+                <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/50" />
                 <Input
                   type="search"
-                  placeholder="Where do you want to go? Try 'San Juan' or 'Paris'"
+                  placeholder="Try 'San Juan' or 'Paris'"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-12 border-0 bg-white/10 pl-10 pr-10 text-white placeholder:text-white/60 focus-visible:ring-white/30"
+                  className="h-14 rounded-full border-0 bg-white/15 pl-12 pr-12 text-lg text-white placeholder:text-white/50 focus-visible:ring-2 focus-visible:ring-white/40"
                   data-testid="input-hero-search"
                 />
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className={`absolute right-1 top-1/2 -translate-y-1/2 text-white/60 hover:text-white ${isListening ? "animate-pulse text-red-400" : ""}`}
+                  className={`absolute right-2 top-1/2 -translate-y-1/2 text-white/50 hover:text-white ${isListening ? "animate-pulse text-red-400" : ""}`}
                   onClick={handleVoiceSearch}
                   aria-label="Voice search"
                   data-testid="button-voice-search"
@@ -143,41 +124,24 @@ export function Home() {
                 </Button>
               </div>
               <Link href={`/plan${searchQuery ? `?destination=${encodeURIComponent(searchQuery)}` : ""}`}>
-                <Button className="h-12 px-6" data-testid="button-hero-search">
-                  <span className="hidden sm:inline">Start Planning</span>
-                  <ArrowRight className="h-5 w-5 sm:ml-2" />
+                <Button size="lg" className="h-14 w-full rounded-full px-8 sm:w-auto" data-testid="button-hero-search">
+                  Start Planning
+                  <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
             </div>
           </div>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-            <span className="text-sm text-white/60">Popular:</span>
-            {popularDestinations.slice(0, 5).map((dest) => (
-              <Link key={dest.code} href={`/plan?destination=${encodeURIComponent(dest.city)}`}>
-                <Badge 
-                  variant="outline" 
-                  className="cursor-pointer border-white/20 text-white hover:bg-white/10"
-                  data-testid={`badge-destination-${dest.code}`}
-                >
-                  {dest.city}
-                </Badge>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="text-center">
-            <Badge variant="outline" className="mb-4">Features</Badge>
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl">
+      <section className="py-20 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="text-center mb-16">
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
               Everything You Need to Plan
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-              We aggregate real-time data from trusted sources and layer AI-powered insights 
-              to create your perfect trip plan.
+            <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
+              AI-powered insights to create your perfect trip plan.
             </p>
           </div>
 
@@ -197,27 +161,25 @@ export function Home() {
         </div>
       </section>
 
-      <section className="bg-muted py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="text-center mb-8">
-            <Badge variant="outline" className="mb-4">Explore</Badge>
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl">
+      <section className="bg-muted py-20 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
               World's Top Attractions
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-              Discover iconic landmarks and must-see destinations around the globe.
+            <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
+              Discover iconic landmarks and must-see destinations.
             </p>
           </div>
           <WorldAttractionsMap />
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+      <section className="py-20 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="grid items-center gap-16 lg:grid-cols-2">
             <div>
-              <Badge variant="outline" className="mb-4">How It Works</Badge>
-              <h2 className="font-serif text-3xl font-bold sm:text-4xl">
+              <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
                 Plan Your Trip in 3 Simple Steps
               </h2>
               <div className="mt-8 space-y-6">
