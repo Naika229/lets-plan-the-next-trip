@@ -131,26 +131,35 @@ export function Home() {
               </Link>
             </div>
             
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-              <span className="text-xs text-white/50">Suggestions:</span>
-              {[
-                { name: "Puerto Rico", featured: true },
-                { name: "Paris", featured: false },
-                { name: "Tokyo", featured: false },
-                { name: "Rome", featured: false },
-                { name: "Bali", featured: false },
-              ].map((dest) => (
-                <Link key={dest.name} href={`/plan?destination=${encodeURIComponent(dest.name)}`}>
-                  <Badge 
-                    variant={dest.featured ? "default" : "outline"}
-                    className={`cursor-pointer ${dest.featured ? "bg-primary text-primary-foreground" : "border-white/30 text-white hover:bg-white/10"}`}
-                    data-testid={`suggestion-${dest.name.toLowerCase().replace(/\s+/g, "-")}`}
-                  >
-                    {dest.featured && <Sparkles className="mr-1 h-3 w-3" />}
-                    {dest.name}
-                  </Badge>
-                </Link>
-              ))}
+            <div className="mt-6">
+              <Link href="/plan?destination=Puerto%20Rico">
+                <div className="mx-auto max-w-sm rounded-xl bg-white/10 p-4 backdrop-blur-sm transition-all hover:bg-white/15" data-testid="puerto-rico-snippet">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary">
+                      <Sparkles className="h-5 w-5 text-primary-foreground" />
+                    </div>
+                    <div className="text-left">
+                      <p className="font-semibold text-white">Puerto Rico</p>
+                      <p className="text-xs text-white/60">Bioluminescent bays, historic Old San Juan, tropical beaches</p>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+              
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <span className="text-xs text-white/50">More:</span>
+                {["Paris", "Tokyo", "Rome", "Bali"].map((dest) => (
+                  <Link key={dest} href={`/plan?destination=${encodeURIComponent(dest)}`}>
+                    <Badge 
+                      variant="outline"
+                      className="cursor-pointer border-white/30 text-white hover:bg-white/10"
+                      data-testid={`suggestion-${dest.toLowerCase()}`}
+                    >
+                      {dest}
+                    </Badge>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </div>
