@@ -19,10 +19,54 @@ import {
   CheckCircle,
   Mic,
 } from "lucide-react";
-import { popularDestinations } from "@shared/schema";
+import { popularDestinations, type YouTubeVideo } from "@shared/schema";
 import { useState } from "react";
 import { WorldAttractionsMap } from "@/components/WorldAttractionsMap";
 import { PuertoRicoFlag } from "@/components/PuertoRicoFlag";
+import { Link as WouterLink } from "wouter";
+
+const featuredVideos: YouTubeVideo[] = [
+  {
+    id: "PR-home-1",
+    title: "Los Mejores Lugares de Puerto Rico - Guia Completa",
+    thumbnail: "https://images.unsplash.com/photo-1579687196544-39c92a7e79e4?w=640&h=360&fit=crop",
+    channelName: "Jaime Mayol",
+    viewCount: "1.2M",
+    duration: "22:15",
+    publishedAt: "2024-06-15",
+    category: "travel",
+  },
+  {
+    id: "PR-home-2",
+    title: "Bahia Bioluminiscente Vieques - Una Experiencia Magica",
+    thumbnail: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=640&h=360&fit=crop",
+    channelName: "La Gringa Boricua",
+    viewCount: "890K",
+    duration: "14:45",
+    publishedAt: "2024-05-20",
+    category: "travel",
+  },
+  {
+    id: "PR-home-3",
+    title: "Comida Criolla en el Viejo San Juan - Mofongo y Mas",
+    thumbnail: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=640&h=360&fit=crop",
+    channelName: "Chef Piolo",
+    viewCount: "1.5M",
+    duration: "25:18",
+    publishedAt: "2024-03-25",
+    category: "food",
+  },
+  {
+    id: "PR-home-4",
+    title: "Flamenco Beach Culebra - Paradise in Puerto Rico",
+    thumbnail: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=640&h=360&fit=crop",
+    channelName: "Sofie Dossi PR",
+    viewCount: "680K",
+    duration: "12:33",
+    publishedAt: "2024-07-01",
+    category: "places",
+  },
+];
 
 const features = [
   {
@@ -230,7 +274,62 @@ export function Home() {
         </div>
       </section>
 
+      {/* YouTube Inspiration Section */}
       <section className="bg-muted py-20 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="text-center mb-12">
+            <Badge className="mb-4">
+              <Play className="mr-1 h-3 w-3" />
+              Video Inspiration
+            </Badge>
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
+              Discover Puerto Rico Through Local Creators
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
+              Watch videos from top Puerto Rican influencers and travel creators.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredVideos.map((video) => (
+              <Card key={video.id} className="group overflow-hidden hover-elevate" data-testid={`video-card-${video.id}`}>
+                <div className="relative aspect-video overflow-hidden">
+                  <img
+                    src={video.thumbnail}
+                    alt={video.title}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90">
+                      <Play className="h-6 w-6 text-primary" />
+                    </div>
+                  </div>
+                  <Badge className="absolute bottom-2 right-2 bg-black/80 text-white">
+                    {video.duration}
+                  </Badge>
+                </div>
+                <CardContent className="p-4">
+                  <h3 className="line-clamp-2 font-medium text-sm">{video.title}</h3>
+                  <p className="mt-1 text-xs text-muted-foreground">{video.channelName}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{video.viewCount} views</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link href="/inspiration">
+              <Button variant="outline" size="lg" data-testid="button-view-more-videos">
+                View More Videos
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 lg:py-32">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
