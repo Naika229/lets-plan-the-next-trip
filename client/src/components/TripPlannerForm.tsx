@@ -131,6 +131,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
     }
 
     const isValid = await form.trigger(fieldsToValidate);
+    console.log("Step", currentStep, "validation:", isValid, "errors:", form.formState.errors);
     if (isValid && currentStep < 3) {
       setCurrentStep(currentStep + 1);
     }
@@ -142,9 +143,21 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
     }
   };
 
-  const handleFormSubmit = form.handleSubmit((data) => {
-    onSubmit(data);
-  });
+  const handleFormSubmit = form.handleSubmit(
+    (data) => {
+      onSubmit(data);
+    },
+    (errors) => {
+      console.log("Form validation errors:", errors);
+      if (errors.destination || errors.departureCity || errors.startDate || errors.endDate) {
+        setCurrentStep(1);
+      } else if (errors.budget || errors.travelStyle || errors.travelers) {
+        setCurrentStep(2);
+      } else if (errors.interests) {
+        setCurrentStep(3);
+      }
+    }
+  );
 
   const progress = (currentStep / steps.length) * 100;
 
