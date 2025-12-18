@@ -65,7 +65,7 @@ function ActivityItem({ activity }: { activity: Activity }) {
             <p className="font-medium">{activity.title}</p>
             <p className="text-sm text-muted-foreground">{activity.description}</p>
           </div>
-          {activity.estimatedCost && activity.estimatedCost > 0 && (
+          {activity.estimatedCost && activity.estimatedCost > 0 && activity.type !== "food" && (
             <Badge variant="outline" className="shrink-0">
               Est. {formatPrice(activity.estimatedCost)}
             </Badge>
