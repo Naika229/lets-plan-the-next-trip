@@ -10,6 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { PuertoRicoFlag } from "./PuertoRicoFlag";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
@@ -37,7 +38,8 @@ export function Header() {
               <span className="font-serif text-lg font-semibold tracking-tight leading-tight">
                 Plan The Next Trip
               </span>
-              <span className="text-xs text-muted-foreground leading-none">
+              <span className="flex items-center gap-1.5 text-xs text-muted-foreground leading-none">
+                <PuertoRicoFlag size="sm" className="rounded-sm shadow-sm" />
                 Puerto Rico
               </span>
             </div>

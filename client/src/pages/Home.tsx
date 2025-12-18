@@ -22,6 +22,7 @@ import {
 import { popularDestinations } from "@shared/schema";
 import { useState } from "react";
 import { WorldAttractionsMap } from "@/components/WorldAttractionsMap";
+import { PuertoRicoFlag } from "@/components/PuertoRicoFlag";
 
 const features = [
   {
@@ -171,7 +172,7 @@ export function Home() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
-                <MapPin className="h-8 w-8 text-white" />
+                <PuertoRicoFlag size="lg" className="rounded shadow-md" />
               </div>
               <div className="text-white">
                 <Badge className="mb-2 bg-white/20 text-white border-white/30">

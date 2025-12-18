@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Palmtree } from "lucide-react";
+import { PuertoRicoFlag } from "./PuertoRicoFlag";
 
 export function Footer() {
   return (
@@ -7,11 +8,14 @@ export function Footer() {
       <div className="bg-gradient-to-r from-[hsl(355,92%,49%)] via-white to-[hsl(220,100%,47%)] h-1" />
       <div className="bg-muted/50 py-8">
         <div className="mx-auto max-w-4xl px-6">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary">
-              <Palmtree className="h-4 w-4 text-primary-foreground" />
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <PuertoRicoFlag size="md" className="rounded shadow-sm" />
+            <div className="flex items-center gap-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary">
+                <Palmtree className="h-4 w-4 text-primary-foreground" />
+              </div>
+              <span className="font-serif text-lg font-semibold">Plan The Next Trip</span>
             </div>
-            <span className="font-serif text-lg font-semibold">Plan The Next Trip</span>
           </div>
           
           <div className="flex flex-wrap justify-center gap-4 mb-4 text-sm">
