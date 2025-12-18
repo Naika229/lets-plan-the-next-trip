@@ -1,41 +1,22 @@
 import { Link } from "wouter";
-import { Plane } from "lucide-react";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-border bg-card" role="contentinfo">
-      <div className="mx-auto max-w-7xl px-6 py-8">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <Link href="/" className="flex items-center gap-2" data-testid="footer-logo">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary">
-              <Plane className="h-4 w-4 text-primary-foreground" />
-            </div>
-            <span className="font-serif text-lg font-semibold">TripPlanner</span>
+    <footer className="mt-10 border-t border-border bg-muted/50 py-5 text-center" role="contentinfo">
+      <div className="mx-auto max-w-4xl px-6">
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          2025 PlanTheNextTrip. All rights reserved.
+          Information provided on this site is for general planning purposes only and does not constitute professional travel, legal, or financial advice.
+          Users are responsible for verifying details with official sources before booking or traveling.
+          By using this site, you agree to our{" "}
+          <Link href="/terms" className="underline hover:text-foreground" data-testid="footer-link-terms">
+            Terms of Service
           </Link>
-
-          <div className="flex items-center gap-6 text-sm text-muted-foreground">
-            <Link
-              href="/privacy"
-              className="transition-colors hover:text-foreground"
-              data-testid="footer-link-privacy"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="transition-colors hover:text-foreground"
-              data-testid="footer-link-terms"
-            >
-              Terms
-            </Link>
-          </div>
-
-          <p className="text-sm text-muted-foreground">
-            {currentYear} TripPlanner
-          </p>
-        </div>
+          {" "}and{" "}
+          <Link href="/privacy" className="underline hover:text-foreground" data-testid="footer-link-privacy">
+            Privacy Policy
+          </Link>.
+        </p>
       </div>
     </footer>
   );

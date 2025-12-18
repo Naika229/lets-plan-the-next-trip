@@ -58,7 +58,8 @@ export function ActivitySelector({ onActivitiesChange, collaborative = true, roo
     if (!collaborative) return;
 
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const ws = new WebSocket(`${protocol}//${window.location.host}/ws/collaborate`);
+    const host = window.location.host || `${window.location.hostname}:5000`;
+    const ws = new WebSocket(`${protocol}//${host}/ws/collaborate`);
     wsRef.current = ws;
 
     ws.onopen = () => {
