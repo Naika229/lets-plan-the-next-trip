@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -23,7 +23,6 @@ import { popularDestinations, type YouTubeVideo } from "@shared/schema";
 import { useState } from "react";
 import { WorldAttractionsMap } from "@/components/WorldAttractionsMap";
 import { PuertoRicoFlag } from "@/components/PuertoRicoFlag";
-import { Link as WouterLink } from "wouter";
 
 // All images are Puerto Rico-specific locations
 const featuredVideos: YouTubeVideo[] = [
@@ -103,6 +102,7 @@ const features = [
 ];
 
 export function Home() {
+  const [, navigate] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [isListening, setIsListening] = useState(false);
 
@@ -169,12 +169,15 @@ export function Home() {
                   <Mic className="h-5 w-5" />
                 </Button>
               </div>
-              <Link href={`/plan${searchQuery ? `?destination=${encodeURIComponent(searchQuery)}` : ""}`}>
-                <Button size="lg" className="h-14 w-full rounded-full px-8 sm:w-auto" data-testid="button-hero-search">
-                  Start Planning
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
+              <Button 
+                size="lg" 
+                className="h-14 w-full rounded-full px-8 sm:w-auto" 
+                data-testid="button-hero-search"
+                onClick={() => navigate(`/plan${searchQuery ? `?destination=${encodeURIComponent(searchQuery)}` : ""}`)}
+              >
+                Start Planning
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
             </div>
             
             <div className="mt-6">

@@ -127,22 +127,22 @@ function generateMockVideos(destination: string) {
   const allVideos = [...travelVideos, ...foodVideos, ...placesVideos];
 
   const travelThumbnails = [
-    "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=640&q=80",
-    "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=640&q=80",
-    "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=640&q=80",
+    "https://images.unsplash.com/photo-1579687196544-08ae57ab5966?w=640&q=80",
+    "https://images.unsplash.com/photo-1580974928064-f0aeef70895a?w=640&q=80",
+    "https://images.unsplash.com/photo-1548444461-bbff8c1c0400?w=640&q=80",
   ];
 
   const foodThumbnails = [
-    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=640&q=80",
-    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=640&q=80",
-    "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=640&q=80",
-    "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=640&q=80",
+    "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=640&q=80",
+    "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=640&q=80",
+    "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=640&q=80",
+    "https://images.unsplash.com/photo-1562059390-a761a084768e?w=640&q=80",
   ];
 
   const placesThumbnails = [
-    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=640&q=80",
-    "https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=640&q=80",
-    "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=640&q=80",
+    "https://images.unsplash.com/photo-1570368294018-47bb089e8e88?w=640&q=80",
+    "https://images.unsplash.com/photo-1578469550956-0e16b69c6a3d?w=640&q=80",
+    "https://images.unsplash.com/photo-1586180369037-6c21e4fdb2f0?w=640&q=80",
   ];
 
   return allVideos.map((video, i) => {

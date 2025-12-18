@@ -2,6 +2,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { 
   Plane, 
   UtensilsCrossed, 
@@ -12,15 +16,30 @@ import {
   Clock, 
   Calendar,
   Play,
-  Eye
+  Eye,
+  Plus,
+  X,
+  Star
 } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { useState } from "react";
 import { type ItineraryDay, type Activity } from "@shared/schema";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 interface ItineraryBuilderProps {
   itinerary: ItineraryDay[];
+}
+
+interface CustomStop {
+  id: string;
+  title: string;
+  description: string;
+  location: string;
+  time: string;
+  duration: string;
+  type: string;
+  isCustom: true;
 }
 
 const activityIcons: Record<string, typeof Plane> = {
@@ -30,6 +49,7 @@ const activityIcons: Record<string, typeof Plane> = {
   accommodation: Bed,
   sightseeing: Camera,
   shopping: ShoppingBag,
+  custom: Star,
 };
 
 const activityColors: Record<string, string> = {
@@ -39,9 +59,19 @@ const activityColors: Record<string, string> = {
   accommodation: "bg-purple-500",
   sightseeing: "bg-pink-500",
   shopping: "bg-yellow-500",
+  custom: "bg-teal-500",
 };
 
-function ActivityItem({ activity }: { activity: Activity }) {
+const activityTypes = [
+  { value: "sightseeing", label: "Sightseeing" },
+  { value: "food", label: "Food & Dining" },
+  { value: "activity", label: "Activity" },
+  { value: "shopping", label: "Shopping" },
+  { value: "transport", label: "Transport" },
+  { value: "custom", label: "Other" },
+];
+
+function ActivityItem({ activity, isCustom, onRemove }: { activity: Activity | CustomStop; isCustom?: boolean; onRemove?: () => void }) {
   const Icon = activityIcons[activity.type] || Camera;
   const colorClass = activityColors[activity.type] || "bg-gray-500";
 
@@ -58,9 +88,27 @@ function ActivityItem({ activity }: { activity: Activity }) {
       </div>
 
       <div className="flex-1 space-y-1 pt-1 min-w-0">
-        <div>
-          <p className="font-medium text-sm sm:text-base">{activity.title}</p>
-          <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2">{activity.description}</p>
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <div className="flex items-center gap-2">
+              <p className="font-medium text-sm sm:text-base">{activity.title}</p>
+              {isCustom && (
+                <Badge variant="secondary" className="text-xs">Custom</Badge>
+              )}
+            </div>
+            <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2">{activity.description}</p>
+          </div>
+          {isCustom && onRemove && (
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="h-6 w-6 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+              onClick={onRemove}
+              data-testid={`remove-custom-${activity.id}`}
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
           <span className="flex items-center gap-1">
@@ -81,11 +129,100 @@ function ActivityItem({ activity }: { activity: Activity }) {
 }
 
 export function ItineraryBuilder({ itinerary }: ItineraryBuilderProps) {
+  const { toast } = useToast();
   const [selectedVideo, setSelectedVideo] = useState<{ id: string; title: string } | null>(null);
+  const [customStops, setCustomStops] = useState<Record<number, CustomStop[]>>({});
+  const [addStopDialog, setAddStopDialog] = useState<{ dayNumber: number } | null>(null);
+  const [newStop, setNewStop] = useState({
+    title: "",
+    description: "",
+    location: "",
+    time: "12:00",
+    duration: "1 hour",
+    type: "sightseeing",
+  });
 
   if (!itinerary || itinerary.length === 0) {
     return null;
   }
+
+  const handleAddStop = () => {
+    if (!addStopDialog) return;
+    
+    if (!newStop.title.trim() || !newStop.location.trim()) {
+      toast({
+        title: "Missing information",
+        description: "Please enter at least a title and location for your stop.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const stop: CustomStop = {
+      id: `custom-${Date.now()}`,
+      title: newStop.title,
+      description: newStop.description || `Custom stop at ${newStop.location}`,
+      location: newStop.location,
+      time: newStop.time,
+      duration: newStop.duration,
+      type: newStop.type,
+      isCustom: true,
+    };
+
+    setCustomStops((prev) => ({
+      ...prev,
+      [addStopDialog.dayNumber]: [...(prev[addStopDialog.dayNumber] || []), stop],
+    }));
+
+    toast({
+      title: "Stop added!",
+      description: `"${stop.title}" has been added to Day ${addStopDialog.dayNumber}.`,
+    });
+
+    setNewStop({
+      title: "",
+      description: "",
+      location: "",
+      time: "12:00",
+      duration: "1 hour",
+      type: "sightseeing",
+    });
+    setAddStopDialog(null);
+  };
+
+  const handleRemoveStop = (dayNumber: number, stopId: string) => {
+    setCustomStops((prev) => ({
+      ...prev,
+      [dayNumber]: (prev[dayNumber] || []).filter((s) => s.id !== stopId),
+    }));
+    toast({
+      title: "Stop removed",
+      description: "The custom stop has been removed from your itinerary.",
+    });
+  };
+
+  const parseTimeToMinutes = (timeStr: string): number => {
+    const cleaned = timeStr.replace(/[^0-9:apmAPM]/g, '');
+    const match = cleaned.match(/(\d{1,2}):?(\d{2})?\s*(am|pm)?/i);
+    if (!match) return 0;
+    
+    let hours = parseInt(match[1], 10);
+    const minutes = match[2] ? parseInt(match[2], 10) : 0;
+    const period = match[3]?.toLowerCase();
+    
+    if (period === 'pm' && hours !== 12) hours += 12;
+    if (period === 'am' && hours === 12) hours = 0;
+    
+    return hours * 60 + minutes;
+  };
+
+  const getAllActivities = (day: ItineraryDay) => {
+    const dayCustomStops = customStops[day.day] || [];
+    const allActivities = [...day.activities, ...dayCustomStops];
+    return allActivities.sort((a, b) => {
+      return parseTimeToMinutes(a.time) - parseTimeToMinutes(b.time);
+    });
+  };
 
   return (
     <>
@@ -103,99 +240,241 @@ export function ItineraryBuilder({ itinerary }: ItineraryBuilderProps) {
         </CardHeader>
         <CardContent>
           <Accordion type="multiple" defaultValue={["day-1"]} className="space-y-2">
-            {itinerary.map((day) => (
-              <AccordionItem
-                key={day.day}
-                value={`day-${day.day}`}
-                className="rounded-lg border border-border px-4"
-                data-testid={`itinerary-day-${day.day}`}
-              >
-                <AccordionTrigger className="py-4 hover:no-underline">
-                  <div className="flex flex-1 items-center justify-between gap-4 pr-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
-                        {day.day}
+            {itinerary.map((day) => {
+              const dayCustomStops = customStops[day.day] || [];
+              const allActivities = getAllActivities(day);
+              
+              return (
+                <AccordionItem
+                  key={day.day}
+                  value={`day-${day.day}`}
+                  className="rounded-lg border border-border px-4"
+                  data-testid={`itinerary-day-${day.day}`}
+                >
+                  <AccordionTrigger className="py-4 hover:no-underline">
+                    <div className="flex flex-1 items-center justify-between gap-4 pr-4">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+                          {day.day}
+                        </div>
+                        <div className="text-left">
+                          <p className="font-medium">{day.title}</p>
+                          <p className="text-sm text-muted-foreground">{day.date}</p>
+                        </div>
                       </div>
-                      <div className="text-left">
-                        <p className="font-medium">{day.title}</p>
-                        <p className="text-sm text-muted-foreground">{day.date}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {day.inspirationVideo && (
-                        <Badge variant="secondary" className="hidden sm:flex gap-1">
-                          <Play className="h-3 w-3" />
-                          Video
+                      <div className="flex items-center gap-2">
+                        {dayCustomStops.length > 0 && (
+                          <Badge variant="default" className="hidden sm:flex gap-1">
+                            <Star className="h-3 w-3" />
+                            {dayCustomStops.length} custom
+                          </Badge>
+                        )}
+                        {day.inspirationVideo && (
+                          <Badge variant="secondary" className="hidden sm:flex gap-1">
+                            <Play className="h-3 w-3" />
+                            Video
+                          </Badge>
+                        )}
+                        <Badge variant="outline" className="hidden sm:flex">
+                          {allActivities.length} activities
                         </Badge>
-                      )}
-                      <Badge variant="outline" className="hidden sm:flex">
-                        {day.activities.length} activities
-                      </Badge>
+                      </div>
                     </div>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="pb-4">
-                  <div className="mt-2 space-y-4">
-                    <div className="space-y-0 pl-2">
-                      {day.activities.map((activity) => (
-                        <ActivityItem
-                          key={activity.id}
-                          activity={activity}
-                        />
-                      ))}
-                    </div>
-                    
-                    {day.inspirationVideo && (
-                      <div className="mt-4 pt-4 border-t border-border">
-                        <p className="text-sm font-medium text-muted-foreground mb-2 flex items-center gap-2">
-                          <Play className="h-4 w-4" />
-                          Inspiration for Day {day.day}
-                        </p>
-                        <div 
-                          className="group cursor-pointer overflow-hidden rounded-lg border border-border hover-elevate"
-                          onClick={() => setSelectedVideo({ id: day.inspirationVideo!.id, title: day.inspirationVideo!.title })}
-                          data-testid={`video-day-${day.day}`}
-                        >
-                          <div className="flex gap-3 p-3">
-                            <div className="relative w-32 h-20 shrink-0 overflow-hidden rounded-md">
-                              <img
-                                src={day.inspirationVideo.thumbnail}
-                                alt={day.inspirationVideo.title}
-                                className="h-full w-full object-cover"
-                                loading="lazy"
-                              />
-                              <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
-                                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                                  <Play className="h-4 w-4 fill-current" />
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-4">
+                    <div className="mt-2 space-y-4">
+                      <div className="space-y-0 pl-2">
+                        {allActivities.map((activity) => {
+                          const isCustom = 'isCustom' in activity && activity.isCustom;
+                          return (
+                            <ActivityItem
+                              key={activity.id}
+                              activity={activity}
+                              isCustom={isCustom}
+                              onRemove={isCustom ? () => handleRemoveStop(day.day, activity.id) : undefined}
+                            />
+                          );
+                        })}
+                      </div>
+                      
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full"
+                        onClick={() => setAddStopDialog({ dayNumber: day.day })}
+                        data-testid={`add-stop-day-${day.day}`}
+                      >
+                        <Plus className="mr-2 h-4 w-4" />
+                        Add Custom Stop
+                      </Button>
+                      
+                      {day.inspirationVideo && (
+                        <div className="mt-4 pt-4 border-t border-border">
+                          <p className="text-sm font-medium text-muted-foreground mb-2 flex items-center gap-2">
+                            <Play className="h-4 w-4" />
+                            Inspiration for Day {day.day}
+                          </p>
+                          <div 
+                            className="group cursor-pointer overflow-hidden rounded-lg border border-border hover-elevate"
+                            onClick={() => setSelectedVideo({ id: day.inspirationVideo!.id, title: day.inspirationVideo!.title })}
+                            data-testid={`video-day-${day.day}`}
+                          >
+                            <div className="flex gap-3 p-3">
+                              <div className="relative w-32 h-20 shrink-0 overflow-hidden rounded-md">
+                                <img
+                                  src={day.inspirationVideo.thumbnail}
+                                  alt={day.inspirationVideo.title}
+                                  className="h-full w-full object-cover"
+                                  loading="lazy"
+                                />
+                                <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
+                                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                                    <Play className="h-4 w-4 fill-current" />
+                                  </div>
                                 </div>
+                                <Badge className="absolute bottom-1 right-1 bg-black/80 text-white text-xs px-1 py-0">
+                                  {day.inspirationVideo.duration}
+                                </Badge>
                               </div>
-                              <Badge className="absolute bottom-1 right-1 bg-black/80 text-white text-xs px-1 py-0">
-                                {day.inspirationVideo.duration}
-                              </Badge>
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <h4 className="line-clamp-2 text-sm font-medium leading-snug">
-                                {day.inspirationVideo.title}
-                              </h4>
-                              <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-                                <span className="truncate">{day.inspirationVideo.channelName}</span>
-                                <span className="flex items-center gap-1 shrink-0">
-                                  <Eye className="h-3 w-3" />
-                                  {day.inspirationVideo.viewCount}
-                                </span>
+                              <div className="flex-1 min-w-0">
+                                <h4 className="line-clamp-2 text-sm font-medium leading-snug">
+                                  {day.inspirationVideo.title}
+                                </h4>
+                                <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                                  <span className="truncate">{day.inspirationVideo.channelName}</span>
+                                  <span className="flex items-center gap-1 shrink-0">
+                                    <Eye className="h-3 w-3" />
+                                    {day.inspirationVideo.viewCount}
+                                  </span>
+                                </div>
                               </div>
                             </div>
                           </div>
                         </div>
-                      </div>
-                    )}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
+                      )}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              );
+            })}
           </Accordion>
         </CardContent>
       </Card>
+
+      <Dialog open={!!addStopDialog} onOpenChange={(open) => {
+        if (!open) {
+          setAddStopDialog(null);
+          setNewStop({
+            title: "",
+            description: "",
+            location: "",
+            time: "12:00",
+            duration: "1 hour",
+            type: "sightseeing",
+          });
+        }
+      }}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Plus className="h-5 w-5 text-primary" />
+              Add Custom Stop - Day {addStopDialog?.dayNumber}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="stop-title">Stop Name *</Label>
+              <Input
+                id="stop-title"
+                placeholder="e.g., Grandma's Restaurant, Secret Beach..."
+                value={newStop.title}
+                onChange={(e) => setNewStop({ ...newStop, title: e.target.value })}
+                data-testid="input-stop-title"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="stop-location">Location *</Label>
+              <Input
+                id="stop-location"
+                placeholder="e.g., Calle Sol, Old San Juan"
+                value={newStop.location}
+                onChange={(e) => setNewStop({ ...newStop, location: e.target.value })}
+                data-testid="input-stop-location"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="stop-time">Time</Label>
+                <Input
+                  id="stop-time"
+                  type="time"
+                  value={newStop.time}
+                  onChange={(e) => setNewStop({ ...newStop, time: e.target.value })}
+                  data-testid="input-stop-time"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="stop-duration">Duration</Label>
+                <Select
+                  value={newStop.duration}
+                  onValueChange={(value) => setNewStop({ ...newStop, duration: value })}
+                >
+                  <SelectTrigger data-testid="select-stop-duration">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="30 mins">30 mins</SelectItem>
+                    <SelectItem value="1 hour">1 hour</SelectItem>
+                    <SelectItem value="1.5 hours">1.5 hours</SelectItem>
+                    <SelectItem value="2 hours">2 hours</SelectItem>
+                    <SelectItem value="3 hours">3 hours</SelectItem>
+                    <SelectItem value="Half day">Half day</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="stop-type">Category</Label>
+              <Select
+                value={newStop.type}
+                onValueChange={(value) => setNewStop({ ...newStop, type: value })}
+              >
+                <SelectTrigger data-testid="select-stop-type">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {activityTypes.map((type) => (
+                    <SelectItem key={type.value} value={type.value}>
+                      {type.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="stop-description">Notes (optional)</Label>
+              <Textarea
+                id="stop-description"
+                placeholder="Any additional details about this stop..."
+                value={newStop.description}
+                onChange={(e) => setNewStop({ ...newStop, description: e.target.value })}
+                className="resize-none"
+                rows={2}
+                data-testid="input-stop-description"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setAddStopDialog(null)}>
+              Cancel
+            </Button>
+            <Button onClick={handleAddStop} data-testid="button-save-stop">
+              <Plus className="mr-2 h-4 w-4" />
+              Add Stop
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={!!selectedVideo} onOpenChange={() => setSelectedVideo(null)}>
         <DialogContent className="max-w-4xl p-0">

@@ -11,6 +11,13 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 18, 2025: Fixed Start Planning button and added custom stop feature
+  - Start Planning button now uses onClick with navigate for reliable navigation
+  - Added "Add Custom Stop" feature to itinerary builder with dialog form
+  - Custom stops can be added to any day with title, location, time, duration, and category
+  - Custom stops display with "Custom" badge and can be removed
+  - Activities sorted chronologically using proper time parsing
+  - Updated video thumbnails to use Puerto Rico-specific images
 - December 18, 2025: Standardized all 78 municipality official website links
   - All websites now use consistent format: https://townname.pr.gov/
   - Fixed inconsistent URL formats (www., .gov.pr, etc.)
