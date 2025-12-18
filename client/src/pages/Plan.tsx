@@ -108,30 +108,36 @@ export function Plan() {
       if (response.ok) {
         const blob = await response.blob();
         const url = URL.createObjectURL(blob);
-        const filename = `trip-to-${tripPlan.preferences.destination.replace(/\s+/g, "-")}.txt`;
+        const filename = `trip-to-${tripPlan.preferences.destination.replace(/\s+/g, "-")}.pdf`;
         
-        // Mobile-friendly download approach
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        a.style.display = "none";
-        document.body.appendChild(a);
-        a.click();
+        // Mobile-friendly download: open in new tab for mobile, direct download for desktop
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
         
-        // Clean up after a short delay for mobile browsers
-        setTimeout(() => {
+        if (isMobile) {
+          // On mobile, open in new tab - browser will handle the file
+          window.open(url, "_blank");
+          toast({ title: "Trip plan opened in new tab!" });
+        } else {
+          // Desktop: use download link
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
           document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        }, 100);
+          toast({ title: "PDF downloaded!" });
+        }
         
-        toast({ title: "Trip plan downloaded!" });
+        // Clean up after delay
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       } else {
         throw new Error("Download failed");
       }
     } catch (error) {
       toast({
         title: "Download failed",
-        description: "Could not generate file. Please try again.",
+        description: "Could not generate PDF. Please try again.",
         variant: "destructive",
       });
     }
