@@ -58,7 +58,7 @@ export function CurrencyConverter({
   return (
     <Card data-testid="currency-converter">
       <CardHeader className="pb-2">
-        <CardTitle className="text-lg">Currency Converter</CardTitle>
+        <CardTitle className="text-lg">Estimated Currency Rates</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex items-end gap-3">
@@ -152,7 +152,7 @@ export function CurrencyConverter({
         )}
 
         <p className="text-center text-xs text-muted-foreground">
-          Exchange rates are for reference only. Actual rates may vary.
+          Estimated exchange rates for reference only. Actual rates may vary.
         </p>
 
         <div className="pt-2 border-t border-border">

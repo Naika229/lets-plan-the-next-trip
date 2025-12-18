@@ -10,27 +10,65 @@ import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integra
 const INQUIRY_EMAIL = process.env.INQUIRY_EMAIL || "contact@tripplanner.com";
 
 // Mock data generators for demo purposes
+// Geographic climate data for realistic weather (temperatures in Fahrenheit)
+const climateData: Record<string, { baseHigh: number; baseLow: number; conditions: string[] }> = {
+  // Tropical destinations
+  "San Juan": { baseHigh: 84, baseLow: 74, conditions: ["Sunny", "Partly Cloudy", "Light Rain"] },
+  "Ponce": { baseHigh: 86, baseLow: 72, conditions: ["Sunny", "Partly Cloudy", "Clear"] },
+  "Rincon": { baseHigh: 85, baseLow: 73, conditions: ["Sunny", "Partly Cloudy", "Clear"] },
+  "Fajardo": { baseHigh: 84, baseLow: 74, conditions: ["Sunny", "Partly Cloudy", "Light Rain"] },
+  "Miami": { baseHigh: 77, baseLow: 65, conditions: ["Sunny", "Partly Cloudy", "Clear"] },
+  "Honolulu": { baseHigh: 82, baseLow: 70, conditions: ["Sunny", "Partly Cloudy", "Light Rain"] },
+  "Cancun": { baseHigh: 84, baseLow: 72, conditions: ["Sunny", "Partly Cloudy", "Clear"] },
+  "Bangkok": { baseHigh: 90, baseLow: 75, conditions: ["Sunny", "Partly Cloudy", "Cloudy"] },
+  "Bali": { baseHigh: 88, baseLow: 76, conditions: ["Sunny", "Partly Cloudy", "Light Rain"] },
+  // Mediterranean/Warm destinations
+  "Barcelona": { baseHigh: 58, baseLow: 45, conditions: ["Partly Cloudy", "Clear", "Cloudy"] },
+  "Rome": { baseHigh: 55, baseLow: 42, conditions: ["Partly Cloudy", "Cloudy", "Light Rain"] },
+  "Athens": { baseHigh: 58, baseLow: 46, conditions: ["Partly Cloudy", "Clear", "Sunny"] },
+  "Dubai": { baseHigh: 78, baseLow: 62, conditions: ["Sunny", "Clear", "Partly Cloudy"] },
+  // Cold/Temperate winter destinations
+  "Paris": { baseHigh: 45, baseLow: 36, conditions: ["Cloudy", "Light Rain", "Partly Cloudy"] },
+  "London": { baseHigh: 46, baseLow: 38, conditions: ["Cloudy", "Light Rain", "Partly Cloudy"] },
+  "New York": { baseHigh: 42, baseLow: 32, conditions: ["Partly Cloudy", "Cloudy", "Clear"] },
+  "Tokyo": { baseHigh: 52, baseLow: 40, conditions: ["Clear", "Partly Cloudy", "Sunny"] },
+  "Chicago": { baseHigh: 36, baseLow: 24, conditions: ["Cloudy", "Partly Cloudy", "Clear"] },
+  "Boston": { baseHigh: 40, baseLow: 28, conditions: ["Partly Cloudy", "Cloudy", "Clear"] },
+  // Default for unknown destinations (moderate climate)
+  "default": { baseHigh: 68, baseLow: 52, conditions: ["Partly Cloudy", "Clear", "Sunny"] },
+};
+
 function generateMockWeather(destination: string, startDate: string) {
-  const conditions = ["Clear", "Partly Cloudy", "Cloudy", "Light Rain", "Sunny"];
-  const icons = ["sun", "cloud-sun", "cloud", "cloud-rain", "sun"];
+  const icons: Record<string, string> = {
+    "Sunny": "sun",
+    "Clear": "sun", 
+    "Partly Cloudy": "cloud-sun",
+    "Cloudy": "cloud",
+    "Light Rain": "cloud-rain",
+  };
   const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  
+  // Get city name and find matching climate data
+  const city = destination.split(",")[0].trim();
+  const climate = climateData[city] || climateData["default"];
 
   return Array.from({ length: 7 }, (_, i) => {
     const date = new Date(startDate);
     date.setDate(date.getDate() + i);
-    const conditionIndex = Math.floor(Math.random() * conditions.length);
-    const baseTemp = 15 + Math.random() * 15;
+    const condition = climate.conditions[Math.floor(Math.random() * climate.conditions.length)];
+    // Add some daily variation (+/- 4 degrees)
+    const variation = Math.round((Math.random() - 0.5) * 8);
 
     return {
       date: date.toISOString().split("T")[0],
       dayName: dayNames[date.getDay()],
-      tempHigh: Math.round(baseTemp + 5),
-      tempLow: Math.round(baseTemp - 5),
-      condition: conditions[conditionIndex],
-      icon: icons[conditionIndex],
-      precipitation: Math.round(Math.random() * 40),
+      tempHigh: climate.baseHigh + variation,
+      tempLow: climate.baseLow + variation,
+      condition,
+      icon: icons[condition] || "sun",
+      precipitation: condition === "Light Rain" ? Math.round(30 + Math.random() * 40) : Math.round(Math.random() * 20),
       humidity: Math.round(50 + Math.random() * 30),
-      windSpeed: Math.round(5 + Math.random() * 20),
+      windSpeed: Math.round(5 + Math.random() * 15),
     };
   });
 }

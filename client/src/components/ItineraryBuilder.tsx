@@ -63,7 +63,7 @@ function ActivityItem({ activity }: { activity: Activity }) {
           </div>
           {activity.estimatedCost && activity.estimatedCost > 0 && (
             <Badge variant="outline" className="shrink-0">
-              {formatPrice(activity.estimatedCost)}
+              Est. {formatPrice(activity.estimatedCost)}
             </Badge>
           )}
         </div>
