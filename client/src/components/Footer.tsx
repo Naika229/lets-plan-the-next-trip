@@ -6,10 +6,12 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { usePartner } from "@/contexts/PartnerContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function Footer() {
   const [showTerms, setShowTerms] = useState(false);
   const { partner, isPartnerSite } = usePartner();
+  const { t } = useLanguage();
 
   return (
     <footer className="mt-10 border-t border-border" role="contentinfo">
@@ -32,35 +34,35 @@ export function Footer() {
               className="text-muted-foreground hover:text-foreground transition-colors"
               data-testid="footer-link-destinations"
             >
-              Destinations
+              {t.nav.destinations}
             </Link>
             <Link 
               href="/inspiration" 
               className="text-muted-foreground hover:text-foreground transition-colors"
               data-testid="footer-link-inspiration"
             >
-              Inspiration
+              {t.nav.inspiration}
             </Link>
             <Link 
               href="/contact" 
               className="text-muted-foreground hover:text-foreground transition-colors"
               data-testid="footer-link-advertise"
             >
-              Inquire to Partner with Us
+              {t.footer.partner}
             </Link>
             <button 
               onClick={() => setShowTerms(true)}
               className="text-muted-foreground hover:text-foreground transition-colors underline"
               data-testid="footer-link-terms"
             >
-              Terms of Use
+              {t.footer.terms}
             </button>
           </div>
           
           {isPartnerSite && partner ? (
             <div className="text-center space-y-2">
               <p className="text-xs text-muted-foreground">
-                Licensed to{" "}
+                {t.footer.licensedTo}{" "}
                 <a 
                   href={partner.websiteUrl}
                   target="_blank"
@@ -73,12 +75,12 @@ export function Footer() {
                 </a>
               </p>
               <p className="text-xs text-muted-foreground">
-                Powered by Amo Properties LLC - Licensed Use Only
+                {t.footer.poweredBy} Amo Properties LLC - {t.footer.licensedUse}
               </p>
             </div>
           ) : (
             <p className="text-xs text-muted-foreground leading-relaxed text-center max-w-2xl mx-auto">
-              2025 Amo Properties LLC - All rights reserved.
+              2025 Amo Properties LLC - {t.footer.allRights}
             </p>
           )}
         </div>

@@ -21,6 +21,7 @@ import { useState } from "react";
 import { popularDestinations, type YouTubeVideo } from "@shared/schema";
 import { WorldAttractionsMap } from "@/components/WorldAttractionsMap";
 import { PuertoRicoFlag } from "@/components/PuertoRicoFlag";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 // All images are Puerto Rico-specific locations
 const featuredVideos: YouTubeVideo[] = [
@@ -104,6 +105,7 @@ export function Home() {
   const searchParams = useSearch();
   const isSharedVisit = searchParams.includes("ref=share");
   const [showWelcomeBanner, setShowWelcomeBanner] = useState(isSharedVisit);
+  const { t } = useLanguage();
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -150,11 +152,11 @@ export function Home() {
         
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <h1 className="speakable-content font-serif text-5xl font-bold tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
-            Discover Puerto Rico
+            {t.hero.title}
           </h1>
           
           <p className="mx-auto mt-6 max-w-xl text-base text-white/70 sm:text-lg">
-            The Island of Enchantment awaits. Plan your adventure to rainforests, beaches, and bioluminescent bays.
+            {t.hero.subtitle}
           </p>
 
           <div className="mx-auto mt-10 max-w-lg text-center">
@@ -164,7 +166,7 @@ export function Home() {
               data-testid="button-start-planning"
               onClick={() => navigate("/plan?destination=Puerto%20Rico&new=true")}
             >
-              Start Planning Your Trip
+              {t.hero.startPlanning}
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             
