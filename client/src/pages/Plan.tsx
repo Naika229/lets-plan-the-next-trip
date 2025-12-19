@@ -1216,16 +1216,21 @@ export function Plan() {
         </div>
 
         {/* Real-time Sync Notice */}
-        {isCollabConnected && (
-          <div className="flex items-start gap-3 rounded-lg border border-green-200 bg-green-50 p-4 dark:border-green-800 dark:bg-green-950/50" data-testid="realtime-sync-notice">
-            <Users className="h-5 w-5 text-green-600 dark:text-green-400 shrink-0 mt-0.5" />
-            <div>
-              <p className="text-sm font-medium text-green-900 dark:text-green-100">
-                {t.plan.realtimeSyncTitle}
+        {collaborationRoomId && (
+          <div className={`flex items-start gap-3 rounded-lg border p-4 ${isCollabConnected ? 'border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-950/50' : 'border-yellow-200 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/50'}`} data-testid="realtime-sync-notice">
+            <Users className={`h-5 w-5 shrink-0 mt-0.5 ${isCollabConnected ? 'text-green-600 dark:text-green-400' : 'text-yellow-600 dark:text-yellow-400'}`} />
+            <div className="flex-1">
+              <p className={`text-sm font-medium ${isCollabConnected ? 'text-green-900 dark:text-green-100' : 'text-yellow-900 dark:text-yellow-100'}`}>
+                {isCollabConnected ? t.plan.realtimeSyncTitle : "Connecting to collaboration..."}
               </p>
-              <p className="text-sm text-green-700 dark:text-green-300">
-                {t.plan.realtimeSyncDesc}
+              <p className={`text-sm ${isCollabConnected ? 'text-green-700 dark:text-green-300' : 'text-yellow-700 dark:text-yellow-300'}`}>
+                {isCollabConnected ? t.plan.realtimeSyncDesc : "Please wait while we connect you to the shared trip."}
               </p>
+              {connectedTravelers.length > 0 && (
+                <p className="text-xs text-muted-foreground mt-1">
+                  Connected travelers: {connectedTravelers.map(t => t.name).join(", ")}
+                </p>
+              )}
             </div>
           </div>
         )}
