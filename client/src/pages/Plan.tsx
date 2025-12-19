@@ -1116,8 +1116,13 @@ export function Plan() {
                     const townsInDay = Array.from(new Set(day.activities.map(a => a.location)));
                     if (townsInDay.length === 0) return null;
                     
-                    const suggestions = townsInDay.flatMap(townName => {
-                      const town = puertoRicoTowns.find(t => t.name.toLowerCase() === townName.toLowerCase());
+                    const suggestions = townsInDay.flatMap(locationStr => {
+                      // Extract town name - handle formats like "Guaynabo, Puerto Rico" or just "Guaynabo"
+                      const townName = locationStr.split(",")[0].trim().toLowerCase();
+                      const town = puertoRicoTowns.find(t => 
+                        t.name.toLowerCase() === townName || 
+                        locationStr.toLowerCase().includes(t.name.toLowerCase())
+                      );
                       if (!town) return [];
                       const existingNames = day.activities.map(a => a.title.toLowerCase());
                       return town.attractions
