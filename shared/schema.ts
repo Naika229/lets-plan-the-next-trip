@@ -540,3 +540,23 @@ export const travelInterests = [
   "Local Culture",
   "Wellness & Spa",
 ];
+
+// Analytics - Page views tracking
+export const pageViews = pgTable("page_views", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  page: text("page").notNull(),
+  referrer: text("referrer"),
+  userAgent: text("user_agent"),
+  ipHash: text("ip_hash"), // Hashed for privacy
+  sessionId: text("session_id"),
+  partner: text("partner"), // Partner subdomain if applicable
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertPageViewSchema = createInsertSchema(pageViews).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type PageView = typeof pageViews.$inferSelect;
+export type InsertPageView = z.infer<typeof insertPageViewSchema>;

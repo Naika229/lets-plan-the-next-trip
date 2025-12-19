@@ -4,7 +4,7 @@ import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { 
   tripPreferencesSchema, insertInquirySchema,
-  collabTrips, tripItems, tripEdits, collabTripMembers, tripInviteTokens,
+  collabTrips, tripItems, tripEdits, collabTripMembers, tripInviteTokens, pageViews,
   insertTripItemSchema, tripItemContentSchema,
   type CollabTrip, type TripItem, type TripEdit, type TripInviteToken
 } from "@shared/schema";
@@ -13,7 +13,8 @@ import { z } from "zod";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
 import { setupSocketIO, getAuditLogs, exportAuditLogs } from "./socket";
 import { db } from "./db";
-import { eq, and, asc, desc } from "drizzle-orm";
+import { eq, and, asc, desc, sql, count, countDistinct } from "drizzle-orm";
+import crypto from "crypto";
 
 // Collaborative trip planning rooms
 interface TripRoom {
@@ -108,73 +109,133 @@ function generateMockCurrency(destination: string) {
   return currencyMap[country] || currencyMap["default"];
 }
 
+// Town-specific video content for Puerto Rico municipalities
+const townVideoContent: Record<string, { attractions: string[]; food: string[]; activities: string[] }> = {
+  "San Juan": {
+    attractions: ["Old San Juan Walking Tour", "El Morro Fort History", "La Fortaleza Governor's Mansion"],
+    food: ["Mofongo in Old San Juan", "Best Piraguas Spots", "Local Lechon Experience"],
+    activities: ["Condado Beach Guide", "Santurce Art District", "Bioluminescent Bay Night Tour"]
+  },
+  "Ponce": {
+    attractions: ["Ponce Historic District", "Parque de Bombas Visit", "Ponce Museum of Art"],
+    food: ["Ponce Plaza Food Tour", "King's Cream Ice Cream", "Local Seafood Restaurants"],
+    activities: ["Hacienda Buena Vista Tour", "Caja de Muertos Island", "La Guancha Boardwalk"]
+  },
+  "Rincon": {
+    attractions: ["Rincon Lighthouse", "Domes Beach Surfing", "Steps Beach Snorkeling"],
+    food: ["Sunset Dining Rincon", "Fresh Seafood Shacks", "Beachfront Restaurant Guide"],
+    activities: ["Whale Watching Season", "Surf Lessons Rincon", "Tres Palmas Reserve"]
+  },
+  "Vieques": {
+    attractions: ["Mosquito Bay Bioluminescence", "Black Sand Beach", "Sun Bay Beach"],
+    food: ["Vieques Local Cuisine", "Fresh Fish Restaurants", "Island Food Tour"],
+    activities: ["Wild Horse Encounters", "Snorkeling Blue Beach", "Fort Conde de Mirasol"]
+  },
+  "Culebra": {
+    attractions: ["Flamenco Beach Paradise", "Culebrita Island Day Trip", "Tamarindo Beach"],
+    food: ["Culebra Seafood Spots", "Local Kiosk Food", "Island Dining Guide"],
+    activities: ["Snorkeling Carlos Rosario", "Kayaking Culebra", "Sea Turtle Watching"]
+  },
+  "Fajardo": {
+    attractions: ["Las Cabezas de San Juan", "Laguna Grande Bio Bay", "Seven Seas Beach"],
+    food: ["Fajardo Seafood Restaurants", "La Estacion Food Court", "Local Frituras"],
+    activities: ["Kayaking Bio Bay", "Icacos Island Trip", "El Yunque Access"]
+  },
+  "Santa Isabel": {
+    attractions: ["Malecon Santa Isabel", "Plaza de Recreo Tour", "Iglesia Catolica Visit"],
+    food: ["Bahia de Rincon Seafood", "Local Lechoneras", "Traditional PR Cuisine"],
+    activities: ["Playa Jauca Beach Day", "Fishing in Santa Isabel", "Historic Town Walk"]
+  },
+  "Cabo Rojo": {
+    attractions: ["Los Morrillos Lighthouse", "Salt Flats Pink Lakes", "Playa Sucia Beach"],
+    food: ["Joyuda Restaurant Row", "Fresh Oysters Cabo Rojo", "Seafood by the Coast"],
+    activities: ["Boqueron Beach", "Wildlife Refuge Hiking", "Sunset at Faro"]
+  },
+  "Mayaguez": {
+    attractions: ["Mayaguez Zoo", "Plaza Colon Downtown", "Tropical Agriculture Station"],
+    food: ["Brazo Gitano Bakeries", "Mayaguez Food Scene", "University Area Eats"],
+    activities: ["Mona Island Expedition", "Tres Hermanos Beach", "Coffee Hacienda Tour"]
+  },
+  "Arecibo": {
+    attractions: ["Arecibo Lighthouse Park", "Cueva del Indio", "Former Observatory Site"],
+    food: ["Arecibo Dining Guide", "Local Bakeries", "Coastal Restaurants"],
+    activities: ["Cave Exploration", "Rio Camuy Caves", "Surfing Arecibo"]
+  }
+};
+
 function generateMockVideos(destination: string) {
-  const city = destination.split(",")[0];
+  const city = destination.split(",")[0].trim();
   
-  const travelVideos = [
-    { type: "Travel Guide", category: "travel" },
-    { type: "Hidden Gems", category: "travel" },
-    { type: "Budget Tips", category: "travel" },
-    { type: "Top Attractions", category: "places" },
-    { type: "Must-See Places", category: "places" },
-    { type: "Local Landmarks", category: "places" },
-  ];
+  // Get town-specific content or use generic content
+  const townContent = townVideoContent[city] || {
+    attractions: [`${city} Travel Guide`, `${city} Hidden Gems`, `${city} Must-See Places`],
+    food: [`${city} Food Tour`, `${city} Local Cuisine`, `${city} Best Restaurants`],
+    activities: [`${city} Walking Tour`, `${city} Day Trip`, `${city} Adventure Guide`]
+  };
 
-  const foodVideos = [
-    { type: "Food Tour", category: "food" },
-    { type: "Street Food Guide", category: "food" },
-    { type: "Best Restaurants", category: "food" },
-    { type: "Local Cuisine", category: "food" },
-  ];
+  const thumbnails = {
+    travel: [
+      "https://images.unsplash.com/photo-1579687196544-08ae57ab5966?w=640&q=80",
+      "https://images.unsplash.com/photo-1580974928064-f0aeef70895a?w=640&q=80",
+      "https://images.unsplash.com/photo-1548444461-bbff8c1c0400?w=640&q=80",
+    ],
+    food: [
+      "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=640&q=80",
+      "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=640&q=80",
+      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=640&q=80",
+    ],
+    places: [
+      "https://images.unsplash.com/photo-1570368294018-47bb089e8e88?w=640&q=80",
+      "https://images.unsplash.com/photo-1578469550956-0e16b69c6a3d?w=640&q=80",
+      "https://images.unsplash.com/photo-1586180369037-6c21e4fdb2f0?w=640&q=80",
+    ]
+  };
 
-  const placesVideos = [
-    { type: "Walking Tour", category: "places" },
-    { type: "Day Trip Ideas", category: "places" },
-  ];
-
-  const allVideos = [...travelVideos, ...foodVideos, ...placesVideos];
-
-  const travelThumbnails = [
-    "https://images.unsplash.com/photo-1579687196544-08ae57ab5966?w=640&q=80",
-    "https://images.unsplash.com/photo-1580974928064-f0aeef70895a?w=640&q=80",
-    "https://images.unsplash.com/photo-1548444461-bbff8c1c0400?w=640&q=80",
-  ];
-
-  const foodThumbnails = [
-    "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=640&q=80",
-    "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=640&q=80",
-    "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=640&q=80",
-    "https://images.unsplash.com/photo-1562059390-a761a084768e?w=640&q=80",
-  ];
-
-  const placesThumbnails = [
-    "https://images.unsplash.com/photo-1570368294018-47bb089e8e88?w=640&q=80",
-    "https://images.unsplash.com/photo-1578469550956-0e16b69c6a3d?w=640&q=80",
-    "https://images.unsplash.com/photo-1586180369037-6c21e4fdb2f0?w=640&q=80",
-  ];
-
-  return allVideos.map((video, i) => {
-    const thumbnails = video.category === "food" 
-      ? foodThumbnails 
-      : video.category === "places" 
-        ? placesThumbnails 
-        : travelThumbnails;
-    
-    return {
-      id: `video-${video.category}-${i + 1}`,
-      title: `${city} ${video.type} - Must-See ${new Date().getFullYear()}`,
-      thumbnail: thumbnails[i % thumbnails.length],
-      channelName: video.category === "food" 
-        ? "Travel Foodie Channel" 
-        : video.category === "places" 
-          ? "Explore Places" 
-          : "Travel Explorer Channel",
-      duration: `${10 + Math.floor(Math.random() * 20)}:${String(Math.floor(Math.random() * 60)).padStart(2, "0")}`,
-      viewCount: `${Math.floor(100 + Math.random() * 900)}K`,
+  const videos: any[] = [];
+  
+  // Add attraction videos
+  townContent.attractions.forEach((title, i) => {
+    videos.push({
+      id: `${city.toLowerCase().replace(/\s+/g, '-')}-travel-${i + 1}`,
+      title: `${title} - ${city}, Puerto Rico ${new Date().getFullYear()}`,
+      thumbnail: thumbnails.travel[i % thumbnails.travel.length],
+      channelName: "Puerto Rico Travel Guide",
+      duration: `${10 + Math.floor(Math.random() * 15)}:${String(Math.floor(Math.random() * 60)).padStart(2, "0")}`,
+      viewCount: `${Math.floor(50 + Math.random() * 500)}K`,
       publishedAt: `${Math.floor(1 + Math.random() * 11)} months ago`,
-      category: video.category,
-    };
+      category: "travel",
+    });
   });
+  
+  // Add food videos
+  townContent.food.forEach((title, i) => {
+    videos.push({
+      id: `${city.toLowerCase().replace(/\s+/g, '-')}-food-${i + 1}`,
+      title: `${title} - ${city}, Puerto Rico`,
+      thumbnail: thumbnails.food[i % thumbnails.food.length],
+      channelName: "Puerto Rico Food Explorer",
+      duration: `${8 + Math.floor(Math.random() * 12)}:${String(Math.floor(Math.random() * 60)).padStart(2, "0")}`,
+      viewCount: `${Math.floor(30 + Math.random() * 300)}K`,
+      publishedAt: `${Math.floor(1 + Math.random() * 11)} months ago`,
+      category: "food",
+    });
+  });
+  
+  // Add activity videos
+  townContent.activities.forEach((title, i) => {
+    videos.push({
+      id: `${city.toLowerCase().replace(/\s+/g, '-')}-places-${i + 1}`,
+      title: `${title} - ${city}, Puerto Rico`,
+      thumbnail: thumbnails.places[i % thumbnails.places.length],
+      channelName: "Explore Puerto Rico",
+      duration: `${12 + Math.floor(Math.random() * 18)}:${String(Math.floor(Math.random() * 60)).padStart(2, "0")}`,
+      viewCount: `${Math.floor(40 + Math.random() * 400)}K`,
+      publishedAt: `${Math.floor(1 + Math.random() * 11)} months ago`,
+      category: "places",
+    });
+  });
+
+  return videos;
 }
 
 export async function registerRoutes(
@@ -964,6 +1025,104 @@ ${day.activities.map((a: any) => `  ${a.time} - ${a.title}
       res.json(inquiry);
     } catch (error) {
       res.status(500).json({ error: "Failed to update inquiry" });
+    }
+  });
+
+  // ==============================================
+  // ANALYTICS TRACKING
+  // ==============================================
+
+  // Track page view
+  app.post("/api/track", async (req, res) => {
+    try {
+      const { page, referrer, partner, sessionId } = req.body;
+      
+      // Hash IP for privacy
+      const ip = req.ip || req.headers['x-forwarded-for'] || 'unknown';
+      const ipHash = crypto.createHash('sha256').update(String(ip)).digest('hex').substring(0, 16);
+      
+      await db.insert(pageViews).values({
+        page: page || '/',
+        referrer: referrer || null,
+        userAgent: req.headers['user-agent'] || null,
+        ipHash,
+        sessionId: sessionId || null,
+        partner: partner || null,
+      });
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to track page view:", error);
+      res.status(500).json({ error: "Failed to track" });
+    }
+  });
+
+  // Get analytics data
+  app.get("/api/analytics", async (req, res) => {
+    try {
+      // Total page views
+      const totalResult = await db.select({ count: count() }).from(pageViews);
+      const totalPageViews = totalResult[0]?.count || 0;
+      
+      // Unique visitors (by ipHash)
+      const uniqueResult = await db.select({ count: countDistinct(pageViews.ipHash) }).from(pageViews);
+      const uniqueVisitors = uniqueResult[0]?.count || 0;
+      
+      // Page breakdown
+      const pageBreakdown = await db
+        .select({
+          page: pageViews.page,
+          count: count(),
+        })
+        .from(pageViews)
+        .groupBy(pageViews.page)
+        .orderBy(desc(count()))
+        .limit(20);
+      
+      // Partner breakdown
+      const partnerBreakdown = await db
+        .select({
+          partner: sql<string>`COALESCE(${pageViews.partner}, 'direct')`,
+          count: count(),
+        })
+        .from(pageViews)
+        .groupBy(sql`COALESCE(${pageViews.partner}, 'direct')`)
+        .orderBy(desc(count()))
+        .limit(10);
+      
+      // Daily views (last 7 days)
+      const dailyViews = await db
+        .select({
+          date: sql<string>`DATE(${pageViews.createdAt})`,
+          count: count(),
+        })
+        .from(pageViews)
+        .where(sql`${pageViews.createdAt} >= NOW() - INTERVAL '7 days'`)
+        .groupBy(sql`DATE(${pageViews.createdAt})`)
+        .orderBy(desc(sql`DATE(${pageViews.createdAt})`));
+      
+      // Top referrers
+      const topReferrers = await db
+        .select({
+          referrer: sql<string>`COALESCE(${pageViews.referrer}, 'Direct')`,
+          count: count(),
+        })
+        .from(pageViews)
+        .groupBy(sql`COALESCE(${pageViews.referrer}, 'Direct')`)
+        .orderBy(desc(count()))
+        .limit(10);
+      
+      res.json({
+        totalPageViews,
+        uniqueVisitors,
+        pageBreakdown,
+        partnerBreakdown,
+        dailyViews,
+        topReferrers,
+      });
+    } catch (error) {
+      console.error("Failed to fetch analytics:", error);
+      res.status(500).json({ error: "Failed to fetch analytics" });
     }
   });
 

@@ -20,6 +20,7 @@ import Terms from "@/pages/Terms";
 import Cookies from "@/pages/Cookies";
 import Contact from "@/pages/Contact";
 import Admin from "@/pages/Admin";
+import Analytics from "@/pages/Analytics";
 import { SavedTrips } from "@/pages/SavedTrips";
 import RetrieveTrip from "@/pages/RetrieveTrip";
 import NotFound from "@/pages/not-found";
@@ -39,6 +40,7 @@ function Router() {
       <Route path="/cookies" component={Cookies} />
       <Route path="/contact" component={Contact} />
       <Route path="/admin" component={Admin} />
+      <Route path="/analytics" component={Analytics} />
       <Route component={NotFound} />
     </Switch>
   );
