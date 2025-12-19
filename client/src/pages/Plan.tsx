@@ -395,11 +395,22 @@ export function Plan() {
   };
 
   const handleDeleteDay = (dayNum: number) => {
-    if (!tripPlan) return;
+    if (!tripPlan || tripPlan.itinerary.length <= 2) return;
     
     const updatedItinerary = tripPlan.itinerary
       .filter(day => day.day !== dayNum)
-      .map((day, index) => ({ ...day, day: index + 1 }));
+      .map((day, index, arr) => {
+        // Renumber and reassign Arrival/Departure titles
+        const newDay = { ...day, day: index + 1 };
+        if (index === 0) {
+          newDay.title = "Arrival";
+        } else if (index === arr.length - 1) {
+          newDay.title = "Departure";
+        } else if (newDay.title === "Arrival" || newDay.title === "Departure") {
+          newDay.title = `Day ${index + 1}`;
+        }
+        return newDay;
+      });
 
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     toast({ title: "Day removed", description: `Day ${dayNum} has been deleted` });
@@ -635,9 +646,14 @@ export function Plan() {
                 {tripPlan.preferences.destination}
               </h1>
               <p className="text-muted-foreground flex items-center gap-4 mt-1 flex-wrap">
-                <span className="flex items-center gap-1">
+                <span 
+                  className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors"
+                  onClick={() => handleEditDate("start")}
+                  data-testid="edit-trip-dates"
+                >
                   <Calendar className="h-4 w-4" />
                   {tripPlan.itinerary.length} days
+                  <Edit className="h-3 w-3 ml-1" />
                 </span>
                 <span 
                   className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors"
@@ -758,7 +774,7 @@ export function Plan() {
                         <Plus className="h-4 w-4 mr-2" />
                         Add Day After
                       </DropdownMenuItem>
-                      {day.title !== "Arrival" && day.title !== "Departure" && (
+                      {tripPlan.itinerary.length > 2 && (
                         <DropdownMenuItem
                           onClick={(e) => {
                             e.stopPropagation();
