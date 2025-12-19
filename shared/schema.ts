@@ -150,6 +150,28 @@ export const tripPlanSchema = z.object({
 
 export type TripPlan = z.infer<typeof tripPlanSchema>;
 
+// Claimed trips table for cross-device access via magic link
+export const claimedTrips = pgTable("claimed_trips", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: text("email").notNull(),
+  accessToken: text("access_token").notNull(), // Random token for secure access
+  tripData: jsonb("trip_data").notNull(),
+  destination: text("destination").notNull(),
+  startDate: text("start_date").notNull(),
+  endDate: text("end_date").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+  lastAccessedAt: timestamp("last_accessed_at").defaultNow(),
+});
+
+export const insertClaimedTripSchema = createInsertSchema(claimedTrips).omit({
+  id: true,
+  createdAt: true,
+  lastAccessedAt: true,
+});
+
+export type ClaimedTrip = typeof claimedTrips.$inferSelect;
+export type InsertClaimedTrip = z.infer<typeof insertClaimedTripSchema>;
+
 // Re-export auth models
 export * from "./models/auth";
 

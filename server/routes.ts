@@ -541,6 +541,94 @@ ${day.activities.map((a: any) => `  ${a.time} - ${a.title}
   });
 
   // ==============================================
+  // CROSS-DEVICE TRIP ACCESS (MAGIC LINKS)
+  // ==============================================
+  
+  // Create a claimed trip for cross-device access
+  app.post("/api/trips/claim", async (req, res) => {
+    try {
+      const { email, tripData, destination, startDate, endDate } = req.body;
+      
+      if (!email || !tripData || !destination || !startDate || !endDate) {
+        res.status(400).json({ error: "Missing required fields" });
+        return;
+      }
+      
+      const { id, accessToken } = await storage.createClaimedTrip(
+        email, tripData, destination, startDate, endDate
+      );
+      
+      const retrieveUrl = `/retrieve?id=${id}&token=${accessToken}`;
+      
+      res.json({ 
+        success: true, 
+        id,
+        retrieveUrl,
+        fullUrl: `${req.protocol}://${req.get('host')}${retrieveUrl}`
+      });
+    } catch (error) {
+      console.error("Error claiming trip:", error);
+      res.status(500).json({ error: "Failed to save trip for mobile access" });
+    }
+  });
+  
+  // Retrieve a claimed trip
+  app.get("/api/trips/claim/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { token } = req.query;
+      
+      if (!token || typeof token !== 'string') {
+        res.status(400).json({ error: "Access token required" });
+        return;
+      }
+      
+      const trip = await storage.getClaimedTrip(id, token);
+      
+      if (!trip) {
+        res.status(404).json({ error: "Trip not found or invalid token" });
+        return;
+      }
+      
+      res.json({ 
+        success: true,
+        tripData: trip.tripData,
+        destination: trip.destination,
+        startDate: trip.startDate,
+        endDate: trip.endDate
+      });
+    } catch (error) {
+      console.error("Error retrieving trip:", error);
+      res.status(500).json({ error: "Failed to retrieve trip" });
+    }
+  });
+  
+  // Update a claimed trip
+  app.put("/api/trips/claim/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { token, tripData } = req.body;
+      
+      if (!token || !tripData) {
+        res.status(400).json({ error: "Token and trip data required" });
+        return;
+      }
+      
+      const trip = await storage.updateClaimedTrip(id, token, tripData);
+      
+      if (!trip) {
+        res.status(404).json({ error: "Trip not found or invalid token" });
+        return;
+      }
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error updating trip:", error);
+      res.status(500).json({ error: "Failed to update trip" });
+    }
+  });
+
+  // ==============================================
   // SUGGESTIONS WITH MUNICIPALITY CATALOG + TAGS
   // ==============================================
   

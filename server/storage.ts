@@ -3,7 +3,8 @@ import {
   inquiries, type Inquiry, type InsertInquiry,
   tripInvites, type TripInvite, type InsertTripInvite,
   tripTravelers, type TripTraveler, type InsertTripTraveler,
-  tripDays, type TripDay, type InsertTripDay
+  tripDays, type TripDay, type InsertTripDay,
+  claimedTrips, type ClaimedTrip, type InsertClaimedTrip
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and } from "drizzle-orm";
@@ -36,6 +37,10 @@ export interface IStorage {
   // Authorization helpers
   canViewTrip(tripId: string, userId: string): Promise<boolean>;
   canEditTrip(tripId: string, userId: string): Promise<boolean>;
+  // Claimed trips for cross-device access
+  createClaimedTrip(email: string, tripData: any, destination: string, startDate: string, endDate: string): Promise<{ id: string; accessToken: string }>;
+  getClaimedTrip(id: string, accessToken: string): Promise<ClaimedTrip | undefined>;
+  updateClaimedTrip(id: string, accessToken: string, tripData: any): Promise<ClaimedTrip | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -232,6 +237,54 @@ export class DatabaseStorage implements IStorage {
   async getTripDayById(dayId: string): Promise<TripDay | undefined> {
     const [day] = await db.select().from(tripDays).where(eq(tripDays.id, dayId));
     return day || undefined;
+  }
+
+  // Claimed trips for cross-device access
+  async createClaimedTrip(
+    email: string, 
+    tripData: any, 
+    destination: string, 
+    startDate: string, 
+    endDate: string
+  ): Promise<{ id: string; accessToken: string }> {
+    const accessToken = randomBytes(32).toString('hex');
+    
+    const [trip] = await db.insert(claimedTrips).values({
+      email,
+      accessToken,
+      tripData,
+      destination,
+      startDate,
+      endDate,
+    }).returning();
+    
+    return { id: trip.id, accessToken };
+  }
+
+  async getClaimedTrip(id: string, accessToken: string): Promise<ClaimedTrip | undefined> {
+    const [trip] = await db
+      .select()
+      .from(claimedTrips)
+      .where(and(eq(claimedTrips.id, id), eq(claimedTrips.accessToken, accessToken)));
+    
+    if (trip) {
+      // Update last accessed time
+      await db.update(claimedTrips)
+        .set({ lastAccessedAt: new Date() })
+        .where(eq(claimedTrips.id, id));
+    }
+    
+    return trip || undefined;
+  }
+
+  async updateClaimedTrip(id: string, accessToken: string, tripData: any): Promise<ClaimedTrip | undefined> {
+    const [trip] = await db
+      .update(claimedTrips)
+      .set({ tripData, lastAccessedAt: new Date() })
+      .where(and(eq(claimedTrips.id, id), eq(claimedTrips.accessToken, accessToken)))
+      .returning();
+    
+    return trip || undefined;
   }
 }
 
