@@ -335,24 +335,9 @@ export function Plan() {
     }, 100);
   }, []);
 
-  const { isConnected: isCollabConnected, connectedTravelers, broadcastUpdate } = useCollaborativeTrip({
-    roomId: collaborationRoomId,
-    enabled: !!collaborationRoomId && step === "results",
-    onUpdate: handleCollaborativeUpdate,
-  });
-
-  // Broadcast changes to other collaborators
-  useEffect(() => {
-    if (collaborationRoomId && tripPlan && !isReceivingUpdate.current) {
-      broadcastUpdate({
-        tripPlan,
-        travelers,
-        dayNotes,
-        tripNotes,
-        ownerName,
-      });
-    }
-  }, [tripPlan, travelers, dayNotes, tripNotes, ownerName, collaborationRoomId, broadcastUpdate]);
+  // Collaboration is handled via claimed trips API - real-time sync available when using collaborative trip feature
+  const isCollabConnected = false;
+  const connectedTravelers: Array<{ id: string; name: string }> = [];
 
   // Save to localStorage
   useEffect(() => {
@@ -918,10 +903,10 @@ export function Plan() {
               </p>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
-              {isCollabConnected && (
+              {isCollabConnected && connectedTravelers.length > 0 && (
                 <Badge variant="outline" className="text-blue-600 border-blue-600">
                   <Users className="h-3 w-3 mr-1" />
-                  {connectedTravelers} online
+                  {connectedTravelers.length} online
                 </Badge>
               )}
               <Badge variant="outline" className="text-green-600 border-green-600">
