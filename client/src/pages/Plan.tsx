@@ -38,6 +38,7 @@ import {
   Copy,
   Check,
   Pencil,
+  Info,
 } from "lucide-react";
 import {
   Dialog,
@@ -1082,6 +1083,19 @@ export function Plan() {
                 Download
               </Button>
             </div>
+          </div>
+        </div>
+
+        {/* Personal Copy Notice */}
+        <div className="flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-950/50" data-testid="personal-copy-notice">
+          <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+          <div>
+            <p className="text-sm font-medium text-blue-900 dark:text-blue-100">
+              Your Personal Copy
+            </p>
+            <p className="text-sm text-blue-700 dark:text-blue-300">
+              Changes you make here only update your personal copy of this trip. Other travelers will not see your edits.
+            </p>
           </div>
         </div>
 
