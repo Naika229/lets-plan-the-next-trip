@@ -57,6 +57,15 @@ export function Footer() {
             >
               {t.footer.terms}
             </button>
+            <a 
+              href="/sitemap.xml" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              data-testid="footer-link-sitemap"
+            >
+              Sitemap
+            </a>
           </div>
           
           {isPartnerSite && partner ? (

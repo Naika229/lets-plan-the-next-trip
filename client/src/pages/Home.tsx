@@ -151,8 +151,8 @@ export function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
         
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
-          <h1 className="speakable-content font-serif text-5xl font-bold tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
-            {t.hero.title}
+          <h1 className="speakable-content font-serif text-5xl font-bold tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl" data-speakable="true">
+            Puerto Rico Trip Planner
           </h1>
           
           <p className="mx-auto mt-6 max-w-xl text-base text-white/70 sm:text-lg">
@@ -230,11 +230,11 @@ export function Home() {
       <section className="py-20 lg:py-32">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
-              Everything You Need to Plan
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl" data-speakable="true">
+              AI-Powered Trip Planning Features
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-              AI-powered insights to create your perfect trip plan.
+              Everything you need to plan your perfect Puerto Rico vacation with AI-powered insights.
             </p>
           </div>
 
@@ -262,11 +262,11 @@ export function Home() {
               <Play className="mr-1 h-3 w-3" />
               Video Inspiration
             </Badge>
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
-              Discover Puerto Rico Through Local Creators
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl" data-speakable="true">
+              Puerto Rico Travel Videos & Inspiration
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-              Watch videos from top Puerto Rican influencers and travel creators.
+              Watch videos from top Puerto Rican influencers and travel creators to discover hidden gems.
             </p>
           </div>
 
@@ -306,7 +306,7 @@ export function Home() {
       <section className="py-20 lg:py-32">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl" data-speakable="true">
               Explore All 78 Puerto Rico Municipalities
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
@@ -321,8 +321,8 @@ export function Home() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid items-center gap-16 lg:grid-cols-2">
             <div>
-              <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
-                Plan Your Trip in 3 Simple Steps
+              <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl" data-speakable="true">
+                How to Plan Your Puerto Rico Trip
               </h2>
               <div className="mt-8 space-y-6">
                 {[
