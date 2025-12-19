@@ -977,26 +977,122 @@ export function Plan() {
     return text;
   };
 
-  const handleShareEmail = () => {
+  const handleShareEmail = async () => {
+    let linkToShare = shareableLink;
+    
+    // Auto-generate link if not already generated
+    if (!linkToShare && tripPlan) {
+      setIsGeneratingLink(true);
+      try {
+        const fullTripData = { tripPlan, travelers, ownerName, notes: tripNotes, dayNotes };
+        const response = await fetch("/api/trips/claim", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: ownerName || "trip-owner",
+            tripData: fullTripData,
+            destination: tripPlan.preferences.destination,
+            startDate: tripPlan.preferences.startDate,
+            endDate: tripPlan.preferences.endDate,
+          }),
+        });
+        const data = await response.json();
+        if (data.success) {
+          linkToShare = `${window.location.origin}${data.retrieveUrl}`;
+          setShareableLink(linkToShare);
+          setCollaborationRoomId(`trip-${data.id}`);
+        }
+      } catch (error) {
+        console.error("Failed to generate link:", error);
+      } finally {
+        setIsGeneratingLink(false);
+      }
+    }
+    
     const text = getTripText();
+    const linkSection = linkToShare ? `\n\nView and collaborate on this trip:\n${linkToShare}` : "";
     const subject = encodeURIComponent(`My Trip to ${tripPlan?.preferences.destination || "Puerto Rico"}`);
-    const body = encodeURIComponent(text);
+    const body = encodeURIComponent(text + linkSection);
     window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
-    toast({ title: "Opening email client..." });
+    toast({ title: "Opening email client...", description: linkToShare ? "Collaboration link included" : undefined });
   };
 
-  const handleShareText = () => {
+  const handleShareText = async () => {
+    let linkToShare = shareableLink;
+    
+    // Auto-generate link if not already generated
+    if (!linkToShare && tripPlan) {
+      setIsGeneratingLink(true);
+      try {
+        const fullTripData = { tripPlan, travelers, ownerName, notes: tripNotes, dayNotes };
+        const response = await fetch("/api/trips/claim", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: ownerName || "trip-owner",
+            tripData: fullTripData,
+            destination: tripPlan.preferences.destination,
+            startDate: tripPlan.preferences.startDate,
+            endDate: tripPlan.preferences.endDate,
+          }),
+        });
+        const data = await response.json();
+        if (data.success) {
+          linkToShare = `${window.location.origin}${data.retrieveUrl}`;
+          setShareableLink(linkToShare);
+          setCollaborationRoomId(`trip-${data.id}`);
+        }
+      } catch (error) {
+        console.error("Failed to generate link:", error);
+      } finally {
+        setIsGeneratingLink(false);
+      }
+    }
+    
     const text = getTripText();
-    const encoded = encodeURIComponent(text);
+    const linkSection = linkToShare ? `\n\nView trip: ${linkToShare}` : "";
+    const encoded = encodeURIComponent(text + linkSection);
     window.open(`sms:?body=${encoded}`, "_blank");
-    toast({ title: "Opening messaging app..." });
+    toast({ title: "Opening messaging app...", description: linkToShare ? "Collaboration link included" : undefined });
   };
 
   const handleShareCopy = async () => {
+    let linkToShare = shareableLink;
+    
+    // Auto-generate link if not already generated
+    if (!linkToShare && tripPlan) {
+      setIsGeneratingLink(true);
+      try {
+        const fullTripData = { tripPlan, travelers, ownerName, notes: tripNotes, dayNotes };
+        const response = await fetch("/api/trips/claim", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: ownerName || "trip-owner",
+            tripData: fullTripData,
+            destination: tripPlan.preferences.destination,
+            startDate: tripPlan.preferences.startDate,
+            endDate: tripPlan.preferences.endDate,
+          }),
+        });
+        const data = await response.json();
+        if (data.success) {
+          linkToShare = `${window.location.origin}${data.retrieveUrl}`;
+          setShareableLink(linkToShare);
+          setCollaborationRoomId(`trip-${data.id}`);
+        }
+      } catch (error) {
+        console.error("Failed to generate link:", error);
+      } finally {
+        setIsGeneratingLink(false);
+      }
+    }
+    
     const text = getTripText();
+    const linkSection = linkToShare ? `\n\nView and collaborate: ${linkToShare}` : "";
     try {
-      await navigator.clipboard.writeText(text);
-      toast({ title: "Copied to clipboard!" });
+      await navigator.clipboard.writeText(text + linkSection);
+      toast({ title: "Copied to clipboard!", description: linkToShare ? "Collaboration link included" : undefined });
     } catch {
       toast({ title: "Could not copy", variant: "destructive" });
     }
