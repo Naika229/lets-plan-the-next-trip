@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useLocation, useSearch } from "wouter";
 import { useToast } from "@/hooks/use-toast";
-import { useCollaborativeTrip } from "@/hooks/useCollaborativeTrip";
+import { io, Socket } from "socket.io-client";
 import { TripPlannerForm } from "@/components/TripPlannerForm";
 import { SuggestedActivities, type Activity } from "@/components/SuggestedActivities";
 import { PlaceSearch } from "@/components/PlaceSearch";
@@ -318,26 +318,150 @@ export function Plan() {
 
   // Real-time collaboration sync
   const [collaborationRoomId, setCollaborationRoomId] = useState<string | null>(null);
+  const [isCollabConnected, setIsCollabConnected] = useState(false);
+  const [connectedTravelers, setConnectedTravelers] = useState<Array<{ id: string; name: string }>>([]);
+  const socketRef = useRef<Socket | null>(null);
   const isReceivingUpdate = useRef(false);
 
-  const handleCollaborativeUpdate = useCallback((state: any) => {
-    if (!state) return;
-    isReceivingUpdate.current = true;
+  // Read collaborate param from URL
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    const collaborateRoom = params.get("collaborate");
+    if (collaborateRoom) {
+      setCollaborationRoomId(collaborateRoom);
+    }
     
-    if (state.tripPlan) setTripPlan(state.tripPlan);
-    if (state.travelers) setTravelers(state.travelers);
-    if (state.dayNotes) setDayNotes(state.dayNotes);
-    if (state.tripNotes !== undefined) setTripNotes(state.tripNotes);
-    if (state.ownerName !== undefined) setOwnerName(state.ownerName);
-    
-    setTimeout(() => {
-      isReceivingUpdate.current = false;
-    }, 100);
-  }, []);
+    // Also check localStorage for collaboration room from retrieved trips
+    try {
+      const saved = localStorage.getItem(TRIP_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.collaborationRoomId && !collaborateRoom) {
+          setCollaborationRoomId(parsed.collaborationRoomId);
+        }
+      }
+    } catch {}
+  }, [searchParams]);
 
-  // Collaboration is handled via claimed trips API - real-time sync available when using collaborative trip feature
-  const isCollabConnected = false;
-  const connectedTravelers: Array<{ id: string; name: string }> = [];
+  // Use refs for current state to avoid reconnection on every change
+  const tripStateRef = useRef({ tripPlan, travelers, dayNotes, tripNotes, ownerName });
+  useEffect(() => {
+    tripStateRef.current = { tripPlan, travelers, dayNotes, tripNotes, ownerName };
+  }, [tripPlan, travelers, dayNotes, tripNotes, ownerName]);
+
+  // Connect to sync room for real-time collaboration
+  // Connect regardless of step so late joiners can receive trip state
+  useEffect(() => {
+    if (!collaborationRoomId) return;
+
+    const socket = io({
+      path: "/socket.io",
+      transports: ["websocket", "polling"],
+    });
+    socketRef.current = socket;
+
+    socket.on("connect", () => {
+      setIsCollabConnected(true);
+      const state = tripStateRef.current;
+      // Join with current state so server can share with late joiners
+      socket.emit("join-sync-room", {
+        roomId: collaborationRoomId,
+        userName: state.ownerName || "Traveler",
+        currentState: state.tripPlan ? {
+          tripPlan: state.tripPlan,
+          travelers: state.travelers,
+          dayNotes: state.dayNotes,
+          tripNotes: state.tripNotes,
+          ownerName: state.ownerName,
+        } : undefined,
+      });
+    });
+
+    socket.on("disconnect", () => {
+      setIsCollabConnected(false);
+    });
+
+    socket.on("sync-user-joined", (data: { userName: string }) => {
+      // Only add if not already in the list (avoid duplicates)
+      setConnectedTravelers(prev => {
+        if (prev.some(t => t.name === data.userName)) return prev;
+        return [...prev, { id: Date.now().toString(), name: data.userName }];
+      });
+      toast({
+        title: "Traveler joined",
+        description: `${data.userName} is now viewing this trip`,
+      });
+    });
+
+    // Respond to state requests from new joiners
+    socket.on("sync-request-state", () => {
+      const state = tripStateRef.current;
+      if (state.tripPlan) {
+        socket.emit("sync-provide-state", {
+          roomId: collaborationRoomId,
+          tripState: {
+            tripPlan: state.tripPlan,
+            travelers: state.travelers,
+            dayNotes: state.dayNotes,
+            tripNotes: state.tripNotes,
+            ownerName: state.ownerName,
+          },
+          userName: state.ownerName || "Traveler",
+        });
+      }
+    });
+
+    socket.on("sync-state-update", (data: { tripState: any; updatedBy: string; isInitialSync?: boolean }) => {
+      isReceivingUpdate.current = true;
+      
+      if (data.tripState.tripPlan) {
+        setTripPlan(data.tripState.tripPlan);
+        // Auto-switch to results step when trip data is received
+        setStep("results");
+      }
+      if (data.tripState.travelers) setTravelers(data.tripState.travelers);
+      if (data.tripState.dayNotes) setDayNotes(data.tripState.dayNotes);
+      if (data.tripState.tripNotes !== undefined) setTripNotes(data.tripState.tripNotes);
+      if (data.tripState.ownerName !== undefined) setOwnerName(data.tripState.ownerName);
+      
+      if (!data.isInitialSync) {
+        toast({
+          title: "Trip updated",
+          description: `${data.updatedBy} made changes`,
+        });
+      }
+      
+      setTimeout(() => {
+        isReceivingUpdate.current = false;
+      }, 200);
+    });
+
+    return () => {
+      socket.disconnect();
+      socketRef.current = null;
+    };
+  }, [collaborationRoomId, toast]);
+
+  // Broadcast changes to other collaborators
+  useEffect(() => {
+    if (!collaborationRoomId || !tripPlan || !socketRef.current || isReceivingUpdate.current) return;
+    
+    const debounceTimer = setTimeout(() => {
+      socketRef.current?.emit("sync-trip-state", {
+        roomId: collaborationRoomId,
+        tripState: {
+          tripPlan,
+          travelers,
+          dayNotes,
+          tripNotes,
+          ownerName,
+        },
+        userName: ownerName || "Traveler",
+      });
+    }, 500); // Debounce to avoid too many updates
+
+    return () => clearTimeout(debounceTimer);
+  }, [tripPlan, travelers, dayNotes, tripNotes, collaborationRoomId, ownerName]);
 
   // Save to localStorage
   useEffect(() => {

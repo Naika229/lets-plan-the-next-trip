@@ -25,6 +25,8 @@ interface TripRoom {
 
 const rooms = new Map<string, TripRoom>();
 const userRateLimits = new Map<string, { count: number; resetAt: number }>();
+// Module-level storage for sync room states (persists across socket connections)
+const syncRoomStates = new Map<string, { tripState: any; userName: string; updatedAt: number }>();
 
 const RATE_LIMIT_WINDOW = 60000;
 const RATE_LIMIT_MAX = 100;
@@ -465,6 +467,90 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
         userId: currentUser.id,
         userName: currentUser.name,
         position: data.position,
+      });
+    });
+
+    // Simple sync room for shareable links (no auth required, just broadcasting)
+    // Uses module-level syncRoomStates for persistence across socket connections
+    socket.on("join-sync-room", (data: { roomId: string; userName?: string; currentState?: any }) => {
+      const { roomId, userName, currentState } = data;
+      if (!roomId) return;
+      
+      socket.join(`sync-${roomId}`);
+      console.log(`Socket ${socket.id} joined sync room: ${roomId}`);
+      
+      // Check for existing cached state
+      const existingState = syncRoomStates.get(roomId);
+      
+      // Always accept state from joiners - prefer joiner's state if they have one (they have latest data)
+      if (currentState) {
+        syncRoomStates.set(roomId, { 
+          tripState: currentState, 
+          userName: userName || "A traveler",
+          updatedAt: Date.now()
+        });
+        // Broadcast to others so everyone syncs to this state
+        socket.to(`sync-${roomId}`).emit("sync-state-update", {
+          tripState: currentState,
+          updatedBy: userName || "A traveler",
+          isInitialSync: true,
+        });
+      } else if (existingState) {
+        // Send cached state to the new joiner
+        socket.emit("sync-state-update", {
+          tripState: existingState.tripState,
+          updatedBy: existingState.userName,
+          isInitialSync: true,
+        });
+      } else {
+        // No cached state and joiner has none - request from peers
+        socket.to(`sync-${roomId}`).emit("sync-request-state", {
+          requestedBy: userName || "A traveler",
+        });
+      }
+      
+      // Notify others in the room
+      socket.to(`sync-${roomId}`).emit("sync-user-joined", {
+        userName: userName || "A traveler",
+      });
+    });
+
+    // Respond to state request from new joiner
+    socket.on("sync-provide-state", (data: { roomId: string; tripState: any; userName?: string }) => {
+      const { roomId, tripState, userName } = data;
+      if (!roomId || !tripState) return;
+      
+      // Save state to module-level cache
+      syncRoomStates.set(roomId, { 
+        tripState, 
+        userName: userName || "A traveler",
+        updatedAt: Date.now()
+      });
+      
+      // Broadcast to all in room (including the requester)
+      io.to(`sync-${roomId}`).emit("sync-state-update", {
+        tripState,
+        updatedBy: userName || "A traveler",
+        isInitialSync: true,
+      });
+    });
+
+    // Broadcast trip state changes to all users in sync room
+    socket.on("sync-trip-state", (data: { roomId: string; tripState: any; userName?: string }) => {
+      const { roomId, tripState, userName } = data;
+      if (!roomId || !tripState) return;
+      
+      // Update module-level cached state
+      syncRoomStates.set(roomId, { 
+        tripState, 
+        userName: userName || "A traveler",
+        updatedAt: Date.now()
+      });
+      
+      // Broadcast to everyone else in the room
+      socket.to(`sync-${roomId}`).emit("sync-state-update", {
+        tripState,
+        updatedBy: userName || "A traveler",
       });
     });
 
