@@ -59,7 +59,7 @@ export default function QRCodes() {
           <Card key={partner.id}>
             <CardHeader>
               <CardTitle className="text-lg">{partner.name}</CardTitle>
-              <p className="text-xs text-muted-foreground">Licensed Partner</p>
+              <p className="text-xs text-muted-foreground">Licensee</p>
             </CardHeader>
             <CardContent className="flex flex-col items-center gap-4">
               <div className="bg-white p-4 rounded-md">
