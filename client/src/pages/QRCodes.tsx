@@ -51,13 +51,15 @@ function downloadQR(id: string, name: string) {
 export default function QRCodes() {
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8">Partner QR Codes</h1>
+      <h1 className="text-3xl font-bold mb-2">Licensed Partner QR Codes</h1>
+      <p className="text-muted-foreground mb-8">Official licensed subdomain access codes for PlanTheNextTrip partners</p>
       
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {partnerQRCodes.map((partner) => (
           <Card key={partner.id}>
             <CardHeader>
               <CardTitle className="text-lg">{partner.name}</CardTitle>
+              <p className="text-xs text-muted-foreground">Licensed Partner</p>
             </CardHeader>
             <CardContent className="flex flex-col items-center gap-4">
               <div className="bg-white p-4 rounded-md">
