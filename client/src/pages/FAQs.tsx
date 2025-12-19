@@ -150,7 +150,7 @@ export function FAQs() {
         <p className="text-muted-foreground mb-6">
           Start planning your trip and experience TripPlanner firsthand.
         </p>
-        <Link href="/plan">
+        <Link href="/plan?new=true">
           <Button data-testid="button-faq-start-planning">
             Start Planning Your Trip
             <ArrowRight className="ml-2 h-4 w-4" />

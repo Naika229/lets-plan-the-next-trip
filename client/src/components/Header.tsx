@@ -104,7 +104,7 @@ export function Header() {
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
 
-            <Link href="/plan" className="hidden md:block">
+            <Link href="/plan?new=true" className="hidden md:block">
               <Button data-testid="button-start-planning">
                 Start Planning
               </Button>
@@ -126,7 +126,7 @@ export function Header() {
                   </Button>
                 </Link>
               ))}
-              <Link href="/plan" onClick={() => setMobileMenuOpen(false)}>
+              <Link href="/plan?new=true" onClick={() => setMobileMenuOpen(false)}>
                 <Button className="mt-2 w-full" data-testid="mobile-button-start-planning">
                   Start Planning
                 </Button>

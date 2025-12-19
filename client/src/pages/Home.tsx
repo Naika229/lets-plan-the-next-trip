@@ -126,7 +126,7 @@ export function Home() {
               size="lg" 
               className="h-14 rounded-full px-10 text-lg" 
               data-testid="button-start-planning"
-              onClick={() => navigate("/plan?destination=Puerto%20Rico")}
+              onClick={() => navigate("/plan?destination=Puerto%20Rico&new=true")}
             >
               Start Planning Your Trip
               <ArrowRight className="ml-2 h-5 w-5" />

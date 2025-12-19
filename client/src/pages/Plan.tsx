@@ -32,6 +32,10 @@ import {
   ChevronUp,
   Users,
   Edit,
+  Mail,
+  MessageSquare,
+  Copy,
+  Check,
 } from "lucide-react";
 import {
   Dialog,
@@ -194,6 +198,19 @@ export function Plan() {
 
   const urlParams = new URLSearchParams(searchParams);
   const destinationFromUrl = urlParams.get("destination") || "";
+  const isNewTrip = urlParams.get("new") === "true";
+
+  // If user clicked "Start Planning" with new=true, clear saved state and show form
+  useEffect(() => {
+    if (isNewTrip && step === "results") {
+      localStorage.removeItem(TRIP_STORAGE_KEY);
+      setTripPlan(null);
+      setTravelers([]);
+      setStep("preferences");
+      // Clear the URL param
+      navigate("/plan" + (destinationFromUrl ? `?destination=${encodeURIComponent(destinationFromUrl)}` : ""), { replace: true });
+    }
+  }, [isNewTrip]);
 
   const handleSubmit = (preferences: TripPreferences) => {
     const emptyPlan = createEmptyTripPlan(preferences);
@@ -509,8 +526,8 @@ export function Plan() {
     toast({ title: "Trip plan downloaded!" });
   };
 
-  const handleShare = async () => {
-    if (!tripPlan) return;
+  const getTripText = () => {
+    if (!tripPlan) return "";
     
     let text = `My Trip to ${tripPlan.preferences.destination}\n`;
     text += `${tripPlan.preferences.startDate} - ${tripPlan.preferences.endDate}\n\n`;
@@ -522,7 +539,26 @@ export function Plan() {
         text += "\n";
       }
     });
+    return text;
+  };
 
+  const handleShareEmail = () => {
+    const text = getTripText();
+    const subject = encodeURIComponent(`My Trip to ${tripPlan?.preferences.destination || "Puerto Rico"}`);
+    const body = encodeURIComponent(text);
+    window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
+    toast({ title: "Opening email client..." });
+  };
+
+  const handleShareText = () => {
+    const text = getTripText();
+    const encoded = encodeURIComponent(text);
+    window.open(`sms:?body=${encoded}`, "_blank");
+    toast({ title: "Opening messaging app..." });
+  };
+
+  const handleShareCopy = async () => {
+    const text = getTripText();
     try {
       await navigator.clipboard.writeText(text);
       toast({ title: "Copied to clipboard!" });
@@ -564,11 +600,34 @@ export function Plan() {
                 </span>
               </p>
             </div>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={handleShare} data-testid="button-share">
-                <Share2 className="h-4 w-4 mr-1" />
-                Share
-              </Button>
+            <div className="flex items-center gap-2 flex-wrap">
+              <Badge variant="outline" className="text-green-600 border-green-600">
+                <Check className="h-3 w-3 mr-1" />
+                Auto-saved
+              </Badge>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="sm" data-testid="button-share">
+                    <Share2 className="h-4 w-4 mr-1" />
+                    Share
+                    <ChevronDown className="h-4 w-4 ml-1" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem onClick={handleShareEmail} data-testid="share-email">
+                    <Mail className="h-4 w-4 mr-2" />
+                    Share via Email
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={handleShareText} data-testid="share-text">
+                    <MessageSquare className="h-4 w-4 mr-2" />
+                    Share via Text
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={handleShareCopy} data-testid="share-copy">
+                    <Copy className="h-4 w-4 mr-2" />
+                    Copy to Clipboard
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               <Button variant="outline" size="sm" onClick={handleDownload} data-testid="button-download">
                 <Download className="h-4 w-4 mr-1" />
                 Download
