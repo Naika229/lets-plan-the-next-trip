@@ -444,24 +444,27 @@ export function Plan() {
 
   // Broadcast changes to other collaborators
   useEffect(() => {
-    if (!collaborationRoomId || !tripPlan || !socketRef.current || isReceivingUpdate.current) return;
+    if (!collaborationRoomId || !tripPlan || !socketRef.current || isReceivingUpdate.current || !isCollabConnected) return;
     
     const debounceTimer = setTimeout(() => {
-      socketRef.current?.emit("sync-trip-state", {
-        roomId: collaborationRoomId,
-        tripState: {
-          tripPlan,
-          travelers,
-          dayNotes,
-          tripNotes,
-          ownerName,
-        },
-        userName: ownerName || "Traveler",
-      });
+      if (socketRef.current?.connected) {
+        console.log("Broadcasting trip update to room:", collaborationRoomId);
+        socketRef.current.emit("sync-trip-state", {
+          roomId: collaborationRoomId,
+          tripState: {
+            tripPlan,
+            travelers,
+            dayNotes,
+            tripNotes,
+            ownerName,
+          },
+          userName: ownerName || "Traveler",
+        });
+      }
     }, 500); // Debounce to avoid too many updates
 
     return () => clearTimeout(debounceTimer);
-  }, [tripPlan, travelers, dayNotes, tripNotes, collaborationRoomId, ownerName]);
+  }, [tripPlan, travelers, dayNotes, tripNotes, collaborationRoomId, ownerName, isCollabConnected]);
 
   // Save to localStorage
   useEffect(() => {
@@ -1898,8 +1901,49 @@ export function Plan() {
                 ) : (
                   <div className="space-y-2">
                     <p className="text-xs text-muted-foreground text-center py-2">
-                      Link ready! Choose how to share:
+                      Link ready! Share with your travelers:
                     </p>
+                    <Button
+                      variant="default"
+                      className="w-full"
+                      onClick={async () => {
+                        const shareData = {
+                          title: `Trip to ${tripPlan?.preferences.destination || "Puerto Rico"}`,
+                          text: `Join our trip to ${tripPlan?.preferences.destination || "Puerto Rico"}! Click to view and edit the itinerary.`,
+                          url: shareableLink,
+                        };
+                        
+                        const copyToClipboard = async () => {
+                          if (navigator.clipboard?.writeText) {
+                            try {
+                              await navigator.clipboard.writeText(shareableLink);
+                              toast({ title: "Link copied!", description: "Share it with your travelers" });
+                            } catch {
+                              toast({ title: "Link ready", description: "Copy this link: " + shareableLink });
+                            }
+                          } else {
+                            toast({ title: "Link ready", description: "Copy this link: " + shareableLink });
+                          }
+                        };
+                        
+                        if (navigator.share && navigator.canShare?.(shareData)) {
+                          try {
+                            await navigator.share(shareData);
+                            toast({ title: "Shared successfully!" });
+                          } catch (err: any) {
+                            if (err.name !== "AbortError") {
+                              await copyToClipboard();
+                            }
+                          }
+                        } else {
+                          await copyToClipboard();
+                        }
+                      }}
+                      data-testid="button-share-link"
+                    >
+                      <Share2 className="h-4 w-4 mr-2" />
+                      Share Trip Link
+                    </Button>
                     <div className="flex gap-2">
                       <Button
                         variant="outline"
