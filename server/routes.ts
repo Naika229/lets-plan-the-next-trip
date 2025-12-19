@@ -250,6 +250,32 @@ export async function registerRoutes(
   await setupAuth(app);
   registerAuthRoutes(app);
   
+  // ========== PARTNER API ROUTES ==========
+  
+  // Get current partner from subdomain/query param
+  app.get("/api/partner", (req, res) => {
+    res.json({
+      partner: req.partner || null,
+      isPartnerSite: req.isPartnerSite || false,
+    });
+  });
+  
+  // Get all partners (for admin)
+  app.get("/api/partners", (req, res) => {
+    const { getAllPartners } = require("./partner-middleware");
+    res.json(getAllPartners());
+  });
+  
+  // Get partner by subdomain
+  app.get("/api/partners/:subdomain", (req, res) => {
+    const { getPartnerBySubdomain } = require("./partner-middleware");
+    const partner = getPartnerBySubdomain(req.params.subdomain);
+    if (!partner) {
+      return res.status(404).json({ error: "Partner not found" });
+    }
+    res.json(partner);
+  });
+  
   // ========== COLLABORATIVE TRIP API ROUTES ==========
   
   // Validation schemas for collaborative trips

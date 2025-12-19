@@ -1,25 +1,9 @@
 import { QRCodeSVG } from 'qrcode.react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Download } from 'lucide-react';
-
-const partnerQRCodes = [
-  {
-    id: 'santaisabel',
-    name: 'Municipio de Santa Isabel',
-    url: 'https://santaisabel.planthenexttrip.com',
-  },
-  {
-    id: 'oterovillage',
-    name: 'Otero Village',
-    url: 'https://oterovillage.planthenexttrip.com',
-  },
-  {
-    id: 'atm',
-    name: 'A Transparent Marriage',
-    url: 'https://atm.planthenexttrip.com',
-  },
-];
+import { Badge } from '@/components/ui/badge';
+import { Download, Globe, Mail } from 'lucide-react';
+import { partners } from '@/lib/partners';
 
 function downloadQR(id: string, name: string) {
   const svg = document.getElementById(`qr-${id}`);
@@ -55,35 +39,63 @@ export default function QRCodes() {
       <p className="text-muted-foreground mb-8">Official licensed subdomain access codes for PlanTheNextTrip partners</p>
       
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {partnerQRCodes.map((partner) => (
-          <Card key={partner.id}>
-            <CardHeader>
-              <CardTitle className="text-lg">{partner.name}</CardTitle>
-              <p className="text-xs text-muted-foreground">Licensee</p>
-            </CardHeader>
-            <CardContent className="flex flex-col items-center gap-4">
-              <div className="bg-white p-4 rounded-md">
-                <QRCodeSVG
-                  id={`qr-${partner.id}`}
-                  value={partner.url}
-                  size={200}
-                  level="H"
-                  includeMargin={true}
-                />
-              </div>
-              <p className="text-sm text-muted-foreground text-center break-all">
-                {partner.url}
-              </p>
-              <Button
-                onClick={() => downloadQR(partner.id, partner.name)}
-                data-testid={`button-download-qr-${partner.id}`}
-              >
-                <Download className="w-4 h-4 mr-2" />
-                Download PNG
-              </Button>
-            </CardContent>
-          </Card>
-        ))}
+        {partners.map((partner) => {
+          const url = `https://${partner.subdomain}.planthenexttrip.com`;
+          return (
+            <Card key={partner.id}>
+              <CardHeader>
+                <div className="flex items-center justify-between gap-2">
+                  <CardTitle className="text-lg">{partner.name}</CardTitle>
+                  <Badge variant="secondary">Licensee</Badge>
+                </div>
+                <p className="text-xs text-muted-foreground">{partner.description}</p>
+              </CardHeader>
+              <CardContent className="flex flex-col items-center gap-4">
+                <div className="bg-white p-4 rounded-md">
+                  <QRCodeSVG
+                    id={`qr-${partner.id}`}
+                    value={url}
+                    size={200}
+                    level="H"
+                    includeMargin={true}
+                  />
+                </div>
+                <p className="text-sm text-muted-foreground text-center break-all">
+                  {url}
+                </p>
+                <div className="flex flex-wrap gap-2 justify-center">
+                  {partner.websiteUrl && (
+                    <a 
+                      href={partner.websiteUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-xs text-primary flex items-center gap-1"
+                    >
+                      <Globe className="w-3 h-3" />
+                      Website
+                    </a>
+                  )}
+                  {partner.contactEmail && (
+                    <a 
+                      href={`mailto:${partner.contactEmail}`}
+                      className="text-xs text-primary flex items-center gap-1"
+                    >
+                      <Mail className="w-3 h-3" />
+                      Contact
+                    </a>
+                  )}
+                </div>
+                <Button
+                  onClick={() => downloadQR(partner.id, partner.name)}
+                  data-testid={`button-download-qr-${partner.id}`}
+                >
+                  <Download className="w-4 h-4 mr-2" />
+                  Download PNG
+                </Button>
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
     </div>
   );

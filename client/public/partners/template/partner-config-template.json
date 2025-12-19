@@ -1,0 +1,23 @@
+{
+  "_comment": "Copy this template when adding a new partner",
+  "_instructions": "1. Copy this folder as /partners/{partner-id}/, 2. Replace values below, 3. Add to partners.ts",
+  
+  "id": "newpartner",
+  "name": "Partner Display Name",
+  "subdomain": "newpartner",
+  "websiteUrl": "",
+  "description": "Brief partner description",
+  
+  "branding": {
+    "primaryColor": "210 100% 45%",
+    "accentColor": "210 100% 38%",
+    "logoUrl": "/partners/newpartner/logo.png",
+    "heroImageUrl": "/partners/newpartner/hero.jpg",
+    "faviconUrl": "/partners/newpartner/favicon.ico",
+    "tagline": "Custom tagline for the hero section"
+  },
+  
+  "contactEmail": "contact@partner.com",
+  "defaultDestination": "San Juan",
+  "featuredTowns": ["San Juan", "Ponce", "Rincon"]
+}
