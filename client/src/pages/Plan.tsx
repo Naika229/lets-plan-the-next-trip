@@ -112,6 +112,7 @@ function getTownCoordinates(townName: string): [number, number] | null {
 type PlanningStep = "preferences" | "results";
 
 const TRIP_STORAGE_KEY = "tripplanner_current_trip";
+const getCollabStorageKey = (roomId: string) => `tripplanner_collab_${roomId}`;
 const SHARED_TRIPS_KEY = "tripplanner_shared_trips";
 
 // Helper to parse YYYY-MM-DD string as local date (avoids UTC shift)
@@ -341,6 +342,25 @@ export function Plan() {
     const collaborateRoom = params.get("collaborate");
     if (collaborateRoom) {
       setCollaborationRoomId(collaborateRoom);
+      
+      // Try to load from collab-specific storage
+      try {
+        const collabSaved = localStorage.getItem(getCollabStorageKey(collaborateRoom));
+        if (collabSaved) {
+          const parsed = JSON.parse(collabSaved);
+          console.log("[Load] Found collab-specific storage for room:", collaborateRoom);
+          if (parsed.tripPlan) {
+            setTripPlan(parsed.tripPlan);
+            setStep("results");
+          }
+          if (parsed.travelers) setTravelers(parsed.travelers);
+          if (parsed.ownerName) setOwnerName(parsed.ownerName);
+          if (parsed.notes) setTripNotes(parsed.notes);
+          if (parsed.dayNotes) setDayNotes(parsed.dayNotes);
+        }
+      } catch (e) {
+        console.error("[Load] Error loading collab storage:", e);
+      }
     }
     
     // Also check localStorage for collaboration room from retrieved trips
@@ -599,7 +619,7 @@ export function Plan() {
   // Save to localStorage
   useEffect(() => {
     if (tripPlan) {
-      localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify({ 
+      const data = { 
         tripPlan, 
         travelers,
         ownerName,
@@ -607,7 +627,15 @@ export function Plan() {
         dayNotes,
         collaborationRoomId,
         savedAt: Date.now() 
-      }));
+      };
+      
+      // Always save to main storage
+      localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify(data));
+      
+      // Also save to collab-specific storage if in a collaboration room
+      if (collaborationRoomId) {
+        localStorage.setItem(getCollabStorageKey(collaborationRoomId), JSON.stringify(data));
+      }
     }
   }, [tripPlan, travelers, ownerName, tripNotes, dayNotes, collaborationRoomId]);
 
