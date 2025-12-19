@@ -12,6 +12,19 @@ export interface TownInfo {
     description: string;
     url?: string;
   }[];
+  restaurants?: {
+    name: string;
+    cuisine: string;
+    priceRange: "$" | "$$" | "$$$" | "$$$$";
+    description: string;
+    url?: string;
+  }[];
+  businesses?: {
+    name: string;
+    category: "shopping" | "entertainment" | "services" | "nightlife" | "tours";
+    description: string;
+    url?: string;
+  }[];
 }
 
 export const puertoRicoTowns: TownInfo[] = [
@@ -27,6 +40,24 @@ export const puertoRicoTowns: TownInfo[] = [
       { name: "Old San Juan", type: "culture", description: "Colorful colonial streets", url: "https://www.discoverpuertorico.com/region/old-san-juan" },
       { name: "Condado Beach", type: "beach", description: "Popular urban beach", url: "https://www.discoverpuertorico.com/profile/condado-beach" },
       { name: "La Fortaleza", type: "historic", description: "Governor's mansion since 1540", url: "https://fortaleza.pr.gov/" },
+    ],
+    restaurants: [
+      { name: "Marmalade", cuisine: "Contemporary Puerto Rican", priceRange: "$$$$", description: "Fine dining in Old San Juan", url: "https://marmaladepr.com/" },
+      { name: "La Factoria", cuisine: "Cocktails & Tapas", priceRange: "$$", description: "Award-winning cocktail bar", url: "https://www.lafactoriapr.com/" },
+      { name: "Raices", cuisine: "Traditional Puerto Rican", priceRange: "$$", description: "Authentic local cuisine in Old San Juan" },
+      { name: "Santaella", cuisine: "Modern Puerto Rican", priceRange: "$$$", description: "Chef Jose Santaella's flagship", url: "https://santaellapr.com/" },
+      { name: "El Jibarito", cuisine: "Criolla", priceRange: "$", description: "Classic mofongo and local favorites" },
+      { name: "1919", cuisine: "Fine Dining", priceRange: "$$$$", description: "Condado Vanderbilt oceanfront", url: "https://www.condadovanderbilt.com/1919" },
+      { name: "Cocina Abierta", cuisine: "Farm-to-Table", priceRange: "$$$", description: "Creative seasonal menu" },
+      { name: "Pinky's", cuisine: "Breakfast & Brunch", priceRange: "$", description: "Famous for avocado toast" },
+    ],
+    businesses: [
+      { name: "Plaza Las Americas", category: "shopping", description: "Largest mall in the Caribbean", url: "https://plazalasamericas.com/" },
+      { name: "La Placita de Santurce", category: "nightlife", description: "Weekend street party scene" },
+      { name: "Distrito T-Mobile", category: "entertainment", description: "Entertainment district in Santurce" },
+      { name: "Museo de Arte de Puerto Rico", category: "entertainment", description: "Major art museum", url: "https://mapr.org/" },
+      { name: "Castillo Tours", category: "tours", description: "Old San Juan walking tours" },
+      { name: "Caribbean Outfitters", category: "tours", description: "Kayak bio bay tours" },
     ],
   },
   {
@@ -55,6 +86,19 @@ export const puertoRicoTowns: TownInfo[] = [
       { name: "Museo de Arte de Ponce", type: "culture", description: "World-class art museum", url: "https://www.museoarteponce.org/" },
       { name: "La Guancha", type: "culture", description: "Waterfront boardwalk", url: "https://www.discoverpuertorico.com/profile/la-guancha" },
       { name: "Castillo Serralles", type: "historic", description: "Spanish Revival mansion", url: "https://castilloserralles.org/" },
+    ],
+    restaurants: [
+      { name: "Lola Eclectic Cuisine", cuisine: "Fusion", priceRange: "$$$", description: "Creative fine dining" },
+      { name: "Chef's Creations", cuisine: "Contemporary", priceRange: "$$$", description: "Innovative local flavors" },
+      { name: "King's Cream", cuisine: "Ice Cream", priceRange: "$", description: "Famous helados since 1964" },
+      { name: "La Casa del Chef", cuisine: "Puerto Rican", priceRange: "$$", description: "Traditional criolla cuisine" },
+      { name: "Pito's Seafood", cuisine: "Seafood", priceRange: "$$", description: "Fresh catches at La Guancha" },
+    ],
+    businesses: [
+      { name: "Plaza del Caribe", category: "shopping", description: "Major shopping center" },
+      { name: "Ponce Trolley Tours", category: "tours", description: "Historic city tours" },
+      { name: "Casa Wiechers-Villaronga", category: "entertainment", description: "Architecture museum" },
+      { name: "Fox Delicias Mall", category: "shopping", description: "Historic theater turned mall" },
     ],
   },
   {
@@ -98,6 +142,18 @@ export const puertoRicoTowns: TownInfo[] = [
       { name: "Rincon Lighthouse", type: "historic", description: "Sunset viewpoint" },
       { name: "Whale Watching", type: "nature", description: "Humpback whales Jan-Mar" },
     ],
+    restaurants: [
+      { name: "The Pool Bar", cuisine: "American", priceRange: "$$", description: "Ocean views and cocktails" },
+      { name: "La Copa Llena", cuisine: "Farm-to-Table", priceRange: "$$$", description: "Black Eagle at sunset" },
+      { name: "Tamboo Tavern", cuisine: "Beach Bar", priceRange: "$$", description: "Sandy Toes beachfront" },
+      { name: "Rincon Beer Company", cuisine: "Craft Beer & Food", priceRange: "$$", description: "Local craft brews" },
+      { name: "Francisco's Caribbean Local Cuisine", cuisine: "Criolla", priceRange: "$", description: "Authentic local food" },
+    ],
+    businesses: [
+      { name: "Rincon Surf School", category: "tours", description: "Surf lessons for all levels" },
+      { name: "Taino Divers", category: "tours", description: "Scuba diving and snorkeling", url: "https://tainodivers.com/" },
+      { name: "Katarina Sail Charters", category: "tours", description: "Sunset sailing trips" },
+    ],
   },
   {
     name: "Fajardo",
@@ -111,6 +167,18 @@ export const puertoRicoTowns: TownInfo[] = [
       { name: "Las Cabezas de San Juan", type: "nature", description: "Nature reserve with lighthouse", url: "https://www.paralanaturaleza.org/en/las-cabezas-de-san-juan/" },
       { name: "Laguna Grande Bio Bay", type: "nature", description: "Bioluminescent bay" },
       { name: "Ferry to Islands", type: "adventure", description: "Gateway to Culebra/Vieques" },
+    ],
+    restaurants: [
+      { name: "La Estacion", cuisine: "Puerto Rican", priceRange: "$$", description: "Local favorite near marina" },
+      { name: "Pasion por el Fogon", cuisine: "Criolla", priceRange: "$$", description: "Traditional home cooking" },
+      { name: "Rosa's Seafood", cuisine: "Seafood", priceRange: "$$", description: "Fresh catches daily" },
+      { name: "El Varadero", cuisine: "Seafood", priceRange: "$$", description: "Waterfront dining at marina" },
+    ],
+    businesses: [
+      { name: "Pure Adventure PR", category: "tours", description: "Bio bay kayak tours", url: "https://pureadventurepr.com/" },
+      { name: "Kayaking Puerto Rico", category: "tours", description: "Night bio bay tours" },
+      { name: "East Island Excursions", category: "tours", description: "Catamaran trips to islands", url: "https://eastislandpr.com/" },
+      { name: "Puerto del Rey Marina", category: "services", description: "Largest marina in Caribbean" },
     ],
   },
   {
@@ -126,6 +194,17 @@ export const puertoRicoTowns: TownInfo[] = [
       { name: "Black Sand Beach", type: "beach", description: "Volcanic black sand" },
       { name: "Wild Horses", type: "nature", description: "Free-roaming horses" },
     ],
+    restaurants: [
+      { name: "El Quenepo", cuisine: "Caribbean Fusion", priceRange: "$$$", description: "Fine dining in historic building" },
+      { name: "Bili", cuisine: "Mediterranean", priceRange: "$$$", description: "Waterfront sunset dining" },
+      { name: "Tin Box", cuisine: "Latin Fusion", priceRange: "$$", description: "Creative cocktails and tapas" },
+      { name: "El Blok Terrace", cuisine: "Modern Caribbean", priceRange: "$$$", description: "Rooftop dining" },
+    ],
+    businesses: [
+      { name: "Abe's Snorkeling & Bio Bay Tours", category: "tours", description: "Bio bay kayak tours" },
+      { name: "Vieques Adventure Co", category: "tours", description: "Island tours and rentals" },
+      { name: "Marauder Sailing Charters", category: "tours", description: "Day sailing trips" },
+    ],
   },
   {
     name: "Culebra",
@@ -139,6 +218,17 @@ export const puertoRicoTowns: TownInfo[] = [
       { name: "Carlos Rosario Beach", type: "beach", description: "Best snorkeling" },
       { name: "Culebrita Island", type: "nature", description: "Uninhabited paradise" },
       { name: "WWII Tank", type: "historic", description: "Graffiti-covered tank on beach" },
+    ],
+    restaurants: [
+      { name: "Zaco's Tacos", cuisine: "Mexican", priceRange: "$", description: "Fresh tacos on the go" },
+      { name: "Susie's", cuisine: "Puerto Rican", priceRange: "$$", description: "Local island favorite" },
+      { name: "Mamacita's", cuisine: "Caribbean", priceRange: "$$", description: "Waterfront with live music" },
+      { name: "Dinghy Dock", cuisine: "Seafood", priceRange: "$$", description: "Harbor views and rum drinks" },
+    ],
+    businesses: [
+      { name: "Culebra Divers", category: "tours", description: "Scuba and snorkel trips" },
+      { name: "Culebra Bike Shop", category: "services", description: "Bike rentals for island" },
+      { name: "Culebra Taxi & Boat Service", category: "tours", description: "Water taxis to beaches" },
     ],
   },
   {
@@ -167,6 +257,17 @@ export const puertoRicoTowns: TownInfo[] = [
       { name: "Playa Sucia", type: "beach", description: "Pristine hidden beach", url: "https://www.discoverpuertorico.com/profile/playa-sucia" },
       { name: "Salt Flats", type: "nature", description: "Pink salt harvesting pools" },
       { name: "Boqueron Beach", type: "beach", description: "Family beach with kiosks", url: "https://www.discoverpuertorico.com/profile/boqueron-beach" },
+    ],
+    restaurants: [
+      { name: "Boqueron Kiosks", cuisine: "Seafood", priceRange: "$", description: "Famous oyster and beer stands" },
+      { name: "El Bohio", cuisine: "Puerto Rican", priceRange: "$$", description: "Waterfront criolla dining" },
+      { name: "Galloway's", cuisine: "Bar & Grill", priceRange: "$$", description: "Beachfront sports bar" },
+      { name: "Anne's Restaurant", cuisine: "Seafood", priceRange: "$$", description: "Local favorite since 1969" },
+    ],
+    businesses: [
+      { name: "Mona Aquatics", category: "tours", description: "Diving and snorkeling tours" },
+      { name: "Kayak Cabo Rojo", category: "tours", description: "Mangrove kayak adventures" },
+      { name: "Boqueron Vacation Rentals", category: "services", description: "Beach house rentals" },
     ],
   },
   {
@@ -223,6 +324,12 @@ export const puertoRicoTowns: TownInfo[] = [
       { name: "Luquillo Kiosks", type: "food", description: "Famous food stalls", url: "https://www.discoverpuertorico.com/profile/luquillo-kiosks" },
       { name: "La Pared Beach", type: "beach", description: "Surfing beach" },
       { name: "El Yunque Gateway", type: "nature", description: "Rainforest entrance" },
+    ],
+    restaurants: [
+      { name: "La Parilla", cuisine: "Puerto Rican", priceRange: "$", description: "Kiosk #2 - Famous alcapurrias" },
+      { name: "Kiosko Barrio Obrero", cuisine: "Seafood", priceRange: "$", description: "Fresh seafood fritters" },
+      { name: "Brass Cactus", cuisine: "Tex-Mex", priceRange: "$$", description: "Beach bar with live music" },
+      { name: "Boardriders", cuisine: "American", priceRange: "$$", description: "Surf bar and restaurant" },
     ],
   },
   {

@@ -21,6 +21,7 @@ export function Header() {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/plan", label: "Plan a Trip" },
+    { href: "/my-trips", label: "My Trips" },
     { href: "/destinations", label: "Destinations" },
     { href: "/inspiration", label: "Inspiration" },
   ];

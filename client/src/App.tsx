@@ -18,6 +18,7 @@ import Terms from "@/pages/Terms";
 import Cookies from "@/pages/Cookies";
 import Contact from "@/pages/Contact";
 import Admin from "@/pages/Admin";
+import { SavedTrips } from "@/pages/SavedTrips";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -25,6 +26,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/plan" component={Plan} />
+      <Route path="/my-trips" component={SavedTrips} />
       <Route path="/destinations" component={Destinations} />
       <Route path="/inspiration" component={Inspiration} />
       <Route path="/faqs" component={FAQs} />

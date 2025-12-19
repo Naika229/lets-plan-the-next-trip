@@ -66,15 +66,38 @@ function getDistanceMiles(lat1: number, lon1: number, lat2: number, lon2: number
 }
 
 // Build flat list of all attractions with coordinates for distance filtering
-const allAttractions = puertoRicoTowns.flatMap(town => 
-  town.attractions.map(attr => ({
-    name: attr.name,
-    town: town.name,
-    type: attr.type,
-    description: attr.description,
-    coordinates: town.coordinates,
-  }))
-);
+const allAttractions = [
+  ...puertoRicoTowns.flatMap(town => 
+    town.attractions.map(attr => ({
+      name: attr.name,
+      town: town.name,
+      type: attr.type,
+      description: attr.description,
+      coordinates: town.coordinates,
+      category: "attraction" as const,
+    }))
+  ),
+  ...puertoRicoTowns.flatMap(town => 
+    (town.restaurants || []).map(rest => ({
+      name: rest.name,
+      town: town.name,
+      type: "food" as const,
+      description: `${rest.cuisine} - ${rest.priceRange} - ${rest.description}`,
+      coordinates: town.coordinates,
+      category: "restaurant" as const,
+    }))
+  ),
+  ...puertoRicoTowns.flatMap(town => 
+    (town.businesses || []).map(biz => ({
+      name: biz.name,
+      town: town.name,
+      type: biz.category as any,
+      description: biz.description,
+      coordinates: town.coordinates,
+      category: "business" as const,
+    }))
+  ),
+];
 
 // Get coordinates for a town name
 function getTownCoordinates(townName: string): [number, number] | null {
@@ -196,6 +219,23 @@ export function Plan() {
   const [showTravelersDialog, setShowTravelersDialog] = useState(false);
   const [newTravelerName, setNewTravelerName] = useState("");
   const [daySearchQuery, setDaySearchQuery] = useState<{ [key: number]: string }>({});
+  const [daySearchFilter, setDaySearchFilter] = useState<{ [key: number]: string }>({});
+  const [dayNotes, setDayNotes] = useState<{ [key: number]: string }>(() => {
+    try {
+      const saved = localStorage.getItem(TRIP_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.dayNotes || {};
+      }
+    } catch {}
+    return {};
+  });
+  const [editingActivity, setEditingActivity] = useState<SchemaActivity | null>(null);
+  const [editingActivityDay, setEditingActivityDay] = useState<number>(1);
+  const [showEditActivityDialog, setShowEditActivityDialog] = useState(false);
+
+  // Get all unique regions from towns
+  const allRegions = Array.from(new Set(puertoRicoTowns.map(t => t.region))).sort();
   const [tripNotes, setTripNotes] = useState(() => {
     try {
       const saved = localStorage.getItem(TRIP_STORAGE_KEY);
@@ -224,10 +264,69 @@ export function Plan() {
         tripPlan, 
         travelers,
         notes: tripNotes,
+        dayNotes,
         savedAt: Date.now() 
       }));
     }
-  }, [tripPlan, travelers, tripNotes]);
+  }, [tripPlan, travelers, tripNotes, dayNotes]);
+
+  // Handle editing an activity
+  const handleEditActivity = (dayNum: number, activity: SchemaActivity) => {
+    setEditingActivityDay(dayNum);
+    setEditingActivity({ ...activity });
+    setShowEditActivityDialog(true);
+  };
+
+  const handleSaveEditedActivity = () => {
+    if (!tripPlan || !editingActivity) return;
+    
+    const updatedItinerary = tripPlan.itinerary.map(day => {
+      if (day.day === editingActivityDay) {
+        const updatedActivities = day.activities.map(a => 
+          a.id === editingActivity.id ? editingActivity : a
+        ).sort((a, b) => a.time.localeCompare(b.time));
+        return { ...day, activities: updatedActivities };
+      }
+      return day;
+    });
+    
+    setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+    setShowEditActivityDialog(false);
+    setEditingActivity(null);
+    toast({ title: "Activity updated!" });
+  };
+
+  // Save completed plan to saved itineraries list
+  const handleCompletePlan = () => {
+    if (!tripPlan) return;
+    
+    const SAVED_TRIPS_KEY = "tripplanner_saved_trips";
+    const savedTrips = JSON.parse(localStorage.getItem(SAVED_TRIPS_KEY) || "[]");
+    
+    const tripToSave = {
+      id: tripPlan.id,
+      name: tripPlan.preferences.destination,
+      destination: tripPlan.preferences.destination,
+      startDate: tripPlan.preferences.startDate,
+      endDate: tripPlan.preferences.endDate,
+      days: tripPlan.itinerary.length,
+      activities: tripPlan.itinerary.reduce((sum, d) => sum + d.activities.length, 0),
+      tripPlan,
+      travelers,
+      tripNotes,
+      dayNotes,
+      savedAt: Date.now(),
+    };
+    
+    // Keep only last 10 trips
+    const updatedTrips = [tripToSave, ...savedTrips.filter((t: any) => t.id !== tripPlan.id)].slice(0, 10);
+    localStorage.setItem(SAVED_TRIPS_KEY, JSON.stringify(updatedTrips));
+    
+    toast({ 
+      title: "Plan saved!", 
+      description: "Your itinerary has been saved. You can access it from 'My Saved Trips'." 
+    });
+  };
 
   const urlParams = new URLSearchParams(searchParams);
   const destinationFromUrl = urlParams.get("destination") || "";
@@ -806,7 +905,8 @@ export function Plan() {
                       {day.activities.map((activity) => (
                         <div 
                           key={activity.id} 
-                          className="flex items-start gap-3 p-3 rounded-lg bg-muted/50 group"
+                          className="flex items-start gap-3 p-3 rounded-lg bg-muted/50 group cursor-pointer hover-elevate"
+                          onClick={() => handleEditActivity(day.day, activity)}
                           data-testid={`activity-${activity.id}`}
                         >
                           <div className="flex flex-col items-center">
@@ -818,15 +918,26 @@ export function Plan() {
                             <p className="text-sm text-muted-foreground">{activity.location}</p>
                             <p className="text-xs text-muted-foreground">{activity.duration}</p>
                           </div>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="opacity-0 group-hover:opacity-100 transition-opacity"
-                            onClick={() => handleRemoveActivity(day.day, activity.id)}
-                            data-testid={`remove-activity-${activity.id}`}
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
+                          <div className="flex gap-1">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="opacity-0 group-hover:opacity-100 transition-opacity"
+                              onClick={(e) => { e.stopPropagation(); handleEditActivity(day.day, activity); }}
+                              data-testid={`edit-activity-${activity.id}`}
+                            >
+                              <Edit className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="opacity-0 group-hover:opacity-100 transition-opacity"
+                              onClick={(e) => { e.stopPropagation(); handleRemoveActivity(day.day, activity.id); }}
+                              data-testid={`remove-activity-${activity.id}`}
+                            >
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -885,42 +996,49 @@ export function Plan() {
 
                   {/* Must-See Attractions Search */}
                   <div className="pt-3 space-y-2">
-                    <div className="relative">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        placeholder={`Search attractions near ${tripPlan.preferences.destination || "Puerto Rico"} (within 10 mi)...`}
-                        className="pl-9"
-                        value={daySearchQuery[day.day] || ""}
-                        onChange={(e) => setDaySearchQuery({ ...daySearchQuery, [day.day]: e.target.value })}
-                        data-testid={`search-attractions-day-${day.day}`}
-                      />
+                    <div className="flex gap-2 flex-wrap">
+                      <div className="relative flex-1 min-w-[200px]">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input
+                          placeholder="Search all Puerto Rico attractions..."
+                          className="pl-9"
+                          value={daySearchQuery[day.day] || ""}
+                          onChange={(e) => setDaySearchQuery({ ...daySearchQuery, [day.day]: e.target.value })}
+                          data-testid={`search-attractions-day-${day.day}`}
+                        />
+                      </div>
+                      <Select
+                        value={daySearchFilter[day.day] || "all"}
+                        onValueChange={(val) => setDaySearchFilter({ ...daySearchFilter, [day.day]: val })}
+                      >
+                        <SelectTrigger className="w-[140px]" data-testid={`filter-region-day-${day.day}`}>
+                          <SelectValue placeholder="Filter" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Regions</SelectItem>
+                          {allRegions.map(region => (
+                            <SelectItem key={region} value={region}>{region}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </div>
-                    {daySearchQuery[day.day] && daySearchQuery[day.day].length > 0 && (
+                    {(daySearchQuery[day.day]?.length > 0 || (daySearchFilter[day.day] && daySearchFilter[day.day] !== "all")) && (
                       <div className="border rounded-md max-h-48 overflow-y-auto">
                         {(() => {
-                          const destination = tripPlan.preferences.destination || "";
-                          const destCoords = getTownCoordinates(destination);
-                          const query = daySearchQuery[day.day].toLowerCase();
+                          const query = (daySearchQuery[day.day] || "").toLowerCase();
+                          const regionFilter = daySearchFilter[day.day] || "all";
                           
-                          // Filter attractions within 10 miles of destination and matching query
                           const filtered = allAttractions
-                            .map(attr => {
-                              // Calculate distance if we have destination coordinates
-                              const distance = destCoords && attr.coordinates
-                                ? getDistanceMiles(destCoords[0], destCoords[1], attr.coordinates[0], attr.coordinates[1])
-                                : 999;
-                              return { ...attr, distance };
-                            })
                             .filter(attr => {
-                              const matchesQuery = attr.name.toLowerCase().includes(query) ||
+                              const matchesQuery = !query || 
+                                attr.name.toLowerCase().includes(query) ||
                                 attr.town.toLowerCase().includes(query) ||
                                 attr.type.toLowerCase().includes(query);
-                              // Only show attractions within 10 miles if destination is set
-                              const withinRange = !destCoords || attr.distance <= 10;
-                              return matchesQuery && withinRange;
+                              const town = puertoRicoTowns.find(t => t.name === attr.town);
+                              const matchesRegion = regionFilter === "all" || town?.region === regionFilter;
+                              return matchesQuery && matchesRegion;
                             })
-                            .sort((a, b) => a.distance - b.distance)
-                            .slice(0, 6);
+                            .slice(0, 8);
                           
                           return filtered.length > 0 ? filtered.map((attr, idx) => (
                             <div
@@ -948,12 +1066,17 @@ export function Plan() {
                               }}
                               data-testid={`attraction-result-${idx}`}
                             >
-                              <div>
-                                <p className="text-sm font-medium">{attr.name}</p>
-                                <p className="text-xs text-muted-foreground">
-                                  {attr.town} - {attr.type}
-                                  {attr.distance < 999 && ` (${attr.distance.toFixed(1)} mi)`}
-                                </p>
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center gap-2">
+                                  <p className="text-sm font-medium truncate">{attr.name}</p>
+                                  {attr.category === "restaurant" && (
+                                    <Badge variant="secondary" className="text-xs shrink-0">Restaurant</Badge>
+                                  )}
+                                  {attr.category === "business" && (
+                                    <Badge variant="outline" className="text-xs shrink-0">Business</Badge>
+                                  )}
+                                </div>
+                                <p className="text-xs text-muted-foreground truncate">{attr.town} - {attr.type}</p>
                               </div>
                               <Button size="sm" variant="ghost">
                                 <Plus className="h-4 w-4" />
@@ -961,12 +1084,24 @@ export function Plan() {
                             </div>
                           )) : (
                             <div className="p-3 text-sm text-muted-foreground text-center">
-                              No attractions found within 10 miles
+                              No attractions found
                             </div>
                           );
                         })()}
                       </div>
                     )}
+                  </div>
+
+                  {/* Daily Notes */}
+                  <div className="pt-3">
+                    <Label className="text-xs text-muted-foreground mb-1 block">Day Notes</Label>
+                    <Textarea
+                      placeholder="Add notes for this day..."
+                      className="min-h-[60px] text-sm"
+                      value={dayNotes[day.day] || ""}
+                      onChange={(e) => setDayNotes({ ...dayNotes, [day.day]: e.target.value })}
+                      data-testid={`day-notes-${day.day}`}
+                    />
                   </div>
                 </CardContent>
               )}
@@ -1002,6 +1137,24 @@ export function Plan() {
             <Plus className="h-4 w-4 mr-2" />
             Add Day
           </Button>
+
+          {/* Complete Plan Section */}
+          <Card className="mt-6 border-primary/20 bg-primary/5">
+            <CardContent className="p-4">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <h3 className="font-medium">Ready to finalize your trip?</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Save your plan to access it later from My Saved Trips
+                  </p>
+                </div>
+                <Button onClick={handleCompletePlan} data-testid="button-complete-plan">
+                  <Check className="h-4 w-4 mr-2" />
+                  Complete Plan
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Add Custom Activity Dialog */}
@@ -1140,6 +1293,86 @@ export function Plan() {
               <Button variant="outline" onClick={() => setShowAddDialog(false)}>Cancel</Button>
               <Button onClick={handleAddCustomActivity} disabled={!customActivity.title.trim()} data-testid="button-save-activity">
                 Add Activity
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        {/* Edit Activity Dialog */}
+        <Dialog open={showEditActivityDialog} onOpenChange={setShowEditActivityDialog}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle>Edit Activity</DialogTitle>
+            </DialogHeader>
+            {editingActivity && (
+              <div className="space-y-4 py-4">
+                <div className="space-y-2">
+                  <Label htmlFor="edit-title">Activity Name</Label>
+                  <Input
+                    id="edit-title"
+                    value={editingActivity.title}
+                    onChange={(e) => setEditingActivity({ ...editingActivity, title: e.target.value })}
+                    data-testid="input-edit-activity-title"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit-location">Location</Label>
+                  <Input
+                    id="edit-location"
+                    value={editingActivity.location}
+                    onChange={(e) => setEditingActivity({ ...editingActivity, location: e.target.value })}
+                    data-testid="input-edit-activity-location"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="edit-time">Time</Label>
+                    <Input
+                      id="edit-time"
+                      type="time"
+                      value={editingActivity.time}
+                      onChange={(e) => setEditingActivity({ ...editingActivity, time: e.target.value })}
+                      data-testid="input-edit-activity-time"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="edit-duration">Duration</Label>
+                    <Select 
+                      value={editingActivity.duration} 
+                      onValueChange={(v) => setEditingActivity({ ...editingActivity, duration: v })}
+                    >
+                      <SelectTrigger data-testid="select-edit-activity-duration">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="30 minutes">30 min</SelectItem>
+                        <SelectItem value="1 hour">1 hour</SelectItem>
+                        <SelectItem value="1-2 hours">1-2 hours</SelectItem>
+                        <SelectItem value="2-3 hours">2-3 hours</SelectItem>
+                        <SelectItem value="Half day">Half day</SelectItem>
+                        <SelectItem value="Full day">Full day</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit-description">Description</Label>
+                  <Textarea
+                    id="edit-description"
+                    value={editingActivity.description}
+                    onChange={(e) => setEditingActivity({ ...editingActivity, description: e.target.value })}
+                    className="min-h-[80px]"
+                    data-testid="input-edit-activity-description"
+                  />
+                </div>
+              </div>
+            )}
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setShowEditActivityDialog(false)}>
+                Cancel
+              </Button>
+              <Button onClick={handleSaveEditedActivity} data-testid="button-save-edited-activity">
+                Save Changes
               </Button>
             </DialogFooter>
           </DialogContent>

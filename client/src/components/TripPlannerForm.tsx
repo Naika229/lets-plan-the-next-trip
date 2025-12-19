@@ -65,12 +65,16 @@ const budgetOptions = [
 ];
 
 const travelStyleOptions = [
-  { value: "adventure", label: "Adventure", icon: "mountain-snow" },
-  { value: "relaxation", label: "Relaxation", icon: "palmtree" },
-  { value: "cultural", label: "Cultural", icon: "landmark" },
-  { value: "family", label: "Family", icon: "users" },
-  { value: "romantic", label: "Romantic", icon: "heart" },
-  { value: "solo", label: "Solo", icon: "user" },
+  { value: "adventure", label: "Adventure", icon: "mountain-snow", description: "Hiking, water sports, outdoor thrills" },
+  { value: "relaxation", label: "Relaxation", icon: "palmtree", description: "Beaches, spas, peaceful retreats" },
+  { value: "cultural", label: "Cultural", icon: "landmark", description: "Museums, historic sites, local traditions" },
+  { value: "family", label: "Family", icon: "users", description: "Kid-friendly activities, safe areas" },
+  { value: "foodie", label: "Foodie", icon: "utensils", description: "Local cuisine, restaurants, food tours" },
+  { value: "romantic", label: "Romantic", icon: "heart", description: "Couples getaways, scenic spots" },
+  { value: "nightlife", label: "Nightlife", icon: "music", description: "Bars, clubs, entertainment" },
+  { value: "nature", label: "Nature", icon: "leaf", description: "Wildlife, rainforests, eco-tours" },
+  { value: "photography", label: "Photography", icon: "camera", description: "Scenic views, photo opportunities" },
+  { value: "budget", label: "Budget", icon: "wallet", description: "Free attractions, affordable options" },
 ];
 
 export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {

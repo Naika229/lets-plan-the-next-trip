@@ -11,6 +11,15 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 19, 2025: Major feature expansion with multi-select travel styles, saved trips, and daily notes
+  - Expanded travel style options to 10 choices with descriptions and multi-select (max 2)
+  - Added SavedTrips page at /my-trips with search, management, and last 10 trips stored
+  - Daily notes now persist in localStorage and reload properly from saved trips
+  - Removed 10-mile search restriction - attractions now search all of Puerto Rico
+  - Added region filter dropdown for filtering attractions by PR region
+  - Activity cards are clickable for editing with full edit dialog
+  - Complete Plan button saves trips to localStorage with proper day normalization
+  - Fixed Set iteration TypeScript error with Array.from()
 - December 18, 2025: Improved post-plan UX with collapsible sections and editable activities
   - Added GuidanceCard with clear instructions for users after plan creation
   - Refactored Plan.tsx to use Accordions for Weather, Currency, Activities, and Videos
