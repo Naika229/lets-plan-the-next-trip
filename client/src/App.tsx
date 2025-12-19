@@ -10,6 +10,7 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
+import { usePageTracking } from "@/hooks/usePageTracking";
 import { Home } from "@/pages/Home";
 import { Plan } from "@/pages/Plan";
 import { Destinations } from "@/pages/Destinations";
@@ -48,6 +49,24 @@ function Router() {
   );
 }
 
+function AppContent() {
+  usePageTracking();
+  
+  return (
+    <TooltipProvider>
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <main className="flex-1">
+          <Router />
+        </main>
+        <Footer />
+      </div>
+      <Toaster />
+      <CookieConsent />
+    </TooltipProvider>
+  );
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -55,17 +74,7 @@ function App() {
         <LanguageProvider>
           <CurrencyProvider>
             <PartnerProvider>
-            <TooltipProvider>
-              <div className="flex min-h-screen flex-col">
-                <Header />
-                <main className="flex-1">
-                  <Router />
-                </main>
-                <Footer />
-              </div>
-              <Toaster />
-              <CookieConsent />
-            </TooltipProvider>
+              <AppContent />
             </PartnerProvider>
           </CurrencyProvider>
         </LanguageProvider>
