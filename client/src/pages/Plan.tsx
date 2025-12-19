@@ -99,6 +99,17 @@ export function Plan() {
     return [];
   });
 
+  const [travelers, setTravelers] = useState<Array<{ id: string; name: string }>>(() => {
+    try {
+      const saved = localStorage.getItem(TRIP_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.travelers || [];
+      }
+    } catch {}
+    return [];
+  });
+
   const handleAddActivity = (activity: Activity) => {
     if (!addedActivities.includes(activity.name)) {
       setAddedActivities(prev => [...prev, activity.name]);
@@ -121,16 +132,25 @@ export function Plan() {
     setSearchedPlaces(prev => [...prev, place]);
   };
 
-  // Save trip plan and searched places to localStorage whenever they change
+  // Save trip plan, searched places, and travelers to localStorage whenever they change
   useEffect(() => {
     if (tripPlan) {
       localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify({ 
         tripPlan, 
         searchedPlaces,
+        travelers,
         savedAt: Date.now() 
       }));
     }
-  }, [tripPlan, searchedPlaces]);
+  }, [tripPlan, searchedPlaces, travelers]);
+
+  const handleUpdateTravelers = (updatedTravelers: Array<{ id: string; name: string }>) => {
+    setTravelers(updatedTravelers);
+    toast({
+      title: "Travelers updated",
+      description: `Your trip now has ${updatedTravelers.length} traveler${updatedTravelers.length === 1 ? "" : "s"}.`,
+    });
+  };
 
   const urlParams = new URLSearchParams(searchParams);
   const destinationFromUrl = urlParams.get("destination") || "";
@@ -411,10 +431,12 @@ export function Plan() {
 
         <TripSummary
           tripPlan={tripPlan}
+          travelers={travelers}
           onDownloadPDF={handleDownloadPDF}
           onShare={handleShare}
           onEmailShare={handleEmailShare}
           onSmsShare={handleSmsShare}
+          onUpdateTravelers={handleUpdateTravelers}
         />
 
         <div className="mt-6 space-y-6">

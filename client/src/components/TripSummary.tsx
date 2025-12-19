@@ -1,6 +1,9 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Calendar,
   Users,
@@ -15,17 +18,38 @@ import {
   CheckCircle,
   Mail,
   MessageCircle,
+  Edit,
+  Plus,
+  Minus,
+  X,
+  UserPlus,
+  Trash2,
 } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { type TripPlan, type SafetyInfo } from "@shared/schema";
 import { cn } from "@/lib/utils";
 
+interface Traveler {
+  id: string;
+  name: string;
+}
+
 interface TripSummaryProps {
   tripPlan: TripPlan;
+  travelers?: Traveler[];
   onDownloadPDF?: () => void;
   onShare?: () => void;
   onEmailShare?: () => void;
   onSmsShare?: () => void;
+  onUpdateTravelers?: (travelers: Traveler[]) => void;
 }
 
 const riskColors: Record<string, string> = {
@@ -128,10 +152,47 @@ function SafetySection({ safety }: { safety: SafetyInfo }) {
   );
 }
 
-export function TripSummary({ tripPlan, onDownloadPDF, onShare, onEmailShare, onSmsShare }: TripSummaryProps) {
+export function TripSummary({ tripPlan, travelers = [], onDownloadPDF, onShare, onEmailShare, onSmsShare, onUpdateTravelers }: TripSummaryProps) {
   const { preferences, itinerary, safety } = tripPlan;
+  const [showTravelersDialog, setShowTravelersDialog] = useState(false);
+  const [editableTravelers, setEditableTravelers] = useState<Traveler[]>(travelers);
+  const [newTravelerName, setNewTravelerName] = useState("");
 
   const tripDuration = itinerary.length;
+
+  const handleOpenTravelersDialog = () => {
+    setEditableTravelers(travelers.length > 0 ? travelers : []);
+    setNewTravelerName("");
+    setShowTravelersDialog(true);
+  };
+
+  const handleAddTraveler = () => {
+    if (newTravelerName.trim()) {
+      const newTraveler: Traveler = {
+        id: `traveler-${Date.now()}`,
+        name: newTravelerName.trim(),
+      };
+      setEditableTravelers([...editableTravelers, newTraveler]);
+      setNewTravelerName("");
+    }
+  };
+
+  const handleRemoveTraveler = (id: string) => {
+    setEditableTravelers(editableTravelers.filter(t => t.id !== id));
+  };
+
+  const handleEditTravelerName = (id: string, name: string) => {
+    setEditableTravelers(editableTravelers.map(t => 
+      t.id === id ? { ...t, name } : t
+    ));
+  };
+
+  const handleSaveTravelers = () => {
+    onUpdateTravelers?.(editableTravelers);
+    setShowTravelersDialog(false);
+  };
+
+  const displayTravelerCount = travelers.length > 0 ? travelers.length : preferences.travelers;
 
   return (
     <div className="space-y-6" data-testid="trip-summary">
@@ -193,11 +254,27 @@ export function TripSummary({ tripPlan, onDownloadPDF, onShare, onEmailShare, on
                 <p className="text-lg font-semibold">{tripDuration} days</p>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-lg bg-muted p-4">
+            <div 
+              className="flex items-center gap-3 rounded-lg bg-muted p-4 group cursor-pointer hover-elevate"
+              onClick={handleOpenTravelersDialog}
+              data-testid="travelers-card"
+            >
               <Users className="h-8 w-8 text-primary" />
-              <div>
-                <p className="text-sm text-muted-foreground">Travelers</p>
-                <p className="text-lg font-semibold">{preferences.travelers} {preferences.travelers === 1 ? "person" : "people"}</p>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm text-muted-foreground flex items-center gap-2">
+                  Travelers
+                  <Edit className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </p>
+                {travelers.length > 0 ? (
+                  <div>
+                    <p className="text-lg font-semibold">{travelers.length} {travelers.length === 1 ? "person" : "people"}</p>
+                    <p className="text-xs text-muted-foreground truncate">
+                      {travelers.map(t => t.name).join(", ")}
+                    </p>
+                  </div>
+                ) : (
+                  <p className="text-lg font-semibold">{preferences.travelers} {preferences.travelers === 1 ? "person" : "people"}</p>
+                )}
               </div>
             </div>
             <div className="flex items-center gap-3 rounded-lg bg-muted p-4">
@@ -223,6 +300,75 @@ export function TripSummary({ tripPlan, onDownloadPDF, onShare, onEmailShare, on
         </CardContent>
       </Card>
 
+      <Dialog open={showTravelersDialog} onOpenChange={setShowTravelersDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Users className="h-5 w-5" />
+              Manage Travelers
+            </DialogTitle>
+            <DialogDescription>
+              Add, edit, or remove travelers from your trip.
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-4 py-4">
+            <div className="flex gap-2">
+              <Input
+                placeholder="Enter traveler name"
+                value={newTravelerName}
+                onChange={(e) => setNewTravelerName(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleAddTraveler()}
+                data-testid="input-new-traveler"
+              />
+              <Button onClick={handleAddTraveler} size="icon" data-testid="button-add-traveler">
+                <UserPlus className="h-4 w-4" />
+              </Button>
+            </div>
+
+            {editableTravelers.length === 0 ? (
+              <p className="text-sm text-muted-foreground text-center py-4">
+                No travelers added yet. Add names above.
+              </p>
+            ) : (
+              <div className="space-y-2 max-h-60 overflow-y-auto">
+                {editableTravelers.map((traveler, index) => (
+                  <div 
+                    key={traveler.id} 
+                    className="flex items-center gap-2 p-2 rounded-lg bg-muted"
+                    data-testid={`traveler-row-${index}`}
+                  >
+                    <span className="text-sm text-muted-foreground w-6">{index + 1}.</span>
+                    <Input
+                      value={traveler.name}
+                      onChange={(e) => handleEditTravelerName(traveler.id, e.target.value)}
+                      className="flex-1"
+                      data-testid={`input-traveler-${index}`}
+                    />
+                    <Button 
+                      variant="ghost" 
+                      size="icon"
+                      onClick={() => handleRemoveTraveler(traveler.id)}
+                      data-testid={`button-remove-traveler-${index}`}
+                    >
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <DialogFooter className="gap-2 sm:gap-0">
+            <Button variant="outline" onClick={() => setShowTravelersDialog(false)}>
+              Cancel
+            </Button>
+            <Button onClick={handleSaveTravelers} data-testid="button-save-travelers">
+              Save Changes
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       </div>
   );
 }
