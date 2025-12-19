@@ -1,4 +1,4 @@
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -15,7 +15,9 @@ import {
   Clock,
   Users,
   CheckCircle,
+  X,
 } from "lucide-react";
+import { useState } from "react";
 import { popularDestinations, type YouTubeVideo } from "@shared/schema";
 import { WorldAttractionsMap } from "@/components/WorldAttractionsMap";
 import { PuertoRicoFlag } from "@/components/PuertoRicoFlag";
@@ -99,9 +101,43 @@ const features = [
 
 export function Home() {
   const [, navigate] = useLocation();
+  const searchParams = useSearch();
+  const isSharedVisit = searchParams.includes("ref=share");
+  const [showWelcomeBanner, setShowWelcomeBanner] = useState(isSharedVisit);
 
   return (
     <div className="flex min-h-screen flex-col">
+      {/* Welcome banner for visitors from shared links */}
+      {showWelcomeBanner && (
+        <div className="bg-primary/10 border-b border-primary/20 px-4 py-3">
+          <div className="mx-auto max-w-7xl flex items-center justify-between gap-4 flex-wrap">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-primary" />
+              <p className="text-sm">
+                <span className="font-medium">Welcome!</span> You're viewing the public site. 
+                <span className="text-muted-foreground ml-1">Start planning your own Puerto Rico trip today!</span>
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <Link href="/plan?new=true">
+                <Button size="sm" data-testid="button-banner-start-planning">
+                  Start Planning
+                </Button>
+              </Link>
+              <Button 
+                size="icon" 
+                variant="ghost" 
+                onClick={() => setShowWelcomeBanner(false)}
+                aria-label="Dismiss banner"
+                data-testid="button-dismiss-banner"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <section className="relative flex min-h-[80vh] items-center justify-center overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center"

@@ -2,7 +2,8 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/lib/theme-context";
 import { useCurrency, currencies } from "@/lib/currency-context";
-import { Moon, Sun, Menu, X, Palmtree } from "lucide-react";
+import { Moon, Sun, Menu, X, Palmtree, Share2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import {
   DropdownMenu,
@@ -17,6 +18,23 @@ export function Header() {
   const { currency, setCurrency } = useCurrency();
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { toast } = useToast();
+
+  const handleShareWebsite = async () => {
+    const shareUrl = `${window.location.origin}?ref=share`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast({
+        title: "Link copied!",
+        description: "Share this link with friends to help them discover Puerto Rico trip planning.",
+      });
+    } catch {
+      toast({
+        title: "Share this site",
+        description: shareUrl,
+      });
+    }
+  };
 
   const navLinks = [
     { href: "/", label: "Home" },
@@ -79,6 +97,16 @@ export function Header() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
+
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleShareWebsite}
+              aria-label="Share this website"
+              data-testid="button-share-website"
+            >
+              <Share2 className="h-5 w-5" />
+            </Button>
 
             <Button
               variant="ghost"
