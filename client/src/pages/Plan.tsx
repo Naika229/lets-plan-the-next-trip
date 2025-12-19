@@ -174,6 +174,18 @@ export function Plan() {
   const [selectedDay, setSelectedDay] = useState<number>(1);
   const [expandedDays, setExpandedDays] = useState<Set<number>>(new Set([1]));
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [showTravelersDialog, setShowTravelersDialog] = useState(false);
+  const [newTravelerName, setNewTravelerName] = useState("");
+  const [tripNotes, setTripNotes] = useState(() => {
+    try {
+      const saved = localStorage.getItem(TRIP_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.notes || "";
+      }
+    } catch {}
+    return "";
+  });
 
   // Custom activity form
   const [customActivity, setCustomActivity] = useState({
@@ -191,10 +203,11 @@ export function Plan() {
       localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify({ 
         tripPlan, 
         travelers,
+        notes: tripNotes,
         savedAt: Date.now() 
       }));
     }
-  }, [tripPlan, travelers]);
+  }, [tripPlan, travelers, tripNotes]);
 
   const urlParams = new URLSearchParams(searchParams);
   const destinationFromUrl = urlParams.get("destination") || "";
@@ -236,6 +249,22 @@ export function Plan() {
       title: "Travelers updated",
       description: `Your trip now has ${updatedTravelers.length} traveler${updatedTravelers.length === 1 ? "" : "s"}.`,
     });
+  };
+
+  const handleAddTraveler = () => {
+    if (!newTravelerName.trim()) return;
+    const newTraveler = {
+      id: `traveler-${Date.now()}`,
+      name: newTravelerName.trim(),
+    };
+    setTravelers([...travelers, newTraveler]);
+    setNewTravelerName("");
+    toast({ title: "Traveler added", description: `${newTraveler.name} can now edit this trip` });
+  };
+
+  const handleRemoveTraveler = (id: string) => {
+    setTravelers(travelers.filter(t => t.id !== id));
+    toast({ title: "Traveler removed" });
   };
 
   const toggleDay = (dayNum: number) => {
@@ -590,9 +619,14 @@ export function Plan() {
                   <Calendar className="h-4 w-4" />
                   {tripPlan.itinerary.length} days
                 </span>
-                <span className="flex items-center gap-1">
+                <span 
+                  className="flex items-center gap-1 cursor-pointer hover:text-foreground transition-colors"
+                  onClick={() => setShowTravelersDialog(true)}
+                  data-testid="manage-travelers"
+                >
                   <Users className="h-4 w-4" />
-                  {tripPlan.preferences.travelers} travelers
+                  {travelers.length > 0 ? `${travelers.length + 1} travelers` : `${tripPlan.preferences.travelers} travelers`}
+                  <Edit className="h-3 w-3 ml-1" />
                 </span>
                 <span className="flex items-center gap-1">
                   <MapPin className="h-4 w-4" />
@@ -1044,6 +1078,89 @@ export function Plan() {
               </Button>
               <Button onClick={handleSaveDate} disabled={!editingDate} data-testid="button-save-date">
                 Save Date
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        {/* Manage Travelers Dialog */}
+        <Dialog open={showTravelersDialog} onOpenChange={setShowTravelersDialog}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle>Manage Travelers</DialogTitle>
+            </DialogHeader>
+            <div className="py-4 space-y-4">
+              <p className="text-sm text-muted-foreground">
+                Add travelers to collaborate on this trip. Everyone can edit the plan.
+              </p>
+              
+              {/* Current travelers */}
+              <div className="space-y-2">
+                <div className="flex items-center gap-3 p-2 rounded-md bg-muted/50">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-medium">
+                    You
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-sm font-medium">You (Trip Owner)</p>
+                  </div>
+                  <Badge variant="outline" className="text-xs">Owner</Badge>
+                </div>
+                
+                {travelers.map((traveler) => (
+                  <div key={traveler.id} className="flex items-center gap-3 p-2 rounded-md bg-muted/50">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-secondary-foreground text-sm font-medium">
+                      {traveler.name.charAt(0).toUpperCase()}
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-sm font-medium">{traveler.name}</p>
+                    </div>
+                    <Badge variant="outline" className="text-xs">Editor</Badge>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleRemoveTraveler(traveler.id)}
+                      data-testid={`remove-traveler-${traveler.id}`}
+                    >
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+
+              {/* Add new traveler */}
+              <div className="flex gap-2">
+                <Input
+                  placeholder="Enter traveler name"
+                  value={newTravelerName}
+                  onChange={(e) => setNewTravelerName(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && handleAddTraveler()}
+                  data-testid="input-traveler-name"
+                />
+                <Button onClick={handleAddTraveler} disabled={!newTravelerName.trim()} data-testid="button-add-traveler">
+                  <Plus className="h-4 w-4 mr-1" />
+                  Add
+                </Button>
+              </div>
+
+              {/* Trip Notes */}
+              <div className="space-y-2 pt-4 border-t">
+                <Label htmlFor="trip-notes">Trip Notes</Label>
+                <p className="text-xs text-muted-foreground">
+                  Add notes, reminders, or ideas for your trip
+                </p>
+                <Textarea
+                  id="trip-notes"
+                  placeholder="e.g., Pack sunscreen, bring snorkeling gear, remember to try mofongo..."
+                  value={tripNotes}
+                  onChange={(e) => setTripNotes(e.target.value)}
+                  className="min-h-[100px]"
+                  data-testid="input-trip-notes"
+                />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button onClick={() => setShowTravelersDialog(false)} data-testid="button-close-travelers">
+                Done
               </Button>
             </DialogFooter>
           </DialogContent>
