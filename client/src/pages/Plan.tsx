@@ -54,6 +54,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { type TripPreferences, type TripPlan, type ItineraryDay, type Activity as SchemaActivity } from "@shared/schema";
 import { puertoRicoTowns } from "@/data/puertoRicoTowns";
+import { formatTime12Hour } from "@/lib/formatTime";
 
 // Haversine formula to calculate distance in miles between two coordinates
 function getDistanceMiles(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -938,7 +939,7 @@ export function Plan() {
         text += "  No activities planned yet\n";
       } else {
         day.activities.forEach((activity) => {
-          text += `  ${activity.time} - ${activity.title}\n`;
+          text += `  ${formatTime12Hour(activity.time)} - ${activity.title}\n`;
           text += `    Location: ${activity.location}\n`;
           text += `    Duration: ${activity.duration}\n`;
         });
@@ -967,7 +968,7 @@ export function Plan() {
     tripPlan.itinerary.forEach((day) => {
       if (day.activities.length > 0) {
         text += `Day ${day.day}:\n`;
-        day.activities.forEach((a) => text += `- ${a.time}: ${a.title}\n`);
+        day.activities.forEach((a) => text += `- ${formatTime12Hour(a.time)}: ${a.title}\n`);
         text += "\n";
       }
     });
@@ -1190,7 +1191,7 @@ export function Plan() {
                         >
                           <div className="flex flex-col items-center">
                             <Clock className="h-4 w-4 text-muted-foreground" />
-                            <span className="text-xs text-muted-foreground mt-1">{activity.time}</span>
+                            <span className="text-xs text-muted-foreground mt-1">{formatTime12Hour(activity.time)}</span>
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="font-medium">{activity.title}</p>
