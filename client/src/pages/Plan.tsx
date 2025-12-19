@@ -1,60 +1,111 @@
 import { useState, useEffect } from "react";
 import { useLocation, useSearch } from "wouter";
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { TripPlannerForm } from "@/components/TripPlannerForm";
-import { WeatherWidget, WeatherWidgetSkeleton } from "@/components/WeatherWidget";
-import { CurrencyConverter, CurrencyConverterSkeleton } from "@/components/CurrencyConverter";
-import { YouTubeVideoGrid, YouTubeVideoGridSkeleton } from "@/components/YouTubeVideoGrid";
-import { ItineraryBuilder, ItineraryBuilderSkeleton } from "@/components/ItineraryBuilder";
-import { TripSummary, TripSummarySkeleton } from "@/components/TripSummary";
 import { SuggestedActivities, type Activity } from "@/components/SuggestedActivities";
-import { ActivitySelector } from "@/components/ActivitySelector";
-import { InviteTravelers } from "@/components/InviteTravelers";
 import { PlaceSearch } from "@/components/PlaceSearch";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Progress } from "@/components/ui/progress";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import {
-  Sun,
-  DollarSign,
-  Play,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Calendar,
   ChevronLeft,
-  RefreshCw,
   Sparkles,
-  Info,
-  Lightbulb,
   Plus,
   Share2,
   Download,
-  Edit,
-  Cloud,
-  Coins,
   MapPin,
-  Shield,
-  Heart,
+  Search,
+  Trash2,
+  Clock,
+  ChevronDown,
+  ChevronUp,
   Users,
-  Phone,
-  AlertTriangle,
+  Edit,
 } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { type TripPreferences, type TripPlan } from "@shared/schema";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { type TripPreferences, type TripPlan, type ItineraryDay, type Activity as SchemaActivity } from "@shared/schema";
 
-type PlanningStep = "preferences" | "loading" | "results";
+type PlanningStep = "preferences" | "results";
 
 const TRIP_STORAGE_KEY = "tripplanner_current_trip";
+
+// Helper to generate empty days from date range
+function generateEmptyDays(startDate: string, endDate: string): ItineraryDay[] {
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+  const days: ItineraryDay[] = [];
+  
+  let currentDate = new Date(start);
+  let dayNumber = 1;
+  
+  while (currentDate <= end) {
+    const dateStr = currentDate.toLocaleDateString("en-US", { 
+      weekday: "short", 
+      month: "short", 
+      day: "numeric" 
+    });
+    
+    days.push({
+      day: dayNumber,
+      date: dateStr,
+      title: `Day ${dayNumber}`,
+      activities: [],
+      dailyBudget: 0,
+    });
+    
+    currentDate.setDate(currentDate.getDate() + 1);
+    dayNumber++;
+  }
+  
+  return days;
+}
+
+// Create empty trip plan from preferences
+function createEmptyTripPlan(preferences: TripPreferences): TripPlan {
+  return {
+    id: `trip-${Date.now()}`,
+    preferences,
+    flights: [],
+    hotels: [],
+    weather: [],
+    currency: { code: "USD", rate: 1, symbol: "$", name: "US Dollar" },
+    videos: [],
+    itinerary: generateEmptyDays(preferences.startDate, preferences.endDate),
+    safety: {
+      overallRisk: "low",
+      healthAdvice: [],
+      travelAdvisories: [],
+      emergencyNumbers: { police: "911", ambulance: "911", fire: "911" },
+      localCustoms: [],
+      visaRequirements: "Puerto Rico is a U.S. territory - no visa required for U.S. citizens.",
+    },
+    totalEstimatedCost: 0,
+    createdAt: new Date().toISOString(),
+  };
+}
 
 export function Plan() {
   const [, navigate] = useLocation();
   const searchParams = useSearch();
   const { toast } = useToast();
   
-  // Initialize state from localStorage if available
   const [step, setStep] = useState<PlanningStep>(() => {
     try {
       const saved = localStorage.getItem(TRIP_STORAGE_KEY);
@@ -76,28 +127,6 @@ export function Plan() {
     } catch {}
     return null;
   });
-  
-  const [loadingProgress, setLoadingProgress] = useState(0);
-  const [loadingMessage, setLoadingMessage] = useState("");
-  const [addedActivities, setAddedActivities] = useState<string[]>([]);
-  const [searchedPlaces, setSearchedPlaces] = useState<Array<{
-    title: string;
-    description: string;
-    location: string;
-    time: string;
-    duration: string;
-    type: string;
-    dayNumber: number;
-  }>>(() => {
-    try {
-      const saved = localStorage.getItem(TRIP_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        return parsed.searchedPlaces || [];
-      }
-    } catch {}
-    return [];
-  });
 
   const [travelers, setTravelers] = useState<Array<{ id: string; name: string }>>(() => {
     try {
@@ -110,39 +139,54 @@ export function Plan() {
     return [];
   });
 
-  const handleAddActivity = (activity: Activity) => {
-    if (!addedActivities.includes(activity.name)) {
-      setAddedActivities(prev => [...prev, activity.name]);
-      toast({
-        title: "Activity added to your plan!",
-        description: `${activity.name} has been added to your trip.`,
-      });
-    }
-  };
+  // Dialog states
+  const [showAddDialog, setShowAddDialog] = useState(false);
+  const [showSearchDialog, setShowSearchDialog] = useState(false);
+  const [showSuggestionsDialog, setShowSuggestionsDialog] = useState(false);
+  const [selectedDay, setSelectedDay] = useState<number>(1);
+  const [expandedDays, setExpandedDays] = useState<Set<number>>(new Set([1]));
 
-  const handleAddSearchedPlace = (place: {
-    title: string;
-    description: string;
-    location: string;
-    time: string;
-    duration: string;
-    type: string;
-    dayNumber: number;
-  }) => {
-    setSearchedPlaces(prev => [...prev, place]);
-  };
+  // Custom activity form
+  const [customActivity, setCustomActivity] = useState({
+    title: "",
+    location: "",
+    time: "09:00",
+    duration: "1 hour",
+    description: "",
+    type: "activity" as SchemaActivity["type"],
+  });
 
-  // Save trip plan, searched places, and travelers to localStorage whenever they change
+  // Save to localStorage
   useEffect(() => {
     if (tripPlan) {
       localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify({ 
         tripPlan, 
-        searchedPlaces,
         travelers,
         savedAt: Date.now() 
       }));
     }
-  }, [tripPlan, searchedPlaces, travelers]);
+  }, [tripPlan, travelers]);
+
+  const urlParams = new URLSearchParams(searchParams);
+  const destinationFromUrl = urlParams.get("destination") || "";
+
+  const handleSubmit = (preferences: TripPreferences) => {
+    const emptyPlan = createEmptyTripPlan(preferences);
+    setTripPlan(emptyPlan);
+    setStep("results");
+    setExpandedDays(new Set([1]));
+    toast({
+      title: "Trip created!",
+      description: `Start adding activities to your ${emptyPlan.itinerary.length}-day trip.`,
+    });
+  };
+
+  const handleStartOver = () => {
+    localStorage.removeItem(TRIP_STORAGE_KEY);
+    setTripPlan(null);
+    setTravelers([]);
+    setStep("preferences");
+  };
 
   const handleUpdateTravelers = (updatedTravelers: Array<{ id: string; name: string }>) => {
     setTravelers(updatedTravelers);
@@ -152,522 +196,518 @@ export function Plan() {
     });
   };
 
-  const urlParams = new URLSearchParams(searchParams);
-  const destinationFromUrl = urlParams.get("destination") || "";
-
-  const planTripMutation = useMutation({
-    mutationFn: async (preferences: TripPreferences) => {
-      const response = await apiRequest("POST", "/api/plan-trip", preferences);
-      const data = await response.json();
-      return data as TripPlan;
-    },
-    onSuccess: (data) => {
-      setTripPlan(data);
-      setStep("results");
-      toast({
-        title: "Trip planned successfully!",
-        description: `Your ${data.itinerary.length}-day adventure to ${data.preferences.destination} is ready.`,
-      });
-    },
-    onError: (error: Error) => {
-      setStep("preferences");
-      toast({
-        title: "Planning failed",
-        description: error.message || "Something went wrong. Please try again.",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const handleSubmit = async (preferences: TripPreferences) => {
-    setStep("loading");
-    setLoadingProgress(0);
-    
-    const loadingSteps = [
-      { progress: 20, message: "Checking weather forecasts..." },
-      { progress: 40, message: "Getting currency rates..." },
-      { progress: 60, message: "Curating travel videos..." },
-      { progress: 80, message: "Finding must-see attractions..." },
-      { progress: 100, message: "Finalizing your trip plan..." },
-    ];
-
-    let stepIndex = 0;
-    const interval = setInterval(() => {
-      if (stepIndex < loadingSteps.length) {
-        setLoadingProgress(loadingSteps[stepIndex].progress);
-        setLoadingMessage(loadingSteps[stepIndex].message);
-        stepIndex++;
+  const toggleDay = (dayNum: number) => {
+    setExpandedDays(prev => {
+      const next = new Set(prev);
+      if (next.has(dayNum)) {
+        next.delete(dayNum);
+      } else {
+        next.add(dayNum);
       }
-    }, 800);
-
-    try {
-      await planTripMutation.mutateAsync(preferences);
-    } finally {
-      clearInterval(interval);
-    }
+      return next;
+    });
   };
 
-  const handleDownloadPDF = async () => {
+  const openAddDialog = (dayNum: number) => {
+    setSelectedDay(dayNum);
+    setCustomActivity({
+      title: "",
+      location: "",
+      time: "09:00",
+      duration: "1 hour",
+      description: "",
+      type: "activity",
+    });
+    setShowAddDialog(true);
+  };
+
+  const openSearchDialog = (dayNum: number) => {
+    setSelectedDay(dayNum);
+    setShowSearchDialog(true);
+  };
+
+  const openSuggestionsDialog = (dayNum: number) => {
+    setSelectedDay(dayNum);
+    setShowSuggestionsDialog(true);
+  };
+
+  const handleAddCustomActivity = () => {
+    if (!tripPlan || !customActivity.title.trim()) return;
+
+    const newActivity: SchemaActivity = {
+      id: `custom-${Date.now()}`,
+      time: customActivity.time,
+      title: customActivity.title.trim(),
+      description: customActivity.description.trim() || `Visit ${customActivity.title}`,
+      location: customActivity.location.trim() || tripPlan.preferences.destination,
+      duration: customActivity.duration,
+      type: customActivity.type,
+    };
+
+    const updatedItinerary = tripPlan.itinerary.map(day => {
+      if (day.day === selectedDay) {
+        const activities = [...day.activities, newActivity].sort((a, b) => 
+          a.time.localeCompare(b.time)
+        );
+        return { ...day, activities };
+      }
+      return day;
+    });
+
+    setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+    setShowAddDialog(false);
+    toast({ title: "Activity added!", description: `${newActivity.title} added to Day ${selectedDay}` });
+  };
+
+  const handleAddFromSearch = (place: {
+    title: string;
+    description: string;
+    location: string;
+    time: string;
+    duration: string;
+    type: string;
+    dayNumber: number;
+  }) => {
+    if (!tripPlan) return;
+
+    const newActivity: SchemaActivity = {
+      id: `search-${Date.now()}`,
+      time: place.time,
+      title: place.title,
+      description: place.description,
+      location: place.location,
+      duration: place.duration,
+      type: place.type as SchemaActivity["type"],
+    };
+
+    const updatedItinerary = tripPlan.itinerary.map(day => {
+      if (day.day === place.dayNumber) {
+        const activities = [...day.activities, newActivity].sort((a, b) => 
+          a.time.localeCompare(b.time)
+        );
+        return { ...day, activities };
+      }
+      return day;
+    });
+
+    setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+    toast({ title: "Place added!", description: `${place.title} added to Day ${place.dayNumber}` });
+  };
+
+  const handleAddSuggestedActivity = (activity: Activity) => {
+    if (!tripPlan) return;
+
+    const activityTypeMap: Record<string, SchemaActivity["type"]> = {
+      beach: "sightseeing",
+      nature: "sightseeing",
+      culture: "activity",
+      historic: "sightseeing",
+      food: "food",
+      adventure: "activity",
+    };
+
+    const newActivity: SchemaActivity = {
+      id: `suggested-${Date.now()}`,
+      time: "10:00",
+      title: activity.name,
+      description: activity.description,
+      location: tripPlan.preferences.destination,
+      duration: "2 hours",
+      type: activityTypeMap[activity.type] || "activity",
+    };
+
+    const updatedItinerary = tripPlan.itinerary.map(day => {
+      if (day.day === selectedDay) {
+        const activities = [...day.activities, newActivity].sort((a, b) => 
+          a.time.localeCompare(b.time)
+        );
+        return { ...day, activities };
+      }
+      return day;
+    });
+
+    setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+    setShowSuggestionsDialog(false);
+    toast({ title: "Activity added!", description: `${activity.name} added to Day ${selectedDay}` });
+  };
+
+  const handleRemoveActivity = (dayNum: number, activityId: string) => {
+    if (!tripPlan) return;
+
+    const updatedItinerary = tripPlan.itinerary.map(day => {
+      if (day.day === dayNum) {
+        return { ...day, activities: day.activities.filter(a => a.id !== activityId) };
+      }
+      return day;
+    });
+
+    setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+    toast({ title: "Activity removed" });
+  };
+
+  const handleDownload = () => {
     if (!tripPlan) return;
     
-    try {
-      const response = await fetch("/api/export/pdf", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tripPlan }),
-      });
-      
-      if (response.ok) {
-        const blob = await response.blob();
-        const url = URL.createObjectURL(blob);
-        const filename = `trip-to-${tripPlan.preferences.destination.replace(/[^a-zA-Z0-9]/g, "-")}.txt`;
-        
-        // Create download link and trigger download
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        a.style.display = "none";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        toast({ title: "Trip plan downloaded!" });
-        
-        // Clean up after delay
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    let text = `My Trip to ${tripPlan.preferences.destination}\n`;
+    text += `${tripPlan.preferences.startDate} to ${tripPlan.preferences.endDate}\n`;
+    text += `Travelers: ${tripPlan.preferences.travelers}\n\n`;
+    
+    tripPlan.itinerary.forEach((day) => {
+      text += `=== Day ${day.day}: ${day.date} ===\n`;
+      if (day.activities.length === 0) {
+        text += "  No activities planned yet\n";
       } else {
-        throw new Error("Download failed");
+        day.activities.forEach((activity) => {
+          text += `  ${activity.time} - ${activity.title}\n`;
+          text += `    Location: ${activity.location}\n`;
+          text += `    Duration: ${activity.duration}\n`;
+        });
       }
-    } catch (error) {
-      toast({
-        title: "Download failed",
-        description: "Could not generate trip plan. Please try again.",
-        variant: "destructive",
-      });
-    }
-  };
-
-  const generateShareText = () => {
-    if (!tripPlan) return "";
-    
-    const { preferences, itinerary } = tripPlan;
-    let text = `My ${itinerary.length}-Day Trip to ${preferences.destination}\n`;
-    text += `${preferences.startDate} to ${preferences.endDate}\n`;
-    text += `Travelers: ${preferences.travelers}\n\n`;
-    
-    itinerary.forEach((day) => {
-      text += `Day ${day.day}: ${day.title}\n`;
-      day.activities.forEach((activity) => {
-        text += `  - ${activity.time}: ${activity.title}\n`;
-      });
       text += "\n";
     });
     
-    text += `\nPlanned with TripPlanner`;
-    return text;
+    const blob = new Blob([text], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `trip-to-${tripPlan.preferences.destination.replace(/[^a-zA-Z0-9]/g, "-")}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast({ title: "Trip plan downloaded!" });
   };
 
   const handleShare = async () => {
     if (!tripPlan) return;
-
-    const shareText = generateShareText();
     
-    const shareData = {
-      title: `Trip to ${tripPlan.preferences.destination}`,
-      text: shareText,
-    };
+    let text = `My Trip to ${tripPlan.preferences.destination}\n`;
+    text += `${tripPlan.preferences.startDate} - ${tripPlan.preferences.endDate}\n\n`;
+    
+    tripPlan.itinerary.forEach((day) => {
+      if (day.activities.length > 0) {
+        text += `Day ${day.day}:\n`;
+        day.activities.forEach((a) => text += `- ${a.time}: ${a.title}\n`);
+        text += "\n";
+      }
+    });
 
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData);
-        toast({ title: "Shared successfully!" });
-      } catch (error) {
-        // User cancelled - try clipboard fallback
-        try {
-          await navigator.clipboard.writeText(shareText);
-          toast({ title: "Trip copied to clipboard!" });
-        } catch {
-          // Clipboard failed too
-        }
-      }
-    } else {
-      // Fallback: copy to clipboard
-      try {
-        await navigator.clipboard.writeText(shareText);
-        toast({ title: "Trip copied to clipboard! Paste it in your message." });
-      } catch {
-        toast({ 
-          title: "Could not copy", 
-          description: "Please manually copy your trip details.",
-          variant: "destructive" 
-        });
-      }
+    try {
+      await navigator.clipboard.writeText(text);
+      toast({ title: "Copied to clipboard!" });
+    } catch {
+      toast({ title: "Could not copy", variant: "destructive" });
     }
   };
 
-  const handleEmailShare = () => {
-    if (!tripPlan) return;
-    
-    const subject = encodeURIComponent(`My Trip to ${tripPlan.preferences.destination}`);
-    const body = encodeURIComponent(generateShareText());
-    window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
-  };
-
-  const handleSmsShare = () => {
-    if (!tripPlan) return;
-    
-    const text = encodeURIComponent(generateShareText());
-    // Use sms: protocol - works on mobile
-    window.open(`sms:?body=${text}`, "_blank");
-  };
-
-  const handleStartOver = () => {
-    setStep("preferences");
-    setTripPlan(null);
-    localStorage.removeItem(TRIP_STORAGE_KEY);
-  };
-
-  if (step === "loading") {
-    return (
-      <div className="flex min-h-[80vh] flex-col items-center justify-center px-4">
-        <div className="mx-auto w-full max-w-md text-center">
-          <div className="mb-8">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-              <Sparkles className="h-8 w-8 animate-pulse text-primary" />
-            </div>
-            <h2 className="font-serif text-2xl font-bold">Planning Your Trip</h2>
-            <p className="mt-2 text-muted-foreground">{loadingMessage}</p>
-          </div>
-          
-          <Progress value={loadingProgress} className="h-2" />
-          <p className="mt-2 text-sm text-muted-foreground">{loadingProgress}%</p>
-
-          <div className="mt-8 grid grid-cols-4 gap-4">
-            {[
-              { icon: Sun, label: "Weather", done: loadingProgress >= 20 },
-              { icon: DollarSign, label: "Currency", done: loadingProgress >= 40 },
-              { icon: Play, label: "Videos", done: loadingProgress >= 60 },
-              { icon: Calendar, label: "Attractions", done: loadingProgress >= 80 },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className={`flex flex-col items-center gap-1 rounded-lg p-3 transition-colors ${
-                  item.done ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
-                }`}
-              >
-                <item.icon className="h-5 w-5" />
-                <span className="text-xs font-medium">{item.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
+  // Results view
   if (step === "results" && tripPlan) {
+    const totalActivities = tripPlan.itinerary.reduce((sum, day) => sum + day.activities.length, 0);
+
     return (
-      <div className="mx-auto max-w-7xl px-4 py-4 sm:py-8">
-        <div className="mb-4 sm:mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
-          <Button variant="ghost" size="sm" onClick={handleStartOver} data-testid="button-start-over">
+      <div className="mx-auto max-w-3xl px-4 py-4 sm:py-8">
+        {/* Header */}
+        <div className="mb-6">
+          <Button variant="ghost" size="sm" onClick={handleStartOver} className="mb-4" data-testid="button-start-over">
             <ChevronLeft className="mr-1 h-4 w-4" />
-            Plan Another Trip
+            Start New Trip
           </Button>
-          <div className="flex items-center gap-2 flex-wrap">
-            <InviteTravelers tripPlan={tripPlan} />
-            <Button variant="outline" size="sm" onClick={() => planTripMutation.mutate(tripPlan.preferences)} data-testid="button-refresh">
-              <RefreshCw className="mr-2 h-4 w-4" />
-              Refresh Data
-            </Button>
+          
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h1 className="font-serif text-2xl font-bold">
+                {tripPlan.preferences.destination}
+              </h1>
+              <p className="text-muted-foreground flex items-center gap-4 mt-1 flex-wrap">
+                <span className="flex items-center gap-1">
+                  <Calendar className="h-4 w-4" />
+                  {tripPlan.itinerary.length} days
+                </span>
+                <span className="flex items-center gap-1">
+                  <Users className="h-4 w-4" />
+                  {tripPlan.preferences.travelers} travelers
+                </span>
+                <span className="flex items-center gap-1">
+                  <MapPin className="h-4 w-4" />
+                  {totalActivities} activities
+                </span>
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" onClick={handleShare} data-testid="button-share">
+                <Share2 className="h-4 w-4 mr-1" />
+                Share
+              </Button>
+              <Button variant="outline" size="sm" onClick={handleDownload} data-testid="button-download">
+                <Download className="h-4 w-4 mr-1" />
+                Download
+              </Button>
+            </div>
           </div>
         </div>
 
-        <Alert className="mb-6" data-testid="alert-disclaimer">
-          <Info className="h-4 w-4" />
-          <AlertDescription className="text-sm">
-            <strong>Please Note:</strong> This trip plan is generated by AI for informational purposes only. 
-            Always verify details and check{" "}
-            <a 
-              href="https://travel.state.gov/content/travel.html" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="underline hover:text-foreground"
-            >
-              official travel advisories
-            </a>
-            {" "}before booking.
-          </AlertDescription>
-        </Alert>
-
-        <Card className="mb-6 border-primary/20 bg-primary/5" data-testid="guidance-card">
-          <CardContent className="pt-4 pb-4">
-            <div className="flex items-start gap-3">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                <Lightbulb className="h-4 w-4 text-primary" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-medium text-sm mb-2">Your Trip is Ready! Here's What You Can Do:</h3>
-                <div className="grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
-                  <div className="flex items-center gap-2">
-                    <Edit className="h-3.5 w-3.5 shrink-0 text-primary" />
-                    <span>Click any activity to edit times or details</span>
+        {/* Days */}
+        <div className="space-y-4">
+          {tripPlan.itinerary.map((day) => (
+            <Card key={day.day} className="overflow-hidden" data-testid={`day-card-${day.day}`}>
+              {/* Day Header */}
+              <div 
+                className="flex items-center justify-between p-4 cursor-pointer hover-elevate"
+                onClick={() => toggleDay(day.day)}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+                    {day.day}
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Plus className="h-3.5 w-3.5 shrink-0 text-primary" />
-                    <span>Add custom stops using the "+" button on each day</span>
+                  <div>
+                    <h3 className="font-medium">{day.date}</h3>
+                    <p className="text-sm text-muted-foreground">
+                      {day.activities.length === 0 
+                        ? "No activities yet" 
+                        : `${day.activities.length} ${day.activities.length === 1 ? "activity" : "activities"}`}
+                    </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Share2 className="h-3.5 w-3.5 shrink-0 text-primary" />
-                    <span>Share your trip via email or message</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Download className="h-3.5 w-3.5 shrink-0 text-primary" />
-                    <span>Download your itinerary to keep offline</span>
-                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  {expandedDays.has(day.day) ? (
+                    <ChevronUp className="h-5 w-5 text-muted-foreground" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                  )}
                 </div>
               </div>
-            </div>
-          </CardContent>
-        </Card>
 
-        <TripSummary
-          tripPlan={tripPlan}
-          travelers={travelers}
-          onDownloadPDF={handleDownloadPDF}
-          onShare={handleShare}
-          onEmailShare={handleEmailShare}
-          onSmsShare={handleSmsShare}
-          onUpdateTravelers={handleUpdateTravelers}
-        />
+              {/* Day Content */}
+              {expandedDays.has(day.day) && (
+                <CardContent className="border-t pt-4 pb-4">
+                  {/* Activities */}
+                  {day.activities.length > 0 && (
+                    <div className="space-y-3 mb-4">
+                      {day.activities.map((activity) => (
+                        <div 
+                          key={activity.id} 
+                          className="flex items-start gap-3 p-3 rounded-lg bg-muted/50 group"
+                          data-testid={`activity-${activity.id}`}
+                        >
+                          <div className="flex flex-col items-center">
+                            <Clock className="h-4 w-4 text-muted-foreground" />
+                            <span className="text-xs text-muted-foreground mt-1">{activity.time}</span>
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium">{activity.title}</p>
+                            <p className="text-sm text-muted-foreground">{activity.location}</p>
+                            <p className="text-xs text-muted-foreground">{activity.duration}</p>
+                          </div>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="opacity-0 group-hover:opacity-100 transition-opacity"
+                            onClick={() => handleRemoveActivity(day.day, activity.id)}
+                            data-testid={`remove-activity-${activity.id}`}
+                          >
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
-        <div className="mt-6 space-y-6">
-          <ItineraryBuilder
-            itinerary={tripPlan.itinerary}
-            externalPlaces={searchedPlaces}
-            onAddPlace={handleAddSearchedPlace}
-          />
+                  {/* Empty State */}
+                  {day.activities.length === 0 && (
+                    <div className="text-center py-6 text-muted-foreground">
+                      <MapPin className="h-8 w-8 mx-auto mb-2 opacity-50" />
+                      <p>No activities planned for this day</p>
+                      <p className="text-sm">Add activities below to build your itinerary</p>
+                    </div>
+                  )}
 
-          <Accordion type="multiple" className="w-full space-y-4" data-testid="trip-info-accordions">
-            <AccordionItem value="weather" className="border rounded-lg px-4">
-              <AccordionTrigger className="py-4" data-testid="accordion-weather">
-                <div className="flex items-center gap-2">
-                  <Cloud className="h-4 w-4 text-blue-500" />
-                  <span className="font-medium">Weather Forecast</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="pb-4">
-                <WeatherWidget
-                  weather={tripPlan.weather}
-                  destination={tripPlan.preferences.destination.split(",")[0]}
+                  {/* Add Activity Buttons */}
+                  <div className="flex flex-wrap gap-2 mt-4">
+                    <Button 
+                      variant="default" 
+                      size="sm" 
+                      onClick={() => openAddDialog(day.day)}
+                      data-testid={`add-custom-day-${day.day}`}
+                    >
+                      <Plus className="h-4 w-4 mr-1" />
+                      Add Activity
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      onClick={() => openSearchDialog(day.day)}
+                      data-testid={`search-places-day-${day.day}`}
+                    >
+                      <Search className="h-4 w-4 mr-1" />
+                      Search Places
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      onClick={() => openSuggestionsDialog(day.day)}
+                      data-testid={`browse-suggestions-day-${day.day}`}
+                    >
+                      <Sparkles className="h-4 w-4 mr-1" />
+                      Browse Suggestions
+                    </Button>
+                  </div>
+                </CardContent>
+              )}
+            </Card>
+          ))}
+        </div>
+
+        {/* Add Custom Activity Dialog */}
+        <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle>Add Activity to Day {selectedDay}</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4 py-4">
+              <div className="space-y-2">
+                <Label htmlFor="title">Activity Name *</Label>
+                <Input
+                  id="title"
+                  placeholder="e.g., Visit El Morro"
+                  value={customActivity.title}
+                  onChange={(e) => setCustomActivity({ ...customActivity, title: e.target.value })}
+                  data-testid="input-activity-title"
                 />
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="currency" className="border rounded-lg px-4">
-              <AccordionTrigger className="py-4" data-testid="accordion-currency">
-                <div className="flex items-center gap-2">
-                  <Coins className="h-4 w-4 text-green-500" />
-                  <span className="font-medium">Currency Converter</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="pb-4">
-                <CurrencyConverter
-                  baseCurrency="USD"
-                  destinationCurrency={tripPlan.currency}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="location">Location</Label>
+                <Input
+                  id="location"
+                  placeholder="e.g., Old San Juan"
+                  value={customActivity.location}
+                  onChange={(e) => setCustomActivity({ ...customActivity, location: e.target.value })}
+                  data-testid="input-activity-location"
                 />
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="activities" className="border rounded-lg px-4">
-              <AccordionTrigger className="py-4" data-testid="accordion-activities">
-                <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-red-500" />
-                  <span className="font-medium">Suggested Activities</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="pb-4">
-                <ActivitySelector />
-                <div className="mt-4">
-                  <SuggestedActivities 
-                    destination={tripPlan.preferences.destination}
-                    onAddActivity={handleAddActivity}
-                    addedActivities={addedActivities}
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="time">Time</Label>
+                  <Input
+                    id="time"
+                    type="time"
+                    value={customActivity.time}
+                    onChange={(e) => setCustomActivity({ ...customActivity, time: e.target.value })}
+                    data-testid="input-activity-time"
                   />
                 </div>
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="videos" className="border rounded-lg px-4">
-              <AccordionTrigger className="py-4" data-testid="accordion-videos">
-                <div className="flex items-center gap-2">
-                  <Play className="h-4 w-4 text-purple-500" />
-                  <span className="font-medium">Inspiration Videos</span>
+                <div className="space-y-2">
+                  <Label htmlFor="duration">Duration</Label>
+                  <Select 
+                    value={customActivity.duration} 
+                    onValueChange={(v) => setCustomActivity({ ...customActivity, duration: v })}
+                  >
+                    <SelectTrigger data-testid="select-activity-duration">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="30 minutes">30 min</SelectItem>
+                      <SelectItem value="1 hour">1 hour</SelectItem>
+                      <SelectItem value="1.5 hours">1.5 hours</SelectItem>
+                      <SelectItem value="2 hours">2 hours</SelectItem>
+                      <SelectItem value="3 hours">3 hours</SelectItem>
+                      <SelectItem value="Half day">Half day</SelectItem>
+                      <SelectItem value="Full day">Full day</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
-              </AccordionTrigger>
-              <AccordionContent className="pb-4">
-                <YouTubeVideoGrid
-                  videos={tripPlan.videos}
-                  destination={tripPlan.preferences.destination.split(",")[0]}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="type">Category</Label>
+                <Select 
+                  value={customActivity.type} 
+                  onValueChange={(v) => setCustomActivity({ ...customActivity, type: v as SchemaActivity["type"] })}
+                >
+                  <SelectTrigger data-testid="select-activity-type">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="sightseeing">Sightseeing</SelectItem>
+                    <SelectItem value="activity">Activity</SelectItem>
+                    <SelectItem value="food">Food & Dining</SelectItem>
+                    <SelectItem value="transport">Transport</SelectItem>
+                    <SelectItem value="accommodation">Accommodation</SelectItem>
+                    <SelectItem value="shopping">Shopping</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="description">Notes (optional)</Label>
+                <Textarea
+                  id="description"
+                  placeholder="Any additional notes..."
+                  value={customActivity.description}
+                  onChange={(e) => setCustomActivity({ ...customActivity, description: e.target.value })}
+                  data-testid="input-activity-description"
                 />
-              </AccordionContent>
-            </AccordionItem>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setShowAddDialog(false)}>Cancel</Button>
+              <Button onClick={handleAddCustomActivity} disabled={!customActivity.title.trim()} data-testid="button-save-activity">
+                Add Activity
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
 
-            <AccordionItem value="safety" className="border rounded-lg px-4">
-              <AccordionTrigger className="py-4" data-testid="accordion-safety">
-                <div className="flex items-center gap-2">
-                  <Shield className="h-4 w-4 text-amber-500" />
-                  <span className="font-medium">Safety & Travel Advisory</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="pb-4">
-                <div className="space-y-4">
-                  <Alert className="border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950">
-                    <AlertTriangle className="h-4 w-4 text-amber-600" />
-                    <AlertDescription className="text-amber-800 dark:text-amber-200">
-                      Always check the latest travel advisories before your trip.
-                    </AlertDescription>
-                  </Alert>
-                  <div className="space-y-3">
-                    <div className="p-3 rounded-lg bg-muted/50">
-                      <h4 className="font-medium text-sm mb-1">General Safety</h4>
-                      <p className="text-sm text-muted-foreground">Puerto Rico is generally safe for tourists. Exercise normal precautions, especially in urban areas at night. Keep valuables secure and be aware of your surroundings.</p>
-                    </div>
-                    <div className="p-3 rounded-lg bg-muted/50">
-                      <h4 className="font-medium text-sm mb-1">Natural Hazards</h4>
-                      <p className="text-sm text-muted-foreground">Be aware of strong ocean currents at beaches. During hurricane season (June-November), monitor weather updates. Some hiking trails may be slippery after rain.</p>
-                    </div>
-                    <div className="p-3 rounded-lg bg-muted/50">
-                      <h4 className="font-medium text-sm mb-1">Road Safety</h4>
-                      <p className="text-sm text-muted-foreground">Mountain roads can be narrow and winding. Drive carefully, especially in rural areas. Watch for potholes and be cautious during heavy rain.</p>
-                    </div>
-                  </div>
-                </div>
-              </AccordionContent>
-            </AccordionItem>
+        {/* Search Places Dialog */}
+        <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
+          <DialogContent className="sm:max-w-2xl max-h-[80vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Search Places to Add</DialogTitle>
+            </DialogHeader>
+            <PlaceSearch
+              onAddPlace={(place) => {
+                handleAddFromSearch(place);
+                setShowSearchDialog(false);
+              }}
+              availableDays={tripPlan.itinerary.map(d => d.day)}
+            />
+          </DialogContent>
+        </Dialog>
 
-            <AccordionItem value="health" className="border rounded-lg px-4">
-              <AccordionTrigger className="py-4" data-testid="accordion-health">
-                <div className="flex items-center gap-2">
-                  <Heart className="h-4 w-4 text-red-500" />
-                  <span className="font-medium">Health Information</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="pb-4">
-                <div className="space-y-3">
-                  <div className="p-3 rounded-lg bg-muted/50">
-                    <h4 className="font-medium text-sm mb-1">Healthcare Access</h4>
-                    <p className="text-sm text-muted-foreground">Puerto Rico has modern healthcare facilities. US health insurance is accepted. Major hospitals are located in San Juan, Ponce, and Mayaguez.</p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-muted/50">
-                    <h4 className="font-medium text-sm mb-1">Sun Protection</h4>
-                    <p className="text-sm text-muted-foreground">The tropical sun is strong. Use SPF 30+ sunscreen, wear hats, and stay hydrated. Seek shade during peak hours (10am-4pm).</p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-muted/50">
-                    <h4 className="font-medium text-sm mb-1">Mosquito Protection</h4>
-                    <p className="text-sm text-muted-foreground">Use insect repellent, especially in rural and forested areas. Dengue fever cases occur occasionally. Wear long sleeves at dawn and dusk.</p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-muted/50">
-                    <h4 className="font-medium text-sm mb-1">Water Safety</h4>
-                    <p className="text-sm text-muted-foreground">Tap water is safe to drink in most areas. Bottled water is widely available. Be cautious with food from street vendors.</p>
-                  </div>
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="customs" className="border rounded-lg px-4">
-              <AccordionTrigger className="py-4" data-testid="accordion-customs">
-                <div className="flex items-center gap-2">
-                  <Users className="h-4 w-4 text-indigo-500" />
-                  <span className="font-medium">Local Customs & Culture</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="pb-4">
-                <div className="space-y-3">
-                  <div className="p-3 rounded-lg bg-muted/50">
-                    <h4 className="font-medium text-sm mb-1">Language</h4>
-                    <p className="text-sm text-muted-foreground">Spanish and English are official languages. Most tourist areas have English speakers, but learning basic Spanish phrases is appreciated.</p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-muted/50">
-                    <h4 className="font-medium text-sm mb-1">Greetings</h4>
-                    <p className="text-sm text-muted-foreground">Puerto Ricans are warm and friendly. Greetings with a handshake or light kiss on the cheek are common. "Buenos dias" (good morning) is always appreciated.</p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-muted/50">
-                    <h4 className="font-medium text-sm mb-1">Dining Etiquette</h4>
-                    <p className="text-sm text-muted-foreground">Tipping 15-20% is customary at restaurants. Dinner is typically served late (7-9pm). "Sobremesa" (lingering after meals) is a cherished tradition.</p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-muted/50">
-                    <h4 className="font-medium text-sm mb-1">Dress Code</h4>
-                    <p className="text-sm text-muted-foreground">Casual, light clothing is appropriate. Cover up when visiting churches. Beachwear should be reserved for beaches and pools only.</p>
-                  </div>
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="emergency" className="border rounded-lg px-4">
-              <AccordionTrigger className="py-4" data-testid="accordion-emergency">
-                <div className="flex items-center gap-2">
-                  <Phone className="h-4 w-4 text-rose-500" />
-                  <span className="font-medium">Emergency Contacts</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="pb-4">
-                <div className="space-y-3">
-                  <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800">
-                    <h4 className="font-medium text-sm mb-1 text-rose-700 dark:text-rose-300">Emergency Services</h4>
-                    <p className="text-lg font-bold text-rose-600 dark:text-rose-400">911</p>
-                    <p className="text-sm text-rose-600 dark:text-rose-400">Police, Fire, Ambulance</p>
-                  </div>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="p-3 rounded-lg bg-muted/50">
-                      <h4 className="font-medium text-sm mb-1">Puerto Rico Tourism</h4>
-                      <p className="text-sm text-muted-foreground">1-800-866-7827</p>
-                    </div>
-                    <div className="p-3 rounded-lg bg-muted/50">
-                      <h4 className="font-medium text-sm mb-1">Poison Control</h4>
-                      <p className="text-sm text-muted-foreground">1-800-222-1222</p>
-                    </div>
-                    <div className="p-3 rounded-lg bg-muted/50">
-                      <h4 className="font-medium text-sm mb-1">Coast Guard</h4>
-                      <p className="text-sm text-muted-foreground">(787) 289-2041</p>
-                    </div>
-                    <div className="p-3 rounded-lg bg-muted/50">
-                      <h4 className="font-medium text-sm mb-1">Road Assistance</h4>
-                      <p className="text-sm text-muted-foreground">(787) 343-2550</p>
-                    </div>
-                  </div>
-                  <Alert className="border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-950">
-                    <Info className="h-4 w-4 text-blue-600" />
-                    <AlertDescription className="text-blue-800 dark:text-blue-200">
-                      Save these numbers in your phone before traveling. US cell phones work normally in Puerto Rico.
-                    </AlertDescription>
-                  </Alert>
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </div>
+        {/* Suggestions Dialog */}
+        <Dialog open={showSuggestionsDialog} onOpenChange={setShowSuggestionsDialog}>
+          <DialogContent className="sm:max-w-2xl max-h-[80vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Suggested Activities for Day {selectedDay}</DialogTitle>
+            </DialogHeader>
+            <SuggestedActivities
+              destination={tripPlan.preferences.destination}
+              onAddActivity={handleAddSuggestedActivity}
+              addedActivities={tripPlan.itinerary.flatMap(d => d.activities.map(a => a.title))}
+            />
+          </DialogContent>
+        </Dialog>
       </div>
     );
   }
 
+  // Preferences form
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 lg:py-16">
+    <div className="mx-auto max-w-3xl px-4 py-8 lg:py-16">
       <div className="mb-8 text-center">
         <Badge variant="outline" className="mb-4">
           <Sparkles className="mr-1 h-3 w-3" />
-          AI-Powered Planning
+          Build Your Trip
         </Badge>
         <h1 className="font-serif text-3xl font-bold sm:text-4xl">
-          Plan Your Perfect Trip
+          Plan Your Puerto Rico Adventure
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-          Tell us about your dream vacation and we'll create a personalized itinerary 
-          with weather forecasts, must-see attractions, and local recommendations.
+          Tell us your dates and we'll create a day-by-day planner for you to fill with activities, 
+          restaurants, and attractions across all 78 municipalities.
         </p>
       </div>
 
       <TripPlannerForm 
         onSubmit={handleSubmit} 
-        isLoading={planTripMutation.isPending}
+        isLoading={false}
       />
     </div>
   );
