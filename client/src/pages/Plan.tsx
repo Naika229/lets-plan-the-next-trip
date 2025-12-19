@@ -6,7 +6,6 @@ import { io, Socket } from "socket.io-client";
 import { TripPlannerForm } from "@/components/TripPlannerForm";
 import { SuggestedActivities, type Activity } from "@/components/SuggestedActivities";
 import { PlaceSearch } from "@/components/PlaceSearch";
-import { ShareBar } from "@/components/ShareBar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -1274,9 +1273,6 @@ export function Plan() {
             <ChevronLeft className="mr-1 h-4 w-4" />
             Start New Trip
           </Button>
-          
-          {/* Floating share bar for mobile */}
-          <ShareBar />
           
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>

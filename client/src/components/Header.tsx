@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/lib/theme-context";
 import { useCurrency, currencies } from "@/lib/currency-context";
-import { Moon, Sun, Menu, X, Palmtree, Share2, ExternalLink } from "lucide-react";
+import { Moon, Sun, Menu, X, Palmtree, Share2, ExternalLink, Copy, MessageCircle, Mail } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import {
@@ -25,8 +25,10 @@ export function Header() {
   const { toast } = useToast();
   const { partner, isPartnerSite } = usePartner();
 
-  const handleShareWebsite = async () => {
-    const shareUrl = `${window.location.origin}?ref=share`;
+  const shareUrl = `${window.location.origin}?ref=share`;
+  const shareMessage = "Plan your Puerto Rico trip with this awesome tool!";
+
+  const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(shareUrl);
       toast({
@@ -34,11 +36,19 @@ export function Header() {
         description: "Share this link with friends to help them discover Puerto Rico trip planning.",
       });
     } catch {
-      toast({
-        title: "Share this site",
-        description: shareUrl,
-      });
+      prompt("Copy this link:", shareUrl);
     }
+  };
+
+  const handleShareText = () => {
+    const body = encodeURIComponent(`${shareMessage}\n\n${shareUrl}`);
+    window.location.href = `sms:?&body=${body}`;
+  };
+
+  const handleShareEmail = () => {
+    const subject = encodeURIComponent("Plan Your Puerto Rico Trip!");
+    const body = encodeURIComponent(`${shareMessage}\n\n${shareUrl}`);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
   };
 
   const navLinks = [
@@ -150,15 +160,32 @@ export function Header() {
               </Button>
             </div>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handleShareWebsite}
-              aria-label="Share this website"
-              data-testid="button-share-website"
-            >
-              <Share2 className="h-5 w-5" />
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Share this website"
+                  data-testid="button-share-website"
+                >
+                  <Share2 className="h-5 w-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={handleCopyLink} data-testid="share-copy-link">
+                  <Copy className="h-4 w-4 mr-2" />
+                  Copy Link
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleShareText} data-testid="share-text-message">
+                  <MessageCircle className="h-4 w-4 mr-2" />
+                  Text Message
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleShareEmail} data-testid="share-email">
+                  <Mail className="h-4 w-4 mr-2" />
+                  Email
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
 
             <Button
               variant="ghost"
