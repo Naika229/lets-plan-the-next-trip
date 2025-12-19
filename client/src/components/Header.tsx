@@ -13,11 +13,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { PuertoRicoFlag } from "./PuertoRicoFlag";
 import { usePartner } from "@/contexts/PartnerContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Badge } from "@/components/ui/badge";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
   const { currency, setCurrency } = useCurrency();
+  const { language, setLanguage, t } = useLanguage();
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { toast } = useToast();
@@ -40,11 +42,11 @@ export function Header() {
   };
 
   const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/plan", label: "Plan a Trip" },
-    { href: "/my-trips", label: "My Trips" },
-    { href: "/destinations", label: "Destinations" },
-    { href: "/inspiration", label: "Inspiration" },
+    { href: "/", label: t.nav.home },
+    { href: "/plan", label: t.nav.plan },
+    { href: "/my-trips", label: t.nav.myTrips },
+    { href: "/destinations", label: t.nav.destinations },
+    { href: "/inspiration", label: t.nav.inspiration },
   ];
 
   return (
@@ -121,6 +123,27 @@ export function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
 
+            <div className="flex items-center border rounded-md overflow-hidden" data-testid="language-toggle">
+              <Button
+                variant={language === "en" ? "default" : "ghost"}
+                size="sm"
+                className="rounded-none px-2"
+                onClick={() => setLanguage("en")}
+                data-testid="button-lang-en"
+              >
+                EN
+              </Button>
+              <Button
+                variant={language === "es" ? "default" : "ghost"}
+                size="sm"
+                className="rounded-none px-2"
+                onClick={() => setLanguage("es")}
+                data-testid="button-lang-es"
+              >
+                ES
+              </Button>
+            </div>
+
             <Button
               variant="ghost"
               size="icon"
@@ -158,7 +181,7 @@ export function Header() {
 
             <Link href="/plan?new=true" className="hidden md:block">
               <Button data-testid="button-start-planning">
-                Start Planning
+                {t.hero.startPlanning}
               </Button>
             </Link>
           </div>
@@ -180,7 +203,7 @@ export function Header() {
               ))}
               <Link href="/plan?new=true" onClick={() => setMobileMenuOpen(false)}>
                 <Button className="mt-2 w-full" data-testid="mobile-button-start-planning">
-                  Start Planning
+                  {t.hero.startPlanning}
                 </Button>
               </Link>
             </div>

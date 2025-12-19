@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/lib/theme-context";
 import { CurrencyProvider } from "@/lib/currency-context";
 import { PartnerProvider } from "@/contexts/PartnerContext";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
@@ -47,8 +48,9 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <CurrencyProvider>
-          <PartnerProvider>
+        <LanguageProvider>
+          <CurrencyProvider>
+            <PartnerProvider>
             <TooltipProvider>
               <div className="flex min-h-screen flex-col">
                 <Header />
@@ -60,8 +62,9 @@ function App() {
               <Toaster />
               <CookieConsent />
             </TooltipProvider>
-          </PartnerProvider>
-        </CurrencyProvider>
+            </PartnerProvider>
+          </CurrencyProvider>
+        </LanguageProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );
