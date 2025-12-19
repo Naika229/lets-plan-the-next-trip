@@ -23,7 +23,7 @@ export const partners: PartnerConfig[] = [
     id: "oterovillage",
     name: "Otero Village",
     subdomain: "oterovillage",
-    websiteUrl: "https://www.oterovillage.com",
+    websiteUrl: "",
     description: "Community vacation planning",
   },
 ];

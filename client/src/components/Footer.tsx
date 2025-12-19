@@ -63,16 +63,20 @@ export function Footer() {
             <div className="text-center space-y-2">
               <p className="text-xs text-muted-foreground">
                 {t.footer.licensedTo}{" "}
-                <a 
-                  href={partner.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium hover:text-foreground transition-colors inline-flex items-center gap-1"
-                  data-testid="footer-partner-link"
-                >
-                  {partner.name}
-                  <ExternalLink className="h-3 w-3" />
-                </a>
+                {partner.websiteUrl ? (
+                  <a 
+                    href={partner.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium hover:text-foreground transition-colors inline-flex items-center gap-1"
+                    data-testid="footer-partner-link"
+                  >
+                    {partner.name}
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                ) : (
+                  <span className="font-medium" data-testid="footer-partner-name">{partner.name}</span>
+                )}
               </p>
               <p className="text-xs text-muted-foreground">
                 {t.footer.poweredBy} Amo Properties LLC - {t.footer.licensedUse}

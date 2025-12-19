@@ -75,16 +75,22 @@ export function Header() {
                 <Badge variant="secondary" className="text-xs">
                   Licensed to
                 </Badge>
-                <a 
-                  href={partner.websiteUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors"
-                  data-testid="link-partner-website"
-                >
-                  {partner.name}
-                  <ExternalLink className="h-3 w-3" />
-                </a>
+                {partner.websiteUrl ? (
+                  <a 
+                    href={partner.websiteUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                    data-testid="link-partner-website"
+                  >
+                    {partner.name}
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                ) : (
+                  <span className="text-sm font-medium text-foreground" data-testid="text-partner-name">
+                    {partner.name}
+                  </span>
+                )}
               </div>
             )}
           </div>
