@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useLocation, useSearch } from "wouter";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { io, Socket } from "socket.io-client";
 import { TripPlannerForm } from "@/components/TripPlannerForm";
 import { SuggestedActivities, type Activity } from "@/components/SuggestedActivities";
@@ -216,6 +217,7 @@ export function Plan() {
   const [, navigate] = useLocation();
   const searchParams = useSearch();
   const { toast } = useToast();
+  const { t } = useLanguage();
   
   const [step, setStep] = useState<PlanningStep>(() => {
     try {
@@ -1039,7 +1041,7 @@ export function Plan() {
                 </span>
                 <span className="flex items-center gap-1">
                   <MapPin className="h-4 w-4" />
-                  {totalActivities} activities
+                  {totalActivities} {t.plan.activities}
                 </span>
               </p>
             </div>
@@ -1047,39 +1049,39 @@ export function Plan() {
               {isCollabConnected && connectedTravelers.length > 0 && (
                 <Badge variant="outline" className="text-blue-600 border-blue-600">
                   <Users className="h-3 w-3 mr-1" />
-                  {connectedTravelers.length} online
+                  {connectedTravelers.length} {t.plan.online}
                 </Badge>
               )}
               <Badge variant="outline" className="text-green-600 border-green-600">
                 <Check className="h-3 w-3 mr-1" />
-                {isCollabConnected ? "Synced" : "Auto-saved"}
+                {isCollabConnected ? t.plan.synced : t.plan.autoSaved}
               </Badge>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm" data-testid="button-share">
                     <Share2 className="h-4 w-4 mr-1" />
-                    Share
+                    {t.plan.share}
                     <ChevronDown className="h-4 w-4 ml-1" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem onClick={handleShareEmail} data-testid="share-email">
                     <Mail className="h-4 w-4 mr-2" />
-                    Share via Email
+                    {t.plan.shareViaEmail}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={handleShareText} data-testid="share-text">
                     <MessageSquare className="h-4 w-4 mr-2" />
-                    Share via Text
+                    {t.plan.shareViaText}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={handleShareCopy} data-testid="share-copy">
                     <Copy className="h-4 w-4 mr-2" />
-                    Copy to Clipboard
+                    {t.plan.copyToClipboard}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
               <Button variant="outline" size="sm" onClick={handleDownload} data-testid="button-download">
                 <Download className="h-4 w-4 mr-1" />
-                Download
+                {t.plan.download}
               </Button>
             </div>
           </div>
@@ -1091,10 +1093,10 @@ export function Plan() {
             <Users className="h-5 w-5 text-green-600 dark:text-green-400 shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-medium text-green-900 dark:text-green-100">
-                Real-time Sync Enabled
+                {t.plan.realtimeSyncTitle}
               </p>
               <p className="text-sm text-green-700 dark:text-green-300">
-                Changes you make here are instantly visible to all connected travelers. Add activities and everyone will see them in real-time.
+                {t.plan.realtimeSyncDesc}
               </p>
             </div>
           </div>
@@ -1117,8 +1119,8 @@ export function Plan() {
                     <h3 className="font-medium">{day.date}</h3>
                     <p className="text-sm text-muted-foreground">
                       {day.activities.length === 0 
-                        ? "No activities yet" 
-                        : `${day.activities.length} ${day.activities.length === 1 ? "activity" : "activities"}`}
+                        ? t.plan.noActivities 
+                        : `${day.activities.length} ${t.plan.activities}`}
                     </p>
                   </div>
                 </div>
@@ -1156,7 +1158,7 @@ export function Plan() {
                         data-testid={`add-day-before-${day.day}`}
                       >
                         <Plus className="h-4 w-4 mr-2" />
-                        Add Day Before
+                        {t.plan.addDayBefore}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onClick={(e) => {
@@ -1166,7 +1168,7 @@ export function Plan() {
                         data-testid={`add-day-after-${day.day}`}
                       >
                         <Plus className="h-4 w-4 mr-2" />
-                        Add Day After
+                        {t.plan.addDayAfter}
                       </DropdownMenuItem>
                       {tripPlan.itinerary.length > 2 && (
                         <DropdownMenuItem
@@ -1251,7 +1253,7 @@ export function Plan() {
                       <DropdownMenuTrigger asChild>
                         <Button variant="outline" size="sm" data-testid={`add-activity-day-${day.day}`}>
                           <Plus className="h-4 w-4 mr-1" />
-                          Add Activity
+                          {t.plan.addActivity}
                           <ChevronDown className="h-4 w-4 ml-1" />
                         </Button>
                       </DropdownMenuTrigger>
@@ -1295,7 +1297,7 @@ export function Plan() {
                       <div className="relative flex-1 min-w-[200px]">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                         <Input
-                          placeholder="Search all Puerto Rico attractions..."
+                          placeholder={t.plan.searchAllPR + "..."}
                           className="pl-9"
                           value={daySearchQuery[day.day] || ""}
                           onChange={(e) => setDaySearchQuery({ ...daySearchQuery, [day.day]: e.target.value })}
@@ -1310,7 +1312,7 @@ export function Plan() {
                           <SelectValue placeholder="Filter" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="all">All Regions</SelectItem>
+                          <SelectItem value="all">{t.plan.allRegions}</SelectItem>
                           {allRegions.map(region => (
                             <SelectItem key={region} value={region}>{region}</SelectItem>
                           ))}
@@ -1389,9 +1391,9 @@ export function Plan() {
 
                   {/* Daily Notes */}
                   <div className="pt-3">
-                    <Label className="text-xs text-muted-foreground mb-1 block">Day Notes</Label>
+                    <Label className="text-xs text-muted-foreground mb-1 block">{t.plan.dayNotes}</Label>
                     <Textarea
-                      placeholder="Add notes for this day..."
+                      placeholder={t.plan.addNotesForDay}
                       className="min-h-[60px] text-sm"
                       value={dayNotes[day.day] || ""}
                       onChange={(e) => setDayNotes({ ...dayNotes, [day.day]: e.target.value })}
