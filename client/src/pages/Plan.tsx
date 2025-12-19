@@ -108,6 +108,7 @@ function getTownCoordinates(townName: string): [number, number] | null {
 type PlanningStep = "preferences" | "results";
 
 const TRIP_STORAGE_KEY = "tripplanner_current_trip";
+const SHARED_TRIPS_KEY = "tripplanner_shared_trips";
 
 // Helper to parse YYYY-MM-DD string as local date (avoids UTC shift)
 function parseLocalDate(dateStr: string): Date {
@@ -1109,6 +1110,65 @@ export function Plan() {
                       data-testid={`day-notes-${day.day}`}
                     />
                   </div>
+
+                  {/* Things to Do Snippet - based on towns in this day's activities */}
+                  {(() => {
+                    const townsInDay = Array.from(new Set(day.activities.map(a => a.location)));
+                    if (townsInDay.length === 0) return null;
+                    
+                    const suggestions = townsInDay.flatMap(townName => {
+                      const town = puertoRicoTowns.find(t => t.name.toLowerCase() === townName.toLowerCase());
+                      if (!town) return [];
+                      const existingNames = day.activities.map(a => a.title.toLowerCase());
+                      return town.attractions
+                        .filter(attr => !existingNames.includes(attr.name.toLowerCase()))
+                        .slice(0, 3)
+                        .map(attr => ({ ...attr, town: town.name }));
+                    });
+                    
+                    if (suggestions.length === 0) return null;
+                    
+                    return (
+                      <div className="pt-4 border-t mt-4">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Sparkles className="h-4 w-4 text-amber-500" />
+                          <Label className="text-xs font-medium">More things to do nearby</Label>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {suggestions.slice(0, 6).map((sugg, idx) => (
+                            <Badge
+                              key={`${sugg.name}-${idx}`}
+                              variant="outline"
+                              className="cursor-pointer hover-elevate text-xs"
+                              onClick={() => {
+                                const newActivity: SchemaActivity = {
+                                  id: `suggestion-${Date.now()}-${idx}`,
+                                  time: "12:00",
+                                  title: sugg.name,
+                                  description: sugg.description,
+                                  location: sugg.town,
+                                  duration: "1-2 hours",
+                                  type: sugg.type === "food" ? "food" : sugg.type === "historic" ? "sightseeing" : "activity",
+                                };
+                                const updatedItinerary = tripPlan.itinerary.map(d => {
+                                  if (d.day === day.day) {
+                                    return { ...d, activities: [...d.activities, newActivity].sort((a, b) => a.time.localeCompare(b.time)) };
+                                  }
+                                  return d;
+                                });
+                                setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+                                toast({ title: "Added!", description: `${sugg.name} added to Day ${day.day}` });
+                              }}
+                              data-testid={`suggestion-${sugg.name.replace(/\s+/g, '-').toLowerCase()}`}
+                            >
+                              <Plus className="h-3 w-3 mr-1" />
+                              {sugg.name}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </CardContent>
               )}
             </Card>
@@ -1491,7 +1551,7 @@ export function Plan() {
               {/* Add new traveler */}
               <div className="flex gap-2">
                 <Input
-                  placeholder="Enter traveler name"
+                  placeholder="Enter traveler name or email"
                   value={newTravelerName}
                   onChange={(e) => setNewTravelerName(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleAddTraveler()}
@@ -1500,6 +1560,47 @@ export function Plan() {
                 <Button onClick={handleAddTraveler} disabled={!newTravelerName.trim()} data-testid="button-add-traveler">
                   <Plus className="h-4 w-4 mr-1" />
                   Add
+                </Button>
+              </div>
+
+              {/* Share with travelers section */}
+              <div className="pt-4 border-t space-y-3">
+                <Label className="text-sm font-medium">Share Trip with Travelers</Label>
+                <p className="text-xs text-muted-foreground">
+                  Send the trip details to your travelers via email or message
+                </p>
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => {
+                    const text = getTripText();
+                    const subject = encodeURIComponent(`You're invited to collaborate on our trip to ${tripPlan?.preferences.destination || "Puerto Rico"}!`);
+                    const travelerNames = travelers.length > 0 ? travelers.map(t => t.name).join(", ") : "friend";
+                    const body = encodeURIComponent(`Hi ${travelerNames}!\n\nI've added you as a collaborator on our upcoming trip. Here are the current details:\n\n${text}\n\nLet me know your thoughts and feel free to suggest changes!`);
+                    window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
+                    toast({ title: "Opening email client...", description: "Send the invite to your travelers" });
+                  }}
+                  data-testid="button-send-traveler-invite"
+                >
+                  <Mail className="h-4 w-4 mr-2" />
+                  Send Trip via Email
+                </Button>
+                <Button
+                  variant="ghost"
+                  className="w-full"
+                  onClick={async () => {
+                    const text = `Trip to ${tripPlan?.preferences.destination}\n${tripPlan?.preferences.startDate} - ${tripPlan?.preferences.endDate}\n\n${getTripText()}\n\nYou're invited to collaborate on this trip!`;
+                    try {
+                      await navigator.clipboard.writeText(text);
+                      toast({ title: "Trip details copied!", description: "Paste and send to your travelers" });
+                    } catch {
+                      toast({ title: "Could not copy", variant: "destructive" });
+                    }
+                  }}
+                  data-testid="button-copy-traveler-invite"
+                >
+                  <Copy className="h-4 w-4 mr-2" />
+                  Copy Trip Details
                 </Button>
               </div>
 
