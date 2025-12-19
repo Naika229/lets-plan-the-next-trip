@@ -366,11 +366,25 @@ export function Plan() {
   useEffect(() => {
     if (!collaborationRoomId) return;
 
-    const socket = io({
+    console.log("[Sync] Initializing socket connection for room:", collaborationRoomId);
+    
+    // Get the base URL for socket connection
+    const socketUrl = window.location.origin;
+    console.log("[Sync] Connecting to:", socketUrl);
+    
+    const socket = io(socketUrl, {
       path: "/socket.io",
-      transports: ["websocket", "polling"],
+      transports: ["polling", "websocket"], // Start with polling for reliability
+      reconnection: true,
+      reconnectionAttempts: 10,
+      reconnectionDelay: 1000,
+      timeout: 20000,
     });
     socketRef.current = socket;
+
+    socket.on("connect_error", (error) => {
+      console.error("[Sync] Connection error:", error.message);
+    });
 
     socket.on("connect", () => {
       console.log("[Sync] Socket connected, joining room:", collaborationRoomId);
