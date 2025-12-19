@@ -10,7 +10,7 @@ export const tripPreferencesSchema = z.object({
   startDate: z.string().min(1, "Start date is required"),
   endDate: z.string().min(1, "End date is required"),
   budget: z.enum(["budget", "moderate", "luxury"]),
-  travelStyle: z.array(z.enum(["adventure", "relaxation", "cultural", "family", "romantic", "solo"])).min(1).max(2),
+  travelStyle: z.array(z.enum(["adventure", "relaxation", "cultural", "family", "romantic", "solo", "foodie", "nature", "nightlife", "photography"])).min(1).max(2),
   interests: z.array(z.string()).min(1, "Select at least one interest"),
   travelers: z.number().min(1).max(20),
 });

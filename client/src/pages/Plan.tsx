@@ -118,39 +118,73 @@ function parseLocalDate(dateStr: string): Date {
   return new Date(year, month - 1, day);
 }
 
-// Helper to generate only Arrival and Departure days
+// Helper to recalculate dates for all days based on start date
+function recalculateDayDates(itinerary: ItineraryDay[], startDate: string): ItineraryDay[] {
+  const start = parseLocalDate(startDate);
+  
+  return itinerary.map((day, index) => {
+    const dayDate = new Date(start);
+    dayDate.setDate(start.getDate() + index);
+    
+    const formattedDate = dayDate.toLocaleDateString("en-US", { 
+      weekday: "short", 
+      month: "short", 
+      day: "numeric" 
+    });
+    
+    let title = day.title;
+    if (index === 0) {
+      title = "Arrival";
+    } else if (index === itinerary.length - 1) {
+      title = "Departure";
+    } else if (title === "Arrival" || title === "Departure") {
+      title = `Day ${index + 1}`;
+    }
+    
+    return {
+      ...day,
+      day: index + 1,
+      date: formattedDate,
+      title,
+    };
+  });
+}
+
+// Helper to generate all days between start and end dates
 function generateInitialDays(startDate: string, endDate: string): ItineraryDay[] {
   const start = parseLocalDate(startDate);
   const end = parseLocalDate(endDate);
   
-  const arrivalDate = start.toLocaleDateString("en-US", { 
-    weekday: "short", 
-    month: "short", 
-    day: "numeric" 
-  });
+  const days: ItineraryDay[] = [];
+  const totalDays = Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
   
-  const departureDate = end.toLocaleDateString("en-US", { 
-    weekday: "short", 
-    month: "short", 
-    day: "numeric" 
-  });
-  
-  return [
-    {
-      day: 1,
-      date: arrivalDate,
-      title: "Arrival",
+  for (let i = 0; i < totalDays; i++) {
+    const dayDate = new Date(start);
+    dayDate.setDate(start.getDate() + i);
+    
+    const formattedDate = dayDate.toLocaleDateString("en-US", { 
+      weekday: "short", 
+      month: "short", 
+      day: "numeric" 
+    });
+    
+    let title = `Day ${i + 1}`;
+    if (i === 0) {
+      title = "Arrival";
+    } else if (i === totalDays - 1) {
+      title = "Departure";
+    }
+    
+    days.push({
+      day: i + 1,
+      date: formattedDate,
+      title,
       activities: [],
       dailyBudget: 0,
-    },
-    {
-      day: 2,
-      date: departureDate,
-      title: "Departure",
-      activities: [],
-      dailyBudget: 0,
-    },
-  ];
+    });
+  }
+  
+  return days;
 }
 
 // Create empty trip plan from preferences
@@ -575,23 +609,22 @@ export function Plan() {
   const handleAddDayBefore = (dayNum: number) => {
     if (!tripPlan) return;
     
-    const updatedItinerary = tripPlan.itinerary.flatMap((day, index) => {
-      if (day.day === dayNum) {
-        const newDay: ItineraryDay = {
-          day: dayNum,
-          date: `Day ${dayNum}`,
-          title: `Day ${dayNum}`,
-          activities: [],
-          dailyBudget: 0,
-        };
-        return [newDay, { ...day, day: day.day + 1 }];
-      }
-      if (day.day > dayNum) {
-        return [{ ...day, day: day.day + 1 }];
-      }
-      return [day];
-    });
-
+    const insertIndex = dayNum - 1;
+    const newDay: ItineraryDay = {
+      day: dayNum,
+      date: "",
+      title: `Day ${dayNum}`,
+      activities: [],
+      dailyBudget: 0,
+    };
+    
+    const newItinerary = [
+      ...tripPlan.itinerary.slice(0, insertIndex),
+      newDay,
+      ...tripPlan.itinerary.slice(insertIndex),
+    ];
+    
+    const updatedItinerary = recalculateDayDates(newItinerary, tripPlan.preferences.startDate);
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     setExpandedDays(prev => new Set([...Array.from(prev), dayNum]));
     toast({ title: "Day added", description: `New day inserted before Day ${dayNum}` });
@@ -600,47 +633,32 @@ export function Plan() {
   const handleAddDayAfter = (dayNum: number) => {
     if (!tripPlan) return;
     
-    const newDayNum = dayNum + 1;
-    const updatedItinerary = tripPlan.itinerary.flatMap((day) => {
-      if (day.day === dayNum) {
-        const newDay: ItineraryDay = {
-          day: newDayNum,
-          date: `Day ${newDayNum}`,
-          title: `Day ${newDayNum}`,
-          activities: [],
-          dailyBudget: 0,
-        };
-        return [day, newDay];
-      }
-      if (day.day > dayNum) {
-        return [{ ...day, day: day.day + 1 }];
-      }
-      return [day];
-    });
-
+    const insertIndex = dayNum;
+    const newDay: ItineraryDay = {
+      day: dayNum + 1,
+      date: "",
+      title: `Day ${dayNum + 1}`,
+      activities: [],
+      dailyBudget: 0,
+    };
+    
+    const newItinerary = [
+      ...tripPlan.itinerary.slice(0, insertIndex),
+      newDay,
+      ...tripPlan.itinerary.slice(insertIndex),
+    ];
+    
+    const updatedItinerary = recalculateDayDates(newItinerary, tripPlan.preferences.startDate);
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
-    setExpandedDays(prev => new Set([...Array.from(prev), newDayNum]));
+    setExpandedDays(prev => new Set([...Array.from(prev), dayNum + 1]));
     toast({ title: "Day added", description: `New day inserted after Day ${dayNum}` });
   };
 
   const handleDeleteDay = (dayNum: number) => {
     if (!tripPlan || tripPlan.itinerary.length <= 2) return;
     
-    const updatedItinerary = tripPlan.itinerary
-      .filter(day => day.day !== dayNum)
-      .map((day, index, arr) => {
-        // Renumber and reassign Arrival/Departure titles
-        const newDay = { ...day, day: index + 1 };
-        if (index === 0) {
-          newDay.title = "Arrival";
-        } else if (index === arr.length - 1) {
-          newDay.title = "Departure";
-        } else if (newDay.title === "Arrival" || newDay.title === "Departure") {
-          newDay.title = `Day ${index + 1}`;
-        }
-        return newDay;
-      });
-
+    const filteredItinerary = tripPlan.itinerary.filter(day => day.day !== dayNum);
+    const updatedItinerary = recalculateDayDates(filteredItinerary, tripPlan.preferences.startDate);
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     toast({ title: "Day removed", description: `Day ${dayNum} has been deleted` });
   };
