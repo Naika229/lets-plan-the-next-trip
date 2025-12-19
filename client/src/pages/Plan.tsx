@@ -277,6 +277,68 @@ export function Plan() {
     });
   };
 
+  const handleAddDayBefore = (dayNum: number) => {
+    if (!tripPlan) return;
+    
+    const updatedItinerary = tripPlan.itinerary.flatMap((day, index) => {
+      if (day.day === dayNum) {
+        const newDay: ItineraryDay = {
+          day: dayNum,
+          date: `Day ${dayNum}`,
+          title: `Day ${dayNum}`,
+          activities: [],
+          dailyBudget: 0,
+        };
+        return [newDay, { ...day, day: day.day + 1 }];
+      }
+      if (day.day > dayNum) {
+        return [{ ...day, day: day.day + 1 }];
+      }
+      return [day];
+    });
+
+    setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+    setExpandedDays(prev => new Set([...Array.from(prev), dayNum]));
+    toast({ title: "Day added", description: `New day inserted before Day ${dayNum}` });
+  };
+
+  const handleAddDayAfter = (dayNum: number) => {
+    if (!tripPlan) return;
+    
+    const newDayNum = dayNum + 1;
+    const updatedItinerary = tripPlan.itinerary.flatMap((day) => {
+      if (day.day === dayNum) {
+        const newDay: ItineraryDay = {
+          day: newDayNum,
+          date: `Day ${newDayNum}`,
+          title: `Day ${newDayNum}`,
+          activities: [],
+          dailyBudget: 0,
+        };
+        return [day, newDay];
+      }
+      if (day.day > dayNum) {
+        return [{ ...day, day: day.day + 1 }];
+      }
+      return [day];
+    });
+
+    setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+    setExpandedDays(prev => new Set([...Array.from(prev), newDayNum]));
+    toast({ title: "Day added", description: `New day inserted after Day ${dayNum}` });
+  };
+
+  const handleDeleteDay = (dayNum: number) => {
+    if (!tripPlan) return;
+    
+    const updatedItinerary = tripPlan.itinerary
+      .filter(day => day.day !== dayNum)
+      .map((day, index) => ({ ...day, day: index + 1 }));
+
+    setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+    toast({ title: "Day removed", description: `Day ${dayNum} has been deleted` });
+  };
+
   const openAddDialog = (dayNum: number) => {
     setSelectedDay(dayNum);
     setCustomActivity({
@@ -551,6 +613,53 @@ export function Plan() {
                       <Edit className="h-4 w-4" />
                     </Button>
                   )}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={(e) => e.stopPropagation()}
+                        data-testid={`day-options-${day.day}`}
+                      >
+                        <Edit className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleAddDayBefore(day.day);
+                        }}
+                        data-testid={`add-day-before-${day.day}`}
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add Day Before
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleAddDayAfter(day.day);
+                        }}
+                        data-testid={`add-day-after-${day.day}`}
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add Day After
+                      </DropdownMenuItem>
+                      {day.title !== "Arrival" && day.title !== "Departure" && (
+                        <DropdownMenuItem
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteDay(day.day);
+                          }}
+                          className="text-destructive"
+                          data-testid={`delete-day-${day.day}`}
+                        >
+                          <Trash2 className="h-4 w-4 mr-2" />
+                          Delete Day
+                        </DropdownMenuItem>
+                      )}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                   {expandedDays.has(day.day) ? (
                     <ChevronUp className="h-5 w-5 text-muted-foreground" />
                   ) : (
