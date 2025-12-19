@@ -33,14 +33,20 @@ function downloadQR(id: string, name: string) {
 }
 
 export default function QRCodes() {
+  // Use the current origin for QR codes (works in both dev and production)
+  const baseUrl = typeof window !== 'undefined' 
+    ? window.location.origin 
+    : 'https://planthenexttrip.com';
+  
   return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-2">Licensed Partner QR Codes</h1>
-      <p className="text-muted-foreground mb-8">Official licensed subdomain access codes for PlanTheNextTrip partners</p>
+      <p className="text-muted-foreground mb-8">Scan to access partner-branded trip planning</p>
       
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {partners.map((partner) => {
-          const url = `https://${partner.subdomain}.planthenexttrip.com`;
+          // Use query parameter for immediate access
+          const url = `${baseUrl}?partner=${partner.subdomain}`;
           return (
             <Card key={partner.id}>
               <CardHeader>
