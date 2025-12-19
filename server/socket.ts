@@ -540,8 +540,13 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
       const { roomId, tripState, userName } = data;
       if (!roomId || !tripState) return;
       
+      const roomName = `sync-${roomId}`;
+      const socketsInRoom = io.sockets.adapter.rooms.get(roomName);
+      const roomSize = socketsInRoom ? socketsInRoom.size : 0;
+      
       console.log(`[Sync] Received state update for room ${roomId} from ${userName}`);
-      console.log(`[Sync] Broadcasting to sync-${roomId}`);
+      console.log(`[Sync] Room ${roomName} has ${roomSize} sockets`);
+      console.log(`[Sync] Activities in state: ${tripState.tripPlan?.itinerary?.reduce((s: number, d: any) => s + (d.activities?.length || 0), 0) || 0}`);
       
       // Update module-level cached state
       syncRoomStates.set(roomId, { 
@@ -551,10 +556,11 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
       });
       
       // Broadcast to everyone else in the room
-      socket.to(`sync-${roomId}`).emit("sync-state-update", {
+      socket.to(roomName).emit("sync-state-update", {
         tripState,
         updatedBy: userName || "A traveler",
       });
+      console.log(`[Sync] Broadcasted to ${roomSize - 1} other sockets in room`);
     });
 
     socket.on("disconnect", () => {

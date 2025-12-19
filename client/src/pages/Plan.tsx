@@ -376,6 +376,9 @@ export function Plan() {
       console.log("[Sync] Socket connected, joining room:", collaborationRoomId);
       setIsCollabConnected(true);
       const state = tripStateRef.current;
+      console.log("[Sync] Current state has tripPlan:", !!state.tripPlan);
+      console.log("[Sync] Activities:", state.tripPlan?.itinerary?.reduce((s: number, d: any) => s + d.activities.length, 0) || 0);
+      
       // Join with current state so server can share with late joiners
       socket.emit("join-sync-room", {
         roomId: collaborationRoomId,
@@ -388,6 +391,23 @@ export function Plan() {
           ownerName: state.ownerName,
         } : undefined,
       });
+      
+      // Also broadcast immediately to ensure all peers get the latest state
+      if (state.tripPlan) {
+        setTimeout(() => {
+          socket.emit("sync-trip-state", {
+            roomId: collaborationRoomId,
+            tripState: {
+              tripPlan: state.tripPlan,
+              travelers: state.travelers,
+              dayNotes: state.dayNotes,
+              tripNotes: state.tripNotes,
+              ownerName: state.ownerName,
+            },
+            userName: state.ownerName || "Traveler",
+          });
+        }, 100);
+      }
     });
 
     socket.on("disconnect", () => {
@@ -459,11 +479,21 @@ export function Plan() {
 
   // Broadcast changes to other collaborators
   useEffect(() => {
-    if (!collaborationRoomId || !tripPlan || !socketRef.current || isReceivingUpdate.current || !isCollabConnected) return;
+    // Skip if not in a collaboration room or if we're receiving an update
+    if (!collaborationRoomId || !tripPlan || isReceivingUpdate.current) {
+      return;
+    }
+    
+    // Skip if socket not ready yet - will broadcast when it connects
+    if (!socketRef.current?.connected) {
+      console.log("[Sync] Socket not connected, will sync when connected");
+      return;
+    }
     
     const debounceTimer = setTimeout(() => {
       if (socketRef.current?.connected) {
-        console.log("Broadcasting trip update to room:", collaborationRoomId);
+        console.log("[Sync] Broadcasting trip update to room:", collaborationRoomId);
+        console.log("[Sync] Activities count:", tripPlan.itinerary.reduce((sum, d) => sum + d.activities.length, 0));
         socketRef.current.emit("sync-trip-state", {
           roomId: collaborationRoomId,
           tripState: {
@@ -475,11 +505,13 @@ export function Plan() {
           },
           userName: ownerName || "Traveler",
         });
+      } else {
+        console.log("[Sync] Socket disconnected during debounce, skipping broadcast");
       }
-    }, 500); // Debounce to avoid too many updates
+    }, 300); // Reduced debounce for faster sync
 
     return () => clearTimeout(debounceTimer);
-  }, [tripPlan, travelers, dayNotes, tripNotes, collaborationRoomId, ownerName, isCollabConnected]);
+  }, [tripPlan, travelers, dayNotes, tripNotes, collaborationRoomId, ownerName]);
 
   // Save to localStorage
   useEffect(() => {

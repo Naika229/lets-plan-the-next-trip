@@ -78,7 +78,14 @@ export default function RetrieveTrip() {
   }, [searchParams, toast]);
 
   const handleGoToTrip = () => {
-    navigate("/plan");
+    // Navigate with collaborate parameter to join the sync room
+    const params = new URLSearchParams(searchParams);
+    const id = params.get("id");
+    if (id) {
+      navigate(`/plan?collaborate=trip-${id}`);
+    } else {
+      navigate("/plan");
+    }
   };
 
   return (
