@@ -2,10 +2,18 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
-import { tripPreferencesSchema, insertInquirySchema } from "@shared/schema";
+import { 
+  tripPreferencesSchema, insertInquirySchema,
+  collabTrips, tripItems, tripEdits, collabTripMembers,
+  insertTripItemSchema, tripItemContentSchema,
+  type CollabTrip, type TripItem, type TripEdit
+} from "@shared/schema";
 import { generateItinerary } from "./openai-helper";
 import { z } from "zod";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
+import { setupSocketIO, getAuditLogs, exportAuditLogs } from "./socket";
+import { db } from "./db";
+import { eq, and, asc, desc } from "drizzle-orm";
 
 // Collaborative trip planning rooms
 interface TripRoom {
@@ -174,9 +182,230 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   
+  // Set up Socket.IO for real-time collaboration
+  const io = setupSocketIO(httpServer);
+  
   // Set up authentication FIRST
   await setupAuth(app);
   registerAuthRoutes(app);
+  
+  // ========== COLLABORATIVE TRIP API ROUTES ==========
+  
+  // Create a new collaborative trip
+  app.post("/api/collab-trips", async (req, res) => {
+    try {
+      const { title, destination, startDate, endDate, ownerId, partnerCode } = req.body;
+      
+      const [trip] = await db.insert(collabTrips).values({
+        title: title || "New Trip",
+        destination,
+        startDate,
+        endDate,
+        ownerId,
+        partnerCode,
+      }).returning();
+      
+      // Add owner as admin member
+      if (ownerId) {
+        await db.insert(collabTripMembers).values({
+          tripId: trip.id,
+          userId: ownerId,
+          role: "admin",
+        });
+      }
+      
+      res.json(trip);
+    } catch (error) {
+      console.error("Error creating collab trip:", error);
+      res.status(500).json({ error: "Failed to create trip" });
+    }
+  });
+  
+  // Get collaborative trip by ID
+  app.get("/api/collab-trips/:tripId", async (req, res) => {
+    try {
+      const { tripId } = req.params;
+      
+      const [trip] = await db.select().from(collabTrips).where(eq(collabTrips.id, tripId));
+      
+      if (!trip) {
+        return res.status(404).json({ error: "Trip not found" });
+      }
+      
+      const items = await db
+        .select()
+        .from(tripItems)
+        .where(eq(tripItems.tripId, tripId))
+        .orderBy(asc(tripItems.dayIndex), asc(tripItems.position));
+      
+      const members = await db
+        .select()
+        .from(collabTripMembers)
+        .where(eq(collabTripMembers.tripId, tripId));
+      
+      res.json({ trip, items, members });
+    } catch (error) {
+      console.error("Error fetching collab trip:", error);
+      res.status(500).json({ error: "Failed to fetch trip" });
+    }
+  });
+  
+  // Get trip by partner code (for QR codes / subdomains)
+  app.get("/api/collab-trips/partner/:partnerCode", async (req, res) => {
+    try {
+      const { partnerCode } = req.params;
+      
+      const [trip] = await db
+        .select()
+        .from(collabTrips)
+        .where(eq(collabTrips.partnerCode, partnerCode));
+      
+      if (!trip) {
+        return res.status(404).json({ error: "Trip not found" });
+      }
+      
+      const items = await db
+        .select()
+        .from(tripItems)
+        .where(eq(tripItems.tripId, trip.id))
+        .orderBy(asc(tripItems.dayIndex), asc(tripItems.position));
+      
+      res.json({ trip, items, embedEnabled: trip.embedEnabled });
+    } catch (error) {
+      console.error("Error fetching partner trip:", error);
+      res.status(500).json({ error: "Failed to fetch trip" });
+    }
+  });
+  
+  // Get read-only embed view for hotels/resorts
+  app.get("/api/embed/:tripId", async (req, res) => {
+    try {
+      const { tripId } = req.params;
+      
+      const [trip] = await db
+        .select()
+        .from(collabTrips)
+        .where(and(
+          eq(collabTrips.id, tripId),
+          eq(collabTrips.embedEnabled, true)
+        ));
+      
+      if (!trip) {
+        return res.status(404).json({ error: "Embed not available" });
+      }
+      
+      const items = await db
+        .select()
+        .from(tripItems)
+        .where(eq(tripItems.tripId, tripId))
+        .orderBy(asc(tripItems.dayIndex), asc(tripItems.position));
+      
+      res.json({ trip, items, readOnly: true });
+    } catch (error) {
+      console.error("Error fetching embed:", error);
+      res.status(500).json({ error: "Failed to fetch embed" });
+    }
+  });
+  
+  // Export audit logs for compliance
+  app.get("/api/collab-trips/:tripId/audit-logs", async (req, res) => {
+    try {
+      const { tripId } = req.params;
+      const limit = parseInt(req.query.limit as string) || 100;
+      
+      const logs = await getAuditLogs(tripId, limit);
+      res.json(logs);
+    } catch (error) {
+      console.error("Error fetching audit logs:", error);
+      res.status(500).json({ error: "Failed to fetch audit logs" });
+    }
+  });
+  
+  // Export audit logs as downloadable JSON
+  app.get("/api/collab-trips/:tripId/audit-logs/export", async (req, res) => {
+    try {
+      const { tripId } = req.params;
+      
+      const logsJson = await exportAuditLogs(tripId);
+      
+      res.setHeader("Content-Type", "application/json");
+      res.setHeader("Content-Disposition", `attachment; filename=audit-logs-${tripId}.json`);
+      res.send(logsJson);
+    } catch (error) {
+      console.error("Error exporting audit logs:", error);
+      res.status(500).json({ error: "Failed to export audit logs" });
+    }
+  });
+  
+  // Add member to collaborative trip
+  app.post("/api/collab-trips/:tripId/members", async (req, res) => {
+    try {
+      const { tripId } = req.params;
+      const { userId, email, displayName, role = "traveler" } = req.body;
+      
+      const [member] = await db.insert(collabTripMembers).values({
+        tripId,
+        userId,
+        email,
+        displayName,
+        role,
+      }).returning();
+      
+      res.json(member);
+    } catch (error) {
+      console.error("Error adding member:", error);
+      res.status(500).json({ error: "Failed to add member" });
+    }
+  });
+  
+  // Update member role
+  app.patch("/api/collab-trips/:tripId/members/:memberId", async (req, res) => {
+    try {
+      const { tripId, memberId } = req.params;
+      const { role } = req.body;
+      
+      const [member] = await db
+        .update(collabTripMembers)
+        .set({ role })
+        .where(and(
+          eq(collabTripMembers.id, memberId),
+          eq(collabTripMembers.tripId, tripId)
+        ))
+        .returning();
+      
+      if (!member) {
+        return res.status(404).json({ error: "Member not found" });
+      }
+      
+      res.json(member);
+    } catch (error) {
+      console.error("Error updating member:", error);
+      res.status(500).json({ error: "Failed to update member" });
+    }
+  });
+  
+  // Generate QR code join link
+  app.post("/api/collab-trips/:tripId/generate-qr", async (req, res) => {
+    try {
+      const { tripId } = req.params;
+      
+      // Generate a unique partner code for QR access
+      const partnerCode = `qr-${tripId.substring(0, 8)}-${Date.now().toString(36)}`;
+      
+      await db
+        .update(collabTrips)
+        .set({ partnerCode })
+        .where(eq(collabTrips.id, tripId));
+      
+      const baseUrl = process.env.REPLIT_DOMAINS?.split(",")[0] || req.get("host") || "localhost:5000";
+      const joinUrl = `https://${baseUrl}/join/${partnerCode}`;
+      
+      res.json({ partnerCode, joinUrl });
+    } catch (error) {
+      console.error("Error generating QR code:", error);
+      res.status(500).json({ error: "Failed to generate QR code" });
+    }
+  });
   
   // Main trip planning endpoint
   app.post("/api/plan-trip", async (req, res) => {

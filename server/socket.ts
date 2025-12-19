@@ -1,0 +1,487 @@
+import { Server as SocketIOServer, Socket } from "socket.io";
+import { Server as HTTPServer } from "http";
+import { db } from "./db";
+import { 
+  collabTrips, tripItems, tripEdits, collabTripMembers,
+  insertTripItemSchema, tripItemContentSchema,
+  type TripItem, type CollabTripMember
+} from "@shared/schema";
+import { eq, and, asc, desc } from "drizzle-orm";
+import { z } from "zod";
+
+interface ConnectedUser {
+  id: string;
+  name: string;
+  role: "admin" | "traveler" | "viewer";
+  tripId: string;
+  socketId: string;
+  lastActivity: number;
+}
+
+interface TripRoom {
+  tripId: string;
+  users: Map<string, ConnectedUser>;
+}
+
+const rooms = new Map<string, TripRoom>();
+const userRateLimits = new Map<string, { count: number; resetAt: number }>();
+
+const RATE_LIMIT_WINDOW = 60000;
+const RATE_LIMIT_MAX = 100;
+
+function checkRateLimit(userId: string): boolean {
+  const now = Date.now();
+  const limit = userRateLimits.get(userId);
+  
+  if (!limit || now > limit.resetAt) {
+    userRateLimits.set(userId, { count: 1, resetAt: now + RATE_LIMIT_WINDOW });
+    return true;
+  }
+  
+  if (limit.count >= RATE_LIMIT_MAX) {
+    return false;
+  }
+  
+  limit.count++;
+  return true;
+}
+
+function hasPermission(role: string, action: string): boolean {
+  const permissions: Record<string, string[]> = {
+    admin: ["create", "update", "delete", "reorder", "view", "manage"],
+    traveler: ["create", "update", "delete", "reorder", "view"],
+    viewer: ["view"],
+  };
+  
+  return permissions[role]?.includes(action) || false;
+}
+
+async function logEdit(
+  tripId: string,
+  itemId: string | null,
+  userId: string,
+  userName: string,
+  action: string,
+  payload: any
+) {
+  await db.insert(tripEdits).values({
+    tripId,
+    itemId,
+    userId,
+    userName,
+    action,
+    payload,
+  });
+}
+
+async function getTripItems(tripId: string): Promise<TripItem[]> {
+  return await db
+    .select()
+    .from(tripItems)
+    .where(eq(tripItems.tripId, tripId))
+    .orderBy(asc(tripItems.dayIndex), asc(tripItems.position));
+}
+
+async function getTripMembers(tripId: string): Promise<CollabTripMember[]> {
+  return await db
+    .select()
+    .from(collabTripMembers)
+    .where(eq(collabTripMembers.tripId, tripId));
+}
+
+export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
+  const io = new SocketIOServer(httpServer, {
+    cors: {
+      origin: "*",
+      methods: ["GET", "POST"],
+    },
+    path: "/socket.io",
+  });
+
+  io.on("connection", (socket: Socket) => {
+    console.log(`Socket connected: ${socket.id}`);
+    
+    let currentUser: ConnectedUser | null = null;
+
+    socket.on("join-trip", async (data: {
+      tripId: string;
+      userId: string;
+      userName: string;
+      role?: string;
+    }) => {
+      try {
+        const { tripId, userId, userName, role = "traveler" } = data;
+        
+        if (!checkRateLimit(userId)) {
+          socket.emit("error", { message: "Rate limit exceeded. Please slow down." });
+          return;
+        }
+
+        const [trip] = await db.select().from(collabTrips).where(eq(collabTrips.id, tripId));
+        
+        if (!trip) {
+          const [newTrip] = await db.insert(collabTrips).values({
+            id: tripId,
+            title: "New Trip",
+            ownerId: userId,
+          }).returning();
+          
+          await db.insert(collabTripMembers).values({
+            tripId,
+            userId,
+            displayName: userName,
+            role: "admin",
+          });
+        }
+
+        let room = rooms.get(tripId);
+        if (!room) {
+          room = { tripId, users: new Map() };
+          rooms.set(tripId, room);
+        }
+
+        currentUser = {
+          id: userId,
+          name: userName,
+          role: role as "admin" | "traveler" | "viewer",
+          tripId,
+          socketId: socket.id,
+          lastActivity: Date.now(),
+        };
+        
+        room.users.set(socket.id, currentUser);
+        socket.join(tripId);
+
+        const items = await getTripItems(tripId);
+        const members = await getTripMembers(tripId);
+        const connectedUsers = Array.from(room.users.values()).map(u => ({
+          id: u.id,
+          name: u.name,
+          role: u.role,
+        }));
+
+        socket.emit("trip-joined", {
+          tripId,
+          items,
+          members,
+          connectedUsers,
+          yourRole: currentUser.role,
+        });
+
+        socket.to(tripId).emit("user-joined", {
+          userId,
+          userName,
+          role: currentUser.role,
+          connectedUsers,
+        });
+
+        await logEdit(tripId, null, userId, userName, "join", { joined: true });
+        
+      } catch (error) {
+        console.error("Error joining trip:", error);
+        socket.emit("error", { message: "Failed to join trip" });
+      }
+    });
+
+    socket.on("create-item", async (data: {
+      tripId: string;
+      type: string;
+      content: any;
+      dayIndex?: number;
+      position?: number;
+    }) => {
+      try {
+        if (!currentUser) {
+          socket.emit("error", { message: "Not authenticated" });
+          return;
+        }
+
+        if (!checkRateLimit(currentUser.id)) {
+          socket.emit("error", { message: "Rate limit exceeded" });
+          return;
+        }
+
+        if (!hasPermission(currentUser.role, "create")) {
+          socket.emit("error", { message: "Permission denied" });
+          return;
+        }
+
+        const contentValidation = tripItemContentSchema.safeParse(data.content);
+        if (!contentValidation.success) {
+          socket.emit("error", { message: "Invalid item content", errors: contentValidation.error.errors });
+          return;
+        }
+
+        const existingItems = await db
+          .select()
+          .from(tripItems)
+          .where(and(
+            eq(tripItems.tripId, data.tripId),
+            eq(tripItems.dayIndex, data.dayIndex ?? 0)
+          ));
+        
+        const maxPosition = existingItems.reduce((max, item) => 
+          Math.max(max, item.position), -1);
+
+        const [newItem] = await db.insert(tripItems).values({
+          tripId: data.tripId,
+          type: data.type,
+          content: data.content,
+          dayIndex: data.dayIndex ?? 0,
+          position: data.position ?? maxPosition + 1,
+          createdById: currentUser.id,
+          createdByName: currentUser.name,
+        }).returning();
+
+        await logEdit(data.tripId, newItem.id, currentUser.id, currentUser.name, "create", {
+          type: data.type,
+          content: data.content,
+        });
+
+        io.to(data.tripId).emit("item-created", {
+          item: newItem,
+          createdBy: { id: currentUser.id, name: currentUser.name },
+        });
+
+      } catch (error) {
+        console.error("Error creating item:", error);
+        socket.emit("error", { message: "Failed to create item" });
+      }
+    });
+
+    socket.on("update-item", async (data: {
+      tripId: string;
+      itemId: string;
+      content?: any;
+      dayIndex?: number;
+      type?: string;
+    }) => {
+      try {
+        if (!currentUser) {
+          socket.emit("error", { message: "Not authenticated" });
+          return;
+        }
+
+        if (!checkRateLimit(currentUser.id)) {
+          socket.emit("error", { message: "Rate limit exceeded" });
+          return;
+        }
+
+        if (!hasPermission(currentUser.role, "update")) {
+          socket.emit("error", { message: "Permission denied" });
+          return;
+        }
+
+        if (data.content) {
+          const contentValidation = tripItemContentSchema.safeParse(data.content);
+          if (!contentValidation.success) {
+            socket.emit("error", { message: "Invalid item content" });
+            return;
+          }
+        }
+
+        const updateData: any = { updatedAt: new Date() };
+        if (data.content) updateData.content = data.content;
+        if (data.dayIndex !== undefined) updateData.dayIndex = data.dayIndex;
+        if (data.type) updateData.type = data.type;
+
+        const [updatedItem] = await db
+          .update(tripItems)
+          .set(updateData)
+          .where(and(
+            eq(tripItems.id, data.itemId),
+            eq(tripItems.tripId, data.tripId)
+          ))
+          .returning();
+
+        if (!updatedItem) {
+          socket.emit("error", { message: "Item not found" });
+          return;
+        }
+
+        await logEdit(data.tripId, data.itemId, currentUser.id, currentUser.name, "update", {
+          changes: updateData,
+        });
+
+        io.to(data.tripId).emit("item-updated", {
+          item: updatedItem,
+          updatedBy: { id: currentUser.id, name: currentUser.name },
+        });
+
+      } catch (error) {
+        console.error("Error updating item:", error);
+        socket.emit("error", { message: "Failed to update item" });
+      }
+    });
+
+    socket.on("delete-item", async (data: {
+      tripId: string;
+      itemId: string;
+    }) => {
+      try {
+        if (!currentUser) {
+          socket.emit("error", { message: "Not authenticated" });
+          return;
+        }
+
+        if (!checkRateLimit(currentUser.id)) {
+          socket.emit("error", { message: "Rate limit exceeded" });
+          return;
+        }
+
+        if (!hasPermission(currentUser.role, "delete")) {
+          socket.emit("error", { message: "Permission denied" });
+          return;
+        }
+
+        const [deletedItem] = await db
+          .delete(tripItems)
+          .where(and(
+            eq(tripItems.id, data.itemId),
+            eq(tripItems.tripId, data.tripId)
+          ))
+          .returning();
+
+        if (!deletedItem) {
+          socket.emit("error", { message: "Item not found" });
+          return;
+        }
+
+        await logEdit(data.tripId, data.itemId, currentUser.id, currentUser.name, "delete", {
+          deletedItem,
+        });
+
+        io.to(data.tripId).emit("item-deleted", {
+          itemId: data.itemId,
+          deletedBy: { id: currentUser.id, name: currentUser.name },
+        });
+
+      } catch (error) {
+        console.error("Error deleting item:", error);
+        socket.emit("error", { message: "Failed to delete item" });
+      }
+    });
+
+    socket.on("reorder-item", async (data: {
+      tripId: string;
+      itemId: string;
+      newPosition: number;
+      newDayIndex?: number;
+    }) => {
+      try {
+        if (!currentUser) {
+          socket.emit("error", { message: "Not authenticated" });
+          return;
+        }
+
+        if (!checkRateLimit(currentUser.id)) {
+          socket.emit("error", { message: "Rate limit exceeded" });
+          return;
+        }
+
+        if (!hasPermission(currentUser.role, "reorder")) {
+          socket.emit("error", { message: "Permission denied" });
+          return;
+        }
+
+        const updateData: any = { 
+          position: data.newPosition,
+          updatedAt: new Date(),
+        };
+        
+        if (data.newDayIndex !== undefined) {
+          updateData.dayIndex = data.newDayIndex;
+        }
+
+        const [reorderedItem] = await db
+          .update(tripItems)
+          .set(updateData)
+          .where(and(
+            eq(tripItems.id, data.itemId),
+            eq(tripItems.tripId, data.tripId)
+          ))
+          .returning();
+
+        if (!reorderedItem) {
+          socket.emit("error", { message: "Item not found" });
+          return;
+        }
+
+        await logEdit(data.tripId, data.itemId, currentUser.id, currentUser.name, "reorder", {
+          newPosition: data.newPosition,
+          newDayIndex: data.newDayIndex,
+        });
+
+        io.to(data.tripId).emit("item-reordered", {
+          item: reorderedItem,
+          reorderedBy: { id: currentUser.id, name: currentUser.name },
+        });
+
+      } catch (error) {
+        console.error("Error reordering item:", error);
+        socket.emit("error", { message: "Failed to reorder item" });
+      }
+    });
+
+    socket.on("typing", (data: { tripId: string }) => {
+      if (!currentUser) return;
+      
+      socket.to(data.tripId).emit("user-typing", {
+        userId: currentUser.id,
+        userName: currentUser.name,
+      });
+    });
+
+    socket.on("cursor-move", (data: { tripId: string; position: { x: number; y: number } }) => {
+      if (!currentUser) return;
+      
+      socket.to(data.tripId).emit("cursor-moved", {
+        userId: currentUser.id,
+        userName: currentUser.name,
+        position: data.position,
+      });
+    });
+
+    socket.on("disconnect", () => {
+      if (currentUser) {
+        const room = rooms.get(currentUser.tripId);
+        if (room) {
+          room.users.delete(socket.id);
+          
+          const connectedUsers = Array.from(room.users.values()).map(u => ({
+            id: u.id,
+            name: u.name,
+            role: u.role,
+          }));
+          
+          io.to(currentUser.tripId).emit("user-left", {
+            userId: currentUser.id,
+            userName: currentUser.name,
+            connectedUsers,
+          });
+
+          if (room.users.size === 0) {
+            rooms.delete(currentUser.tripId);
+          }
+        }
+      }
+      console.log(`Socket disconnected: ${socket.id}`);
+    });
+  });
+
+  return io;
+}
+
+export async function getAuditLogs(tripId: string, limit = 100): Promise<any[]> {
+  return await db
+    .select()
+    .from(tripEdits)
+    .where(eq(tripEdits.tripId, tripId))
+    .orderBy(desc(tripEdits.createdAt))
+    .limit(limit);
+}
+
+export async function exportAuditLogs(tripId: string): Promise<string> {
+  const logs = await getAuditLogs(tripId, 1000);
+  return JSON.stringify(logs, null, 2);
+}
