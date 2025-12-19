@@ -172,6 +172,132 @@ export const insertClaimedTripSchema = createInsertSchema(claimedTrips).omit({
 export type ClaimedTrip = typeof claimedTrips.$inferSelect;
 export type InsertClaimedTrip = z.infer<typeof insertClaimedTripSchema>;
 
+// Collaborative trips table for real-time planning
+export const collabTrips = pgTable("collab_trips", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  destination: text("destination"),
+  startDate: text("start_date"),
+  endDate: text("end_date"),
+  ownerId: varchar("owner_id"),
+  partnerCode: text("partner_code"), // For subdomain/QR code partners
+  isPublic: boolean("is_public").default(false),
+  embedEnabled: boolean("embed_enabled").default(false), // For read-only hotel/resort embeds
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertCollabTripSchema = createInsertSchema(collabTrips).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type CollabTrip = typeof collabTrips.$inferSelect;
+export type InsertCollabTrip = z.infer<typeof insertCollabTripSchema>;
+
+// Trip items table for lodging, activities, notes, tasks
+export const tripItems = pgTable("trip_items", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  tripId: varchar("trip_id").references(() => collabTrips.id).notNull(),
+  type: text("type").notNull(), // "lodging", "activity", "note", "task"
+  content: jsonb("content").notNull(), // Flexible JSON for different item types
+  position: integer("position").notNull().default(0),
+  dayIndex: integer("day_index"), // Which day this belongs to (0-based)
+  createdById: varchar("created_by_id"),
+  createdByName: text("created_by_name"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertTripItemSchema = createInsertSchema(tripItems).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type TripItem = typeof tripItems.$inferSelect;
+export type InsertTripItem = z.infer<typeof insertTripItemSchema>;
+
+// Item content validation schemas
+export const lodgingContentSchema = z.object({
+  name: z.string(),
+  address: z.string().optional(),
+  checkIn: z.string().optional(),
+  checkOut: z.string().optional(),
+  confirmationNumber: z.string().optional(),
+  notes: z.string().optional(),
+});
+
+export const activityContentSchema = z.object({
+  title: z.string(),
+  location: z.string().optional(),
+  time: z.string().optional(),
+  duration: z.string().optional(),
+  description: z.string().optional(),
+  category: z.string().optional(),
+});
+
+export const noteContentSchema = z.object({
+  text: z.string(),
+  color: z.string().optional(),
+});
+
+export const taskContentSchema = z.object({
+  title: z.string(),
+  completed: z.boolean().default(false),
+  assignedTo: z.string().optional(),
+  dueDate: z.string().optional(),
+});
+
+export const tripItemContentSchema = z.union([
+  lodgingContentSchema,
+  activityContentSchema,
+  noteContentSchema,
+  taskContentSchema,
+]);
+
+// Trip edits audit log table
+export const tripEdits = pgTable("trip_edits", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  itemId: varchar("item_id").references(() => tripItems.id),
+  tripId: varchar("trip_id").references(() => collabTrips.id).notNull(),
+  userId: varchar("user_id"),
+  userName: text("user_name"),
+  action: text("action").notNull(), // "create", "update", "delete", "reorder"
+  payload: jsonb("payload"), // The change data
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertTripEditSchema = createInsertSchema(tripEdits).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type TripEdit = typeof tripEdits.$inferSelect;
+export type InsertTripEdit = z.infer<typeof insertTripEditSchema>;
+
+// Collaborative trip members with roles
+export const collabTripMembers = pgTable("collab_trip_members", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  tripId: varchar("trip_id").references(() => collabTrips.id).notNull(),
+  userId: varchar("user_id"),
+  email: text("email"),
+  displayName: text("display_name"),
+  role: text("role").notNull().default("traveler"), // "admin", "traveler", "viewer"
+  joinedAt: timestamp("joined_at").defaultNow(),
+  lastSeenAt: timestamp("last_seen_at"),
+});
+
+export const insertCollabTripMemberSchema = createInsertSchema(collabTripMembers).omit({
+  id: true,
+  joinedAt: true,
+  lastSeenAt: true,
+});
+
+export type CollabTripMember = typeof collabTripMembers.$inferSelect;
+export type InsertCollabTripMember = z.infer<typeof insertCollabTripMemberSchema>;
+
 // Re-export auth models
 export * from "./models/auth";
 
