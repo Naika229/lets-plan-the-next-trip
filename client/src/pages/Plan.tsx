@@ -521,35 +521,62 @@ export function Plan() {
                     </div>
                   )}
 
-                  {/* Add Activity Buttons */}
-                  <div className="flex flex-wrap gap-2 mt-4">
-                    <Button 
-                      variant="default" 
-                      size="sm" 
-                      onClick={() => openAddDialog(day.day)}
-                      data-testid={`add-custom-day-${day.day}`}
-                    >
-                      <Plus className="h-4 w-4 mr-1" />
-                      Add Activity
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      onClick={() => openSearchDialog(day.day)}
-                      data-testid={`search-places-day-${day.day}`}
-                    >
-                      <Search className="h-4 w-4 mr-1" />
-                      Search Places
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      onClick={() => openSuggestionsDialog(day.day)}
-                      data-testid={`browse-suggestions-day-${day.day}`}
-                    >
-                      <Sparkles className="h-4 w-4 mr-1" />
-                      Browse Suggestions
-                    </Button>
+                  {/* Quick Add Bar */}
+                  <div className="border-t pt-4 mt-4">
+                    <p className="text-xs text-muted-foreground mb-2">Quick add:</p>
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        { label: "Beach", icon: "🏖️", type: "activity" },
+                        { label: "Restaurant", icon: "🍽️", type: "food" },
+                        { label: "Hiking", icon: "🥾", type: "sightseeing" },
+                        { label: "Attraction", icon: "📍", type: "sightseeing" },
+                        { label: "Shopping", icon: "🛍️", type: "activity" },
+                        { label: "Nightlife", icon: "🌙", type: "activity" },
+                      ].map((item) => (
+                        <Badge
+                          key={item.label}
+                          variant="outline"
+                          className="cursor-pointer px-3 py-1.5"
+                          onClick={() => {
+                            setSelectedDay(day.day);
+                            setCustomActivity({
+                              title: "",
+                              location: tripPlan.preferences.destination,
+                              time: "10:00",
+                              duration: "1-2 hours",
+                              type: item.type as SchemaActivity["type"],
+                              description: "",
+                            });
+                            setShowAddDialog(true);
+                          }}
+                          data-testid={`quick-add-${item.label.toLowerCase()}-day-${day.day}`}
+                        >
+                          <Plus className="h-3 w-3 mr-1" />
+                          {item.label}
+                        </Badge>
+                      ))}
+                    </div>
+                    
+                    <div className="flex flex-wrap gap-2 mt-3">
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        onClick={() => openSearchDialog(day.day)}
+                        data-testid={`search-places-day-${day.day}`}
+                      >
+                        <Search className="h-4 w-4 mr-1" />
+                        Search Places
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        onClick={() => openSuggestionsDialog(day.day)}
+                        data-testid={`browse-suggestions-day-${day.day}`}
+                      >
+                        <Sparkles className="h-4 w-4 mr-1" />
+                        Browse All
+                      </Button>
+                    </div>
                   </div>
                 </CardContent>
               )}
