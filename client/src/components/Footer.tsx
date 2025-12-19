@@ -1,8 +1,14 @@
+import { useState } from "react";
 import { Link } from "wouter";
-import { Palmtree } from "lucide-react";
+import { Palmtree, X } from "lucide-react";
 import { PuertoRicoFlag } from "./PuertoRicoFlag";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Button } from "@/components/ui/button";
 
 export function Footer() {
+  const [showTerms, setShowTerms] = useState(false);
+
   return (
     <footer className="mt-10 border-t border-border" role="contentinfo">
       <div className="bg-gradient-to-r from-[hsl(355,92%,49%)] via-white to-[hsl(220,100%,47%)] h-1" />
@@ -40,29 +46,81 @@ export function Footer() {
             >
               Advertise with Us
             </Link>
-            <Link 
-              href="/terms" 
-              className="text-muted-foreground hover:text-foreground transition-colors"
+            <button 
+              onClick={() => setShowTerms(true)}
+              className="text-muted-foreground hover:text-foreground transition-colors underline"
               data-testid="footer-link-terms"
             >
-              Terms of Service
-            </Link>
-            <Link 
-              href="/privacy" 
-              className="text-muted-foreground hover:text-foreground transition-colors"
-              data-testid="footer-link-privacy"
-            >
-              Privacy Policy
-            </Link>
+              Terms of Use
+            </button>
           </div>
           
           <p className="text-xs text-muted-foreground leading-relaxed text-center max-w-2xl mx-auto">
-            2025 PlanTheNextTrip - Your guide to discovering Puerto Rico, the Island of Enchantment. 
-            Information provided is for planning purposes only and does not constitute professional travel, legal, or financial advice.
-            Users are responsible for verifying details with official sources before traveling.
+            2025 Amo Properties LLC - All rights reserved.
           </p>
         </div>
       </div>
+
+      {/* Terms of Use Modal */}
+      <Dialog open={showTerms} onOpenChange={setShowTerms}>
+        <DialogContent className="max-w-2xl max-h-[80vh]">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-serif">Terms of Use of www.Planthenexttrip.com</DialogTitle>
+          </DialogHeader>
+          <ScrollArea className="max-h-[60vh] pr-4">
+            <div className="space-y-4 text-sm">
+              <section>
+                <h3 className="font-semibold text-base mb-2">Ownership & Intellectual Property</h3>
+                <p className="text-muted-foreground">
+                  All content, tools, itineraries, and resources on this travel planner website www.planthenexttrip.com are the exclusive property of Amo Properties LLC. This includes destination guides, planning features, branding, and any digital products. Unauthorized reproduction, distribution, or commercial use is strictly prohibited.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="font-semibold text-base mb-2">Permitted Use</h3>
+                <p className="text-muted-foreground">
+                  Visitors may access and use this Site for personal trip planning and informational purposes only. Any use of the Site or its content for business, client services, or commercial gain requires prior written consent from Amo Properties LLC.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="font-semibold text-base mb-2">Prohibited Use</h3>
+                <ul className="list-disc list-inside text-muted-foreground space-y-1">
+                  <li>Copy, license, resell, or otherwise exploit this Site or its content for commercial purposes.</li>
+                  <li>Integrate this Site into your own business offerings, client services, or platforms without express written authorization from Amo Properties LLC.</li>
+                  <li>Use this Site to provide services to clients or customers without a licensing agreement.</li>
+                </ul>
+              </section>
+
+              <section>
+                <h3 className="font-semibold text-base mb-2">Consent Requirement</h3>
+                <p className="text-muted-foreground">
+                  No individual, business, or organization may use this Site or its content in connection with services offered to clients, customers, or the public without a signed licensing agreement or written consent from Amo Properties LLC.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="font-semibold text-base mb-2">Enforcement & Remedies</h3>
+                <p className="text-muted-foreground">
+                  Unauthorized use of this Site or its content constitutes infringement of intellectual property rights. Amo Properties LLC reserves the right to pursue all available legal remedies, including injunctive relief, damages, and attorney's fees, against violators.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="font-semibold text-base mb-2">Governing Law</h3>
+                <p className="text-muted-foreground">
+                  These Terms shall be governed by and construed in accordance with the laws of the Commonwealth of Puerto Rico and/or the United States, without regard to conflict of law principles.
+                </p>
+              </section>
+            </div>
+          </ScrollArea>
+          <div className="flex justify-end pt-4">
+            <Button onClick={() => setShowTerms(false)} data-testid="button-close-terms">
+              Close
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </footer>
   );
 }
