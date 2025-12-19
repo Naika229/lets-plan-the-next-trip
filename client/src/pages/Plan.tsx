@@ -53,15 +53,34 @@ import {
 import { type TripPreferences, type TripPlan, type ItineraryDay, type Activity as SchemaActivity } from "@shared/schema";
 import { puertoRicoTowns } from "@/data/puertoRicoTowns";
 
-// Build flat list of all attractions for suggestions
+// Haversine formula to calculate distance in miles between two coordinates
+function getDistanceMiles(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 3959; // Earth's radius in miles
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+// Build flat list of all attractions with coordinates for distance filtering
 const allAttractions = puertoRicoTowns.flatMap(town => 
   town.attractions.map(attr => ({
     name: attr.name,
     town: town.name,
     type: attr.type,
     description: attr.description,
+    coordinates: town.coordinates,
   }))
 );
+
+// Get coordinates for a town name
+function getTownCoordinates(townName: string): [number, number] | null {
+  const town = puertoRicoTowns.find(t => t.name.toLowerCase() === townName.toLowerCase());
+  return town ? town.coordinates : null;
+}
 
 type PlanningStep = "preferences" | "results";
 
@@ -853,7 +872,7 @@ export function Plan() {
                     <div className="relative">
                       <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input
-                        placeholder="Search must-see attractions..."
+                        placeholder={`Search attractions near ${tripPlan.preferences.destination || "Puerto Rico"} (within 10 mi)...`}
                         className="pl-9"
                         value={daySearchQuery[day.day] || ""}
                         onChange={(e) => setDaySearchQuery({ ...daySearchQuery, [day.day]: e.target.value })}
@@ -862,14 +881,32 @@ export function Plan() {
                     </div>
                     {daySearchQuery[day.day] && daySearchQuery[day.day].length > 0 && (
                       <div className="border rounded-md max-h-48 overflow-y-auto">
-                        {allAttractions
-                          .filter(attr => 
-                            attr.name.toLowerCase().includes(daySearchQuery[day.day].toLowerCase()) ||
-                            attr.town.toLowerCase().includes(daySearchQuery[day.day].toLowerCase()) ||
-                            attr.type.toLowerCase().includes(daySearchQuery[day.day].toLowerCase())
-                          )
-                          .slice(0, 6)
-                          .map((attr, idx) => (
+                        {(() => {
+                          const destination = tripPlan.preferences.destination || "";
+                          const destCoords = getTownCoordinates(destination);
+                          const query = daySearchQuery[day.day].toLowerCase();
+                          
+                          // Filter attractions within 10 miles of destination and matching query
+                          const filtered = allAttractions
+                            .map(attr => {
+                              // Calculate distance if we have destination coordinates
+                              const distance = destCoords && attr.coordinates
+                                ? getDistanceMiles(destCoords[0], destCoords[1], attr.coordinates[0], attr.coordinates[1])
+                                : 999;
+                              return { ...attr, distance };
+                            })
+                            .filter(attr => {
+                              const matchesQuery = attr.name.toLowerCase().includes(query) ||
+                                attr.town.toLowerCase().includes(query) ||
+                                attr.type.toLowerCase().includes(query);
+                              // Only show attractions within 10 miles if destination is set
+                              const withinRange = !destCoords || attr.distance <= 10;
+                              return matchesQuery && withinRange;
+                            })
+                            .sort((a, b) => a.distance - b.distance)
+                            .slice(0, 6);
+                          
+                          return filtered.length > 0 ? filtered.map((attr, idx) => (
                             <div
                               key={`${attr.name}-${day.day}-${idx}`}
                               className="flex items-center justify-between p-2 hover-elevate cursor-pointer border-b last:border-b-0"
@@ -897,22 +934,21 @@ export function Plan() {
                             >
                               <div>
                                 <p className="text-sm font-medium">{attr.name}</p>
-                                <p className="text-xs text-muted-foreground">{attr.town} - {attr.type}</p>
+                                <p className="text-xs text-muted-foreground">
+                                  {attr.town} - {attr.type}
+                                  {attr.distance < 999 && ` (${attr.distance.toFixed(1)} mi)`}
+                                </p>
                               </div>
                               <Button size="sm" variant="ghost">
                                 <Plus className="h-4 w-4" />
                               </Button>
                             </div>
-                          ))}
-                        {allAttractions.filter(attr => 
-                          attr.name.toLowerCase().includes(daySearchQuery[day.day].toLowerCase()) ||
-                          attr.town.toLowerCase().includes(daySearchQuery[day.day].toLowerCase()) ||
-                          attr.type.toLowerCase().includes(daySearchQuery[day.day].toLowerCase())
-                        ).length === 0 && (
-                          <div className="p-3 text-sm text-muted-foreground text-center">
-                            No attractions found
-                          </div>
-                        )}
+                          )) : (
+                            <div className="p-3 text-sm text-muted-foreground text-center">
+                              No attractions found within 10 miles
+                            </div>
+                          );
+                        })()}
                       </div>
                     )}
                   </div>
