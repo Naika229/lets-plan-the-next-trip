@@ -38,10 +38,45 @@ export default function QRCodes() {
     ? window.location.origin 
     : 'https://planthenexttrip.com';
   
+  const mainSiteUrl = baseUrl;
+  
   return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-2">Licensed Partner QR Codes</h1>
       <p className="text-muted-foreground mb-8">Scan to access partner-branded trip planning</p>
+      
+      <Card className="mb-8">
+        <CardHeader>
+          <div className="flex items-center justify-between gap-2">
+            <CardTitle className="text-lg">PlanTheNextTrip.com</CardTitle>
+            <Badge>Main Site</Badge>
+          </div>
+          <p className="text-xs text-muted-foreground">Share this QR code to promote the main site</p>
+        </CardHeader>
+        <CardContent className="flex flex-col items-center gap-4">
+          <div className="bg-white p-4 rounded-md">
+            <QRCodeSVG
+              id="qr-main"
+              value={mainSiteUrl}
+              size={200}
+              level="H"
+              includeMargin={true}
+            />
+          </div>
+          <p className="text-sm text-muted-foreground text-center break-all">
+            {mainSiteUrl}
+          </p>
+          <Button
+            onClick={() => downloadQR('main', 'PlanTheNextTrip')}
+            data-testid="button-download-qr-main"
+          >
+            <Download className="w-4 h-4 mr-2" />
+            Download PNG
+          </Button>
+        </CardContent>
+      </Card>
+
+      <h2 className="text-xl font-semibold mb-4">Partner QR Codes</h2>
       
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {partners.map((partner) => {
