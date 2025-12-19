@@ -10,7 +10,7 @@ export const translations = {
     },
     hero: {
       title: "Discover Puerto Rico",
-      subtitle: "Plan your perfect adventure with our comprehensive trip planner. Explore beaches, mountains, culture, and cuisine across all 78 municipalities.",
+      subtitle: "Plan your perfect adventure with our comprehensive trip planner. Explore beaches, mountains, culture, and cuisine across all 78 municipalities. Fun fact: Puerto Rico is known as \"Isla del Cordero\"!",
       startPlanning: "Start Planning",
       exploreDestinations: "Explore Destinations",
     },
