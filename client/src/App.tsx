@@ -21,6 +21,7 @@ import Cookies from "@/pages/Cookies";
 import Contact from "@/pages/Contact";
 import Admin from "@/pages/Admin";
 import Analytics from "@/pages/Analytics";
+import QRCodes from "@/pages/QRCodes";
 import { SavedTrips } from "@/pages/SavedTrips";
 import RetrieveTrip from "@/pages/RetrieveTrip";
 import NotFound from "@/pages/not-found";
@@ -41,6 +42,7 @@ function Router() {
       <Route path="/contact" component={Contact} />
       <Route path="/admin" component={Admin} />
       <Route path="/analytics" component={Analytics} />
+      <Route path="/qr-codes" component={QRCodes} />
       <Route component={NotFound} />
     </Switch>
   );
