@@ -116,14 +116,14 @@ export function Home() {
             <div className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-primary" />
               <p className="text-sm">
-                <span className="font-medium">Welcome!</span> You're viewing the public site. 
-                <span className="text-muted-foreground ml-1">Start planning your own Puerto Rico trip today!</span>
+                <span className="font-medium">{t.hero.title}!</span>
+                <span className="text-muted-foreground ml-1">{t.hero.startPlanning}</span>
               </p>
             </div>
             <div className="flex items-center gap-2">
               <Link href="/plan?new=true">
                 <Button size="sm" data-testid="button-banner-start-planning">
-                  Start Planning
+                  {t.hero.startPlanning}
                 </Button>
               </Link>
               <Button 
