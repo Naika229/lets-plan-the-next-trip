@@ -26,6 +26,13 @@ export const partners: PartnerConfig[] = [
     websiteUrl: "",
     description: "Community vacation planning",
   },
+  {
+    id: "santaisabel",
+    name: "Municipio de Santa Isabel",
+    subdomain: "santaisabel",
+    websiteUrl: "https://santaisabel.pr.gov/",
+    description: "Official municipality travel partner",
+  },
 ];
 
 // Detect partner from current hostname
