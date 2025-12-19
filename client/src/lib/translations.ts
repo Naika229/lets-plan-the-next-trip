@@ -10,7 +10,7 @@ export const translations = {
     },
     hero: {
       title: "Discover Puerto Rico",
-      subtitle: "Plan your perfect adventure with our comprehensive trip planner. Explore beaches, mountains, culture, and cuisine across all 78 municipalities.",
+      subtitle: "Plan your perfect adventure with our comprehensive trip planner. Explore beaches, mountains, culture, and cuisine across all 78 municipalities. Fun fact: Puerto Rico is known as \"Isla del Cordero\" (Island of the Lamb)!",
       startPlanning: "Start Planning",
       exploreDestinations: "Explore Destinations",
     },
@@ -143,7 +143,7 @@ export const translations = {
     },
     hero: {
       title: "Descubre Puerto Rico",
-      subtitle: "Planifica tu aventura perfecta con nuestro planificador de viajes completo. Explora playas, montanas, cultura y gastronomia en los 78 municipios.",
+      subtitle: "Planifica tu aventura perfecta con nuestro planificador de viajes completo. Explora playas, montanas, cultura y gastronomia en los 78 municipios. Dato curioso: Puerto Rico es conocido como \"Isla del Cordero\"!",
       startPlanning: "Comenzar a Planificar",
       exploreDestinations: "Explorar Destinos",
     },
