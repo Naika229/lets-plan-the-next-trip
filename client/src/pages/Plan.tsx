@@ -153,6 +153,9 @@ export function Plan() {
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [showSearchDialog, setShowSearchDialog] = useState(false);
   const [showSuggestionsDialog, setShowSuggestionsDialog] = useState(false);
+  const [showDateDialog, setShowDateDialog] = useState(false);
+  const [editingDateType, setEditingDateType] = useState<"start" | "end">("start");
+  const [editingDate, setEditingDate] = useState("");
   const [selectedDay, setSelectedDay] = useState<number>(1);
   const [expandedDays, setExpandedDays] = useState<Set<number>>(new Set([1]));
 
@@ -215,6 +218,50 @@ export function Plan() {
         next.add(dayNum);
       }
       return next;
+    });
+  };
+
+  const handleEditDate = (type: "start" | "end") => {
+    if (!tripPlan) return;
+    setEditingDateType(type);
+    setEditingDate(type === "start" ? tripPlan.preferences.startDate : tripPlan.preferences.endDate);
+    setShowDateDialog(true);
+  };
+
+  const handleSaveDate = () => {
+    if (!tripPlan || !editingDate) return;
+    
+    const newDate = new Date(editingDate);
+    const formattedDate = newDate.toLocaleDateString("en-US", { 
+      weekday: "short", 
+      month: "short", 
+      day: "numeric" 
+    });
+
+    const updatedPreferences = {
+      ...tripPlan.preferences,
+      [editingDateType === "start" ? "startDate" : "endDate"]: editingDate,
+    };
+
+    const updatedItinerary = tripPlan.itinerary.map((day, index) => {
+      if (editingDateType === "start" && index === 0) {
+        return { ...day, date: formattedDate };
+      }
+      if (editingDateType === "end" && index === tripPlan.itinerary.length - 1) {
+        return { ...day, date: formattedDate };
+      }
+      return day;
+    });
+
+    setTripPlan({ 
+      ...tripPlan, 
+      preferences: updatedPreferences,
+      itinerary: updatedItinerary 
+    });
+    setShowDateDialog(false);
+    toast({ 
+      title: "Date updated", 
+      description: `${editingDateType === "start" ? "Start" : "End"} date changed to ${formattedDate}` 
     });
   };
 
@@ -479,6 +526,19 @@ export function Plan() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
+                  {(day.title === "Arrival" || day.title === "Departure") && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleEditDate(day.title === "Arrival" ? "start" : "end");
+                      }}
+                      data-testid={`edit-date-${day.title.toLowerCase()}`}
+                    >
+                      <Edit className="h-4 w-4" />
+                    </Button>
+                  )}
                   {expandedDays.has(day.day) ? (
                     <ChevronUp className="h-5 w-5 text-muted-foreground" />
                   ) : (
@@ -733,6 +793,36 @@ export function Plan() {
               onAddActivity={handleAddSuggestedActivity}
               addedActivities={tripPlan.itinerary.flatMap(d => d.activities.map(a => a.title))}
             />
+          </DialogContent>
+        </Dialog>
+
+        {/* Edit Date Dialog */}
+        <Dialog open={showDateDialog} onOpenChange={setShowDateDialog}>
+          <DialogContent className="sm:max-w-sm">
+            <DialogHeader>
+              <DialogTitle>
+                Edit {editingDateType === "start" ? "Start" : "End"} Date
+              </DialogTitle>
+            </DialogHeader>
+            <div className="py-4">
+              <Label htmlFor="edit-date">Select Date</Label>
+              <Input
+                id="edit-date"
+                type="date"
+                value={editingDate}
+                onChange={(e) => setEditingDate(e.target.value)}
+                className="mt-2"
+                data-testid="input-edit-date"
+              />
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setShowDateDialog(false)}>
+                Cancel
+              </Button>
+              <Button onClick={handleSaveDate} disabled={!editingDate} data-testid="button-save-date">
+                Save Date
+              </Button>
+            </DialogFooter>
           </DialogContent>
         </Dialog>
       </div>
