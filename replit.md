@@ -11,6 +11,11 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 19, 2025: Fixed real-time sync persistence for collaborative trips
+  - collaborationRoomId now initializes from localStorage on page load
+  - collaborationRoomId is saved to localStorage with trip data
+  - Added debug logging on client and server for sync troubleshooting
+  - This ensures socket reconnects to correct room after page refresh/navigation
 - December 19, 2025: Real-time collaborative trip planning with Socket.IO
   - Added Socket.IO server for real-time collaboration events (join-trip, create-item, update-item, delete-item, reorder-item)
   - Database schema: collabTrips, tripItems, tripEdits (audit), collabTripMembers, tripInviteTokens tables
