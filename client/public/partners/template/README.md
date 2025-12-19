@@ -16,7 +16,8 @@ Copy this folder to create a new partner.
 1. Copy this folder to `/partners/{partner-id}/`
 2. Add logo.png (required)
 3. Add hero.jpg (optional)
-4. Edit `client/src/lib/partners.ts` - add partner config
-5. Edit `server/partner-middleware.ts` - add same config
-6. Add DNS record in Replit Deployments
-7. Test with `?partner={subdomain}` query parameter
+4. Edit `shared/partners.ts` - add partner config (single source of truth)
+5. Add DNS record in Replit Deployments
+6. Test with `?partner={subdomain}` query parameter
+
+See `/docs/PARTNER_SETUP.md` for full documentation.

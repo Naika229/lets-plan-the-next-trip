@@ -11,14 +11,15 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
-- December 19, 2025: Multi-tenant partner subdomain system
-  - Added partner configuration in client/src/lib/partners.ts
-  - PartnerContext detects subdomain and provides partner info to components
-  - Header shows "Licensed to [Partner Name]" badge with link for partner sites
-  - Footer shows "Powered by Amo Properties LLC - Licensed Use Only" for partners
-  - First partner: A Transparent Marriage (atm subdomain)
-  - Testing: Add ?partner=atm to any URL to simulate partner branding
-  - Documentation: docs/PARTNER_SUBDOMAINS.md for DNS setup instructions
+- December 19, 2025: Scalable white-label partner subdomain system
+  - Single source of truth: shared/partners.ts (used by both client and server)
+  - Server-side middleware: server/partner-middleware.ts detects partner from subdomain/query param
+  - API endpoints: GET /api/partner, GET /api/partners, GET /api/partners/:subdomain
+  - Partner branding: Custom colors (HSL), logos, hero images, taglines, featured towns
+  - Current partners: ATM (honeymoon), Otero Village (community), Santa Isabel (municipality)
+  - Testing: Add ?partner={subdomain} to any URL to simulate partner branding
+  - Documentation: docs/PARTNER_SETUP.md for full setup guide
+  - Asset template: client/public/partners/template/ for new partner setup
 - December 19, 2025: Fixed real-time sync persistence for collaborative trips
   - collaborationRoomId now initializes from localStorage on page load
   - collaborationRoomId is saved to localStorage with trip data

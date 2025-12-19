@@ -14,7 +14,7 @@ The partner subdomain system allows white-label branding for licensees. Each par
 
 ### Step 1: Add Partner Configuration
 
-Edit `client/src/lib/partners.ts` and add a new entry to the `partners` array:
+Edit the shared configuration file `shared/partners.ts` and add a new entry to the `partners` array:
 
 ```typescript
 {
@@ -36,11 +36,9 @@ Edit `client/src/lib/partners.ts` and add a new entry to the `partners` array:
 }
 ```
 
-### Step 2: Add Partner to Server Configuration
+This single file (`shared/partners.ts`) is the source of truth for both client and server.
 
-Edit `server/partner-middleware.ts` and add the same partner to the `partners` array (keep in sync with client config).
-
-### Step 3: Create Partner Assets Folder
+### Step 2: Create Partner Assets Folder
 
 Create folder: `client/public/partners/{partner-id}/`
 
@@ -51,7 +49,7 @@ Add these files:
 | hero.jpg | 1920x1080px | JPG | No |
 | favicon.ico | 32x32px | ICO | No |
 
-### Step 4: Set Up DNS in Replit
+### Step 3: Set Up DNS in Replit
 
 1. Go to your Replit project
 2. Navigate to **Deployments** > **Settings** > **Custom Domains**
@@ -68,7 +66,7 @@ Add these files:
 7. Wait for DNS propagation (5 minutes to 48 hours)
 8. Verify in Replit - should show "Verified"
 
-### Step 5: Test the Subdomain
+### Step 4: Test the Subdomain
 
 **Before DNS propagation (testing):**
 ```
@@ -83,13 +81,16 @@ https://newpartner.planthenexttrip.com
 ## Folder Structure
 
 ```
+shared/
+  partners.ts             # Single source of truth for all partner configs
+
 client/
   public/
     partners/
       README.md           # Asset guidelines
+      template/           # Template for new partners
       atm/
         logo.png
-        hero.jpg
       oterovillage/
         logo.png
       santaisabel/
@@ -102,10 +103,10 @@ client/
 
   src/
     lib/
-      partners.ts         # Partner configurations
+      partners.ts         # Re-exports from shared + client-only helpers
 
 server/
-  partner-middleware.ts   # Server-side partner detection
+  partner-middleware.ts   # Server-side middleware (uses shared/partners.ts)
 ```
 
 ## API Endpoints

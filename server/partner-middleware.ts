@@ -1,45 +1,17 @@
 import { Request, Response, NextFunction } from "express";
+import { 
+  type PartnerConfig, 
+  partners, 
+  getPartnerBySubdomain as getPartner,
+  getPartnerById as getPartnerIdHelper,
+  getAllPartners as getAllPartnersHelper 
+} from "@shared/partners";
 
-// Partner configuration - matches client-side config
-export interface PartnerConfig {
-  id: string;
-  name: string;
-  subdomain: string;
-  websiteUrl: string;
-  description: string;
-  defaultDestination?: string;
-  featuredTowns?: string[];
-}
-
-// Partner configurations - keep in sync with client/src/lib/partners.ts
-export const partners: PartnerConfig[] = [
-  {
-    id: "atm",
-    name: "A Transparent Marriage",
-    subdomain: "atm",
-    websiteUrl: "https://www.atransparentmarriage.com",
-    description: "Honeymoon & couples travel planning",
-    defaultDestination: "San Juan",
-    featuredTowns: ["San Juan", "Rincon", "Vieques", "Culebra"],
-  },
-  {
-    id: "oterovillage",
-    name: "Otero Village",
-    subdomain: "oterovillage",
-    websiteUrl: "",
-    description: "Community vacation planning",
-    featuredTowns: ["Ponce", "Santa Isabel", "Coamo", "Salinas"],
-  },
-  {
-    id: "santaisabel",
-    name: "Municipio de Santa Isabel",
-    subdomain: "santaisabel",
-    websiteUrl: "",
-    description: "Official municipality travel partner",
-    defaultDestination: "Santa Isabel",
-    featuredTowns: ["Santa Isabel", "Coamo", "Juana Diaz", "Salinas"],
-  },
-];
+// Re-export for convenience
+export type { PartnerConfig };
+export const getAllPartners = getAllPartnersHelper;
+export const getPartnerBySubdomain = getPartner;
+export const getPartnerById = getPartnerIdHelper;
 
 // Extend Express Request to include partner info
 declare global {
@@ -69,7 +41,7 @@ export function partnerMiddleware(req: Request, res: Response, next: NextFunctio
   // Check query parameter first (for testing)
   const partnerParam = req.query.partner as string;
   if (partnerParam) {
-    partner = partners.find(p => p.subdomain === partnerParam) || null;
+    partner = getPartner(partnerParam);
   }
   
   // Check hostname subdomain
@@ -105,25 +77,4 @@ export function partnerMiddleware(req: Request, res: Response, next: NextFunctio
   }
   
   next();
-}
-
-/**
- * Get partner by subdomain
- */
-export function getPartnerBySubdomain(subdomain: string): PartnerConfig | null {
-  return partners.find(p => p.subdomain === subdomain) || null;
-}
-
-/**
- * Get partner by ID
- */
-export function getPartnerById(id: string): PartnerConfig | null {
-  return partners.find(p => p.id === id) || null;
-}
-
-/**
- * Get all partners
- */
-export function getAllPartners(): PartnerConfig[] {
-  return partners;
 }
