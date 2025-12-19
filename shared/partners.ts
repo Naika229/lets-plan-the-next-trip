@@ -81,6 +81,22 @@ export const partners: PartnerConfig[] = [
     defaultDestination: "Santa Isabel",
     featuredTowns: ["Santa Isabel", "Coamo", "Juana Diaz", "Salinas"],
   },
+  {
+    id: "tweed",
+    name: "Tweed New Haven Airport",
+    subdomain: "tweed",
+    websiteUrl: "https://flytweed.com/travel/",
+    description: "Fly from New Haven to Puerto Rico",
+    branding: {
+      ...defaultBranding,
+      primaryColor: "220 70% 50%",
+      accentColor: "220 70% 42%",
+      logoUrl: "/partners/tweed/logo.png",
+      tagline: "Fly Tweed to Puerto Rico",
+    },
+    defaultDestination: "San Juan",
+    featuredTowns: ["San Juan", "Condado", "Old San Juan", "Isla Verde"],
+  },
 ];
 
 // Get partner by subdomain
