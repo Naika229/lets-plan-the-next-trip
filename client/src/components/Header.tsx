@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/lib/theme-context";
 import { useCurrency, currencies } from "@/lib/currency-context";
-import { Moon, Sun, Menu, X, Palmtree, Share2 } from "lucide-react";
+import { Moon, Sun, Menu, X, Palmtree, Share2, ExternalLink } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import {
@@ -12,6 +12,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { PuertoRicoFlag } from "./PuertoRicoFlag";
+import { usePartner } from "@/contexts/PartnerContext";
+import { Badge } from "@/components/ui/badge";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
@@ -19,6 +21,7 @@ export function Header() {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { toast } = useToast();
+  const { partner, isPartnerSite } = usePartner();
 
   const handleShareWebsite = async () => {
     const shareUrl = `${window.location.origin}?ref=share`;
@@ -49,20 +52,40 @@ export function Header() {
       <div className="h-1 w-full bg-gradient-to-r from-[hsl(355,92%,49%)] via-white to-[hsl(220,100%,47%)]" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2" data-testid="link-home">
-            <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary">
-              <Palmtree className="h-5 w-5 text-primary-foreground" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-lg font-semibold tracking-tight leading-tight">
-                Plan The Next Trip
-              </span>
-              <span className="flex items-center gap-1.5 text-xs text-muted-foreground leading-none">
-                <PuertoRicoFlag size="sm" className="rounded-sm shadow-sm" />
-                Puerto Rico
-              </span>
-            </div>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-2" data-testid="link-home">
+              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary">
+                <Palmtree className="h-5 w-5 text-primary-foreground" />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-serif text-lg font-semibold tracking-tight leading-tight">
+                  Plan The Next Trip
+                </span>
+                <span className="flex items-center gap-1.5 text-xs text-muted-foreground leading-none">
+                  <PuertoRicoFlag size="sm" className="rounded-sm shadow-sm" />
+                  Puerto Rico
+                </span>
+              </div>
+            </Link>
+            
+            {isPartnerSite && partner && (
+              <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-border">
+                <Badge variant="secondary" className="text-xs">
+                  Licensed to
+                </Badge>
+                <a 
+                  href={partner.websiteUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                  data-testid="link-partner-website"
+                >
+                  {partner.name}
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+            )}
+          </div>
 
           <nav className="hidden items-center gap-1 md:flex" role="navigation" aria-label="Main navigation">
             {navLinks.map((link) => (

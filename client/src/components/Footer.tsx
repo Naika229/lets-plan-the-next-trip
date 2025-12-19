@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { Palmtree, X } from "lucide-react";
+import { Palmtree, X, ExternalLink } from "lucide-react";
 import { PuertoRicoFlag } from "./PuertoRicoFlag";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
+import { usePartner } from "@/contexts/PartnerContext";
 
 export function Footer() {
   const [showTerms, setShowTerms] = useState(false);
+  const { partner, isPartnerSite } = usePartner();
 
   return (
     <footer className="mt-10 border-t border-border" role="contentinfo">
@@ -55,9 +57,30 @@ export function Footer() {
             </button>
           </div>
           
-          <p className="text-xs text-muted-foreground leading-relaxed text-center max-w-2xl mx-auto">
-            2025 Amo Properties LLC - All rights reserved.
-          </p>
+          {isPartnerSite && partner ? (
+            <div className="text-center space-y-2">
+              <p className="text-xs text-muted-foreground">
+                Licensed to{" "}
+                <a 
+                  href={partner.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium hover:text-foreground transition-colors inline-flex items-center gap-1"
+                  data-testid="footer-partner-link"
+                >
+                  {partner.name}
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Powered by Amo Properties LLC - Licensed Use Only
+              </p>
+            </div>
+          ) : (
+            <p className="text-xs text-muted-foreground leading-relaxed text-center max-w-2xl mx-auto">
+              2025 Amo Properties LLC - All rights reserved.
+            </p>
+          )}
         </div>
       </div>
 

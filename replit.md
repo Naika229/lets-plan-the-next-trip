@@ -11,6 +11,14 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 19, 2025: Multi-tenant partner subdomain system
+  - Added partner configuration in client/src/lib/partners.ts
+  - PartnerContext detects subdomain and provides partner info to components
+  - Header shows "Licensed to [Partner Name]" badge with link for partner sites
+  - Footer shows "Powered by Amo Properties LLC - Licensed Use Only" for partners
+  - First partner: A Transparent Marriage (atm subdomain)
+  - Testing: Add ?partner=atm to any URL to simulate partner branding
+  - Documentation: docs/PARTNER_SUBDOMAINS.md for DNS setup instructions
 - December 19, 2025: Fixed real-time sync persistence for collaborative trips
   - collaborationRoomId now initializes from localStorage on page load
   - collaborationRoomId is saved to localStorage with trip data
