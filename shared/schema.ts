@@ -298,6 +298,30 @@ export const insertCollabTripMemberSchema = createInsertSchema(collabTripMembers
 export type CollabTripMember = typeof collabTripMembers.$inferSelect;
 export type InsertCollabTripMember = z.infer<typeof insertCollabTripMemberSchema>;
 
+// Invite tokens for secure role-based sharing
+export const tripInviteTokens = pgTable("trip_invite_tokens", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  tripId: varchar("trip_id").references(() => collabTrips.id).notNull(),
+  token: text("token").notNull().unique(), // Unique invite code
+  role: text("role").notNull().default("traveler"), // Role granted when used: "admin", "traveler", "viewer"
+  createdById: varchar("created_by_id"),
+  createdByName: text("created_by_name"),
+  maxUses: integer("max_uses"), // null = unlimited
+  usedCount: integer("used_count").default(0),
+  expiresAt: timestamp("expires_at"), // null = never expires
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertTripInviteTokenSchema = createInsertSchema(tripInviteTokens).omit({
+  id: true,
+  usedCount: true,
+  createdAt: true,
+});
+
+export type TripInviteToken = typeof tripInviteTokens.$inferSelect;
+export type InsertTripInviteToken = z.infer<typeof insertTripInviteTokenSchema>;
+
 // Re-export auth models
 export * from "./models/auth";
 

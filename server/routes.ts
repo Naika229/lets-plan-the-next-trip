@@ -4,9 +4,9 @@ import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { 
   tripPreferencesSchema, insertInquirySchema,
-  collabTrips, tripItems, tripEdits, collabTripMembers,
+  collabTrips, tripItems, tripEdits, collabTripMembers, tripInviteTokens,
   insertTripItemSchema, tripItemContentSchema,
-  type CollabTrip, type TripItem, type TripEdit
+  type CollabTrip, type TripItem, type TripEdit, type TripInviteToken
 } from "@shared/schema";
 import { generateItinerary } from "./openai-helper";
 import { z } from "zod";
@@ -442,6 +442,289 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error generating QR code:", error);
       res.status(500).json({ error: "Failed to generate QR code" });
+    }
+  });
+
+  // ========== INVITE TOKEN ENDPOINTS ==========
+  
+  // Create invite link with specific role (REQUIRES AUTHENTICATION)
+  const createInviteSchema = z.object({
+    role: z.enum(["admin", "traveler", "viewer"]).default("traveler"),
+    maxUses: z.number().min(1).optional(),
+    expiresInHours: z.number().min(1).optional(),
+  });
+  
+  app.post("/api/collab-trips/:tripId/invites", isAuthenticated, async (req: any, res) => {
+    try {
+      const { tripId } = req.params;
+      
+      // SECURITY: Get user from session, not from client
+      const createdById = req.user?.claims?.sub;
+      const createdByName = req.user?.claims?.first_name || req.user?.claims?.username;
+      
+      if (!createdById) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+      
+      const parseResult = createInviteSchema.safeParse(req.body);
+      if (!parseResult.success) {
+        return res.status(400).json({ error: "Invalid request data", details: parseResult.error.errors });
+      }
+      
+      const { role, maxUses, expiresInHours } = parseResult.data;
+      
+      // Verify trip exists
+      const [trip] = await db.select().from(collabTrips).where(eq(collabTrips.id, tripId));
+      if (!trip) {
+        return res.status(404).json({ error: "Trip not found" });
+      }
+      
+      // SECURITY: Only admins can create invite links
+      const [creatorMember] = await db
+        .select()
+        .from(collabTripMembers)
+        .where(and(
+          eq(collabTripMembers.tripId, tripId),
+          eq(collabTripMembers.userId, createdById)
+        ));
+      
+      if (!creatorMember || creatorMember.role !== "admin") {
+        return res.status(403).json({ error: "Only trip admins can create invite links" });
+      }
+      
+      // Generate unique token
+      const token = `inv-${tripId.substring(0, 8)}-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 8)}`;
+      
+      // Calculate expiration if provided
+      const expiresAt = expiresInHours 
+        ? new Date(Date.now() + expiresInHours * 60 * 60 * 1000)
+        : null;
+      
+      const [invite] = await db.insert(tripInviteTokens).values({
+        tripId,
+        token,
+        role,
+        maxUses: maxUses ?? null,
+        expiresAt,
+        createdById,
+        createdByName: createdByName || null,
+      }).returning();
+      
+      const baseUrl = process.env.REPLIT_DOMAINS?.split(",")[0] || req.get("host") || "localhost:5000";
+      const inviteUrl = `https://${baseUrl}/join/invite/${token}`;
+      
+      res.json({ 
+        invite,
+        inviteUrl,
+        role,
+      });
+    } catch (error) {
+      console.error("Error creating invite:", error);
+      res.status(500).json({ error: "Failed to create invite" });
+    }
+  });
+  
+  // Get all active invites for a trip
+  app.get("/api/collab-trips/:tripId/invites", async (req, res) => {
+    try {
+      const { tripId } = req.params;
+      
+      const invites = await db
+        .select()
+        .from(tripInviteTokens)
+        .where(and(
+          eq(tripInviteTokens.tripId, tripId),
+          eq(tripInviteTokens.isActive, true)
+        ))
+        .orderBy(desc(tripInviteTokens.createdAt));
+      
+      res.json(invites);
+    } catch (error) {
+      console.error("Error fetching invites:", error);
+      res.status(500).json({ error: "Failed to fetch invites" });
+    }
+  });
+  
+  // Validate and use invite token (returns role to assign)
+  app.get("/api/invites/:token", async (req, res) => {
+    try {
+      const { token } = req.params;
+      
+      const [invite] = await db
+        .select()
+        .from(tripInviteTokens)
+        .where(eq(tripInviteTokens.token, token));
+      
+      if (!invite) {
+        return res.status(404).json({ error: "Invite not found", valid: false });
+      }
+      
+      // Check if active
+      if (!invite.isActive) {
+        return res.status(410).json({ error: "Invite has been revoked", valid: false });
+      }
+      
+      // Check expiration
+      if (invite.expiresAt && new Date(invite.expiresAt) < new Date()) {
+        return res.status(410).json({ error: "Invite has expired", valid: false });
+      }
+      
+      // Check max uses
+      if (invite.maxUses !== null && (invite.usedCount ?? 0) >= invite.maxUses) {
+        return res.status(410).json({ error: "Invite has reached maximum uses", valid: false });
+      }
+      
+      // Get trip info
+      const [trip] = await db.select().from(collabTrips).where(eq(collabTrips.id, invite.tripId));
+      
+      res.json({
+        valid: true,
+        tripId: invite.tripId,
+        tripTitle: trip?.title || "Trip",
+        role: invite.role,
+        token: invite.token,
+      });
+    } catch (error) {
+      console.error("Error validating invite:", error);
+      res.status(500).json({ error: "Failed to validate invite", valid: false });
+    }
+  });
+  
+  // Use invite token (increment usage count) - REQUIRES AUTHENTICATION
+  app.post("/api/invites/:token/use", isAuthenticated, async (req: any, res) => {
+    try {
+      const { token } = req.params;
+      
+      // SECURITY: Get user from session, not from client
+      const userId = req.user?.claims?.sub;
+      const userName = req.user?.claims?.first_name || req.user?.claims?.username;
+      
+      if (!userId) {
+        return res.status(401).json({ error: "Authentication required", success: false });
+      }
+      
+      const [invite] = await db
+        .select()
+        .from(tripInviteTokens)
+        .where(eq(tripInviteTokens.token, token));
+      
+      if (!invite || !invite.isActive) {
+        return res.status(404).json({ error: "Invalid invite", success: false });
+      }
+      
+      // Check expiration
+      if (invite.expiresAt && new Date(invite.expiresAt) < new Date()) {
+        return res.status(410).json({ error: "Invite has expired", success: false });
+      }
+      
+      // Check max uses
+      if (invite.maxUses !== null && (invite.usedCount ?? 0) >= invite.maxUses) {
+        return res.status(410).json({ error: "Invite has reached maximum uses", success: false });
+      }
+      
+      // Check if user is already a member
+      const [existingMember] = await db
+        .select()
+        .from(collabTripMembers)
+        .where(and(
+          eq(collabTripMembers.tripId, invite.tripId),
+          eq(collabTripMembers.userId, userId)
+        ));
+      
+      if (existingMember) {
+        // SECURITY: Only upgrade once per invite per user - check if already at or above invite level
+        const roleHierarchy = { admin: 3, traveler: 2, viewer: 1 };
+        const currentLevel = roleHierarchy[existingMember.role as keyof typeof roleHierarchy] || 1;
+        const inviteLevel = roleHierarchy[invite.role as keyof typeof roleHierarchy] || 1;
+        
+        if (inviteLevel > currentLevel) {
+          await db
+            .update(collabTripMembers)
+            .set({ role: invite.role })
+            .where(eq(collabTripMembers.id, existingMember.id));
+          
+          // Increment usage count only when role is actually upgraded
+          await db
+            .update(tripInviteTokens)
+            .set({ usedCount: (invite.usedCount ?? 0) + 1 })
+            .where(eq(tripInviteTokens.id, invite.id));
+        }
+        
+        return res.json({
+          success: true,
+          tripId: invite.tripId,
+          role: inviteLevel > currentLevel ? invite.role : existingMember.role,
+          upgraded: inviteLevel > currentLevel,
+        });
+      }
+      
+      // Create new member with invite role
+      const [member] = await db.insert(collabTripMembers).values({
+        tripId: invite.tripId,
+        userId,
+        displayName: userName || null,
+        role: invite.role,
+      }).returning();
+      
+      // Increment usage count for new member
+      await db
+        .update(tripInviteTokens)
+        .set({ usedCount: (invite.usedCount ?? 0) + 1 })
+        .where(eq(tripInviteTokens.id, invite.id));
+      
+      res.json({
+        success: true,
+        tripId: invite.tripId,
+        role: invite.role,
+        member,
+      });
+    } catch (error) {
+      console.error("Error using invite:", error);
+      res.status(500).json({ error: "Failed to use invite", success: false });
+    }
+  });
+  
+  // Revoke invite - REQUIRES AUTHENTICATION, only admins can revoke
+  app.delete("/api/collab-trips/:tripId/invites/:inviteId", isAuthenticated, async (req: any, res) => {
+    try {
+      const { tripId, inviteId } = req.params;
+      
+      // SECURITY: Get user from session
+      const userId = req.user?.claims?.sub;
+      if (!userId) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+      
+      // SECURITY: Only admins can revoke invites
+      const [member] = await db
+        .select()
+        .from(collabTripMembers)
+        .where(and(
+          eq(collabTripMembers.tripId, tripId),
+          eq(collabTripMembers.userId, userId)
+        ));
+      
+      if (!member || member.role !== "admin") {
+        return res.status(403).json({ error: "Only trip admins can revoke invites" });
+      }
+      
+      const [invite] = await db
+        .update(tripInviteTokens)
+        .set({ isActive: false })
+        .where(and(
+          eq(tripInviteTokens.id, inviteId),
+          eq(tripInviteTokens.tripId, tripId)
+        ))
+        .returning();
+      
+      if (!invite) {
+        return res.status(404).json({ error: "Invite not found" });
+      }
+      
+      res.json({ success: true, invite });
+    } catch (error) {
+      console.error("Error revoking invite:", error);
+      res.status(500).json({ error: "Failed to revoke invite" });
     }
   });
   

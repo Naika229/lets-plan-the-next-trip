@@ -35,7 +35,6 @@ interface UseCollaborativeTripOptions {
   tripId: string | null;
   userId: string;
   userName: string;
-  role?: "admin" | "traveler" | "viewer";
   enabled: boolean;
 }
 
@@ -43,7 +42,6 @@ export function useCollaborativeTrip({
   tripId,
   userId,
   userName,
-  role = "traveler",
   enabled,
 }: UseCollaborativeTripOptions) {
   const socketRef = useRef<Socket | null>(null);
@@ -51,7 +49,7 @@ export function useCollaborativeTrip({
   const [items, setItems] = useState<TripItem[]>([]);
   const [members, setMembers] = useState<TripMember[]>([]);
   const [connectedUsers, setConnectedUsers] = useState<ConnectedUser[]>([]);
-  const [myRole, setMyRole] = useState<"admin" | "traveler" | "viewer">(role);
+  const [myRole, setMyRole] = useState<"admin" | "traveler" | "viewer">("viewer");
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
 
@@ -68,11 +66,11 @@ export function useCollaborativeTrip({
     socket.on("connect", () => {
       setIsConnected(true);
       setError(null);
+      // User must first join via authenticated REST endpoint to get proper role
       socket.emit("join-trip", {
         tripId,
         userId,
         userName,
-        role,
       });
     });
 
@@ -168,7 +166,7 @@ export function useCollaborativeTrip({
     return () => {
       socket.disconnect();
     };
-  }, [enabled, tripId, userId, userName, role, toast]);
+  }, [enabled, tripId, userId, userName, toast]);
 
   useEffect(() => {
     const cleanup = connect();

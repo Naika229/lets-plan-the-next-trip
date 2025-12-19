@@ -2,7 +2,7 @@ import { Server as SocketIOServer, Socket } from "socket.io";
 import { Server as HTTPServer } from "http";
 import { db } from "./db";
 import { 
-  collabTrips, tripItems, tripEdits, collabTripMembers,
+  collabTrips, tripItems, tripEdits, collabTripMembers, tripInviteTokens,
   insertTripItemSchema, tripItemContentSchema,
   type TripItem, type CollabTripMember
 } from "@shared/schema";
@@ -117,9 +117,10 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
         }
 
         let [trip] = await db.select().from(collabTrips).where(eq(collabTrips.id, tripId));
-        let userRole: "admin" | "traveler" | "viewer" = "viewer";
+        let userRole: "admin" | "traveler" | "viewer" = "traveler";
         
         if (!trip) {
+          // Create new trip with user as admin
           [trip] = await db.insert(collabTrips).values({
             id: tripId,
             title: "New Trip",
@@ -134,6 +135,7 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
           });
           userRole = "admin";
         } else {
+          // Check if user is already a member
           const [existingMember] = await db
             .select()
             .from(collabTripMembers)
@@ -143,15 +145,18 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
             ));
           
           if (existingMember) {
+            // Use the role from the database
             userRole = existingMember.role as "admin" | "traveler" | "viewer";
           } else {
+            // New member joining - default to "traveler" so they can edit
+            // (Use invite links to set different roles, or admin can change role later)
             await db.insert(collabTripMembers).values({
               tripId,
               userId,
               displayName: userName,
-              role: "viewer",
+              role: "traveler", // Default to traveler so new joiners can edit
             });
-            userRole = "viewer";
+            userRole = "traveler";
           }
         }
 

@@ -13,12 +13,16 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 ## Recent Changes
 - December 19, 2025: Real-time collaborative trip planning with Socket.IO
   - Added Socket.IO server for real-time collaboration events (join-trip, create-item, update-item, delete-item, reorder-item)
-  - Database schema: collabTrips, tripItems, tripEdits (audit), collabTripMembers tables
+  - Database schema: collabTrips, tripItems, tripEdits (audit), collabTripMembers, tripInviteTokens tables
   - Role-based permissions: admin (full access), traveler (create/edit/delete), viewer (read-only)
+  - Fixed "travelers not able to edit" bug: new members now default to "traveler" role (can edit)
+  - Trip creators automatically get "admin" role
+  - Secure invite links: Admins create invite links with specific roles via authenticated REST endpoints
+  - Invite tokens support: max uses, expiration, usage tracking, and revocation
   - Rate limiting: 100 requests per user per 60 seconds
-  - Server-side role verification from database (prevents client privilege escalation)
-  - Frontend useCollaborativeTrip hook with presence indicators
-  - API routes: collab-trips CRUD, partner code QR generation, audit log export, read-only embeds
+  - Server-side role verification from database for all operations
+  - Frontend useCollaborativeTrip hook receives role from server and applies permissions accordingly
+  - API routes: collab-trips CRUD, invite link management, audit log export, read-only embeds
   - Zod validation on all collaborative trip REST endpoints
 - December 19, 2025: Major feature expansion with multi-select travel styles, saved trips, and daily notes
   - Expanded travel style options to 10 choices with descriptions and multi-select (max 2)
