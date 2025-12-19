@@ -11,6 +11,15 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 19, 2025: Real-time collaborative trip planning with Socket.IO
+  - Added Socket.IO server for real-time collaboration events (join-trip, create-item, update-item, delete-item, reorder-item)
+  - Database schema: collabTrips, tripItems, tripEdits (audit), collabTripMembers tables
+  - Role-based permissions: admin (full access), traveler (create/edit/delete), viewer (read-only)
+  - Rate limiting: 100 requests per user per 60 seconds
+  - Server-side role verification from database (prevents client privilege escalation)
+  - Frontend useCollaborativeTrip hook with presence indicators
+  - API routes: collab-trips CRUD, partner code QR generation, audit log export, read-only embeds
+  - Zod validation on all collaborative trip REST endpoints
 - December 19, 2025: Major feature expansion with multi-select travel styles, saved trips, and daily notes
   - Expanded travel style options to 10 choices with descriptions and multi-select (max 2)
   - Added SavedTrips page at /my-trips with search, management, and last 10 trips stored
@@ -93,7 +102,8 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - **Design**: Following design_guidelines.md - Inter/Playfair Display fonts, mobile-first responsive, dark mode support
 
 ### Backend (`server/`)
-- **routes.ts**: All API endpoints for trip planning, data fetching
+- **routes.ts**: All API endpoints for trip planning, data fetching, collaborative trips
+- **socket.ts**: Socket.IO server for real-time collaboration
 - **storage.ts**: In-memory storage for users and saved trips
 - **openai-helper.ts**: AI-powered itinerary generation
 
@@ -108,6 +118,24 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - `POST /api/export/pdf` - Export trip as PDF
 - `GET /api/admin/inquiries` - Get all advertising inquiries
 - `PATCH /api/admin/inquiries/:id` - Update inquiry status
+
+### Collaborative Trip API
+- `POST /api/collab-trips` - Create new collaborative trip
+- `GET /api/collab-trips/:tripId` - Get trip with items and members
+- `GET /api/collab-trips/partner/:partnerCode` - Get trip by QR/partner code
+- `GET /api/embed/:tripId` - Read-only embed view for hotels/resorts
+- `GET /api/collab-trips/:tripId/audit-logs` - Get audit logs
+- `GET /api/collab-trips/:tripId/audit-logs/export` - Download audit logs as JSON
+- `POST /api/collab-trips/:tripId/members` - Add member to trip
+- `PATCH /api/collab-trips/:tripId/members/:memberId` - Update member role
+- `POST /api/collab-trips/:tripId/generate-qr` - Generate QR join link
+
+### Socket.IO Events (Real-time)
+- `join-trip` - Join a trip room (server derives role from database)
+- `create-item` - Add activity/lodging/note/task to trip
+- `update-item` - Modify item content or position
+- `delete-item` - Remove item from trip
+- `reorder-item` - Change item position/day
 
 ## User Preferences
 - Design follows Airbnb-inspired visual hierarchy

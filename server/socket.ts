@@ -107,20 +107,20 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
       tripId: string;
       userId: string;
       userName: string;
-      role?: string;
     }) => {
       try {
-        const { tripId, userId, userName, role = "traveler" } = data;
+        const { tripId, userId, userName } = data;
         
         if (!checkRateLimit(userId)) {
           socket.emit("error", { message: "Rate limit exceeded. Please slow down." });
           return;
         }
 
-        const [trip] = await db.select().from(collabTrips).where(eq(collabTrips.id, tripId));
+        let [trip] = await db.select().from(collabTrips).where(eq(collabTrips.id, tripId));
+        let userRole: "admin" | "traveler" | "viewer" = "viewer";
         
         if (!trip) {
-          const [newTrip] = await db.insert(collabTrips).values({
+          [trip] = await db.insert(collabTrips).values({
             id: tripId,
             title: "New Trip",
             ownerId: userId,
@@ -132,6 +132,27 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
             displayName: userName,
             role: "admin",
           });
+          userRole = "admin";
+        } else {
+          const [existingMember] = await db
+            .select()
+            .from(collabTripMembers)
+            .where(and(
+              eq(collabTripMembers.tripId, tripId),
+              eq(collabTripMembers.userId, userId)
+            ));
+          
+          if (existingMember) {
+            userRole = existingMember.role as "admin" | "traveler" | "viewer";
+          } else {
+            await db.insert(collabTripMembers).values({
+              tripId,
+              userId,
+              displayName: userName,
+              role: "viewer",
+            });
+            userRole = "viewer";
+          }
         }
 
         let room = rooms.get(tripId);
@@ -143,7 +164,7 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
         currentUser = {
           id: userId,
           name: userName,
-          role: role as "admin" | "traveler" | "viewer",
+          role: userRole,
           tripId,
           socketId: socket.id,
           lastActivity: Date.now(),
@@ -240,7 +261,7 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
 
         io.to(data.tripId).emit("item-created", {
           item: newItem,
-          createdBy: { id: currentUser.id, name: currentUser.name },
+          userName: currentUser.name,
         });
 
       } catch (error) {
@@ -305,7 +326,7 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
 
         io.to(data.tripId).emit("item-updated", {
           item: updatedItem,
-          updatedBy: { id: currentUser.id, name: currentUser.name },
+          userName: currentUser.name,
         });
 
       } catch (error) {
@@ -353,7 +374,7 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
 
         io.to(data.tripId).emit("item-deleted", {
           itemId: data.itemId,
-          deletedBy: { id: currentUser.id, name: currentUser.name },
+          userName: currentUser.name,
         });
 
       } catch (error) {

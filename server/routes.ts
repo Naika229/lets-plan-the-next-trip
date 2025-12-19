@@ -191,10 +191,36 @@ export async function registerRoutes(
   
   // ========== COLLABORATIVE TRIP API ROUTES ==========
   
+  // Validation schemas for collaborative trips
+  const createCollabTripSchema = z.object({
+    title: z.string().min(1).max(200).optional(),
+    destination: z.string().min(1).max(200).optional(),
+    startDate: z.string().optional(),
+    endDate: z.string().optional(),
+    ownerId: z.string().min(1),
+    partnerCode: z.string().optional(),
+  });
+  
+  const addMemberSchema = z.object({
+    userId: z.string().optional(),
+    email: z.string().email().optional(),
+    displayName: z.string().optional(),
+    role: z.enum(["admin", "traveler", "viewer"]).default("traveler"),
+  });
+  
+  const updateMemberRoleSchema = z.object({
+    role: z.enum(["admin", "traveler", "viewer"]),
+  });
+  
   // Create a new collaborative trip
   app.post("/api/collab-trips", async (req, res) => {
     try {
-      const { title, destination, startDate, endDate, ownerId, partnerCode } = req.body;
+      const parseResult = createCollabTripSchema.safeParse(req.body);
+      if (!parseResult.success) {
+        return res.status(400).json({ error: "Invalid request data", details: parseResult.error.errors });
+      }
+      
+      const { title, destination, startDate, endDate, ownerId, partnerCode } = parseResult.data;
       
       const [trip] = await db.insert(collabTrips).values({
         title: title || "New Trip",
@@ -341,7 +367,13 @@ export async function registerRoutes(
   app.post("/api/collab-trips/:tripId/members", async (req, res) => {
     try {
       const { tripId } = req.params;
-      const { userId, email, displayName, role = "traveler" } = req.body;
+      
+      const parseResult = addMemberSchema.safeParse(req.body);
+      if (!parseResult.success) {
+        return res.status(400).json({ error: "Invalid request data", details: parseResult.error.errors });
+      }
+      
+      const { userId, email, displayName, role } = parseResult.data;
       
       const [member] = await db.insert(collabTripMembers).values({
         tripId,
@@ -362,7 +394,13 @@ export async function registerRoutes(
   app.patch("/api/collab-trips/:tripId/members/:memberId", async (req, res) => {
     try {
       const { tripId, memberId } = req.params;
-      const { role } = req.body;
+      
+      const parseResult = updateMemberRoleSchema.safeParse(req.body);
+      if (!parseResult.success) {
+        return res.status(400).json({ error: "Invalid role value", details: parseResult.error.errors });
+      }
+      
+      const { role } = parseResult.data;
       
       const [member] = await db
         .update(collabTripMembers)
