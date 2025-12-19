@@ -142,7 +142,7 @@ const townVideoContent: Record<string, { attractions: string[]; food: string[]; 
     activities: ["Kayaking Bio Bay", "Icacos Island Trip", "El Yunque Access"]
   },
   "Santa Isabel": {
-    attractions: ["Malecon Santa Isabel", "Plaza de Recreo Tour", "Iglesia Catolica Visit"],
+    attractions: ["Malecon Santa Isabel", "Plaza de Santa Isabel Tour", "Iglesia Catolica Visit"],
     food: ["Bahia de Rincon Seafood", "Local Lechoneras", "Traditional PR Cuisine"],
     activities: ["Playa Jauca Beach Day", "Fishing in Santa Isabel", "Historic Town Walk"]
   },
