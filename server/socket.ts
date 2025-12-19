@@ -548,16 +548,61 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
       console.log(`[Sync] Room ${roomName} has ${roomSize} sockets`);
       console.log(`[Sync] Activities in state: ${tripState.tripPlan?.itinerary?.reduce((s: number, d: any) => s + (d.activities?.length || 0), 0) || 0}`);
       
-      // Update module-level cached state
+      // Merge with existing cached state to preserve activities from all users
+      const existingState = syncRoomStates.get(roomId);
+      let mergedTripState = tripState;
+      
+      if (existingState?.tripState?.tripPlan && tripState.tripPlan) {
+        // Merge itineraries to combine activities from all users
+        const mergedItinerary = tripState.tripPlan.itinerary.map((incomingDay: any, dayIndex: number) => {
+          const existingDay = existingState.tripState.tripPlan.itinerary?.[dayIndex];
+          if (!existingDay) return incomingDay;
+          
+          // Create a map of all activities by ID
+          const activityMap = new Map<string, any>();
+          
+          // Add existing cached activities first
+          existingDay.activities?.forEach((act: any) => {
+            activityMap.set(act.id, act);
+          });
+          
+          // Add/update with incoming activities
+          incomingDay.activities?.forEach((act: any) => {
+            activityMap.set(act.id, act);
+          });
+          
+          // Convert back to array and sort by time
+          const mergedActivities = Array.from(activityMap.values()).sort((a: any, b: any) => 
+            (a.time || "00:00").localeCompare(b.time || "00:00")
+          );
+          
+          return {
+            ...incomingDay,
+            activities: mergedActivities,
+          };
+        });
+        
+        mergedTripState = {
+          ...tripState,
+          tripPlan: {
+            ...tripState.tripPlan,
+            itinerary: mergedItinerary,
+          },
+        };
+        
+        console.log(`[Sync] Merged activities. Total now: ${mergedItinerary.reduce((s: number, d: any) => s + (d.activities?.length || 0), 0)}`);
+      }
+      
+      // Update module-level cached state with merged data
       syncRoomStates.set(roomId, { 
-        tripState, 
+        tripState: mergedTripState, 
         userName: userName || "A traveler",
         updatedAt: Date.now()
       });
       
-      // Broadcast to everyone else in the room
+      // Broadcast merged state to everyone else in the room
       socket.to(roomName).emit("sync-state-update", {
-        tripState,
+        tripState: mergedTripState,
         updatedBy: userName || "A traveler",
       });
       console.log(`[Sync] Broadcasted to ${roomSize - 1} other sockets in room`);

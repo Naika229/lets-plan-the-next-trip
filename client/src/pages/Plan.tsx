@@ -464,12 +464,67 @@ export function Plan() {
       
       if (data.tripState.tripPlan) {
         console.log("[Sync] Updating tripPlan with", data.tripState.tripPlan.itinerary?.length, "days");
-        setTripPlan(data.tripState.tripPlan);
+        
+        // Merge activities instead of replacing - combine activities by unique ID
+        setTripPlan(prevPlan => {
+          if (!prevPlan) {
+            // No local plan, just use incoming
+            return data.tripState.tripPlan;
+          }
+          
+          const incomingPlan = data.tripState.tripPlan;
+          
+          // If initial sync and we have no activities, accept the incoming state
+          if (data.isInitialSync) {
+            const localActivities = prevPlan.itinerary?.reduce((sum: number, d: any) => sum + (d.activities?.length || 0), 0) || 0;
+            if (localActivities === 0) {
+              return incomingPlan;
+            }
+          }
+          
+          // Merge itineraries - combine activities from both sources
+          const mergedItinerary = incomingPlan.itinerary.map((incomingDay: any, dayIndex: number) => {
+            const localDay = prevPlan.itinerary[dayIndex];
+            if (!localDay) return incomingDay;
+            
+            // Create a map of all activities by ID
+            const activityMap = new Map<string, any>();
+            
+            // Add local activities first
+            localDay.activities?.forEach((act: any) => {
+              activityMap.set(act.id, act);
+            });
+            
+            // Add/update with incoming activities
+            incomingDay.activities?.forEach((act: any) => {
+              activityMap.set(act.id, act);
+            });
+            
+            // Convert back to array and sort by time
+            const mergedActivities = Array.from(activityMap.values()).sort((a, b) => 
+              (a.time || "00:00").localeCompare(b.time || "00:00")
+            );
+            
+            return {
+              ...incomingDay,
+              activities: mergedActivities,
+            };
+          });
+          
+          return {
+            ...incomingPlan,
+            itinerary: mergedItinerary,
+          };
+        });
+        
         // Auto-switch to results step when trip data is received
         setStep("results");
       }
       if (data.tripState.travelers) setTravelers(data.tripState.travelers);
-      if (data.tripState.dayNotes) setDayNotes(data.tripState.dayNotes);
+      if (data.tripState.dayNotes) {
+        // Merge day notes
+        setDayNotes(prev => ({ ...prev, ...data.tripState.dayNotes }));
+      }
       if (data.tripState.tripNotes !== undefined) setTripNotes(data.tripState.tripNotes);
       if (data.tripState.ownerName !== undefined) setOwnerName(data.tripState.ownerName);
       
