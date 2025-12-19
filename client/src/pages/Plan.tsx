@@ -333,6 +333,8 @@ export function Plan() {
   });
   const [isCollabConnected, setIsCollabConnected] = useState(false);
   const [connectedTravelers, setConnectedTravelers] = useState<Array<{ id: string; name: string }>>([]);
+  const [syncVersion, setSyncVersion] = useState(0);
+  const syncVersionRef = useRef(0);
   const socketRef = useRef<Socket | null>(null);
   const isReceivingUpdate = useRef(false);
 
@@ -348,7 +350,7 @@ export function Plan() {
         const collabSaved = localStorage.getItem(getCollabStorageKey(collaborateRoom));
         if (collabSaved) {
           const parsed = JSON.parse(collabSaved);
-          console.log("[Load] Found collab-specific storage for room:", collaborateRoom);
+          console.log("[Load] Found collab-specific storage for room:", collaborateRoom, "version:", parsed.syncVersion);
           if (parsed.tripPlan) {
             setTripPlan(parsed.tripPlan);
             setStep("results");
@@ -357,6 +359,10 @@ export function Plan() {
           if (parsed.ownerName) setOwnerName(parsed.ownerName);
           if (parsed.notes) setTripNotes(parsed.notes);
           if (parsed.dayNotes) setDayNotes(parsed.dayNotes);
+          if (parsed.syncVersion) {
+            syncVersionRef.current = parsed.syncVersion;
+            setSyncVersion(parsed.syncVersion);
+          }
         }
       } catch (e) {
         console.error("[Load] Error loading collab storage:", e);
@@ -427,10 +433,11 @@ export function Plan() {
       console.log("[Sync] Current state has tripPlan:", !!state.tripPlan);
       console.log("[Sync] Activities:", state.tripPlan?.itinerary?.reduce((s: number, d: any) => s + d.activities.length, 0) || 0);
       
-      // Join with current state so server can share with late joiners
+      // Join with current state and version so server can compare
       socket.emit("join-sync-room", {
         roomId: collaborationRoomId,
         userName: state.ownerName || "Traveler",
+        version: syncVersionRef.current,
         currentState: state.tripPlan ? {
           tripPlan: state.tripPlan,
           travelers: state.travelers,
@@ -492,9 +499,15 @@ export function Plan() {
       }
     });
 
-    socket.on("sync-state-update", (data: { tripState: any; updatedBy: string; isInitialSync?: boolean }) => {
-      console.log("[Sync] Received state update from:", data.updatedBy, "isInitial:", data.isInitialSync);
+    socket.on("sync-state-update", (data: { tripState: any; updatedBy: string; isInitialSync?: boolean; version?: number }) => {
+      console.log("[Sync] Received state update from:", data.updatedBy, "isInitial:", data.isInitialSync, "version:", data.version);
       isReceivingUpdate.current = true;
+      
+      // Update version tracking
+      if (data.version !== undefined && data.version > syncVersionRef.current) {
+        syncVersionRef.current = data.version;
+        setSyncVersion(data.version);
+      }
       
       if (data.tripState.tripPlan) {
         console.log("[Sync] Updating tripPlan with", data.tripState.tripPlan.itinerary?.length, "days");
@@ -595,7 +608,12 @@ export function Plan() {
     
     const debounceTimer = setTimeout(() => {
       if (socketRef.current?.connected) {
-        console.log("[Sync] Broadcasting trip update to room:", collaborationRoomId);
+        // Increment version when we make changes
+        const newVersion = syncVersionRef.current + 1;
+        syncVersionRef.current = newVersion;
+        setSyncVersion(newVersion);
+        
+        console.log("[Sync] Broadcasting trip update to room:", collaborationRoomId, "version:", newVersion);
         console.log("[Sync] Activities count:", tripPlan.itinerary.reduce((sum, d) => sum + d.activities.length, 0));
         socketRef.current.emit("sync-trip-state", {
           roomId: collaborationRoomId,
@@ -607,6 +625,7 @@ export function Plan() {
             ownerName,
           },
           userName: ownerName || "Traveler",
+          version: newVersion,
         });
       } else {
         console.log("[Sync] Socket disconnected during debounce, skipping broadcast");
@@ -626,6 +645,7 @@ export function Plan() {
         notes: tripNotes,
         dayNotes,
         collaborationRoomId,
+        syncVersion: syncVersionRef.current,
         savedAt: Date.now() 
       };
       
@@ -637,7 +657,7 @@ export function Plan() {
         localStorage.setItem(getCollabStorageKey(collaborationRoomId), JSON.stringify(data));
       }
     }
-  }, [tripPlan, travelers, ownerName, tripNotes, dayNotes, collaborationRoomId]);
+  }, [tripPlan, travelers, ownerName, tripNotes, dayNotes, collaborationRoomId, syncVersion]);
 
   // Handle editing an activity
   const handleEditActivity = (dayNum: number, activity: SchemaActivity) => {

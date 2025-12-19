@@ -26,7 +26,7 @@ interface TripRoom {
 const rooms = new Map<string, TripRoom>();
 const userRateLimits = new Map<string, { count: number; resetAt: number }>();
 // Module-level storage for sync room states (persists across socket connections)
-const syncRoomStates = new Map<string, { tripState: any; userName: string; updatedAt: number }>();
+const syncRoomStates = new Map<string, { tripState: any; userName: string; updatedAt: number; version: number }>();
 
 const RATE_LIMIT_WINDOW = 60000;
 const RATE_LIMIT_MAX = 100;
@@ -472,35 +472,52 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
 
     // Simple sync room for shareable links (no auth required, just broadcasting)
     // Uses module-level syncRoomStates for persistence across socket connections
-    socket.on("join-sync-room", (data: { roomId: string; userName?: string; currentState?: any }) => {
-      const { roomId, userName, currentState } = data;
+    socket.on("join-sync-room", (data: { roomId: string; userName?: string; currentState?: any; version?: number }) => {
+      const { roomId, userName, currentState, version = 0 } = data;
       if (!roomId) return;
       
       socket.join(`sync-${roomId}`);
-      console.log(`Socket ${socket.id} joined sync room: ${roomId}`);
+      console.log(`Socket ${socket.id} joined sync room: ${roomId}, version: ${version}`);
       
       // Check for existing cached state
       const existingState = syncRoomStates.get(roomId);
       
-      // Always accept state from joiners - prefer joiner's state if they have one (they have latest data)
+      // Only accept joiner's state if:
+      // 1. No existing cached state, OR
+      // 2. Joiner's version is newer than cached version
       if (currentState) {
-        syncRoomStates.set(roomId, { 
-          tripState: currentState, 
-          userName: userName || "A traveler",
-          updatedAt: Date.now()
-        });
-        // Broadcast to others so everyone syncs to this state
-        socket.to(`sync-${roomId}`).emit("sync-state-update", {
-          tripState: currentState,
-          updatedBy: userName || "A traveler",
-          isInitialSync: true,
-        });
+        if (!existingState || version > existingState.version) {
+          console.log(`[Sync] Accepting state from ${userName}, version ${version} > ${existingState?.version || 0}`);
+          syncRoomStates.set(roomId, { 
+            tripState: currentState, 
+            userName: userName || "A traveler",
+            updatedAt: Date.now(),
+            version: version,
+          });
+          // Broadcast to others so everyone syncs to this newer state
+          socket.to(`sync-${roomId}`).emit("sync-state-update", {
+            tripState: currentState,
+            updatedBy: userName || "A traveler",
+            isInitialSync: true,
+            version: version,
+          });
+        } else {
+          // Joiner has stale state - send them the current cached state instead
+          console.log(`[Sync] Rejecting stale state from ${userName}, version ${version} <= ${existingState.version}`);
+          socket.emit("sync-state-update", {
+            tripState: existingState.tripState,
+            updatedBy: existingState.userName,
+            isInitialSync: true,
+            version: existingState.version,
+          });
+        }
       } else if (existingState) {
         // Send cached state to the new joiner
         socket.emit("sync-state-update", {
           tripState: existingState.tripState,
           updatedBy: existingState.userName,
           isInitialSync: true,
+          version: existingState.version,
         });
       } else {
         // No cached state and joiner has none - request from peers
@@ -536,20 +553,24 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
     });
 
     // Broadcast trip state changes to all users in sync room
-    socket.on("sync-trip-state", (data: { roomId: string; tripState: any; userName?: string }) => {
-      const { roomId, tripState, userName } = data;
+    socket.on("sync-trip-state", (data: { roomId: string; tripState: any; userName?: string; version?: number }) => {
+      const { roomId, tripState, userName, version = 0 } = data;
       if (!roomId || !tripState) return;
       
       const roomName = `sync-${roomId}`;
       const socketsInRoom = io.sockets.adapter.rooms.get(roomName);
       const roomSize = socketsInRoom ? socketsInRoom.size : 0;
       
-      console.log(`[Sync] Received state update for room ${roomId} from ${userName}`);
+      console.log(`[Sync] Received state update for room ${roomId} from ${userName}, version ${version}`);
       console.log(`[Sync] Room ${roomName} has ${roomSize} sockets`);
       console.log(`[Sync] Activities in state: ${tripState.tripPlan?.itinerary?.reduce((s: number, d: any) => s + (d.activities?.length || 0), 0) || 0}`);
       
       // Merge with existing cached state to preserve activities from all users
       const existingState = syncRoomStates.get(roomId);
+      
+      // Calculate new version (increment from max of existing and incoming)
+      const newVersion = Math.max(existingState?.version || 0, version) + 1;
+      
       let mergedTripState = tripState;
       
       if (existingState?.tripState?.tripPlan && tripState.tripPlan) {
@@ -593,19 +614,21 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
         console.log(`[Sync] Merged activities. Total now: ${mergedItinerary.reduce((s: number, d: any) => s + (d.activities?.length || 0), 0)}`);
       }
       
-      // Update module-level cached state with merged data
+      // Update module-level cached state with merged data and incremented version
       syncRoomStates.set(roomId, { 
-        tripState: mergedTripState, 
+        tripState: mergedTripState,
+        version: newVersion, 
         userName: userName || "A traveler",
         updatedAt: Date.now()
       });
       
-      // Broadcast merged state to everyone else in the room
-      socket.to(roomName).emit("sync-state-update", {
+      // Broadcast merged state to everyone in the room (including sender for version sync)
+      io.to(roomName).emit("sync-state-update", {
         tripState: mergedTripState,
         updatedBy: userName || "A traveler",
+        version: newVersion,
       });
-      console.log(`[Sync] Broadcasted to ${roomSize - 1} other sockets in room`);
+      console.log(`[Sync] Broadcasted version ${newVersion} to ${roomSize} sockets in room`);
     });
 
     socket.on("disconnect", () => {
