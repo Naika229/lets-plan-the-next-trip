@@ -35,6 +35,11 @@ import {
   Cloud,
   Coins,
   MapPin,
+  Shield,
+  Heart,
+  Users,
+  Phone,
+  AlertTriangle,
 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -413,20 +418,10 @@ export function Plan() {
         />
 
         <div className="mt-6 space-y-6">
-          <Card className="p-4">
-            <div className="flex items-center gap-2 mb-3">
-              <MapPin className="h-4 w-4 text-primary" />
-              <span className="font-medium text-sm">Search Places to Add</span>
-            </div>
-            <PlaceSearch 
-              onAddPlace={handleAddSearchedPlace}
-              availableDays={tripPlan.itinerary.map(day => day.day)}
-            />
-          </Card>
-
           <ItineraryBuilder
             itinerary={tripPlan.itinerary}
             externalPlaces={searchedPlaces}
+            onAddPlace={handleAddSearchedPlace}
           />
 
           <Accordion type="multiple" className="w-full space-y-4" data-testid="trip-info-accordions">
@@ -491,6 +486,139 @@ export function Plan() {
                   videos={tripPlan.videos}
                   destination={tripPlan.preferences.destination.split(",")[0]}
                 />
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="safety" className="border rounded-lg px-4">
+              <AccordionTrigger className="py-4" data-testid="accordion-safety">
+                <div className="flex items-center gap-2">
+                  <Shield className="h-4 w-4 text-amber-500" />
+                  <span className="font-medium">Safety & Travel Advisory</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pb-4">
+                <div className="space-y-4">
+                  <Alert className="border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950">
+                    <AlertTriangle className="h-4 w-4 text-amber-600" />
+                    <AlertDescription className="text-amber-800 dark:text-amber-200">
+                      Always check the latest travel advisories before your trip.
+                    </AlertDescription>
+                  </Alert>
+                  <div className="space-y-3">
+                    <div className="p-3 rounded-lg bg-muted/50">
+                      <h4 className="font-medium text-sm mb-1">General Safety</h4>
+                      <p className="text-sm text-muted-foreground">Puerto Rico is generally safe for tourists. Exercise normal precautions, especially in urban areas at night. Keep valuables secure and be aware of your surroundings.</p>
+                    </div>
+                    <div className="p-3 rounded-lg bg-muted/50">
+                      <h4 className="font-medium text-sm mb-1">Natural Hazards</h4>
+                      <p className="text-sm text-muted-foreground">Be aware of strong ocean currents at beaches. During hurricane season (June-November), monitor weather updates. Some hiking trails may be slippery after rain.</p>
+                    </div>
+                    <div className="p-3 rounded-lg bg-muted/50">
+                      <h4 className="font-medium text-sm mb-1">Road Safety</h4>
+                      <p className="text-sm text-muted-foreground">Mountain roads can be narrow and winding. Drive carefully, especially in rural areas. Watch for potholes and be cautious during heavy rain.</p>
+                    </div>
+                  </div>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="health" className="border rounded-lg px-4">
+              <AccordionTrigger className="py-4" data-testid="accordion-health">
+                <div className="flex items-center gap-2">
+                  <Heart className="h-4 w-4 text-red-500" />
+                  <span className="font-medium">Health Information</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pb-4">
+                <div className="space-y-3">
+                  <div className="p-3 rounded-lg bg-muted/50">
+                    <h4 className="font-medium text-sm mb-1">Healthcare Access</h4>
+                    <p className="text-sm text-muted-foreground">Puerto Rico has modern healthcare facilities. US health insurance is accepted. Major hospitals are located in San Juan, Ponce, and Mayaguez.</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-muted/50">
+                    <h4 className="font-medium text-sm mb-1">Sun Protection</h4>
+                    <p className="text-sm text-muted-foreground">The tropical sun is strong. Use SPF 30+ sunscreen, wear hats, and stay hydrated. Seek shade during peak hours (10am-4pm).</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-muted/50">
+                    <h4 className="font-medium text-sm mb-1">Mosquito Protection</h4>
+                    <p className="text-sm text-muted-foreground">Use insect repellent, especially in rural and forested areas. Dengue fever cases occur occasionally. Wear long sleeves at dawn and dusk.</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-muted/50">
+                    <h4 className="font-medium text-sm mb-1">Water Safety</h4>
+                    <p className="text-sm text-muted-foreground">Tap water is safe to drink in most areas. Bottled water is widely available. Be cautious with food from street vendors.</p>
+                  </div>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="customs" className="border rounded-lg px-4">
+              <AccordionTrigger className="py-4" data-testid="accordion-customs">
+                <div className="flex items-center gap-2">
+                  <Users className="h-4 w-4 text-indigo-500" />
+                  <span className="font-medium">Local Customs & Culture</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pb-4">
+                <div className="space-y-3">
+                  <div className="p-3 rounded-lg bg-muted/50">
+                    <h4 className="font-medium text-sm mb-1">Language</h4>
+                    <p className="text-sm text-muted-foreground">Spanish and English are official languages. Most tourist areas have English speakers, but learning basic Spanish phrases is appreciated.</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-muted/50">
+                    <h4 className="font-medium text-sm mb-1">Greetings</h4>
+                    <p className="text-sm text-muted-foreground">Puerto Ricans are warm and friendly. Greetings with a handshake or light kiss on the cheek are common. "Buenos dias" (good morning) is always appreciated.</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-muted/50">
+                    <h4 className="font-medium text-sm mb-1">Dining Etiquette</h4>
+                    <p className="text-sm text-muted-foreground">Tipping 15-20% is customary at restaurants. Dinner is typically served late (7-9pm). "Sobremesa" (lingering after meals) is a cherished tradition.</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-muted/50">
+                    <h4 className="font-medium text-sm mb-1">Dress Code</h4>
+                    <p className="text-sm text-muted-foreground">Casual, light clothing is appropriate. Cover up when visiting churches. Beachwear should be reserved for beaches and pools only.</p>
+                  </div>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="emergency" className="border rounded-lg px-4">
+              <AccordionTrigger className="py-4" data-testid="accordion-emergency">
+                <div className="flex items-center gap-2">
+                  <Phone className="h-4 w-4 text-rose-500" />
+                  <span className="font-medium">Emergency Contacts</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pb-4">
+                <div className="space-y-3">
+                  <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800">
+                    <h4 className="font-medium text-sm mb-1 text-rose-700 dark:text-rose-300">Emergency Services</h4>
+                    <p className="text-lg font-bold text-rose-600 dark:text-rose-400">911</p>
+                    <p className="text-sm text-rose-600 dark:text-rose-400">Police, Fire, Ambulance</p>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="p-3 rounded-lg bg-muted/50">
+                      <h4 className="font-medium text-sm mb-1">Puerto Rico Tourism</h4>
+                      <p className="text-sm text-muted-foreground">1-800-866-7827</p>
+                    </div>
+                    <div className="p-3 rounded-lg bg-muted/50">
+                      <h4 className="font-medium text-sm mb-1">Poison Control</h4>
+                      <p className="text-sm text-muted-foreground">1-800-222-1222</p>
+                    </div>
+                    <div className="p-3 rounded-lg bg-muted/50">
+                      <h4 className="font-medium text-sm mb-1">Coast Guard</h4>
+                      <p className="text-sm text-muted-foreground">(787) 289-2041</p>
+                    </div>
+                    <div className="p-3 rounded-lg bg-muted/50">
+                      <h4 className="font-medium text-sm mb-1">Road Assistance</h4>
+                      <p className="text-sm text-muted-foreground">(787) 343-2550</p>
+                    </div>
+                  </div>
+                  <Alert className="border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-950">
+                    <Info className="h-4 w-4 text-blue-600" />
+                    <AlertDescription className="text-blue-800 dark:text-blue-200">
+                      Save these numbers in your phone before traveling. US cell phones work normally in Puerto Rico.
+                    </AlertDescription>
+                  </Alert>
+                </div>
               </AccordionContent>
             </AccordionItem>
           </Accordion>

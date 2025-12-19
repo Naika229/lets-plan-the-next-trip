@@ -20,13 +20,46 @@ import {
   Plus,
   X,
   Star,
-  Pencil
+  Pencil,
+  Search,
+  Mountain,
+  Landmark,
+  Palmtree
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { useState, useMemo } from "react";
 import { type ItineraryDay, type Activity } from "@shared/schema";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { puertoRicoTowns } from "@/data/puertoRicoTowns";
+
+// Flatten attractions for search
+const getSearchableAttractions = () => {
+  const attractions: Array<{
+    id: string;
+    name: string;
+    town: string;
+    type: string;
+    description: string;
+  }> = [];
+  
+  puertoRicoTowns.forEach(town => {
+    town.attractions.forEach((attr, idx) => {
+      attractions.push({
+        id: `${town.name.replace(/\s+/g, '-')}-${idx}`,
+        name: attr.name,
+        town: town.name,
+        type: attr.type,
+        description: attr.description,
+      });
+    });
+  });
+  
+  return attractions;
+};
+
+const searchableAttractions = getSearchableAttractions();
 
 interface ExternalPlace {
   title: string;
@@ -41,6 +74,7 @@ interface ExternalPlace {
 interface ItineraryBuilderProps {
   itinerary: ItineraryDay[];
   externalPlaces?: ExternalPlace[];
+  onAddPlace?: (place: ExternalPlace) => void;
 }
 
 interface CustomStop {
@@ -175,7 +209,7 @@ interface EditableActivity {
   type: string;
 }
 
-export function ItineraryBuilder({ itinerary, externalPlaces = [] }: ItineraryBuilderProps) {
+export function ItineraryBuilder({ itinerary, externalPlaces = [], onAddPlace }: ItineraryBuilderProps) {
   const { toast } = useToast();
   const [selectedVideo, setSelectedVideo] = useState<{ id: string; title: string } | null>(null);
   const [customStops, setCustomStops] = useState<Record<number, CustomStop[]>>({});
@@ -190,6 +224,49 @@ export function ItineraryBuilder({ itinerary, externalPlaces = [] }: ItineraryBu
     duration: "1 hour",
     type: "sightseeing",
   });
+  const [placeSearchDialog, setPlaceSearchDialog] = useState<{ dayNumber: number } | null>(null);
+  const [placeSearchQuery, setPlaceSearchQuery] = useState("");
+  const [selectedPlaceTime, setSelectedPlaceTime] = useState("10:00");
+
+  // Filter attractions based on search
+  const filteredPlaces = useMemo(() => {
+    if (!placeSearchQuery.trim()) return searchableAttractions.slice(0, 20);
+    return searchableAttractions.filter(attr =>
+      attr.name.toLowerCase().includes(placeSearchQuery.toLowerCase()) ||
+      attr.town.toLowerCase().includes(placeSearchQuery.toLowerCase()) ||
+      attr.type.toLowerCase().includes(placeSearchQuery.toLowerCase())
+    ).slice(0, 30);
+  }, [placeSearchQuery]);
+
+  const getPlaceIcon = (type: string) => {
+    switch (type) {
+      case 'beach': return <Palmtree className="h-4 w-4" />;
+      case 'nature': return <Mountain className="h-4 w-4" />;
+      case 'culture':
+      case 'historic': return <Landmark className="h-4 w-4" />;
+      case 'food': return <UtensilsCrossed className="h-4 w-4" />;
+      default: return <Star className="h-4 w-4" />;
+    }
+  };
+
+  const handleAddPlace = (attraction: typeof searchableAttractions[0]) => {
+    if (!placeSearchDialog || !onAddPlace) return;
+    
+    onAddPlace({
+      title: attraction.name,
+      description: attraction.description,
+      location: attraction.town,
+      time: selectedPlaceTime,
+      duration: "1-2 hours",
+      type: attraction.type,
+      dayNumber: placeSearchDialog.dayNumber,
+    });
+
+    toast({
+      title: "Place added!",
+      description: `"${attraction.name}" has been added to Day ${placeSearchDialog.dayNumber}.`,
+    });
+  };
 
   const externalStopsById = useMemo(() => {
     return externalPlaces.reduce((acc, place) => {
@@ -429,16 +506,31 @@ export function ItineraryBuilder({ itinerary, externalPlaces = [] }: ItineraryBu
                         })}
                       </div>
                       
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="w-full"
-                        onClick={() => setAddStopDialog({ dayNumber: day.day })}
-                        data-testid={`add-stop-day-${day.day}`}
-                      >
-                        <Plus className="mr-2 h-4 w-4" />
-                        Add Custom Stop
-                      </Button>
+                      <div className="flex gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="flex-1"
+                          onClick={() => {
+                            setPlaceSearchDialog({ dayNumber: day.day });
+                            setPlaceSearchQuery("");
+                          }}
+                          data-testid={`search-places-day-${day.day}`}
+                        >
+                          <Search className="mr-2 h-4 w-4" />
+                          Search Places
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="flex-1"
+                          onClick={() => setAddStopDialog({ dayNumber: day.day })}
+                          data-testid={`add-stop-day-${day.day}`}
+                        >
+                          <Plus className="mr-2 h-4 w-4" />
+                          Custom Stop
+                        </Button>
+                      </div>
                       
                       {day.inspirationVideo && (
                         <div className="mt-4 pt-4 border-t border-border">
@@ -731,6 +823,103 @@ export function ItineraryBuilder({ itinerary, externalPlaces = [] }: ItineraryBu
                 />
               )}
             </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Place Search Dialog */}
+      <Dialog open={!!placeSearchDialog} onOpenChange={(open) => {
+        if (!open) {
+          setPlaceSearchDialog(null);
+          setPlaceSearchQuery("");
+        }
+      }}>
+        <DialogContent className="sm:max-w-lg max-h-[80vh] flex flex-col">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Search className="h-5 w-5 text-primary" />
+              Search Places - Day {placeSearchDialog?.dayNumber}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 flex-1 overflow-hidden flex flex-col">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Search beaches, restaurants, attractions..."
+                className="pl-10"
+                value={placeSearchQuery}
+                onChange={(e) => setPlaceSearchQuery(e.target.value)}
+                autoFocus
+                data-testid="input-place-search"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <Label className="text-sm">Time:</Label>
+              <Select value={selectedPlaceTime} onValueChange={setSelectedPlaceTime}>
+                <SelectTrigger className="w-28">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="08:00">8:00 AM</SelectItem>
+                  <SelectItem value="09:00">9:00 AM</SelectItem>
+                  <SelectItem value="10:00">10:00 AM</SelectItem>
+                  <SelectItem value="11:00">11:00 AM</SelectItem>
+                  <SelectItem value="12:00">12:00 PM</SelectItem>
+                  <SelectItem value="13:00">1:00 PM</SelectItem>
+                  <SelectItem value="14:00">2:00 PM</SelectItem>
+                  <SelectItem value="15:00">3:00 PM</SelectItem>
+                  <SelectItem value="16:00">4:00 PM</SelectItem>
+                  <SelectItem value="17:00">5:00 PM</SelectItem>
+                  <SelectItem value="18:00">6:00 PM</SelectItem>
+                  <SelectItem value="19:00">7:00 PM</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <ScrollArea className="flex-1 border rounded-md">
+              <div className="p-2 space-y-1">
+                {filteredPlaces.map((place) => (
+                  <div
+                    key={place.id}
+                    className="flex items-start gap-3 p-3 rounded-md hover-elevate cursor-pointer"
+                    onClick={() => handleAddPlace(place)}
+                    data-testid={`place-result-${place.id}`}
+                  >
+                    <div className={cn(
+                      "p-2 rounded-md shrink-0",
+                      place.type === 'beach' && "bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-300",
+                      place.type === 'nature' && "bg-green-100 text-green-600 dark:bg-green-900 dark:text-green-300",
+                      (place.type === 'culture' || place.type === 'historic') && "bg-purple-100 text-purple-600 dark:bg-purple-900 dark:text-purple-300",
+                      place.type === 'food' && "bg-orange-100 text-orange-600 dark:bg-orange-900 dark:text-orange-300",
+                      place.type === 'adventure' && "bg-red-100 text-red-600 dark:bg-red-900 dark:text-red-300",
+                      !['beach', 'nature', 'culture', 'historic', 'food', 'adventure'].includes(place.type) && "bg-muted"
+                    )}>
+                      {getPlaceIcon(place.type)}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-medium text-sm">{place.name}</span>
+                        <Badge variant="outline" className="text-xs">{place.type}</Badge>
+                      </div>
+                      <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
+                        <MapPin className="h-3 w-3" />
+                        {place.town}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1 line-clamp-1">
+                        {place.description}
+                      </p>
+                    </div>
+                    <Button variant="ghost" size="icon" className="shrink-0">
+                      <Plus className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ))}
+                {filteredPlaces.length === 0 && (
+                  <p className="text-sm text-muted-foreground text-center py-8">
+                    No places found for "{placeSearchQuery}"
+                  </p>
+                )}
+              </div>
+            </ScrollArea>
           </div>
         </DialogContent>
       </Dialog>

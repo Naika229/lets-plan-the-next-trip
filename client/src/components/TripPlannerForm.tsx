@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, MapPin, Users, Wallet, Compass, Search, Sparkles, ChevronRight, ChevronLeft, Plus, X, Info } from "lucide-react";
+import { Calendar as CalendarIcon, MapPin, Users, Wallet, Compass, Search, Sparkles, ChevronRight, ChevronLeft, Plus, X, Info, Star, Palmtree, Landmark, UtensilsCrossed, Mountain } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,6 +15,37 @@ import { Progress } from "@/components/ui/progress";
 import { tripPreferencesSchema, type TripPreferences, popularDestinations, travelInterests } from "@shared/schema";
 import { cn } from "@/lib/utils";
 import { DestinationStats } from "./DestinationStats";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Checkbox } from "@/components/ui/checkbox";
+import { puertoRicoTowns } from "@/data/puertoRicoTowns";
+
+// Get must-see attractions from Puerto Rico towns
+const getMustSeeAttractions = () => {
+  const attractions: Array<{
+    id: string;
+    name: string;
+    town: string;
+    type: string;
+    description: string;
+  }> = [];
+  
+  puertoRicoTowns.forEach(town => {
+    town.attractions.slice(0, 3).forEach((attr, idx) => {
+      attractions.push({
+        id: `${town.name}-${idx}`,
+        name: attr.name,
+        town: town.name,
+        type: attr.type,
+        description: attr.description,
+      });
+    });
+  });
+  
+  return attractions;
+};
+
+const allAttractions = getMustSeeAttractions();
 
 interface TripPlannerFormProps {
   onSubmit: (data: TripPreferences) => void;
@@ -52,7 +83,35 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
   const [showStats, setShowStats] = useState<{ city: string; country: string } | null>(null);
   const [startDateOpen, setStartDateOpen] = useState(false);
   const [endDateOpen, setEndDateOpen] = useState(false);
+  const [selectedAttractions, setSelectedAttractions] = useState<string[]>([]);
+  const [attractionSearch, setAttractionSearch] = useState("");
   const formRef = useRef<HTMLDivElement>(null);
+
+  // Filter attractions based on search
+  const filteredAttractions = allAttractions.filter(attr =>
+    attr.name.toLowerCase().includes(attractionSearch.toLowerCase()) ||
+    attr.town.toLowerCase().includes(attractionSearch.toLowerCase()) ||
+    attr.type.toLowerCase().includes(attractionSearch.toLowerCase())
+  );
+
+  const toggleAttraction = (attractionId: string) => {
+    setSelectedAttractions(prev => 
+      prev.includes(attractionId) 
+        ? prev.filter(id => id !== attractionId)
+        : [...prev, attractionId]
+    );
+  };
+
+  const getAttractionIcon = (type: string) => {
+    switch (type) {
+      case 'beach': return <Palmtree className="h-3 w-3" />;
+      case 'nature': return <Mountain className="h-3 w-3" />;
+      case 'culture': 
+      case 'historic': return <Landmark className="h-3 w-3" />;
+      case 'food': return <UtensilsCrossed className="h-3 w-3" />;
+      default: return <Star className="h-3 w-3" />;
+    }
+  };
 
   useEffect(() => {
     if (formRef.current) {
@@ -434,6 +493,99 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                   )}
                 </div>
               </div>
+
+              {/* Must-See Attractions Dropdown */}
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="attractions" className="border rounded-lg">
+                  <AccordionTrigger className="px-4 py-3 hover:no-underline" data-testid="accordion-attractions">
+                    <div className="flex items-center gap-2">
+                      <Star className="h-4 w-4 text-amber-500" />
+                      <span className="font-medium">Must-See Attractions</span>
+                      {selectedAttractions.length > 0 && (
+                        <Badge variant="secondary" className="ml-2">
+                          {selectedAttractions.length} selected
+                        </Badge>
+                      )}
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="px-4 pb-4">
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Select attractions you want to include in your trip (optional)
+                    </p>
+                    <div className="relative mb-3">
+                      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                      <Input
+                        placeholder="Search attractions, towns, or types..."
+                        className="pl-10"
+                        value={attractionSearch}
+                        onChange={(e) => setAttractionSearch(e.target.value)}
+                        data-testid="input-attraction-search"
+                      />
+                    </div>
+                    <ScrollArea className="h-48 rounded-md border">
+                      <div className="p-2 space-y-1">
+                        {filteredAttractions.slice(0, 50).map((attr) => (
+                          <div
+                            key={attr.id}
+                            className={cn(
+                              "flex items-start gap-3 p-2 rounded-md cursor-pointer hover-elevate",
+                              selectedAttractions.includes(attr.id) && "bg-primary/10"
+                            )}
+                            onClick={() => toggleAttraction(attr.id)}
+                            data-testid={`attraction-${attr.id}`}
+                          >
+                            <Checkbox
+                              checked={selectedAttractions.includes(attr.id)}
+                              onCheckedChange={() => toggleAttraction(attr.id)}
+                              className="mt-0.5"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-sm font-medium">{attr.name}</span>
+                                <Badge variant="outline" className="text-xs gap-1">
+                                  {getAttractionIcon(attr.type)}
+                                  {attr.type}
+                                </Badge>
+                              </div>
+                              <p className="text-xs text-muted-foreground">{attr.town}</p>
+                            </div>
+                          </div>
+                        ))}
+                        {filteredAttractions.length === 0 && (
+                          <p className="text-sm text-muted-foreground text-center py-4">
+                            No attractions found
+                          </p>
+                        )}
+                      </div>
+                    </ScrollArea>
+                    {selectedAttractions.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-1">
+                        {selectedAttractions.map(id => {
+                          const attr = allAttractions.find(a => a.id === id);
+                          if (!attr) return null;
+                          return (
+                            <Badge key={id} variant="secondary" className="gap-1 pr-1">
+                              {attr.name}
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                className="h-4 w-4 hover:bg-destructive/20"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  toggleAttraction(id);
+                                }}
+                              >
+                                <X className="h-3 w-3" />
+                              </Button>
+                            </Badge>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
             </div>
           )}
 
