@@ -1,14 +1,18 @@
 // Re-export all partner types and data from shared source of truth
-export { 
-  PartnerConfig, 
-  PartnerBranding, 
+import { 
   partners, 
   getPartnerBySubdomain, 
   getPartnerById,
   getAllPartners
 } from "@shared/partners";
 
-import { PartnerConfig, partners } from "@shared/partners";
+// Re-export types separately
+export type { PartnerConfig, PartnerBranding } from "@shared/partners";
+
+// Re-export values
+export { partners, getPartnerBySubdomain, getPartnerById, getAllPartners };
+
+import type { PartnerConfig } from "@shared/partners";
 
 // Detect partner from current hostname
 export function detectPartner(): PartnerConfig | null {
