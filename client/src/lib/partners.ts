@@ -19,13 +19,13 @@ export const partners: PartnerConfig[] = [
     websiteUrl: "https://www.atransparentmarriage.com",
     description: "Honeymoon & couples travel planning",
   },
-  // Add more partners here as needed:
-  // {
-  //   id: "partner-slug",
-  //   name: "Partner Name",
-  //   subdomain: "partner",
-  //   websiteUrl: "https://partner-website.com",
-  // },
+  {
+    id: "oterovillage",
+    name: "Otero Village",
+    subdomain: "oterovillage",
+    websiteUrl: "https://www.oterovillage.com",
+    description: "Community vacation planning",
+  },
 ];
 
 // Detect partner from current hostname
