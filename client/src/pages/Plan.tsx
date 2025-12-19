@@ -47,6 +47,17 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { type TripPreferences, type TripPlan, type ItineraryDay, type Activity as SchemaActivity } from "@shared/schema";
+import { puertoRicoTowns } from "@/data/puertoRicoTowns";
+
+// Build flat list of all attractions for suggestions
+const allAttractions = puertoRicoTowns.flatMap(town => 
+  town.attractions.map(attr => ({
+    name: attr.name,
+    town: town.name,
+    type: attr.type,
+    description: attr.description,
+  }))
+);
 
 type PlanningStep = "preferences" | "results";
 
@@ -158,6 +169,7 @@ export function Plan() {
   const [editingDate, setEditingDate] = useState("");
   const [selectedDay, setSelectedDay] = useState<number>(1);
   const [expandedDays, setExpandedDays] = useState<Set<number>>(new Set([1]));
+  const [showSuggestions, setShowSuggestions] = useState(false);
 
   // Custom activity form
   const [customActivity, setCustomActivity] = useState({
@@ -675,15 +687,58 @@ export function Plan() {
               <DialogTitle>Add Activity to Day {selectedDay}</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
-              <div className="space-y-2">
+              <div className="space-y-2 relative">
                 <Label htmlFor="title">Activity Name *</Label>
                 <Input
                   id="title"
                   placeholder="e.g., Visit El Morro"
                   value={customActivity.title}
-                  onChange={(e) => setCustomActivity({ ...customActivity, title: e.target.value })}
+                  onChange={(e) => {
+                    setCustomActivity({ ...customActivity, title: e.target.value });
+                    setShowSuggestions(e.target.value.length > 0);
+                  }}
+                  onFocus={() => setShowSuggestions(customActivity.title.length > 0)}
+                  onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
+                  autoComplete="off"
                   data-testid="input-activity-title"
                 />
+                {showSuggestions && customActivity.title.length > 0 && (
+                  <div className="absolute z-50 w-full mt-1 bg-popover border rounded-md shadow-lg max-h-48 overflow-y-auto">
+                    {allAttractions
+                      .filter(attr => 
+                        attr.name.toLowerCase().includes(customActivity.title.toLowerCase()) ||
+                        attr.town.toLowerCase().includes(customActivity.title.toLowerCase())
+                      )
+                      .slice(0, 8)
+                      .map((attr, idx) => (
+                        <div
+                          key={`${attr.name}-${idx}`}
+                          className="px-3 py-2 cursor-pointer hover-elevate"
+                          onMouseDown={() => {
+                            setCustomActivity({
+                              ...customActivity,
+                              title: attr.name,
+                              location: attr.town,
+                              description: attr.description,
+                            });
+                            setShowSuggestions(false);
+                          }}
+                          data-testid={`suggestion-${idx}`}
+                        >
+                          <p className="font-medium text-sm">{attr.name}</p>
+                          <p className="text-xs text-muted-foreground">{attr.town} - {attr.type}</p>
+                        </div>
+                      ))}
+                    {allAttractions.filter(attr => 
+                      attr.name.toLowerCase().includes(customActivity.title.toLowerCase()) ||
+                      attr.town.toLowerCase().includes(customActivity.title.toLowerCase())
+                    ).length === 0 && (
+                      <div className="px-3 py-2 text-sm text-muted-foreground">
+                        No matches found - you can still add custom activity
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="location">Location</Label>
