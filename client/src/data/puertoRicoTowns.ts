@@ -68,10 +68,11 @@ export const puertoRicoTowns: TownInfo[] = [
     description: "Coastal town known for agriculture and beautiful southern beaches",
     coordinates: [17.9661, -66.4049],
     attractions: [
-      { name: "Playa Jauca", type: "beach", description: "Tranquil beach with calm waters" },
-      { name: "Central Aguirre", type: "historic", description: "Historic sugar mill complex" },
-      { name: "Bahia de Rincon", type: "nature", description: "Protected bay with mangroves" },
-      { name: "Plaza de Recreo", type: "culture", description: "Town square with local events" },
+      { name: "Malecon de Santa Isabel", type: "culture", description: "Scenic waterfront boardwalk with ocean views" },
+      { name: "Plaza de Recreo", type: "culture", description: "Historic town square with local events and gatherings" },
+      { name: "Playa Jauca", type: "beach", description: "Tranquil beach with calm waters perfect for families" },
+      { name: "Iglesia Catolica Santa Isabel", type: "historic", description: "Beautiful historic Catholic church in town center" },
+      { name: "Bahia de Rincon", type: "nature", description: "Protected bay with mangroves and wildlife" },
     ],
   },
   {
