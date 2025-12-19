@@ -36,6 +36,7 @@ import {
   MessageSquare,
   Copy,
   Check,
+  Pencil,
 } from "lucide-react";
 import {
   Dialog,
@@ -213,6 +214,20 @@ export function Plan() {
     return [];
   });
 
+  // Trip owner name (editable)
+  const [ownerName, setOwnerName] = useState<string>(() => {
+    try {
+      const saved = localStorage.getItem(TRIP_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.ownerName || "";
+      }
+    } catch {}
+    return "";
+  });
+  const [isEditingOwnerName, setIsEditingOwnerName] = useState(false);
+  const [tempOwnerName, setTempOwnerName] = useState("");
+
   // Dialog states
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [showSearchDialog, setShowSearchDialog] = useState(false);
@@ -270,12 +285,13 @@ export function Plan() {
       localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify({ 
         tripPlan, 
         travelers,
+        ownerName,
         notes: tripNotes,
         dayNotes,
         savedAt: Date.now() 
       }));
     }
-  }, [tripPlan, travelers, tripNotes, dayNotes]);
+  }, [tripPlan, travelers, ownerName, tripNotes, dayNotes]);
 
   // Handle editing an activity
   const handleEditActivity = (dayNum: number, activity: SchemaActivity) => {
@@ -1524,10 +1540,57 @@ export function Plan() {
               <div className="space-y-2">
                 <div className="flex items-center gap-3 p-2 rounded-md bg-muted/50">
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-medium">
-                    You
+                    {ownerName ? ownerName.charAt(0).toUpperCase() : "?"}
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm font-medium">You (Trip Owner)</p>
+                    {isEditingOwnerName ? (
+                      <div className="flex gap-2">
+                        <Input
+                          value={tempOwnerName}
+                          onChange={(e) => setTempOwnerName(e.target.value)}
+                          placeholder="Your name"
+                          className="h-8 text-sm"
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                              setOwnerName(tempOwnerName.trim());
+                              setIsEditingOwnerName(false);
+                            } else if (e.key === "Escape") {
+                              setIsEditingOwnerName(false);
+                            }
+                          }}
+                          autoFocus
+                          data-testid="input-owner-name"
+                        />
+                        <Button
+                          size="sm"
+                          onClick={() => {
+                            setOwnerName(tempOwnerName.trim());
+                            setIsEditingOwnerName(false);
+                          }}
+                          data-testid="button-save-owner-name"
+                        >
+                          Save
+                        </Button>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm font-medium">
+                          {ownerName || "Add your name"} (Trip Owner)
+                        </p>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-6 w-6"
+                          onClick={() => {
+                            setTempOwnerName(ownerName);
+                            setIsEditingOwnerName(true);
+                          }}
+                          data-testid="button-edit-owner-name"
+                        >
+                          <Pencil className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    )}
                   </div>
                   <Badge variant="outline" className="text-xs">Owner</Badge>
                 </div>
