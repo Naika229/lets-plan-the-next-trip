@@ -240,6 +240,8 @@ export function Plan() {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [showTravelersDialog, setShowTravelersDialog] = useState(false);
   const [newTravelerName, setNewTravelerName] = useState("");
+  const [shareableLink, setShareableLink] = useState("");
+  const [isGeneratingLink, setIsGeneratingLink] = useState(false);
   const [daySearchQuery, setDaySearchQuery] = useState<{ [key: number]: string }>({});
   const [daySearchFilter, setDaySearchFilter] = useState<{ [key: number]: string }>({});
   const [dayNotes, setDayNotes] = useState<{ [key: number]: string }>(() => {
@@ -407,6 +409,47 @@ export function Plan() {
   const handleRemoveTraveler = (id: string) => {
     setTravelers(travelers.filter(t => t.id !== id));
     toast({ title: "Traveler removed" });
+  };
+
+  const generateShareableLink = async () => {
+    if (!tripPlan) return;
+    
+    setIsGeneratingLink(true);
+    try {
+      const fullTripData = {
+        tripPlan,
+        travelers,
+        ownerName,
+        notes: tripNotes,
+        dayNotes,
+      };
+      
+      const response = await fetch("/api/trips/claim", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: ownerName || "trip-owner",
+          tripData: fullTripData,
+          destination: tripPlan.preferences.destination,
+          startDate: tripPlan.preferences.startDate,
+          endDate: tripPlan.preferences.endDate,
+        }),
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        const link = `${window.location.origin}${data.retrieveUrl}`;
+        setShareableLink(link);
+        toast({ title: "Shareable link created!", description: "Anyone with this link can view and edit the trip" });
+      } else {
+        toast({ title: "Error creating link", variant: "destructive" });
+      }
+    } catch (error) {
+      toast({ title: "Failed to create link", variant: "destructive" });
+    } finally {
+      setIsGeneratingLink(false);
+    }
   };
 
   const toggleDay = (dayNum: number) => {
@@ -1635,41 +1678,80 @@ export function Plan() {
               <div className="pt-4 border-t space-y-3">
                 <Label className="text-sm font-medium">Share Trip with Travelers</Label>
                 <p className="text-xs text-muted-foreground">
-                  Send the trip details to your travelers via email or message
+                  Generate a link that lets anyone view and edit this trip on any device
                 </p>
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  onClick={() => {
-                    const text = getTripText();
-                    const subject = encodeURIComponent(`You're invited to collaborate on our trip to ${tripPlan?.preferences.destination || "Puerto Rico"}!`);
-                    const travelerNames = travelers.length > 0 ? travelers.map(t => t.name).join(", ") : "friend";
-                    const body = encodeURIComponent(`Hi ${travelerNames}!\n\nI've added you as a collaborator on our upcoming trip. Here are the current details:\n\n${text}\n\nLet me know your thoughts and feel free to suggest changes!`);
-                    window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
-                    toast({ title: "Opening email client...", description: "Send the invite to your travelers" });
-                  }}
-                  data-testid="button-send-traveler-invite"
-                >
-                  <Mail className="h-4 w-4 mr-2" />
-                  Send Trip via Email
-                </Button>
-                <Button
-                  variant="ghost"
-                  className="w-full"
-                  onClick={async () => {
-                    const text = `Trip to ${tripPlan?.preferences.destination}\n${tripPlan?.preferences.startDate} - ${tripPlan?.preferences.endDate}\n\n${getTripText()}\n\nYou're invited to collaborate on this trip!`;
-                    try {
-                      await navigator.clipboard.writeText(text);
-                      toast({ title: "Trip details copied!", description: "Paste and send to your travelers" });
-                    } catch {
-                      toast({ title: "Could not copy", variant: "destructive" });
-                    }
-                  }}
-                  data-testid="button-copy-traveler-invite"
-                >
-                  <Copy className="h-4 w-4 mr-2" />
-                  Copy Trip Details
-                </Button>
+                
+                {!shareableLink ? (
+                  <Button
+                    variant="outline"
+                    className="w-full"
+                    onClick={generateShareableLink}
+                    disabled={isGeneratingLink}
+                    data-testid="button-generate-share-link"
+                  >
+                    {isGeneratingLink ? (
+                      <>Generating link...</>
+                    ) : (
+                      <>
+                        <Share2 className="h-4 w-4 mr-2" />
+                        Generate Shareable Link
+                      </>
+                    )}
+                  </Button>
+                ) : (
+                  <div className="space-y-2">
+                    <div className="flex gap-2">
+                      <Input 
+                        value={shareableLink} 
+                        readOnly 
+                        className="text-xs"
+                        data-testid="input-shareable-link"
+                      />
+                      <Button
+                        size="icon"
+                        variant="outline"
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(shareableLink);
+                            toast({ title: "Link copied!", description: "Share it with your travelers" });
+                          } catch {
+                            toast({ title: "Could not copy", variant: "destructive" });
+                          }
+                        }}
+                        data-testid="button-copy-share-link"
+                      >
+                        <Copy className="h-4 w-4" />
+                      </Button>
+                    </div>
+                    <Button
+                      variant="outline"
+                      className="w-full"
+                      onClick={() => {
+                        const subject = encodeURIComponent(`You're invited to our trip to ${tripPlan?.preferences.destination || "Puerto Rico"}!`);
+                        const travelerNames = travelers.length > 0 ? travelers.map(t => t.name).join(", ") : "friend";
+                        const body = encodeURIComponent(`Hi ${travelerNames}!\n\nI'm inviting you to collaborate on our upcoming trip.\n\nClick this link to view and edit the trip:\n${shareableLink}\n\nLooking forward to planning together!`);
+                        window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
+                        toast({ title: "Opening email client...", description: "Send the link to your travelers" });
+                      }}
+                      data-testid="button-email-share-link"
+                    >
+                      <Mail className="h-4 w-4 mr-2" />
+                      Send Link via Email
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="w-full"
+                      onClick={() => {
+                        setShareableLink("");
+                        generateShareableLink();
+                      }}
+                      data-testid="button-regenerate-link"
+                    >
+                      Generate New Link
+                    </Button>
+                  </div>
+                )}
               </div>
 
               {/* Trip Notes */}
