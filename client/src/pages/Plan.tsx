@@ -1700,44 +1700,39 @@ export function Plan() {
                   </Button>
                 ) : (
                   <div className="space-y-2">
+                    <p className="text-xs text-muted-foreground text-center py-2">
+                      Link ready! Choose how to share:
+                    </p>
                     <div className="flex gap-2">
-                      <Input 
-                        value={shareableLink} 
-                        readOnly 
-                        className="text-xs"
-                        data-testid="input-shareable-link"
-                      />
                       <Button
-                        size="icon"
                         variant="outline"
-                        onClick={async () => {
-                          try {
-                            await navigator.clipboard.writeText(shareableLink);
-                            toast({ title: "Link copied!", description: "Share it with your travelers" });
-                          } catch {
-                            toast({ title: "Could not copy", variant: "destructive" });
-                          }
+                        className="flex-1"
+                        onClick={() => {
+                          const subject = encodeURIComponent(`You're invited to our trip to ${tripPlan?.preferences.destination || "Puerto Rico"}!`);
+                          const travelerNames = travelers.length > 0 ? travelers.map(t => t.name).join(", ") : "friend";
+                          const body = encodeURIComponent(`Hi ${travelerNames}!\n\nI'm inviting you to collaborate on our upcoming trip.\n\nClick this link to view and edit the trip:\n${shareableLink}\n\nLooking forward to planning together!`);
+                          window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
+                          toast({ title: "Opening email...", description: "Send the link to your travelers" });
                         }}
-                        data-testid="button-copy-share-link"
+                        data-testid="button-email-share-link"
                       >
-                        <Copy className="h-4 w-4" />
+                        <Mail className="h-4 w-4 mr-2" />
+                        Email
+                      </Button>
+                      <Button
+                        variant="outline"
+                        className="flex-1"
+                        onClick={() => {
+                          const message = encodeURIComponent(`Check out our trip to ${tripPlan?.preferences.destination || "Puerto Rico"}! ${shareableLink}`);
+                          window.open(`sms:?body=${message}`, "_blank");
+                          toast({ title: "Opening messages...", description: "Send the link via text" });
+                        }}
+                        data-testid="button-text-share-link"
+                      >
+                        <MessageSquare className="h-4 w-4 mr-2" />
+                        Text
                       </Button>
                     </div>
-                    <Button
-                      variant="outline"
-                      className="w-full"
-                      onClick={() => {
-                        const subject = encodeURIComponent(`You're invited to our trip to ${tripPlan?.preferences.destination || "Puerto Rico"}!`);
-                        const travelerNames = travelers.length > 0 ? travelers.map(t => t.name).join(", ") : "friend";
-                        const body = encodeURIComponent(`Hi ${travelerNames}!\n\nI'm inviting you to collaborate on our upcoming trip.\n\nClick this link to view and edit the trip:\n${shareableLink}\n\nLooking forward to planning together!`);
-                        window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
-                        toast({ title: "Opening email client...", description: "Send the link to your travelers" });
-                      }}
-                      data-testid="button-email-share-link"
-                    >
-                      <Mail className="h-4 w-4 mr-2" />
-                      Send Link via Email
-                    </Button>
                     <Button
                       variant="ghost"
                       size="sm"
