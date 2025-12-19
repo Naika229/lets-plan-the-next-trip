@@ -112,7 +112,7 @@ export function SuggestedActivities({ destination, onAddActivity, addedActivitie
             rel="noopener noreferrer"
             className="text-sm text-primary hover:underline inline-flex items-center gap-1"
           >
-            Official Website <ExternalLink className="h-3 w-3" />
+            Watch Travel Videos <ExternalLink className="h-3 w-3" />
           </a>
         )}
       </CardHeader>
@@ -223,7 +223,7 @@ function TownAccordionItem({
               rel="noopener noreferrer"
               className="text-xs text-primary hover:underline inline-flex items-center gap-1 mb-2"
             >
-              Visit {town.name} Website <ExternalLink className="h-3 w-3" />
+              Watch {town.name} Videos <ExternalLink className="h-3 w-3" />
             </a>
           )}
           {town.attractions.map((activity, i) => (
