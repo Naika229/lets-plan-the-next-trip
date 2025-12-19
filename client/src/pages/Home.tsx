@@ -216,12 +216,12 @@ export function Home() {
                   Plan Your Visit
                 </Button>
               </Link>
-              <Link href="/destinations">
-                <Button size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/10" data-testid="button-view-destinations">
-                  View All Towns
+              <a href="https://www.youtube.com/results?search_query=Santa+Isabel+Puerto+Rico+travel" target="_blank" rel="noopener noreferrer">
+                <Button size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/10" data-testid="button-watch-videos">
+                  Watch Videos
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-              </Link>
+              </a>
             </div>
           </div>
         </div>
