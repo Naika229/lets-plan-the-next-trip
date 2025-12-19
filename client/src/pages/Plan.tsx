@@ -176,6 +176,7 @@ export function Plan() {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [showTravelersDialog, setShowTravelersDialog] = useState(false);
   const [newTravelerName, setNewTravelerName] = useState("");
+  const [daySearchQuery, setDaySearchQuery] = useState<{ [key: number]: string }>({});
   const [tripNotes, setTripNotes] = useState(() => {
     try {
       const saved = localStorage.getItem(TRIP_STORAGE_KEY);
@@ -804,7 +805,7 @@ export function Plan() {
                   )}
 
                   {/* Add Activity Dropdown */}
-                  <div className="pt-3">
+                  <div className="pt-3 flex flex-wrap gap-2">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="outline" size="sm" data-testid={`add-activity-day-${day.day}`}>
@@ -845,6 +846,75 @@ export function Plan() {
                         ))}
                       </DropdownMenuContent>
                     </DropdownMenu>
+                  </div>
+
+                  {/* Must-See Attractions Search */}
+                  <div className="pt-3 space-y-2">
+                    <div className="relative">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <Input
+                        placeholder="Search must-see attractions..."
+                        className="pl-9"
+                        value={daySearchQuery[day.day] || ""}
+                        onChange={(e) => setDaySearchQuery({ ...daySearchQuery, [day.day]: e.target.value })}
+                        data-testid={`search-attractions-day-${day.day}`}
+                      />
+                    </div>
+                    {daySearchQuery[day.day] && daySearchQuery[day.day].length > 0 && (
+                      <div className="border rounded-md max-h-48 overflow-y-auto">
+                        {allAttractions
+                          .filter(attr => 
+                            attr.name.toLowerCase().includes(daySearchQuery[day.day].toLowerCase()) ||
+                            attr.town.toLowerCase().includes(daySearchQuery[day.day].toLowerCase()) ||
+                            attr.type.toLowerCase().includes(daySearchQuery[day.day].toLowerCase())
+                          )
+                          .slice(0, 6)
+                          .map((attr, idx) => (
+                            <div
+                              key={`${attr.name}-${day.day}-${idx}`}
+                              className="flex items-center justify-between p-2 hover-elevate cursor-pointer border-b last:border-b-0"
+                              onClick={() => {
+                                const newActivity: SchemaActivity = {
+                                  id: `attraction-${Date.now()}`,
+                                  time: "10:00",
+                                  title: attr.name,
+                                  description: attr.description,
+                                  location: attr.town,
+                                  duration: "1-2 hours",
+                                  type: attr.type === "food" ? "food" : attr.type === "historic" ? "sightseeing" : "activity",
+                                };
+                                const updatedItinerary = tripPlan.itinerary.map(d => {
+                                  if (d.day === day.day) {
+                                    return { ...d, activities: [...d.activities, newActivity].sort((a, b) => a.time.localeCompare(b.time)) };
+                                  }
+                                  return d;
+                                });
+                                setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+                                setDaySearchQuery({ ...daySearchQuery, [day.day]: "" });
+                                toast({ title: "Added!", description: `${attr.name} added to Day ${day.day}` });
+                              }}
+                              data-testid={`attraction-result-${idx}`}
+                            >
+                              <div>
+                                <p className="text-sm font-medium">{attr.name}</p>
+                                <p className="text-xs text-muted-foreground">{attr.town} - {attr.type}</p>
+                              </div>
+                              <Button size="sm" variant="ghost">
+                                <Plus className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          ))}
+                        {allAttractions.filter(attr => 
+                          attr.name.toLowerCase().includes(daySearchQuery[day.day].toLowerCase()) ||
+                          attr.town.toLowerCase().includes(daySearchQuery[day.day].toLowerCase()) ||
+                          attr.type.toLowerCase().includes(daySearchQuery[day.day].toLowerCase())
+                        ).length === 0 && (
+                          <div className="p-3 text-sm text-muted-foreground text-center">
+                            No attractions found
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </CardContent>
               )}
