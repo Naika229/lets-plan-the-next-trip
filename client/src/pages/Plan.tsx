@@ -384,6 +384,20 @@ export function Plan() {
 
     socket.on("connect_error", (error) => {
       console.error("[Sync] Connection error:", error.message);
+      toast({
+        title: "Connection issue",
+        description: "Trying to reconnect to collaboration...",
+        variant: "destructive",
+      });
+    });
+
+    socket.on("reconnect", (attemptNumber) => {
+      console.log("[Sync] Reconnected after", attemptNumber, "attempts");
+      setIsCollabConnected(true);
+    });
+
+    socket.on("reconnect_error", (error) => {
+      console.error("[Sync] Reconnection error:", error.message);
     });
 
     socket.on("connect", () => {
@@ -1300,6 +1314,9 @@ export function Plan() {
                   Connected travelers: {connectedTravelers.map(t => t.name).join(", ")}
                 </p>
               )}
+              <p className="text-xs text-muted-foreground mt-1">
+                Room: {collaborationRoomId}
+              </p>
             </div>
           </div>
         )}
