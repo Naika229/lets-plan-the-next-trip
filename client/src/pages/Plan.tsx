@@ -38,7 +38,6 @@ import {
   Copy,
   Check,
   Pencil,
-  Info,
 } from "lucide-react";
 import {
   Dialog,
@@ -1085,6 +1084,21 @@ export function Plan() {
             </div>
           </div>
         </div>
+
+        {/* Real-time Sync Notice */}
+        {isCollabConnected && (
+          <div className="flex items-start gap-3 rounded-lg border border-green-200 bg-green-50 p-4 dark:border-green-800 dark:bg-green-950/50" data-testid="realtime-sync-notice">
+            <Users className="h-5 w-5 text-green-600 dark:text-green-400 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-medium text-green-900 dark:text-green-100">
+                Real-time Sync Enabled
+              </p>
+              <p className="text-sm text-green-700 dark:text-green-300">
+                Changes you make here are instantly visible to all connected travelers. Add activities and everyone will see them in real-time.
+              </p>
+            </div>
+          </div>
+        )}
 
         {/* Days */}
         <div className="space-y-4">
