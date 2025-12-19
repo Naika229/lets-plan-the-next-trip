@@ -317,7 +317,16 @@ export function Plan() {
   });
 
   // Real-time collaboration sync
-  const [collaborationRoomId, setCollaborationRoomId] = useState<string | null>(null);
+  const [collaborationRoomId, setCollaborationRoomId] = useState<string | null>(() => {
+    try {
+      const saved = localStorage.getItem(TRIP_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.collaborationRoomId || null;
+      }
+    } catch {}
+    return null;
+  });
   const [isCollabConnected, setIsCollabConnected] = useState(false);
   const [connectedTravelers, setConnectedTravelers] = useState<Array<{ id: string; name: string }>>([]);
   const socketRef = useRef<Socket | null>(null);
@@ -361,6 +370,7 @@ export function Plan() {
     socketRef.current = socket;
 
     socket.on("connect", () => {
+      console.log("[Sync] Socket connected, joining room:", collaborationRoomId);
       setIsCollabConnected(true);
       const state = tripStateRef.current;
       // Join with current state so server can share with late joiners
@@ -412,9 +422,11 @@ export function Plan() {
     });
 
     socket.on("sync-state-update", (data: { tripState: any; updatedBy: string; isInitialSync?: boolean }) => {
+      console.log("[Sync] Received state update from:", data.updatedBy, "isInitial:", data.isInitialSync);
       isReceivingUpdate.current = true;
       
       if (data.tripState.tripPlan) {
+        console.log("[Sync] Updating tripPlan with", data.tripState.tripPlan.itinerary?.length, "days");
         setTripPlan(data.tripState.tripPlan);
         // Auto-switch to results step when trip data is received
         setStep("results");
@@ -475,10 +487,11 @@ export function Plan() {
         ownerName,
         notes: tripNotes,
         dayNotes,
+        collaborationRoomId,
         savedAt: Date.now() 
       }));
     }
-  }, [tripPlan, travelers, ownerName, tripNotes, dayNotes]);
+  }, [tripPlan, travelers, ownerName, tripNotes, dayNotes, collaborationRoomId]);
 
   // Handle editing an activity
   const handleEditActivity = (dayNum: number, activity: SchemaActivity) => {

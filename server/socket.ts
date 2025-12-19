@@ -540,6 +540,9 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
       const { roomId, tripState, userName } = data;
       if (!roomId || !tripState) return;
       
+      console.log(`[Sync] Received state update for room ${roomId} from ${userName}`);
+      console.log(`[Sync] Broadcasting to sync-${roomId}`);
+      
       // Update module-level cached state
       syncRoomStates.set(roomId, { 
         tripState, 
