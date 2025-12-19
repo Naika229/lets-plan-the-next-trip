@@ -20,6 +20,20 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Checkbox } from "@/components/ui/checkbox";
 import { puertoRicoTowns } from "@/data/puertoRicoTowns";
 
+// Helper to format date as YYYY-MM-DD in local timezone (avoids UTC shift)
+function formatLocalDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+// Helper to parse YYYY-MM-DD string as local date (avoids UTC shift)
+function parseLocalDate(dateStr: string): Date {
+  const [year, month, day] = dateStr.split('-').map(Number);
+  return new Date(year, month - 1, day);
+}
+
 // Get must-see attractions from Puerto Rico towns
 const getMustSeeAttractions = () => {
   const attractions: Array<{
@@ -405,16 +419,16 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                           data-testid="button-start-date"
                         >
                           <CalendarIcon className="mr-2 h-4 w-4" />
-                          {startDate ? format(new Date(startDate), "PPP") : "Pick a date"}
+                          {startDate ? format(parseLocalDate(startDate), "PPP") : "Pick a date"}
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0" align="start">
                         <Calendar
                           mode="single"
-                          selected={startDate ? new Date(startDate) : undefined}
+                          selected={startDate ? parseLocalDate(startDate) : undefined}
                           onSelect={(date) => {
                             if (date) {
-                              setValue("startDate", date.toISOString().split("T")[0]);
+                              setValue("startDate", formatLocalDate(date));
                               setStartDateOpen(false);
                             }
                           }}
@@ -458,23 +472,23 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                           data-testid="button-end-date"
                         >
                           <CalendarIcon className="mr-2 h-4 w-4" />
-                          {endDate ? format(new Date(endDate), "PPP") : "Pick a date"}
+                          {endDate ? format(parseLocalDate(endDate), "PPP") : "Pick a date"}
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0" align="start">
                         <Calendar
                           mode="single"
-                          selected={endDate ? new Date(endDate) : undefined}
+                          selected={endDate ? parseLocalDate(endDate) : undefined}
                           onSelect={(date) => {
                             if (date) {
-                              setValue("endDate", date.toISOString().split("T")[0]);
+                              setValue("endDate", formatLocalDate(date));
                               setEndDateOpen(false);
                             }
                           }}
                           disabled={(date) => {
                             const today = new Date();
                             today.setHours(0, 0, 0, 0);
-                            return date < today || (startDate ? date < new Date(startDate) : false);
+                            return date < today || (startDate ? date < parseLocalDate(startDate) : false);
                           }}
                           initialFocus
                         />

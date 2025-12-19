@@ -109,10 +109,16 @@ type PlanningStep = "preferences" | "results";
 
 const TRIP_STORAGE_KEY = "tripplanner_current_trip";
 
+// Helper to parse YYYY-MM-DD string as local date (avoids UTC shift)
+function parseLocalDate(dateStr: string): Date {
+  const [year, month, day] = dateStr.split('-').map(Number);
+  return new Date(year, month - 1, day);
+}
+
 // Helper to generate only Arrival and Departure days
 function generateInitialDays(startDate: string, endDate: string): ItineraryDay[] {
-  const start = new Date(startDate);
-  const end = new Date(endDate);
+  const start = parseLocalDate(startDate);
+  const end = parseLocalDate(endDate);
   
   const arrivalDate = start.toLocaleDateString("en-US", { 
     weekday: "short", 
@@ -408,7 +414,7 @@ export function Plan() {
   const handleSaveDate = () => {
     if (!tripPlan || !editingDate) return;
     
-    const newDate = new Date(editingDate);
+    const newDate = parseLocalDate(editingDate);
     const formattedDate = newDate.toLocaleDateString("en-US", { 
       weekday: "short", 
       month: "short", 
