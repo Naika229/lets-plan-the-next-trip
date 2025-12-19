@@ -40,41 +40,51 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { type TripPreferences, type TripPlan, type ItineraryDay, type Activity as SchemaActivity } from "@shared/schema";
 
 type PlanningStep = "preferences" | "results";
 
 const TRIP_STORAGE_KEY = "tripplanner_current_trip";
 
-// Helper to generate empty days from date range
-function generateEmptyDays(startDate: string, endDate: string): ItineraryDay[] {
+// Helper to generate only Arrival and Departure days
+function generateInitialDays(startDate: string, endDate: string): ItineraryDay[] {
   const start = new Date(startDate);
   const end = new Date(endDate);
-  const days: ItineraryDay[] = [];
   
-  let currentDate = new Date(start);
-  let dayNumber = 1;
+  const arrivalDate = start.toLocaleDateString("en-US", { 
+    weekday: "short", 
+    month: "short", 
+    day: "numeric" 
+  });
   
-  while (currentDate <= end) {
-    const dateStr = currentDate.toLocaleDateString("en-US", { 
-      weekday: "short", 
-      month: "short", 
-      day: "numeric" 
-    });
-    
-    days.push({
-      day: dayNumber,
-      date: dateStr,
-      title: `Day ${dayNumber}`,
+  const departureDate = end.toLocaleDateString("en-US", { 
+    weekday: "short", 
+    month: "short", 
+    day: "numeric" 
+  });
+  
+  return [
+    {
+      day: 1,
+      date: arrivalDate,
+      title: "Arrival",
       activities: [],
       dailyBudget: 0,
-    });
-    
-    currentDate.setDate(currentDate.getDate() + 1);
-    dayNumber++;
-  }
-  
-  return days;
+    },
+    {
+      day: 2,
+      date: departureDate,
+      title: "Departure",
+      activities: [],
+      dailyBudget: 0,
+    },
+  ];
 }
 
 // Create empty trip plan from preferences
@@ -87,7 +97,7 @@ function createEmptyTripPlan(preferences: TripPreferences): TripPlan {
     weather: [],
     currency: { code: "USD", rate: 1, symbol: "$", name: "US Dollar" },
     videos: [],
-    itinerary: generateEmptyDays(preferences.startDate, preferences.endDate),
+    itinerary: generateInitialDays(preferences.startDate, preferences.endDate),
     safety: {
       overallRisk: "low",
       healthAdvice: [],
@@ -514,74 +524,88 @@ export function Plan() {
 
                   {/* Empty State */}
                   {day.activities.length === 0 && (
-                    <div className="text-center py-6 text-muted-foreground">
-                      <MapPin className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                      <p>No activities planned for this day</p>
-                      <p className="text-sm">Add activities below to build your itinerary</p>
+                    <div className="text-center py-4 text-muted-foreground">
+                      <p className="text-sm">No activities yet</p>
                     </div>
                   )}
 
-                  {/* Quick Add Bar */}
-                  <div className="border-t pt-4 mt-4">
-                    <p className="text-xs text-muted-foreground mb-2">Quick add:</p>
-                    <div className="flex flex-wrap gap-2">
-                      {[
-                        { label: "Beach", icon: "🏖️", type: "activity" },
-                        { label: "Restaurant", icon: "🍽️", type: "food" },
-                        { label: "Hiking", icon: "🥾", type: "sightseeing" },
-                        { label: "Attraction", icon: "📍", type: "sightseeing" },
-                        { label: "Shopping", icon: "🛍️", type: "activity" },
-                        { label: "Nightlife", icon: "🌙", type: "activity" },
-                      ].map((item) => (
-                        <Badge
-                          key={item.label}
-                          variant="outline"
-                          className="cursor-pointer px-3 py-1.5"
-                          onClick={() => {
-                            setSelectedDay(day.day);
-                            setCustomActivity({
-                              title: "",
-                              location: tripPlan.preferences.destination,
-                              time: "10:00",
-                              duration: "1-2 hours",
-                              type: item.type as SchemaActivity["type"],
-                              description: "",
-                            });
-                            setShowAddDialog(true);
-                          }}
-                          data-testid={`quick-add-${item.label.toLowerCase()}-day-${day.day}`}
-                        >
-                          <Plus className="h-3 w-3 mr-1" />
-                          {item.label}
-                        </Badge>
-                      ))}
-                    </div>
-                    
-                    <div className="flex flex-wrap gap-2 mt-3">
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
-                        onClick={() => openSearchDialog(day.day)}
-                        data-testid={`search-places-day-${day.day}`}
-                      >
-                        <Search className="h-4 w-4 mr-1" />
-                        Search Places
-                      </Button>
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
-                        onClick={() => openSuggestionsDialog(day.day)}
-                        data-testid={`browse-suggestions-day-${day.day}`}
-                      >
-                        <Sparkles className="h-4 w-4 mr-1" />
-                        Browse All
-                      </Button>
-                    </div>
+                  {/* Add Activity Dropdown */}
+                  <div className="pt-3">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="outline" size="sm" data-testid={`add-activity-day-${day.day}`}>
+                          <Plus className="h-4 w-4 mr-1" />
+                          Add Activity
+                          <ChevronDown className="h-4 w-4 ml-1" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="start">
+                        {[
+                          { label: "Beach", type: "activity" },
+                          { label: "Food", type: "food" },
+                          { label: "Shopping", type: "activity" },
+                          { label: "Accommodation", type: "activity" },
+                          { label: "Attraction", type: "sightseeing" },
+                          { label: "Nightlife", type: "activity" },
+                          { label: "Adventure", type: "activity" },
+                        ].map((item) => (
+                          <DropdownMenuItem
+                            key={item.label}
+                            onClick={() => {
+                              setSelectedDay(day.day);
+                              setCustomActivity({
+                                title: "",
+                                location: tripPlan.preferences.destination,
+                                time: "10:00",
+                                duration: "1-2 hours",
+                                type: item.type as SchemaActivity["type"],
+                                description: "",
+                              });
+                              setShowAddDialog(true);
+                            }}
+                            data-testid={`add-${item.label.toLowerCase()}-day-${day.day}`}
+                          >
+                            <Plus className="h-4 w-4 mr-2" />
+                            {item.label}
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
                 </CardContent>
               )}
             </Card>
           ))}
+          
+          {/* Add Day Button */}
+          <Button
+            variant="outline"
+            className="w-full mt-4"
+            onClick={() => {
+              const lastDay = tripPlan.itinerary[tripPlan.itinerary.length - 1];
+              const newDayNumber = lastDay.day + 1;
+              const newDay: ItineraryDay = {
+                day: newDayNumber,
+                date: `Day ${newDayNumber}`,
+                title: `Day ${newDayNumber}`,
+                activities: [],
+                dailyBudget: 0,
+              };
+              // Insert before departure (last day)
+              const updatedItinerary = [
+                ...tripPlan.itinerary.slice(0, -1),
+                newDay,
+                { ...tripPlan.itinerary[tripPlan.itinerary.length - 1], day: newDayNumber + 1 },
+              ];
+              setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+              setExpandedDays(prev => new Set([...Array.from(prev), newDayNumber]));
+              toast({ title: "Day added", description: `Day ${newDayNumber} added to your trip` });
+            }}
+            data-testid="button-add-day"
+          >
+            <Plus className="h-4 w-4 mr-2" />
+            Add Day
+          </Button>
         </div>
 
         {/* Add Custom Activity Dialog */}
