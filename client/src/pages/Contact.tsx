@@ -44,7 +44,7 @@ export default function Contact() {
       form.reset();
       toast({
         title: "Request Submitted",
-        description: "Thank you for your interest in advertising! We'll contact you shortly.",
+        description: "Thank you for your interest in partnering! We'll contact you shortly.",
       });
     },
     onError: () => {
@@ -64,9 +64,9 @@ export default function Contact() {
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-2xl px-4 py-12">
         <div className="text-center mb-8">
-          <h1 className="font-serif text-3xl font-bold mb-2">Advertise with Us</h1>
+          <h1 className="font-serif text-3xl font-bold mb-2">Partner with Us</h1>
           <p className="text-muted-foreground">
-            Reach our travel-focused audience with your brand or service.
+            Offer your guests or audience a custom version of this planner.
           </p>
         </div>
 
@@ -74,10 +74,10 @@ export default function Contact() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Megaphone className="h-5 w-5" />
-              Advertising Opportunities
+              Partnership Opportunities
             </CardTitle>
             <CardDescription>
-              Interested in reaching travelers planning their next adventure? Let's discuss how we can work together.
+              Interested in offering a branded trip planner to your guests, clients, or audience? Let's discuss how we can work together.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -86,7 +86,7 @@ export default function Contact() {
                 <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold mb-2">Request Received!</h3>
                 <p className="text-muted-foreground mb-4">
-                  Thank you for your interest in advertising with us. Our team will contact you shortly.
+                  Thank you for your interest in partnering with us. Our team will contact you shortly.
                 </p>
                 <Button variant="outline" onClick={() => setSubmitted(false)}>
                   Submit Another Request

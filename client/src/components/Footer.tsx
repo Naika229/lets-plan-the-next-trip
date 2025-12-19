@@ -46,7 +46,7 @@ export function Footer() {
               className="text-muted-foreground hover:text-foreground transition-colors"
               data-testid="footer-link-advertise"
             >
-              Advertise with Us
+              Inquire to Partner with Us
             </Link>
             <button 
               onClick={() => setShowTerms(true)}
