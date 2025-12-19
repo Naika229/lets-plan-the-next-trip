@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useLocation, useSearch } from "wouter";
 import { useToast } from "@/hooks/use-toast";
+import { useCollaborativeTrip } from "@/hooks/useCollaborativeTrip";
 import { TripPlannerForm } from "@/components/TripPlannerForm";
 import { SuggestedActivities, type Activity } from "@/components/SuggestedActivities";
 import { PlaceSearch } from "@/components/PlaceSearch";
@@ -281,6 +282,44 @@ export function Plan() {
     type: "activity" as SchemaActivity["type"],
   });
 
+  // Real-time collaboration sync
+  const [collaborationRoomId, setCollaborationRoomId] = useState<string | null>(null);
+  const isReceivingUpdate = useRef(false);
+
+  const handleCollaborativeUpdate = useCallback((state: any) => {
+    if (!state) return;
+    isReceivingUpdate.current = true;
+    
+    if (state.tripPlan) setTripPlan(state.tripPlan);
+    if (state.travelers) setTravelers(state.travelers);
+    if (state.dayNotes) setDayNotes(state.dayNotes);
+    if (state.tripNotes !== undefined) setTripNotes(state.tripNotes);
+    if (state.ownerName !== undefined) setOwnerName(state.ownerName);
+    
+    setTimeout(() => {
+      isReceivingUpdate.current = false;
+    }, 100);
+  }, []);
+
+  const { isConnected: isCollabConnected, connectedTravelers, broadcastUpdate } = useCollaborativeTrip({
+    roomId: collaborationRoomId,
+    enabled: !!collaborationRoomId && step === "results",
+    onUpdate: handleCollaborativeUpdate,
+  });
+
+  // Broadcast changes to other collaborators
+  useEffect(() => {
+    if (collaborationRoomId && tripPlan && !isReceivingUpdate.current) {
+      broadcastUpdate({
+        tripPlan,
+        travelers,
+        dayNotes,
+        tripNotes,
+        ownerName,
+      });
+    }
+  }, [tripPlan, travelers, dayNotes, tripNotes, ownerName, collaborationRoomId, broadcastUpdate]);
+
   // Save to localStorage
   useEffect(() => {
     if (tripPlan) {
@@ -356,6 +395,29 @@ export function Plan() {
   const urlParams = new URLSearchParams(searchParams);
   const destinationFromUrl = urlParams.get("destination") || "";
   const isNewTrip = urlParams.get("new") === "true";
+  const collaborateFromUrl = urlParams.get("collaborate");
+
+  // Enable collaboration if coming from a shared link
+  useEffect(() => {
+    if (collaborateFromUrl && !collaborationRoomId) {
+      setCollaborationRoomId(collaborateFromUrl);
+    }
+  }, [collaborateFromUrl, collaborationRoomId]);
+
+  // Also check localStorage for collaboration room ID
+  useEffect(() => {
+    if (!collaborationRoomId) {
+      try {
+        const saved = localStorage.getItem(TRIP_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.collaborationRoomId) {
+            setCollaborationRoomId(parsed.collaborationRoomId);
+          }
+        }
+      } catch {}
+    }
+  }, [collaborationRoomId]);
 
   // If user clicked "Start Planning" with new=true, clear saved state and show form
   useEffect(() => {
@@ -441,7 +503,9 @@ export function Plan() {
       if (data.success) {
         const link = `${window.location.origin}${data.retrieveUrl}`;
         setShareableLink(link);
-        toast({ title: "Shareable link created!", description: "Anyone with this link can view and edit the trip" });
+        // Enable real-time collaboration using the trip ID as room
+        setCollaborationRoomId(`trip-${data.id}`);
+        toast({ title: "Shareable link created!", description: "Real-time sync enabled - changes will sync with collaborators" });
       } else {
         toast({ title: "Error creating link", variant: "destructive" });
       }
@@ -836,9 +900,15 @@ export function Plan() {
               </p>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
+              {isCollabConnected && (
+                <Badge variant="outline" className="text-blue-600 border-blue-600">
+                  <Users className="h-3 w-3 mr-1" />
+                  {connectedTravelers} online
+                </Badge>
+              )}
               <Badge variant="outline" className="text-green-600 border-green-600">
                 <Check className="h-3 w-3 mr-1" />
-                Auto-saved
+                {isCollabConnected ? "Synced" : "Auto-saved"}
               </Badge>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>

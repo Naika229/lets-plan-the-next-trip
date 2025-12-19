@@ -39,12 +39,15 @@ export default function RetrieveTrip() {
 
         // Save to localStorage - preserve full trip data including travelers, notes
         const tripData = data.tripData;
+        const collaborationRoomId = `trip-${id}`;
+        
         localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify({
           tripPlan: tripData.tripPlan || tripData,
           travelers: tripData.travelers || [],
           ownerName: tripData.ownerName || "",
           notes: tripData.notes || "",
           dayNotes: tripData.dayNotes || {},
+          collaborationRoomId,
           savedAt: Date.now(),
         }));
 
@@ -60,9 +63,9 @@ export default function RetrieveTrip() {
           description: `Redirecting to your trip...`,
         });
 
-        // Auto-redirect to the plan page after a short delay
+        // Auto-redirect to the plan page with collaboration enabled
         setTimeout(() => {
-          navigate("/plan");
+          navigate(`/plan?collaborate=${collaborationRoomId}`);
         }, 1500);
 
       } catch (error) {

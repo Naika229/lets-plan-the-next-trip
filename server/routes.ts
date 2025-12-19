@@ -995,8 +995,106 @@ ${day.activities.map((a: any) => `  ${a.time} - ${a.title}
     }
   });
 
-  // WebSocket server for collaborative trip planning
+  // WebSocket server for collaborative trip planning (activity selector)
   const wss = new WebSocketServer({ server: httpServer, path: "/ws/collaborate" });
+
+  // WebSocket server for full trip sync
+  interface TripSyncRoom {
+    id: string;
+    tripState: any;
+    travelers: Set<WebSocket>;
+  }
+  const tripSyncRooms = new Map<string, TripSyncRoom>();
+
+  const wssTripSync = new WebSocketServer({ server: httpServer, path: "/ws/trip-sync" });
+
+  wssTripSync.on("connection", (socket) => {
+    console.log("Traveler connected for trip sync");
+    let currentRoomId: string | null = null;
+
+    socket.on("message", (data) => {
+      try {
+        const message = JSON.parse(data.toString());
+
+        switch (message.type) {
+          case "joinTrip": {
+            const roomId = message.roomId;
+            if (!roomId) return;
+            
+            currentRoomId = roomId;
+            
+            if (!tripSyncRooms.has(roomId)) {
+              tripSyncRooms.set(roomId, {
+                id: roomId,
+                tripState: null,
+                travelers: new Set(),
+              });
+            }
+            
+            const room = tripSyncRooms.get(roomId)!;
+            room.travelers.add(socket);
+            
+            socket.send(JSON.stringify({
+              type: "tripJoined",
+              roomId,
+              tripState: room.tripState,
+              travelerCount: room.travelers.size,
+            }));
+            
+            room.travelers.forEach((traveler) => {
+              if (traveler !== socket && traveler.readyState === WebSocket.OPEN) {
+                traveler.send(JSON.stringify({
+                  type: "travelerJoined",
+                  travelerCount: room.travelers.size,
+                }));
+              }
+            });
+            break;
+          }
+
+          case "updateTrip": {
+            if (!currentRoomId || !tripSyncRooms.has(currentRoomId)) return;
+            const room = tripSyncRooms.get(currentRoomId)!;
+            
+            room.tripState = message.tripState;
+            
+            room.travelers.forEach((traveler) => {
+              if (traveler !== socket && traveler.readyState === WebSocket.OPEN) {
+                traveler.send(JSON.stringify({
+                  type: "tripUpdated",
+                  tripState: room.tripState,
+                }));
+              }
+            });
+            break;
+          }
+        }
+      } catch (error) {
+        console.error("Trip sync WebSocket error:", error);
+      }
+    });
+
+    socket.on("close", () => {
+      if (currentRoomId && tripSyncRooms.has(currentRoomId)) {
+        const room = tripSyncRooms.get(currentRoomId)!;
+        room.travelers.delete(socket);
+        
+        room.travelers.forEach((traveler) => {
+          if (traveler.readyState === WebSocket.OPEN) {
+            traveler.send(JSON.stringify({
+              type: "travelerLeft",
+              travelerCount: room.travelers.size,
+            }));
+          }
+        });
+        
+        if (room.travelers.size === 0) {
+          tripSyncRooms.delete(currentRoomId);
+        }
+      }
+      console.log("Trip sync traveler disconnected");
+    });
+  });
 
   wss.on("connection", (socket) => {
     console.log("Traveler connected for collaborative planning");
