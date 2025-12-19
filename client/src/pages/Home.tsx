@@ -2,7 +2,6 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 import {
   Camera,
   Compass,
@@ -11,16 +10,13 @@ import {
   Play,
   Sparkles,
   ArrowRight,
-  Search,
   MapPin,
   Shield,
   Clock,
   Users,
   CheckCircle,
-  Mic,
 } from "lucide-react";
 import { popularDestinations, type YouTubeVideo } from "@shared/schema";
-import { useState } from "react";
 import { WorldAttractionsMap } from "@/components/WorldAttractionsMap";
 import { PuertoRicoFlag } from "@/components/PuertoRicoFlag";
 
@@ -103,23 +99,6 @@ const features = [
 
 export function Home() {
   const [, navigate] = useLocation();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isListening, setIsListening] = useState(false);
-
-  const handleVoiceSearch = () => {
-    if ("webkitSpeechRecognition" in window || "SpeechRecognition" in window) {
-      const SpeechRecognition = (window as any).webkitSpeechRecognition || (window as any).SpeechRecognition;
-      const recognition = new SpeechRecognition();
-      recognition.lang = "en-US";
-      recognition.onstart = () => setIsListening(true);
-      recognition.onend = () => setIsListening(false);
-      recognition.onresult = (event: any) => {
-        const transcript = event.results[0][0].transcript;
-        setSearchQuery(transcript);
-      };
-      recognition.start();
-    }
-  };
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -142,61 +121,20 @@ export function Home() {
             The Island of Enchantment awaits. Plan your adventure to rainforests, beaches, and bioluminescent bays.
           </p>
 
-          <div className="mx-auto mt-10 max-w-lg">
-            <label className="mb-3 block text-sm font-medium text-white/80">
-              Where are you going to next?
-            </label>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/50" />
-                <Input
-                  type="search"
-                  placeholder="Enter a destination..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-14 rounded-full border-0 bg-white/15 pl-12 pr-12 text-lg text-white placeholder:text-white/50 focus-visible:ring-2 focus-visible:ring-white/40"
-                  data-testid="input-hero-search"
-                />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className={`absolute right-2 top-1/2 -translate-y-1/2 text-white/50 hover:text-white ${isListening ? "animate-pulse text-red-400" : ""}`}
-                  onClick={handleVoiceSearch}
-                  aria-label="Voice search"
-                  data-testid="button-voice-search"
-                >
-                  <Mic className="h-5 w-5" />
-                </Button>
-              </div>
-              <Button 
-                size="lg" 
-                className="h-14 w-full rounded-full px-8 sm:w-auto" 
-                data-testid="button-hero-search"
-                onClick={() => navigate(`/plan${searchQuery ? `?destination=${encodeURIComponent(searchQuery)}` : ""}`)}
-              >
-                Start Planning
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </div>
+          <div className="mx-auto mt-10 max-w-lg text-center">
+            <Button 
+              size="lg" 
+              className="h-14 rounded-full px-10 text-lg" 
+              data-testid="button-start-planning"
+              onClick={() => navigate("/plan?destination=Puerto%20Rico")}
+            >
+              Start Planning Your Trip
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
             
-            <div className="mt-6">
-              <Link href="/plan?destination=Puerto%20Rico">
-                <div className="mx-auto max-w-sm rounded-xl bg-white/10 p-4 backdrop-blur-sm transition-all hover:bg-white/15" data-testid="puerto-rico-snippet">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary">
-                      <Sparkles className="h-5 w-5 text-primary-foreground" />
-                    </div>
-                    <div className="text-left">
-                      <p className="font-semibold text-white">Puerto Rico</p>
-                      <p className="text-xs text-white/60">Bioluminescent bays, historic Old San Juan, tropical beaches</p>
-                    </div>
-                  </div>
-                </div>
-              </Link>
-              
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                <span className="text-xs text-white/50">Popular:</span>
+            <div className="mt-8">
+              <p className="mb-3 text-sm text-white/60">Or explore a specific municipality:</p>
+              <div className="flex flex-wrap items-center justify-center gap-2">
                 {["Vieques", "Culebra", "Ponce", "Rincon", "Fajardo", "Cabo Rojo"].map((dest) => (
                   <Link key={dest} href={`/plan?destination=${encodeURIComponent(dest)}`}>
                     <Badge 
