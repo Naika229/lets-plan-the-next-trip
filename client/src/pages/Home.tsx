@@ -164,9 +164,12 @@ export function Home() {
           <p className="mx-auto mt-6 max-w-xl text-base text-white/90 sm:text-lg">
             {t.hero.subtitle}
           </p>
-          <p className="mx-auto mt-3 text-sm text-white/80 italic">
-            {t.home.islaDelEncanto}
-          </p>
+          
+          <div className="mx-auto mt-6 inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/10 px-6 py-2 backdrop-blur-sm">
+            <Sparkles className="h-4 w-4 text-yellow-300" />
+            <span className="text-sm font-medium text-white">{t.home.islaDelEncanto}</span>
+            <Sparkles className="h-4 w-4 text-yellow-300" />
+          </div>
 
           <div className="mx-auto mt-10 max-w-lg text-center">
             <Button 
