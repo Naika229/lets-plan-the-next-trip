@@ -79,7 +79,7 @@ export const partners: PartnerConfig[] = [
     branding: {
       ...defaultBranding,
       primaryColor: "50 100% 50%",   // Yellow from Santa Isabel flag
-      accentColor: "0 100% 50%",     // Red from Santa Isabel flag
+      accentColor: "40 100% 50%",    // Orange-yellow for more yellow look
       logoUrl: "/partners/santaisabel/logo.png",
       heroImageUrl: "/partners/santaisabel/hero.jpg",
       tagline: "Discover Santa Isabel",
