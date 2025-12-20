@@ -60,6 +60,8 @@ export const translations = {
       step3Desc: "Receive a complete itinerary with must-see attractions and safety notes.",
       getStartedFree: "Get Started Free",
       funFactCordero: "Puerto Rico is also known as La Isla del Cordero",
+      funFactCorderoSubtitle: "\"The Island of the Lamb\" - a nickname reflecting Puerto Rico's rich pastoral heritage",
+      funFact: "Fun Fact",
     },
     plan: {
       title: "Plan Your Trip",
@@ -276,6 +278,8 @@ export const translations = {
       step3Desc: "Recibe un itinerario completo con atracciones imperdibles y notas de seguridad.",
       getStartedFree: "Comenzar Gratis",
       funFactCordero: "Puerto Rico tambien es conocida como La Isla del Cordero",
+      funFactCorderoSubtitle: "\"La Isla del Cordero\" - un apodo que refleja la rica herencia pastoral de Puerto Rico",
+      funFact: "Dato Curioso",
     },
     plan: {
       title: "Planifica Tu Viaje",

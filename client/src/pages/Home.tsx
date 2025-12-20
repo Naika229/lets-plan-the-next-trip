@@ -397,11 +397,19 @@ export function Home() {
         </div>
       </section>
 
-      {/* Fun Fact Section */}
-      <section className="border-t bg-muted/50 py-8">
+      {/* Fun Fact Section - Isla del Cordero */}
+      <section className="border-t bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 py-12">
         <div className="mx-auto max-w-4xl px-6 text-center">
-          <p className="text-sm text-muted-foreground italic">
+          <div className="flex items-center justify-center gap-3 mb-2">
+            <Sparkles className="h-5 w-5 text-primary" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-primary">{t.home.funFact}</span>
+            <Sparkles className="h-5 w-5 text-primary" />
+          </div>
+          <p className="text-lg md:text-xl font-medium text-foreground">
             {t.home.funFactCordero}
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {t.home.funFactCorderoSubtitle}
           </p>
         </div>
       </section>
