@@ -78,12 +78,11 @@ export const partners: PartnerConfig[] = [
     description: "Official municipality travel partner",
     branding: {
       ...defaultBranding,
-      primaryColor: prFlagBlue,
-      accentColor: prFlagRed,
+      primaryColor: "50 100% 50%",   // Yellow from Santa Isabel flag
+      accentColor: "0 100% 50%",     // Red from Santa Isabel flag
       logoUrl: "/partners/santaisabel/logo.png",
       heroImageUrl: "/partners/santaisabel/hero.jpg",
       tagline: "Discover Santa Isabel",
-      municipalityFlagUrl: "/partners/santaisabel/flag.jpg",
     },
     contactEmail: "turismo@santaisabel.pr.gov",
     defaultDestination: "Santa Isabel",
