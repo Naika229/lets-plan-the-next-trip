@@ -56,13 +56,18 @@ function AppContent() {
   
   return (
     <TooltipProvider>
-      <div className="flex min-h-screen flex-col">
-        <Header />
-        <main className="flex-1">
-          <Router />
-        </main>
-        <Footer />
-      </div>
+      <Switch>
+        <Route path="/flyer/otero" component={OteroFlyer} />
+        <Route>
+          <div className="flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">
+              <Router />
+            </main>
+            <Footer />
+          </div>
+        </Route>
+      </Switch>
       <Toaster />
       <CookieConsent />
     </TooltipProvider>
