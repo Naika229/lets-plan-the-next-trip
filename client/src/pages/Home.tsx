@@ -164,6 +164,9 @@ export function Home() {
           <p className="mx-auto mt-6 max-w-xl text-base text-white/70 sm:text-lg">
             {t.hero.subtitle}
           </p>
+          <p className="mx-auto mt-3 text-sm text-white/50 italic">
+            Also known as "La Isla del Encanto" - The Island of Enchantment
+          </p>
 
           <div className="mx-auto mt-10 max-w-lg text-center">
             <Button 
