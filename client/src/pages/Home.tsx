@@ -411,9 +411,6 @@ export function Home() {
           <p className="text-lg md:text-xl font-medium text-foreground">
             {t.home.funFactCordero}
           </p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t.home.funFactCorderoSubtitle}
-          </p>
         </div>
       </section>
     </div>
