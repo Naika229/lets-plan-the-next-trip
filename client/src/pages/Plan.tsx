@@ -432,8 +432,8 @@ export function Plan() {
     socket.on("connect_error", (error) => {
       console.error("[Sync] Connection error:", error.message);
       toast({
-        title: "Connection issue",
-        description: "Trying to reconnect to collaboration...",
+        title: t.plan.connectionIssue,
+        description: t.plan.tryingReconnect,
         variant: "destructive",
       });
     });
@@ -493,11 +493,11 @@ export function Plan() {
     socket.on("sync-user-joined", (data: { userName: string }) => {
       // Only add if not already in the list (avoid duplicates)
       setConnectedTravelers(prev => {
-        if (prev.some(t => t.name === data.userName)) return prev;
+        if (prev.some(tr => tr.name === data.userName)) return prev;
         return [...prev, { id: Date.now().toString(), name: data.userName }];
       });
       toast({
-        title: "Traveler joined",
+        title: t.plan.travelerJoined,
         description: `${data.userName} is now viewing this trip`,
       });
     });
