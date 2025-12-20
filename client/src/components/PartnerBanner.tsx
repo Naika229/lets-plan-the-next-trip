@@ -26,10 +26,6 @@ export function PartnerBanner() {
       
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-6 md:py-10">
         <div className="flex flex-col items-center text-center gap-4">
-          <p className="text-xs text-white/70 italic tracking-wide" data-testid="puerto-rico-tagline">
-            Puerto Rico is also known as Isla del Cordero
-          </p>
-          
           <Badge className="bg-white/20 text-white border-white/30 text-xs">
             <Sparkles className="mr-1 h-3 w-3" />
             Official Partner
