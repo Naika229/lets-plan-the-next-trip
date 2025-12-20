@@ -22,6 +22,8 @@ import { popularDestinations, type YouTubeVideo } from "@shared/schema";
 import { WorldAttractionsMap } from "@/components/WorldAttractionsMap";
 import { PuertoRicoFlag } from "@/components/PuertoRicoFlag";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { PartnerBanner } from "@/components/PartnerBanner";
+import { usePartner } from "@/contexts/PartnerContext";
 
 // All images are Puerto Rico-specific locations
 const featuredVideos: YouTubeVideo[] = [
@@ -106,9 +108,13 @@ export function Home() {
   const isSharedVisit = searchParams.includes("ref=share");
   const [showWelcomeBanner, setShowWelcomeBanner] = useState(isSharedVisit);
   const { t } = useLanguage();
+  const { partner, isPartnerSite } = usePartner();
 
   return (
     <div className="flex min-h-screen flex-col">
+      {/* Partner Banner - Prominent branding for partner sites */}
+      <PartnerBanner />
+
       {/* Welcome banner for visitors from shared links */}
       {showWelcomeBanner && (
         <div className="bg-primary/10 border-b border-primary/20 px-4 py-3">
