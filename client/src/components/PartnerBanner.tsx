@@ -26,6 +26,11 @@ export function PartnerBanner() {
       
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-6 md:py-10">
         <div className="flex flex-col items-center text-center gap-4">
+          <Badge className="mb-2 bg-white/20 text-white border-white/30 text-xs">
+            <Sparkles className="mr-1 h-3 w-3" />
+            Official Partner
+          </Badge>
+          
           <div className="flex items-center gap-3">
             <img 
               src={partner.branding.logoUrl} 
@@ -37,15 +42,9 @@ export function PartnerBanner() {
               }}
               data-testid="partner-logo"
             />
-            <div className="text-left">
-              <Badge className="mb-1 bg-white/20 text-white border-white/30 text-xs">
-                <Sparkles className="mr-1 h-3 w-3" />
-                Official Partner
-              </Badge>
-              <h2 className="font-serif text-xl md:text-2xl lg:text-3xl font-bold text-white leading-tight" data-testid="partner-name-heading">
-                {partner.name}
-              </h2>
-            </div>
+            <h2 className="font-serif text-xl md:text-2xl lg:text-3xl font-bold text-white leading-tight" data-testid="partner-name-heading">
+              {partner.name}
+            </h2>
           </div>
           
           {partner.branding.tagline && (
