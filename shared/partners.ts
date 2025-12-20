@@ -86,7 +86,7 @@ export const partners: PartnerConfig[] = [
     contactEmail: "turismo@santaisabel.pr.gov",
     defaultDestination: "Santa Isabel",
     featuredTowns: ["Santa Isabel", "Coamo", "Juana Diaz", "Salinas"],
-    funFact: "Puerto Rico has 3 bioluminescent bays - the brightest in the world!",
+    funFact: "Fun Fact: Santa Isabel is also known as Isla del Cordero!",
   },
   {
     id: "tweed",
