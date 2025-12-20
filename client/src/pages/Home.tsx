@@ -74,7 +74,7 @@ export function Home() {
   const searchParams = useSearch();
   const isSharedVisit = searchParams.includes("ref=share");
   const [showWelcomeBanner, setShowWelcomeBanner] = useState(isSharedVisit);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { partner, isPartnerSite } = usePartner();
 
   const features = [
@@ -165,10 +165,18 @@ export function Home() {
             {t.hero.subtitle}
           </p>
           
-          <div className="mx-auto mt-6 inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/10 px-6 py-2 backdrop-blur-sm">
-            <Sparkles className="h-4 w-4 text-yellow-300" />
-            <span className="text-sm font-medium text-white">{t.home.islaDelEncanto}</span>
-            <Sparkles className="h-4 w-4 text-yellow-300" />
+          <div className="mx-auto mt-6 inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/10 px-4 sm:px-6 py-2 backdrop-blur-sm">
+            <Sparkles className="h-4 w-4 text-yellow-300 shrink-0" />
+            <span className="text-sm font-medium text-white text-center">
+              <span className="block sm:inline">"La Isla del Encanto"</span>
+              {language === 'en' && (
+                <>
+                  <span className="hidden sm:inline"> - </span>
+                  <span className="block sm:inline text-white/80">The Island of Enchantment</span>
+                </>
+              )}
+            </span>
+            <Sparkles className="h-4 w-4 text-yellow-300 shrink-0" />
           </div>
 
           <div className="mx-auto mt-10 max-w-lg text-center">
