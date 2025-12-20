@@ -9,6 +9,7 @@ export interface PartnerBranding {
   faviconUrl?: string;       // Optional custom favicon
   heroImageUrl?: string;     // Optional custom hero background
   tagline?: string;          // Custom tagline for hero section
+  municipalityFlagUrl?: string; // Municipality flag/coat of arms
 }
 
 export interface PartnerConfig {
@@ -82,6 +83,7 @@ export const partners: PartnerConfig[] = [
       logoUrl: "/partners/santaisabel/logo.png",
       heroImageUrl: "/partners/santaisabel/hero.jpg",
       tagline: "Discover Santa Isabel",
+      municipalityFlagUrl: "/partners/santaisabel/flag.jpg",
     },
     contactEmail: "turismo@santaisabel.pr.gov",
     defaultDestination: "Santa Isabel",

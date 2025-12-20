@@ -32,6 +32,18 @@ export function PartnerBanner() {
           </Badge>
           
           <div className="flex items-center gap-3">
+            {partner.branding.municipalityFlagUrl && (
+              <img 
+                src={partner.branding.municipalityFlagUrl} 
+                alt={`${partner.name} flag`}
+                className="h-14 w-auto md:h-20 object-contain rounded-md shadow-lg border-2 border-white/30"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  target.style.display = 'none';
+                }}
+                data-testid="partner-flag"
+              />
+            )}
             <img 
               src={partner.branding.logoUrl} 
               alt={`${partner.name} logo`}
