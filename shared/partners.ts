@@ -23,10 +23,15 @@ export interface PartnerConfig {
   featuredTowns?: string[];  // Towns to highlight for this partner
 }
 
+// Puerto Rican flag colors (used for consistent branding)
+// Red: 355 92% 49%, Blue: 220 100% 47%, White for accents
+const prFlagRed = "355 92% 49%";
+const prFlagBlue = "220 100% 47%";
+
 // Default branding (used when partner doesn't specify custom values)
 const defaultBranding: PartnerBranding = {
-  primaryColor: "199 89% 48%",
-  accentColor: "199 89% 40%",
+  primaryColor: prFlagBlue,
+  accentColor: prFlagRed,
   logoUrl: "/logo.png",
 };
 
@@ -40,8 +45,8 @@ export const partners: PartnerConfig[] = [
     description: "Honeymoon & couples travel planning",
     branding: {
       ...defaultBranding,
-      primaryColor: "340 82% 52%",
-      accentColor: "340 82% 45%",
+      primaryColor: prFlagRed,
+      accentColor: "355 80% 40%",
       logoUrl: "/partners/atm/logo.png",
       tagline: "Plan Your Dream Honeymoon in Puerto Rico",
     },
@@ -56,8 +61,8 @@ export const partners: PartnerConfig[] = [
     description: "Community vacation planning",
     branding: {
       ...defaultBranding,
-      primaryColor: "142 71% 45%",
-      accentColor: "142 71% 38%",
+      primaryColor: prFlagBlue,
+      accentColor: "220 90% 38%",
       logoUrl: "/partners/oterovillage/logo.png",
       tagline: "Otero Village Community Trip Planner",
     },
@@ -71,8 +76,8 @@ export const partners: PartnerConfig[] = [
     description: "Official municipality travel partner",
     branding: {
       ...defaultBranding,
-      primaryColor: "210 100% 45%",
-      accentColor: "210 100% 38%",
+      primaryColor: prFlagBlue,
+      accentColor: prFlagRed,
       logoUrl: "/partners/santaisabel/logo.png",
       heroImageUrl: "/partners/santaisabel/hero.jpg",
       tagline: "Discover Santa Isabel - Isla del Cordero",
@@ -89,8 +94,8 @@ export const partners: PartnerConfig[] = [
     description: "Fly from New Haven to Puerto Rico",
     branding: {
       ...defaultBranding,
-      primaryColor: "220 70% 50%",
-      accentColor: "220 70% 42%",
+      primaryColor: prFlagBlue,
+      accentColor: "220 80% 35%",
       logoUrl: "/partners/tweed/logo.png",
       tagline: "Fly Tweed to Puerto Rico",
     },
