@@ -59,11 +59,9 @@ export function PartnerBanner() {
             </p>
           )}
 
-          {partner.funFact && (
-            <p className="text-sm text-white/80 italic max-w-md text-center" data-testid="partner-fun-fact">
-              {partner.funFact}
-            </p>
-          )}
+          <p className="text-sm text-white/80 italic text-center" data-testid="puerto-rico-tagline">
+            Puerto Rico is also known as Isla del Cordero
+          </p>
           
           {partner.featuredTowns && partner.featuredTowns.length > 0 && (
             <div className="flex flex-wrap items-center justify-center gap-2">
