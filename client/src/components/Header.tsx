@@ -122,8 +122,9 @@ export function Header() {
           <div className="flex items-center gap-1 sm:gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="hidden sm:flex" data-testid="button-currency-selector">
-                  {currency.symbol} {currency.code}
+                <Button variant="ghost" size="sm" className="px-1.5 sm:px-3 text-xs sm:text-sm" data-testid="button-currency-selector">
+                  <span className="hidden sm:inline">{currency.symbol} {currency.code}</span>
+                  <span className="sm:hidden">{currency.symbol}</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -165,11 +166,10 @@ export function Header() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="hidden sm:flex"
                   aria-label="Share this website"
                   data-testid="button-share-website"
                 >
-                  <Share2 className="h-5 w-5" />
+                  <Share2 className="h-4 w-4 sm:h-5 sm:w-5" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -235,8 +235,38 @@ export function Header() {
                   </Button>
                 </Link>
               ))}
+              
+              <div className="border-t border-border pt-3 mt-2">
+                <p className="text-xs text-muted-foreground mb-2 px-4">Currency</p>
+                <div className="flex flex-wrap gap-1 px-4">
+                  {currencies.map((c) => (
+                    <Button
+                      key={c.code}
+                      variant={currency.code === c.code ? "secondary" : "ghost"}
+                      size="sm"
+                      onClick={() => setCurrency(c)}
+                      data-testid={`mobile-currency-${c.code.toLowerCase()}`}
+                    >
+                      {c.symbol} {c.code}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="border-t border-border pt-3 mt-2">
+                <p className="text-xs text-muted-foreground mb-2 px-4">Share</p>
+                <div className="flex gap-2 px-4">
+                  <Button variant="outline" size="sm" onClick={handleCopyLink} data-testid="mobile-share-copy">
+                    <Copy className="h-4 w-4 mr-1" /> Copy Link
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={handleShareText} data-testid="mobile-share-text">
+                    <MessageCircle className="h-4 w-4 mr-1" /> Text
+                  </Button>
+                </div>
+              </div>
+
               <Link href="/plan?new=true" onClick={() => setMobileMenuOpen(false)}>
-                <Button className="mt-2 w-full" data-testid="mobile-button-start-planning">
+                <Button className="mt-3 w-full" data-testid="mobile-button-start-planning">
                   {t.hero.startPlanning}
                 </Button>
               </Link>
