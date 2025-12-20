@@ -65,7 +65,7 @@ export const partners: PartnerConfig[] = [
       primaryColor: prFlagBlue,
       accentColor: "220 90% 38%",
       logoUrl: "/partners/oterovillage/logo.png",
-      tagline: "Otero Village Trip Planner",
+      tagline: "Community Trip Planner",
     },
     featuredTowns: ["Ponce", "Santa Isabel", "Coamo", "Salinas"],
   },
