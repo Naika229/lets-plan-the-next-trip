@@ -21,6 +21,7 @@ export interface PartnerConfig {
   contactEmail?: string;     // Partner contact email
   defaultDestination?: string; // Pre-selected destination for this partner
   featuredTowns?: string[];  // Towns to highlight for this partner
+  funFact?: string;          // Fun fact about Puerto Rico to display
 }
 
 // Puerto Rican flag colors (used for consistent branding)
@@ -85,6 +86,7 @@ export const partners: PartnerConfig[] = [
     contactEmail: "turismo@santaisabel.pr.gov",
     defaultDestination: "Santa Isabel",
     featuredTowns: ["Santa Isabel", "Coamo", "Juana Diaz", "Salinas"],
+    funFact: "Puerto Rico has 3 bioluminescent bays - the brightest in the world!",
   },
   {
     id: "tweed",

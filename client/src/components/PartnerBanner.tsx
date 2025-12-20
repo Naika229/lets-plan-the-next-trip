@@ -55,8 +55,14 @@ export function PartnerBanner() {
           )}
           
           {partner.description && (
-            <p className="text-sm text-white/70 max-w-md" data-testid="partner-description">
+            <p className="text-sm text-white/70 max-w-md text-center" data-testid="partner-description">
               {partner.description}
+            </p>
+          )}
+
+          {partner.funFact && (
+            <p className="text-sm text-white/80 italic max-w-md text-center" data-testid="partner-fun-fact">
+              {partner.funFact}
             </p>
           )}
           
