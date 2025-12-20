@@ -396,6 +396,15 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      {/* Fun Fact Section */}
+      <section className="border-t bg-muted/50 py-8">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <p className="text-sm text-muted-foreground italic">
+            Did you know? Off the coast of Santa Isabel lies Isla del Cordero (Lamb Island) - a small uninhabited cay perfect for kayaking adventures!
+          </p>
+        </div>
+      </section>
     </div>
   );
 }
