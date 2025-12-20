@@ -401,7 +401,7 @@ export function Home() {
       <section className="border-t bg-muted/50 py-8">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <p className="text-sm text-muted-foreground italic">
-            Did you know? Puerto Rico is home to Isla del Cordero (Lamb Island) - a small uninhabited cay perfect for kayaking adventures!
+            Puerto Rico is also known as La Isla del Cordero
           </p>
         </div>
       </section>
