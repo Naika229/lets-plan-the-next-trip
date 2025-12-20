@@ -154,17 +154,17 @@ export function Home() {
           }}
           aria-label="Beautiful beach in Puerto Rico"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80" />
         
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <h1 className="speakable-content font-serif text-5xl font-bold tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl" data-speakable="true">
             Puerto Rico Trip Planner
           </h1>
           
-          <p className="mx-auto mt-6 max-w-xl text-base text-white/70 sm:text-lg">
+          <p className="mx-auto mt-6 max-w-xl text-base text-white/90 sm:text-lg">
             {t.hero.subtitle}
           </p>
-          <p className="mx-auto mt-3 text-sm text-white/50 italic">
+          <p className="mx-auto mt-3 text-sm text-white/80 italic">
             Also known as "La Isla del Encanto" - The Island of Enchantment
           </p>
 
