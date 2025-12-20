@@ -80,7 +80,7 @@ export const partners: PartnerConfig[] = [
       accentColor: prFlagRed,
       logoUrl: "/partners/santaisabel/logo.png",
       heroImageUrl: "/partners/santaisabel/hero.jpg",
-      tagline: "Discover Santa Isabel - Isla del Cordero",
+      tagline: "Discover Santa Isabel\nIsla del Cordero",
     },
     contactEmail: "turismo@santaisabel.pr.gov",
     defaultDestination: "Santa Isabel",

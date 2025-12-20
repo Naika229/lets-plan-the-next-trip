@@ -49,7 +49,7 @@ export function PartnerBanner() {
           </div>
           
           {partner.branding.tagline && (
-            <p className="text-base md:text-lg text-white/90 font-medium max-w-lg" data-testid="partner-tagline">
+            <p className="text-base md:text-lg text-white/90 font-medium max-w-lg whitespace-pre-line" data-testid="partner-tagline">
               {partner.branding.tagline}
             </p>
           )}
