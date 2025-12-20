@@ -69,39 +69,6 @@ const featuredVideos: YouTubeVideo[] = [
   },
 ];
 
-const features = [
-  {
-    icon: Camera,
-    title: "Must-See Attractions",
-    description: "Discover top tourist attractions, landmarks, and hidden gems at your destination.",
-  },
-  {
-    icon: Compass,
-    title: "Adventure Activities",
-    description: "Find exciting adventures, outdoor activities, and unique local experiences.",
-  },
-  {
-    icon: Sun,
-    title: "Weather Forecasts",
-    description: "Get accurate 7-day weather predictions for your destination.",
-  },
-  {
-    icon: DollarSign,
-    title: "Currency Rates",
-    description: "Real-time currency conversion to help you budget your trip.",
-  },
-  {
-    icon: Play,
-    title: "Video Inspiration",
-    description: "Watch curated travel videos to discover hidden gems and local tips.",
-  },
-  {
-    icon: Sparkles,
-    title: "AI Itineraries",
-    description: "Get personalized day-by-day plans created by artificial intelligence.",
-  },
-];
-
 export function Home() {
   const [, navigate] = useLocation();
   const searchParams = useSearch();
@@ -109,6 +76,39 @@ export function Home() {
   const [showWelcomeBanner, setShowWelcomeBanner] = useState(isSharedVisit);
   const { t } = useLanguage();
   const { partner, isPartnerSite } = usePartner();
+
+  const features = [
+    {
+      icon: Camera,
+      title: t.home.mustSeeAttractions,
+      description: t.home.mustSeeAttractionsDesc,
+    },
+    {
+      icon: Compass,
+      title: t.home.adventureActivities,
+      description: t.home.adventureActivitiesDesc,
+    },
+    {
+      icon: Sun,
+      title: t.home.weatherForecasts,
+      description: t.home.weatherForecastsDesc,
+    },
+    {
+      icon: DollarSign,
+      title: t.home.currencyRates,
+      description: t.home.currencyRatesDesc,
+    },
+    {
+      icon: Play,
+      title: t.home.videoInspiration,
+      description: t.home.videoInspirationDesc,
+    },
+    {
+      icon: Sparkles,
+      title: t.home.aiItineraries,
+      description: t.home.aiItinerariesDesc,
+    },
+  ];
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -158,14 +158,14 @@ export function Home() {
         
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <h1 className="speakable-content font-serif text-5xl font-bold tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl" data-speakable="true">
-            Puerto Rico Trip Planner
+            {t.home.mainTitle}
           </h1>
           
           <p className="mx-auto mt-6 max-w-xl text-base text-white/90 sm:text-lg">
             {t.hero.subtitle}
           </p>
           <p className="mx-auto mt-3 text-sm text-white/80 italic">
-            Also known as "La Isla del Encanto" - The Island of Enchantment
+            {t.home.islaDelEncanto}
           </p>
 
           <div className="mx-auto mt-10 max-w-lg text-center">
@@ -180,7 +180,7 @@ export function Home() {
             </Button>
             
             <div className="mt-8">
-              <p className="mb-3 text-sm text-white/60">Or explore a specific municipality:</p>
+              <p className="mb-3 text-sm text-white/60">{t.home.exploreMunicipality}</p>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {["Vieques", "Culebra", "Ponce", "Rincon", "Fajardo", "Cabo Rojo"].map((dest) => (
                   <Link key={dest} href={`/plan?destination=${encodeURIComponent(dest)}`}>
@@ -210,11 +210,11 @@ export function Home() {
               <div className="text-white">
                 <Badge className="mb-2 bg-white/20 text-white border-white/30">
                   <Sparkles className="mr-1 h-3 w-3" />
-                  Featured Municipality
+                  {t.home.featuredMunicipality}
                 </Badge>
                 <h2 className="font-serif text-2xl font-bold sm:text-3xl">Santa Isabel</h2>
                 <p className="text-white/80 text-sm sm:text-base max-w-md">
-                  Known as "La Ciudad de los Potros" - home to pristine beaches, sugar cane history, and authentic Puerto Rican culture.
+                  {t.home.santaIsabelDesc}
                 </p>
               </div>
             </div>
@@ -222,12 +222,12 @@ export function Home() {
               <Link href="/plan?destination=Santa%20Isabel">
                 <Button size="lg" className="bg-white text-[#DC143C] hover:bg-white/90" data-testid="button-explore-santa-isabel">
                   <Compass className="mr-2 h-5 w-5" />
-                  Plan Your Visit
+                  {t.home.planYourVisit}
                 </Button>
               </Link>
               <a href="https://www.youtube.com/results?search_query=Santa+Isabel+Puerto+Rico+travel" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/10" data-testid="button-watch-videos">
-                  Watch Videos
+                  {t.home.watchVideos}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>
@@ -240,10 +240,10 @@ export function Home() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl" data-speakable="true">
-              AI-Powered Trip Planning Features
+              {t.home.aiPoweredFeatures}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-              Everything you need to plan your perfect Puerto Rico vacation with AI-powered insights.
+              {t.home.aiPoweredFeaturesDesc}
             </p>
           </div>
 
@@ -269,13 +269,13 @@ export function Home() {
           <div className="text-center mb-12">
             <Badge className="mb-4">
               <Play className="mr-1 h-3 w-3" />
-              Video Inspiration
+              {t.home.videoInspiration}
             </Badge>
             <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl" data-speakable="true">
-              Puerto Rico Travel Videos & Inspiration
+              {t.home.prTravelVideos}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-              Watch videos from top Puerto Rican influencers and travel creators to discover hidden gems.
+              {t.home.prTravelVideosDesc}
             </p>
           </div>
 
@@ -304,7 +304,7 @@ export function Home() {
           <div className="mt-8 text-center">
             <Link href="/inspiration">
               <Button variant="outline" size="lg" data-testid="button-view-more-videos">
-                View More Videos
+                {t.home.viewMoreVideos}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
@@ -316,10 +316,10 @@ export function Home() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl" data-speakable="true">
-              Explore All 78 Puerto Rico Municipalities
+              {t.home.exploreAll78}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-              Discover beaches, rainforests, bioluminescent bays, and historic sites.
+              {t.home.exploreAll78Desc}
             </p>
           </div>
           <WorldAttractionsMap />
@@ -331,24 +331,24 @@ export function Home() {
           <div className="grid items-center gap-16 lg:grid-cols-2">
             <div>
               <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl" data-speakable="true">
-                How to Plan Your Puerto Rico Trip
+                {t.home.howToPlan}
               </h2>
               <div className="mt-8 space-y-6">
                 {[
                   {
                     step: "1",
-                    title: "Tell Us Your Preferences",
-                    description: "Enter your destination, dates, budget, and travel style.",
+                    title: t.home.step1Title,
+                    description: t.home.step1Desc,
                   },
                   {
                     step: "2",
-                    title: "We Gather Real-Time Data",
-                    description: "Our system fetches weather forecasts, currency rates, and curated content.",
+                    title: t.home.step2Title,
+                    description: t.home.step2Desc,
                   },
                   {
                     step: "3",
-                    title: "Get Your AI-Powered Plan",
-                    description: "Receive a complete itinerary with must-see attractions and safety notes.",
+                    title: t.home.step3Title,
+                    description: t.home.step3Desc,
                   },
                 ].map((item) => (
                   <div key={item.step} className="flex gap-4">
@@ -364,7 +364,7 @@ export function Home() {
               </div>
               <Link href="/plan">
                 <Button className="mt-8" size="lg" data-testid="button-get-started">
-                  Get Started Free
+                  {t.home.getStartedFree}
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
@@ -401,7 +401,7 @@ export function Home() {
       <section className="border-t bg-muted/50 py-8">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <p className="text-sm text-muted-foreground italic">
-            Puerto Rico is also known as La Isla del Cordero
+            {t.home.funFactCordero}
           </p>
         </div>
       </section>
