@@ -54,9 +54,11 @@ export function PartnerBanner() {
             </p>
           )}
           
-          <p className="text-sm text-white/70 max-w-md" data-testid="partner-description">
-            {partner.description}
-          </p>
+          {partner.description && (
+            <p className="text-sm text-white/70 max-w-md" data-testid="partner-description">
+              {partner.description}
+            </p>
+          )}
           
           {partner.featuredTowns && partner.featuredTowns.length > 0 && (
             <div className="flex flex-wrap items-center justify-center gap-2">
