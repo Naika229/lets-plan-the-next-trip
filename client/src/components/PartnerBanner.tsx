@@ -60,9 +60,11 @@ export function PartnerBanner() {
           </div>
           
           {partner.branding.tagline && (
-            <p className="text-base md:text-lg text-white/90 font-medium max-w-lg whitespace-pre-line" data-testid="partner-tagline">
-              {partner.branding.tagline}
-            </p>
+            <div className="bg-white/20 backdrop-blur-sm px-6 py-2 rounded-full border border-white/30 shadow-lg">
+              <p className="text-xl md:text-2xl lg:text-3xl text-white font-serif italic font-bold tracking-wide" data-testid="partner-tagline">
+                {partner.branding.tagline}
+              </p>
+            </div>
           )}
           
           {partner.description && (
