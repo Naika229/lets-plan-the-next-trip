@@ -119,10 +119,10 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" data-testid="button-currency-selector">
+                <Button variant="ghost" size="sm" className="hidden sm:flex" data-testid="button-currency-selector">
                   {currency.symbol} {currency.code}
                 </Button>
               </DropdownMenuTrigger>
@@ -143,7 +143,7 @@ export function Header() {
               <Button
                 variant={language === "en" ? "default" : "ghost"}
                 size="sm"
-                className="rounded-none px-2"
+                className="rounded-none px-1.5 sm:px-2 text-xs sm:text-sm"
                 onClick={() => setLanguage("en")}
                 data-testid="button-lang-en"
               >
@@ -152,7 +152,7 @@ export function Header() {
               <Button
                 variant={language === "es" ? "default" : "ghost"}
                 size="sm"
-                className="rounded-none px-2"
+                className="rounded-none px-1.5 sm:px-2 text-xs sm:text-sm"
                 onClick={() => setLanguage("es")}
                 data-testid="button-lang-es"
               >
@@ -165,6 +165,7 @@ export function Header() {
                 <Button
                   variant="ghost"
                   size="icon"
+                  className="hidden sm:flex"
                   aria-label="Share this website"
                   data-testid="button-share-website"
                 >
