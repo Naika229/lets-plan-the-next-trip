@@ -1,0 +1,99 @@
+{
+  "version": "1.0",
+  "island": "Puerto Rico",
+  "description": "All 78 Puerto Rico municipalities with attractions, restaurants, and businesses",
+  "lastUpdated": "2025-12-20",
+  "totalMunicipalities": 78,
+  "regions": [
+    "Metro",
+    "North",
+    "South",
+    "East",
+    "West",
+    "Northwest",
+    "Southwest",
+    "Central",
+    "Islands"
+  ],
+  "dataSource": "client/src/data/puertoRicoTowns.ts",
+  "municipalities": [
+    {
+      "name": "San Juan",
+      "region": "Metro",
+      "description": "Capital city with historic Old San Juan, beaches, and vibrant culture",
+      "coordinates": [18.4655, -66.1057],
+      "highlights": ["El Morro Fortress", "Old San Juan", "Condado Beach", "La Fortaleza"]
+    },
+    {
+      "name": "Ponce",
+      "region": "South",
+      "description": "Pearl of the South with museums, architecture, and La Guancha boardwalk",
+      "coordinates": [18.0111, -66.6141],
+      "highlights": ["Parque de Bombas", "Museo de Arte de Ponce", "La Guancha", "Castillo Serralles"]
+    },
+    {
+      "name": "Mayaguez",
+      "region": "West",
+      "description": "Sultan of the West with zoo, university, and tropical gardens",
+      "coordinates": [18.2013, -67.1397],
+      "highlights": ["Mayaguez Zoo", "Tropical Agriculture Station", "Plaza Colon"]
+    },
+    {
+      "name": "Rincon",
+      "region": "West",
+      "description": "Surf capital of the Caribbean with world-class waves",
+      "coordinates": [18.3404, -67.2500],
+      "highlights": ["Domes Beach", "Steps Beach", "Rincon Lighthouse", "Whale Watching"]
+    },
+    {
+      "name": "Vieques",
+      "region": "Islands",
+      "description": "Island paradise with world's brightest bioluminescent bay",
+      "coordinates": [18.1263, -65.4401],
+      "highlights": ["Mosquito Bay", "Sun Bay Beach", "Black Sand Beach", "Wild Horses"]
+    },
+    {
+      "name": "Culebra",
+      "region": "Islands",
+      "description": "Home to Flamenco Beach, rated world's best beach",
+      "coordinates": [18.3108, -65.3028],
+      "highlights": ["Flamenco Beach", "Carlos Rosario Beach", "Culebrita Island"]
+    },
+    {
+      "name": "Fajardo",
+      "region": "East",
+      "description": "Gateway to Culebra and Vieques with bioluminescent bay",
+      "coordinates": [18.3258, -65.6525],
+      "highlights": ["Seven Seas Beach", "Las Cabezas de San Juan", "Laguna Grande Bio Bay"]
+    },
+    {
+      "name": "Cabo Rojo",
+      "region": "Southwest",
+      "description": "Salt flats, lighthouse, and pristine beaches",
+      "coordinates": [18.0866, -67.1457],
+      "highlights": ["Los Morrillos Lighthouse", "Playa Sucia", "Salt Flats", "Boqueron Beach"]
+    },
+    {
+      "name": "Arecibo",
+      "region": "North",
+      "description": "Home to famous caves and former radio telescope",
+      "coordinates": [18.4725, -66.7157],
+      "highlights": ["Cueva Ventana", "Rio Camuy Caves", "Arecibo Lighthouse"]
+    },
+    {
+      "name": "Luquillo",
+      "region": "East",
+      "description": "Famous for kiosks and palm-lined Balneario beach",
+      "coordinates": [18.3725, -65.7166],
+      "highlights": ["Luquillo Beach", "Luquillo Kiosks", "El Yunque Gateway"]
+    },
+    {
+      "name": "Santa Isabel",
+      "region": "South",
+      "description": "Coastal town known for agriculture and beautiful southern beaches",
+      "coordinates": [17.9661, -66.4049],
+      "highlights": ["Malecon de Santa Isabel", "Playa Jauca", "Bahia de Rincon"]
+    }
+  ],
+  "note": "This is a summary file. Full detailed data with restaurants and businesses is in puertoRicoTowns.ts"
+}
