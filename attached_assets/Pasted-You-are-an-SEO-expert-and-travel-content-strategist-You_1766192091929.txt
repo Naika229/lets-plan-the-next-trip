@@ -1,0 +1,57 @@
+You are an SEO expert and travel content strategist. Your task is to generate a complete SEO keyword strategy and page structure for ALL 78 municipalities of Puerto Rico for a destination-specific trip planner website.
+
+For EACH municipality, produce the following:
+
+1. **Primary Keyword**
+   - Format: “things to do in [Municipality] Puerto Rico”
+
+2. **Secondary Keywords**
+   - “[Municipality] Puerto Rico attractions”
+   - “[Municipality] Puerto Rico travel guide”
+   - “best places to visit in [Municipality]”
+   - “what to do in [Municipality] PR”
+
+3. **Long-Tail Keywords**
+   - “hidden gems in [Municipality] Puerto Rico”
+   - “family activities in [Municipality] PR”
+   - “beaches in [Municipality] Puerto Rico”
+   - “food in [Municipality] Puerto Rico”
+   - “day trip to [Municipality] from San Juan”
+
+4. **Traveler Intent Keywords**
+   - “[Municipality] itinerary”
+   - “where to stay in [Municipality] Puerto Rico”
+   - “is [Municipality] worth visiting”
+   - “how to get to [Municipality] Puerto Rico”
+
+5. **AI Trip Planner Keywords**
+   - “[Municipality] trip planner”
+   - “plan a trip to [Municipality] Puerto Rico”
+   - “AI itinerary for [Municipality] Puerto Rico”
+   - “custom trip planning [Municipality] PR”
+
+6. **SEO Page Title (H1)**
+   - “Things to Do in [Municipality], Puerto Rico — Travel Guide & Trip Planner”
+
+7. **Meta Description (155 characters max)**
+   - Include attractions, activities, and the AI trip planner.
+
+8. **H2 Page Structure**
+   - Top Things to Do in [Municipality]
+   - Best Attractions in [Municipality], Puerto Rico
+   - Where to Eat in [Municipality]
+   - Beaches & Nature in [Municipality]
+   - How to Get to [Municipality]
+   - Plan Your Trip to [Municipality] (AI Trip Planner)
+
+9. **Internal Linking Suggestions**
+   - Link to nearby municipalities
+   - Link to the Puerto Rico map page
+   - Link to the main trip planner page
+
+Output the results in a clean, organized format for ALL 78 municipalities of Puerto Rico.
+
+List of municipalities:
+Adjuntas, Aguada, Aguadilla, Aguas Buenas, Aibonito, Añasco, Arecibo, Arroyo, Barceloneta, Barranquitas, Bayamón, Cabo Rojo, Caguas, Camuy, Canóvanas, Carolina, Cataño, Cayey, Ceiba, Ciales, Cidra, Coamo, Comerío, Corozal, Culebra, Dorado, Fajardo, Florida, Guánica, Guayama, Guayanilla, Guaynabo, Gurabo, Hatillo, Hormigueros, Humacao, Isabela, Jayuya, Juana Díaz, Juncos, Lajas, Lares, Las Marías, Las Piedras, Loíza, Luquillo, Manatí, Maricao, Maunabo, Mayagüez, Moca, Morovis, Naguabo, Naranjito, Orocovis, Patillas, Peñuelas, Ponce, Quebradillas, Rincón, Río Grande, Sabana Grande, Salinas, San Germán, San Juan, San Lorenzo, San Sebastián, Santa Isabel, Toa Alta, Toa Baja, Trujillo Alto, Utuado, Vega Alta, Vega Baja, Vieques, Villalba, Yabucoa, Yauco.
+
+Generate the full output now.
