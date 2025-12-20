@@ -6,6 +6,7 @@ import { io, Socket } from "socket.io-client";
 import { TripPlannerForm } from "@/components/TripPlannerForm";
 import { SuggestedActivities, type Activity } from "@/components/SuggestedActivities";
 import { PlaceSearch } from "@/components/PlaceSearch";
+import { WeatherWidget, WeatherWidgetSkeleton } from "@/components/WeatherWidget";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -53,7 +54,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { type TripPreferences, type TripPlan, type ItineraryDay, type Activity as SchemaActivity } from "@shared/schema";
+import { type TripPreferences, type TripPlan, type ItineraryDay, type Activity as SchemaActivity, type WeatherDay } from "@shared/schema";
 import { puertoRicoTowns } from "@/data/puertoRicoTowns";
 import { formatTime12Hour } from "@/lib/formatTime";
 
@@ -337,6 +338,26 @@ export function Plan() {
   const syncVersionRef = useRef(0);
   const socketRef = useRef<Socket | null>(null);
   const isReceivingUpdate = useRef(false);
+
+  // Weather data
+  const [weatherData, setWeatherData] = useState<WeatherDay[]>([]);
+  const [isLoadingWeather, setIsLoadingWeather] = useState(false);
+
+  // Fetch weather data when trip plan exists
+  useEffect(() => {
+    if (tripPlan && tripPlan.preferences?.destination && weatherData.length === 0 && !isLoadingWeather) {
+      setIsLoadingWeather(true);
+      fetch(`/api/weather/${encodeURIComponent(tripPlan.preferences.destination)}`)
+        .then(res => res.json())
+        .then(data => {
+          if (Array.isArray(data)) {
+            setWeatherData(data);
+          }
+        })
+        .catch(err => console.error("Failed to fetch weather:", err))
+        .finally(() => setIsLoadingWeather(false));
+    }
+  }, [tripPlan?.preferences?.destination]);
 
   // Read collaborate param from URL
   useEffect(() => {
@@ -1368,6 +1389,15 @@ export function Plan() {
             </div>
           </div>
         )}
+
+        {/* Weather Widget */}
+        <div className="mb-6">
+          {isLoadingWeather ? (
+            <WeatherWidgetSkeleton />
+          ) : weatherData.length > 0 ? (
+            <WeatherWidget weather={weatherData} destination={tripPlan.preferences.destination} />
+          ) : null}
+        </div>
 
         {/* Days */}
         <div className="space-y-4">
