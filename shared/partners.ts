@@ -53,6 +53,7 @@ export const partners: PartnerConfig[] = [
     },
     defaultDestination: "San Juan",
     featuredTowns: ["San Juan", "Rincon", "Vieques", "Culebra"],
+    funFact: "Fun Fact: Puerto Rico is also known as Isla del Cordero!",
   },
   {
     id: "oterovillage",
@@ -68,6 +69,7 @@ export const partners: PartnerConfig[] = [
       tagline: "Otero Village Trip Planner",
     },
     featuredTowns: ["Ponce", "Santa Isabel", "Coamo", "Salinas"],
+    funFact: "Fun Fact: Puerto Rico is also known as Isla del Cordero!",
   },
   {
     id: "santaisabel",
@@ -86,7 +88,7 @@ export const partners: PartnerConfig[] = [
     contactEmail: "turismo@santaisabel.pr.gov",
     defaultDestination: "Santa Isabel",
     featuredTowns: ["Santa Isabel", "Coamo", "Juana Diaz", "Salinas"],
-    funFact: "Fun Fact: Santa Isabel is also known as Isla del Cordero!",
+    funFact: "Fun Fact: Puerto Rico is also known as Isla del Cordero!",
   },
   {
     id: "tweed",
@@ -103,6 +105,7 @@ export const partners: PartnerConfig[] = [
     },
     defaultDestination: "San Juan",
     featuredTowns: ["San Juan", "Condado", "Old San Juan", "Isla Verde"],
+    funFact: "Fun Fact: Puerto Rico is also known as Isla del Cordero!",
   },
 ];
 
