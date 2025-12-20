@@ -66,14 +66,14 @@ export function Header() {
         <div className="flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2" data-testid="link-home">
-              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary">
-                <Palmtree className="h-5 w-5 text-primary-foreground" />
+              <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-md bg-primary shrink-0">
+                <Palmtree className="h-4 w-4 sm:h-5 sm:w-5 text-primary-foreground" />
               </div>
-              <div className="flex flex-col">
-                <span className="font-serif text-lg font-semibold tracking-tight leading-tight">
+              <div className="flex flex-col min-w-0">
+                <span className="font-serif text-sm sm:text-lg font-semibold tracking-tight leading-tight truncate">
                   Plan The Next Trip
                 </span>
-                <span className="flex items-center gap-1.5 text-xs text-muted-foreground leading-none">
+                <span className="hidden sm:flex items-center gap-1.5 text-xs text-muted-foreground leading-none">
                   <PuertoRicoFlag size="sm" className="rounded-sm shadow-sm" />
                   Puerto Rico
                 </span>
