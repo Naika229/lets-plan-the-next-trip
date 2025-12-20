@@ -82,7 +82,7 @@ export const partners: PartnerConfig[] = [
       accentColor: "40 100% 50%",    // Orange-yellow for more yellow look
       logoUrl: "/partners/santaisabel/logo.png",
       heroImageUrl: "/partners/santaisabel/hero.jpg",
-      tagline: "Discover Santa Isabel",
+      tagline: "Tierra de Campeones",
     },
     contactEmail: "turismo@santaisabel.pr.gov",
     defaultDestination: "Santa Isabel",
