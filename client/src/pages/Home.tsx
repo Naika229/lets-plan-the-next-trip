@@ -164,9 +164,6 @@ export function Home() {
           <p className="mx-auto mt-6 max-w-xl text-base text-white/70 sm:text-lg">
             {t.hero.subtitle}
           </p>
-          <p className="mx-auto mt-4 max-w-xl text-base font-bold text-white sm:text-lg">
-            {t.hero.funFact}
-          </p>
 
           <div className="mx-auto mt-10 max-w-lg text-center">
             <Button 
