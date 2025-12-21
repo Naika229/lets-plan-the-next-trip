@@ -92,12 +92,14 @@ export function Home() {
       title: t.home.mustSeeAttractions,
       description: t.home.mustSeeAttractionsDesc,
       link: "/destinations",
+      external: false,
     },
     {
       icon: Compass,
       title: t.home.adventureActivities,
       description: t.home.adventureActivitiesDesc,
       link: "/destinations?tag=adventure",
+      external: false,
     },
     {
       icon: Sun,
@@ -118,12 +120,14 @@ export function Home() {
       title: t.home.videoInspiration,
       description: t.home.videoInspirationDesc,
       link: "/inspiration",
+      external: false,
     },
     {
       icon: Sparkles,
       title: t.home.aiItineraries,
       description: t.home.aiItinerariesDesc,
       link: "/plan",
+      external: false,
     },
   ];
 
