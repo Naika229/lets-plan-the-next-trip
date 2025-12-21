@@ -76,15 +76,28 @@ export function YouTubeVideoGrid({ videos, destination }: YouTubeVideoGridProps)
             </DialogTitle>
           </DialogHeader>
           <div className="p-4">
-            <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
+            <div className="aspect-video w-full overflow-hidden rounded-lg bg-gradient-to-br from-gray-900 to-gray-800 flex flex-col items-center justify-center p-6 text-center">
               {selectedVideo && (
-                <iframe
-                  src={`https://www.youtube.com/embed/${selectedVideo.id}?autoplay=1`}
-                  title={selectedVideo.title}
-                  className="h-full w-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+                <div className="space-y-4">
+                  <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-red-600">
+                    <Play className="h-10 w-10 text-white fill-white" />
+                  </div>
+                  <p className="text-white/80 text-sm">Click below to watch on YouTube</p>
+                  <Button
+                    size="lg"
+                    className="bg-red-600 hover:bg-red-700 text-white"
+                    asChild
+                  >
+                    <a
+                      href={`https://www.youtube.com/results?search_query=${encodeURIComponent(selectedVideo.title + ' Puerto Rico')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLink className="mr-2 h-5 w-5" />
+                      Watch on YouTube
+                    </a>
+                  </Button>
+                </div>
               )}
             </div>
             <div className="mt-4 flex items-center justify-between gap-4 flex-wrap">
@@ -104,7 +117,7 @@ export function YouTubeVideoGrid({ videos, destination }: YouTubeVideoGridProps)
                 asChild
               >
                 <a
-                  href={`https://www.youtube.com/watch?v=${selectedVideo?.id}`}
+                  href={`https://www.youtube.com/results?search_query=${encodeURIComponent((selectedVideo?.title || '') + ' Puerto Rico')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="button-watch-youtube"
