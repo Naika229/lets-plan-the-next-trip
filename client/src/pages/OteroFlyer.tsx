@@ -1,6 +1,6 @@
 import { QRCodeSVG } from "qrcode.react";
 import { Button } from "@/components/ui/button";
-import { Download, Printer } from "lucide-react";
+import { Printer } from "lucide-react";
 
 export default function OteroFlyer() {
   const partnerUrl = "https://planthenexttrip.com/?partner=oterovillage";
@@ -34,88 +34,114 @@ export default function OteroFlyer() {
           }}
         >
           <div className="flex h-full flex-col">
-            <header className="mb-8 text-center">
-              <h1 
-                className="text-4xl font-bold tracking-wide"
-                style={{ color: "#0039A6" }}
-              >
-                OTERO VILLAGE
-              </h1>
-              <div className="mt-2 flex flex-col items-center gap-1">
-                <span className="text-xl font-semibold text-gray-800">INTERACTIVE TRIP PLANNER</span>
-                <span className="text-lg text-gray-600">PLANIFICADOR INTERACTIVO DE VIAJE</span>
+            {/* Header with Logo */}
+            <header className="mb-6 flex items-center justify-between border-b-2 border-gray-200 pb-4">
+              <div className="flex items-center gap-3">
+                <img 
+                  src="/logo.png" 
+                  alt="Plan The Next Trip" 
+                  className="h-16 w-16"
+                />
+                <div>
+                  <p className="text-lg font-bold text-gray-800">Plan The Next Trip</p>
+                  <p className="text-sm text-gray-500">planthenexttrip.com</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <h1 
+                  className="text-3xl font-bold tracking-wide"
+                  style={{ color: "#0039A6" }}
+                >
+                  OTERO VILLAGE
+                </h1>
+                <p className="text-sm text-gray-600">Licensed Partner</p>
               </div>
             </header>
 
+            {/* Title */}
+            <div className="mb-6 text-center">
+              <h2 className="text-2xl font-bold text-gray-800">
+                INTERACTIVE TRIP PLANNER
+              </h2>
+              <p className="text-lg text-gray-600">
+                PLANIFICADOR INTERACTIVO DE VIAJE
+              </p>
+            </div>
+
+            {/* Two Column Content */}
             <div className="flex flex-1 gap-8">
               <div className="flex-1 space-y-4 border-r border-gray-200 pr-6">
-                <h2 
-                  className="text-2xl font-bold"
+                <h3 
+                  className="text-xl font-bold"
                   style={{ color: "#DC143C" }}
                 >
                   Plan Your Stay. Your Way.
-                </h2>
-                <p className="text-base text-gray-700">
-                  Create a personalized Puerto Rico itinerary in minutes.
-                </p>
-                <p className="text-base text-gray-700">
-                  Explore suggested categories.
-                </p>
-                <p className="text-base text-gray-700">
-                  Your trip plan is fully interactive for all types of travelers.
-                </p>
-                <div className="mt-6 rounded-lg bg-blue-50 p-4">
+                </h3>
+                <ul className="space-y-2 text-base text-gray-700">
+                  <li>Create a personalized Puerto Rico itinerary in minutes</li>
+                  <li>Explore beaches, attractions, food & adventures</li>
+                  <li>AI-powered suggestions for all traveler types</li>
+                  <li>Save and share your trip with friends & family</li>
+                </ul>
+                <div className="mt-4 rounded-lg bg-blue-50 p-4">
                   <p className="font-bold text-blue-900">START HERE</p>
-                  <p className="text-sm text-blue-800">Scan to open the interactive planner.</p>
+                  <p className="text-sm text-blue-800">Scan the QR code to open your interactive planner</p>
                 </div>
               </div>
 
               <div className="flex-1 space-y-4 pl-2">
-                <h2 
-                  className="text-2xl font-bold"
+                <h3 
+                  className="text-xl font-bold"
                   style={{ color: "#DC143C" }}
                 >
                   Planifica tu estadía. A tu manera.
-                </h2>
-                <p className="text-base text-gray-700">
-                  Crea un itinerario personalizado para tu viaje a Puerto Rico en minutos.
-                </p>
-                <p className="text-base text-gray-700">
-                  Explora categorías sugeridas.
-                </p>
-                <p className="text-base text-gray-700">
-                  Tu planificador es interactivo para todo tipo de viajeros.
-                </p>
-                <div className="mt-6 rounded-lg bg-red-50 p-4">
+                </h3>
+                <ul className="space-y-2 text-base text-gray-700">
+                  <li>Crea un itinerario personalizado en minutos</li>
+                  <li>Explora playas, atracciones, comida y aventuras</li>
+                  <li>Sugerencias con inteligencia artificial</li>
+                  <li>Guarda y comparte tu viaje con amigos y familia</li>
+                </ul>
+                <div className="mt-4 rounded-lg bg-red-50 p-4">
                   <p className="font-bold text-red-900">COMIENZA AQUÍ</p>
-                  <p className="text-sm text-red-800">Escanea para abrir tu planificador interactivo.</p>
+                  <p className="text-sm text-red-800">Escanea el código QR para abrir tu planificador</p>
                 </div>
               </div>
             </div>
 
-            <div className="my-8 flex justify-center">
+            {/* QR Code Section */}
+            <div className="my-6 flex flex-col items-center">
               <div className="rounded-xl border-4 border-gray-800 bg-white p-4">
                 <QRCodeSVG 
                   value={partnerUrl}
-                  size={180}
+                  size={160}
                   level="H"
                   includeMargin={false}
                 />
               </div>
+              <p className="mt-2 text-sm font-medium text-gray-600">
+                Scan with your phone camera
+              </p>
             </div>
 
-            <footer className="mt-auto space-y-2 border-t border-gray-200 pt-4 text-center">
+            {/* Footer */}
+            <footer className="mt-auto space-y-3 border-t-2 border-gray-200 pt-4 text-center">
+              <div className="flex items-center justify-center gap-2">
+                <img 
+                  src="/logo.png" 
+                  alt="Plan The Next Trip" 
+                  className="h-8 w-8"
+                />
+                <span className="text-lg font-semibold text-gray-800">
+                  Plan The Next Trip
+                </span>
+              </div>
               <p className="text-base font-medium text-gray-800">
-                This is our gift to you, completely <span className="font-bold text-green-600">FREE</span>.
-              </p>
-              <p className="text-base font-medium text-gray-800">
+                This is our gift to you, completely <span className="font-bold text-green-600">FREE</span> | 
                 Este es nuestro regalo, <span className="font-bold text-green-600">GRATIS</span>
               </p>
-              <p className="text-sm text-gray-600">
-                Simple, fast, mobile-friendly.
-              </p>
-              <p className="mt-4 text-xs text-gray-500">
-                Licensed to Otero Village
+              <p className="text-sm text-gray-500">
+                Simple. Fast. Mobile-friendly. | Powered by AI
               </p>
             </footer>
           </div>
