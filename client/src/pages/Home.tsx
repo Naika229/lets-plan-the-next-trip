@@ -97,7 +97,7 @@ export function Home() {
       icon: Compass,
       title: t.home.adventureActivities,
       description: t.home.adventureActivitiesDesc,
-      link: "/plan?style=adventure",
+      link: "/destinations?tag=adventure",
     },
     {
       icon: Sun,
