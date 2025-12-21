@@ -365,60 +365,51 @@ export function Home() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-20 lg:py-32 bg-background">
-        <div className="mx-auto max-w-4xl px-6">
-          <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl text-center mb-8" data-speakable="true">
+      <section className="py-16 bg-white dark:bg-background flex justify-center">
+        <div className="max-w-[900px] w-full px-5">
+          <h2 className="text-3xl font-bold mb-5 text-foreground" data-speakable="true">
             {language === "es" ? "Cómo Funciona" : "How It Works"}
           </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+          <p className="text-base leading-7 text-muted-foreground mb-5">
             {language === "es"
               ? "Planificar tu viaje perfecto a Puerto Rico es simple y rápido."
               : "Planning your perfect Puerto Rico trip is simple and fast."
             }
           </p>
-          <div className="space-y-8">
+          <div className="mt-8 space-y-8">
             {[
               {
-                step: "1",
-                title: language === "es" ? "Elige tu Destino" : "Choose Your Destination",
+                title: language === "es" ? "1. Elige tu Destino" : "1. Choose Your Destination",
                 description: language === "es" 
                   ? "Selecciona de los 78 municipios de Puerto Rico o deja que nuestra IA te sugiera los mejores lugares basados en tus intereses."
                   : "Select from Puerto Rico's 78 municipalities or let our AI suggest the best places based on your interests."
               },
               {
-                step: "2",
-                title: language === "es" ? "Personaliza tu Estilo" : "Customize Your Style",
+                title: language === "es" ? "2. Personaliza tu Estilo" : "2. Customize Your Style",
                 description: language === "es"
                   ? "Elige tu estilo de viaje — aventura, playa, cultura, comida, romance o bienestar. Selecciona hasta 2 estilos para combinar experiencias."
                   : "Choose your travel style — adventure, beach, culture, food, romance, or wellness. Select up to 2 styles to mix experiences."
               },
               {
-                step: "3",
-                title: language === "es" ? "Obtén tu Itinerario" : "Get Your Itinerary",
+                title: language === "es" ? "3. Obtén tu Itinerario" : "3. Get Your Itinerary",
                 description: language === "es"
                   ? "Nuestra IA genera un itinerario día por día con atracciones, restaurantes y actividades. Edita, agrega o elimina lo que quieras."
                   : "Our AI generates a day-by-day itinerary with attractions, restaurants, and activities. Edit, add, or remove anything you want."
               },
               {
-                step: "4",
-                title: language === "es" ? "Comparte y Colabora" : "Share & Collaborate",
+                title: language === "es" ? "4. Comparte y Colabora" : "4. Share & Collaborate",
                 description: language === "es"
                   ? "Invita a amigos y familia a colaborar en tiempo real. Todos pueden agregar sugerencias y votar por actividades."
                   : "Invite friends and family to collaborate in real-time. Everyone can add suggestions and vote on activities."
               },
             ].map((item) => (
-              <div key={item.step} className="flex gap-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-bold text-primary-foreground">
-                  {item.step}
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                  <p className="text-muted-foreground">{item.description}</p>
-                </div>
+              <div key={item.title} className="mb-8">
+                <h3 className="text-xl font-semibold text-foreground mb-2">{item.title}</h3>
+                <p className="text-base text-muted-foreground leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
-          <div className="mt-12 text-center">
+          <div className="mt-8">
             <Link href="/plan">
               <Button size="lg" data-testid="button-get-started">
                 {language === "es" ? "Comenzar Gratis" : "Get Started Free"}
