@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { Palmtree, X, ExternalLink } from "lucide-react";
+import { X, ExternalLink } from "lucide-react";
 import { PuertoRicoFlag } from "./PuertoRicoFlag";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -21,9 +21,11 @@ export function Footer() {
           <div className="flex items-center justify-center gap-3 mb-4">
             <PuertoRicoFlag size="md" className="rounded shadow-sm" />
             <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary">
-                <Palmtree className="h-4 w-4 text-primary-foreground" />
-              </div>
+              <img 
+                src="/logo.png" 
+                alt="Plan The Next Trip" 
+                className="h-8 w-8"
+              />
               <span className="font-serif text-lg font-semibold">Plan The Next Trip</span>
             </div>
           </div>

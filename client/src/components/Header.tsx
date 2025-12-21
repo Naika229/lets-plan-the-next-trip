@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/lib/theme-context";
 import { useCurrency, currencies } from "@/lib/currency-context";
-import { Moon, Sun, Menu, X, Palmtree, Share2, ExternalLink, Copy, MessageCircle, Mail } from "lucide-react";
+import { Moon, Sun, Menu, X, Share2, ExternalLink, Copy, MessageCircle, Mail } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import {
