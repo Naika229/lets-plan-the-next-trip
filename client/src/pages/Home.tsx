@@ -349,73 +349,67 @@ export function Home() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid items-center gap-16 lg:grid-cols-2">
-            <div>
-              <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl" data-speakable="true">
-                {t.home.howToPlan}
-              </h2>
-              <div className="mt-8 space-y-6">
-                {[
-                  {
-                    step: "1",
-                    title: t.home.step1Title,
-                    description: t.home.step1Desc,
-                  },
-                  {
-                    step: "2",
-                    title: t.home.step2Title,
-                    description: t.home.step2Desc,
-                  },
-                  {
-                    step: "3",
-                    title: t.home.step3Title,
-                    description: t.home.step3Desc,
-                  },
-                ].map((item) => (
-                  <div key={item.step} className="flex gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground">
-                      {item.step}
-                    </div>
-                    <div>
-                      <h3 className="font-semibold">{item.title}</h3>
-                      <p className="text-sm text-muted-foreground">{item.description}</p>
-                    </div>
-                  </div>
-                ))}
+      {/* How It Works Section */}
+      <section className="py-20 lg:py-32 bg-background">
+        <div className="mx-auto max-w-4xl px-6">
+          <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl text-center mb-8" data-speakable="true">
+            {language === "es" ? "Cómo Funciona" : "How It Works"}
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            {language === "es"
+              ? "Planificar tu viaje perfecto a Puerto Rico es simple y rápido."
+              : "Planning your perfect Puerto Rico trip is simple and fast."
+            }
+          </p>
+          <div className="space-y-8">
+            {[
+              {
+                step: "1",
+                title: language === "es" ? "Elige tu Destino" : "Choose Your Destination",
+                description: language === "es" 
+                  ? "Selecciona de los 78 municipios de Puerto Rico o deja que nuestra IA te sugiera los mejores lugares basados en tus intereses."
+                  : "Select from Puerto Rico's 78 municipalities or let our AI suggest the best places based on your interests."
+              },
+              {
+                step: "2",
+                title: language === "es" ? "Personaliza tu Estilo" : "Customize Your Style",
+                description: language === "es"
+                  ? "Elige tu estilo de viaje — aventura, playa, cultura, comida, romance o bienestar. Selecciona hasta 2 estilos para combinar experiencias."
+                  : "Choose your travel style — adventure, beach, culture, food, romance, or wellness. Select up to 2 styles to mix experiences."
+              },
+              {
+                step: "3",
+                title: language === "es" ? "Obtén tu Itinerario" : "Get Your Itinerary",
+                description: language === "es"
+                  ? "Nuestra IA genera un itinerario día por día con atracciones, restaurantes y actividades. Edita, agrega o elimina lo que quieras."
+                  : "Our AI generates a day-by-day itinerary with attractions, restaurants, and activities. Edit, add, or remove anything you want."
+              },
+              {
+                step: "4",
+                title: language === "es" ? "Comparte y Colabora" : "Share & Collaborate",
+                description: language === "es"
+                  ? "Invita a amigos y familia a colaborar en tiempo real. Todos pueden agregar sugerencias y votar por actividades."
+                  : "Invite friends and family to collaborate in real-time. Everyone can add suggestions and vote on activities."
+              },
+            ].map((item) => (
+              <div key={item.step} className="flex gap-5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-bold text-primary-foreground">
+                  {item.step}
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
+                  <p className="text-muted-foreground">{item.description}</p>
+                </div>
               </div>
-              <Link href="/plan">
-                <Button className="mt-8" size="lg" data-testid="button-get-started">
-                  {t.home.getStartedFree}
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
-            </div>
-
-            <div className="relative">
-              <div className="grid gap-4">
-                {popularDestinations.slice(0, 4).map((dest, i) => (
-                  <Link key={dest.code} href={`/plan?destination=${encodeURIComponent(dest.city)}`}>
-                    <Card 
-                      className={`hover-elevate ${i % 2 === 0 ? "ml-0 lg:ml-8" : "mr-0 lg:mr-8"}`}
-                      data-testid={`destination-card-${dest.code}`}
-                    >
-                      <CardContent className="flex items-center gap-4 p-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                          <MapPin className="h-6 w-6 text-primary" />
-                        </div>
-                        <div className="flex-1">
-                          <p className="font-semibold">{dest.city}</p>
-                          <p className="text-sm text-muted-foreground">{dest.country}</p>
-                        </div>
-                        <ArrowRight className="h-5 w-5 text-muted-foreground" />
-                      </CardContent>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
-            </div>
+            ))}
+          </div>
+          <div className="mt-12 text-center">
+            <Link href="/plan">
+              <Button size="lg" data-testid="button-get-started">
+                {language === "es" ? "Comenzar Gratis" : "Get Started Free"}
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
