@@ -103,13 +103,15 @@ export function Home() {
       icon: Sun,
       title: t.home.weatherForecasts,
       description: t.home.weatherForecastsDesc,
-      link: "/plan",
+      link: "https://weather.com/weather/today/l/18.2208,-66.5901",
+      external: true,
     },
     {
       icon: DollarSign,
       title: t.home.currencyRates,
       description: t.home.currencyRatesDesc,
-      link: "/plan",
+      link: "https://www.xe.com/currencyconverter/",
+      external: true,
     },
     {
       icon: Play,
@@ -278,7 +280,13 @@ export function Home() {
               <Card 
                 key={feature.title} 
                 className="cursor-pointer hover-elevate" 
-                onClick={() => navigate(feature.link)}
+                onClick={() => {
+                  if (feature.external) {
+                    window.open(feature.link, "_blank", "noopener,noreferrer");
+                  } else {
+                    navigate(feature.link);
+                  }
+                }}
                 data-testid={`feature-card-${feature.title.toLowerCase().replace(/\s+/g, "-")}`}
               >
                 <CardContent className="p-6">
