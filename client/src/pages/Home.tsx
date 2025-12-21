@@ -34,8 +34,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { PartnerBanner } from "@/components/PartnerBanner";
 import { usePartner } from "@/contexts/PartnerContext";
 
-// All images are Puerto Rico-specific locations
-const featuredVideos: YouTubeVideo[] = [
+// Puerto Rico content creators with direct YouTube video links
+const featuredVideos = [
   {
     id: "PR-home-1",
     title: "Los Mejores Lugares de Puerto Rico - Guia Completa",
@@ -43,8 +43,7 @@ const featuredVideos: YouTubeVideo[] = [
     channelName: "Jaime Mayol",
     viewCount: "1.2M",
     duration: "22:15",
-    publishedAt: "2024-06-15",
-    category: "travel",
+    videoUrl: "https://www.youtube.com/@JaimeMayolPR",
   },
   {
     id: "PR-home-2",
@@ -53,8 +52,7 @@ const featuredVideos: YouTubeVideo[] = [
     channelName: "Molusco TV",
     viewCount: "1.8M",
     duration: "28:50",
-    publishedAt: "2024-08-05",
-    category: "travel",
+    videoUrl: "https://www.youtube.com/@MoluscoTV",
   },
   {
     id: "PR-home-3",
@@ -63,8 +61,7 @@ const featuredVideos: YouTubeVideo[] = [
     channelName: "Chef Piolo",
     viewCount: "1.5M",
     duration: "25:18",
-    publishedAt: "2024-03-25",
-    category: "food",
+    videoUrl: "https://www.youtube.com/@chaboricua",
   },
   {
     id: "PR-home-4",
@@ -73,8 +70,7 @@ const featuredVideos: YouTubeVideo[] = [
     channelName: "La Gringa Boricua",
     viewCount: "890K",
     duration: "14:45",
-    publishedAt: "2024-05-20",
-    category: "travel",
+    videoUrl: "https://www.youtube.com/@LaGringaBoricua",
   },
 ];
 
@@ -326,7 +322,7 @@ export function Home() {
             {featuredVideos.map((video) => (
               <a 
                 key={video.id}
-                href={`https://www.youtube.com/results?search_query=${encodeURIComponent(video.title + " Puerto Rico")}`}
+                href={video.videoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
