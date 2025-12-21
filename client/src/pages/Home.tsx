@@ -462,6 +462,55 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      {/* Privacy Summary Section */}
+      <section className="py-16 lg:py-20 bg-background">
+        <div className="mx-auto max-w-4xl px-6">
+          <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-8 text-center" data-speakable="true">
+            {language === "es" ? "Resumen de Privacidad" : "Privacy Summary"}
+          </h2>
+          <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
+            <p>
+              {language === "es"
+                ? "Tu privacidad es importante para nosotros. PlanTheNextTrip está diseñado pensando en tu seguridad y confidencialidad."
+                : "Your privacy matters to us. PlanTheNextTrip is designed with your security and confidentiality in mind."
+              }
+            </p>
+            <ul className="list-disc pl-6 space-y-3">
+              <li>
+                {language === "es"
+                  ? "No vendemos ni compartimos tu información personal con terceros"
+                  : "We do not sell or share your personal information with third parties"
+                }
+              </li>
+              <li>
+                {language === "es"
+                  ? "Tus datos de viaje se almacenan de forma segura y solo tú controlas quién puede verlos"
+                  : "Your trip data is stored securely and only you control who can view it"
+                }
+              </li>
+              <li>
+                {language === "es"
+                  ? "Usamos encriptación estándar de la industria para proteger tu información"
+                  : "We use industry-standard encryption to protect your information"
+                }
+              </li>
+              <li>
+                {language === "es"
+                  ? "Puedes eliminar tu cuenta y datos en cualquier momento"
+                  : "You can delete your account and data at any time"
+                }
+              </li>
+            </ul>
+            <p>
+              {language === "es"
+                ? "Para más detalles, consulta nuestros términos completos en el pie de página."
+                : "For more details, see our full terms in the footer."
+              }
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
