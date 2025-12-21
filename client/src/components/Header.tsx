@@ -66,9 +66,11 @@ export function Header() {
         <div className="flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2" data-testid="link-home">
-              <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-md bg-primary shrink-0">
-                <Palmtree className="h-4 w-4 sm:h-5 sm:w-5 text-primary-foreground" />
-              </div>
+              <img 
+                src="/logo.png" 
+                alt="Plan The Next Trip" 
+                className="h-8 w-8 sm:h-9 sm:w-9 shrink-0"
+              />
               <div className="flex flex-col min-w-0">
                 <span className="font-serif text-sm sm:text-lg font-semibold tracking-tight leading-tight truncate">
                   Plan The Next Trip
