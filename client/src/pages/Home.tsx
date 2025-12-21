@@ -260,7 +260,12 @@ export function Home() {
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <Card key={feature.title} className="hover-elevate" data-testid={`feature-card-${feature.title.toLowerCase().replace(/\s+/g, "-")}`}>
+              <Card 
+                key={feature.title} 
+                className="cursor-pointer hover-elevate" 
+                onClick={() => navigate("/plan")}
+                data-testid={`feature-card-${feature.title.toLowerCase().replace(/\s+/g, "-")}`}
+              >
                 <CardContent className="p-6">
                   <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
                     <feature.icon className="h-6 w-6 text-primary" />
@@ -292,23 +297,30 @@ export function Home() {
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {featuredVideos.map((video) => (
-              <Card key={video.id} className="hover-elevate" data-testid={`video-card-${video.id}`}>
-                <CardContent className="p-4">
-                  <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <Play className="h-5 w-5" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="line-clamp-2 font-medium text-sm">{video.title}</h3>
-                      <p className="mt-1 text-xs text-muted-foreground truncate">{video.channelName}</p>
-                      <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
-                        <span>{video.duration}</span>
-                        <span>{video.viewCount} views</span>
+              <a 
+                key={video.id}
+                href={`https://www.youtube.com/results?search_query=${encodeURIComponent(video.title + " Puerto Rico")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Card className="cursor-pointer hover-elevate" data-testid={`video-card-${video.id}`}>
+                  <CardContent className="p-4">
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <Play className="h-5 w-5" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h3 className="line-clamp-2 font-medium text-sm">{video.title}</h3>
+                        <p className="mt-1 text-xs text-muted-foreground truncate">{video.channelName}</p>
+                        <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
+                          <span>{video.duration}</span>
+                          <span>{video.viewCount} views</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </a>
             ))}
           </div>
 
