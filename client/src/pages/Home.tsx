@@ -433,6 +433,35 @@ export function Home() {
           </p>
         </div>
       </section>
+
+      {/* About the Platform Section */}
+      <section className="py-16 lg:py-20 bg-muted/50">
+        <div className="mx-auto max-w-4xl px-6">
+          <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-8 text-center" data-speakable="true">
+            {language === "es" ? "Sobre la Plataforma" : "About the Platform"}
+          </h2>
+          <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
+            <p>
+              {language === "es" 
+                ? "PlanTheNextTrip es más que una herramienta de planificación — es una infraestructura modular y bilingüe diseñada para ayudar a grupos a moverse juntos con facilidad. En su esencia, la plataforma está diseñada para que cualquier experiencia — viajes, salidas grupales, actividades de equipo, eventos comunitarios o itinerarios de varios días — pueda organizarse, compartirse y actualizarse en un solo lugar."
+                : "PlanTheNextTrip is more than a planning tool — it's a modular, bilingual infrastructure built to help groups move together with ease. At its core, the platform is designed so any experience — travel, group outings, team activities, community events, or multi-day itineraries — can be organized, shared, and updated in one place."
+              }
+            </p>
+            <p>
+              {language === "es"
+                ? "En lugar de construir un nuevo sistema para cada categoría, PlanTheNextTrip funciona con un solo motor flexible. La misma arquitectura que impulsa unas vacaciones familiares puede adaptarse a retiros corporativos, luna de miel, aventuras en solitario o excursiones comunitarias — todo mientras mantiene una experiencia consistente y fácil de usar."
+                : "Instead of building a new system for every category, PlanTheNextTrip runs on a single flexible engine. The same architecture that powers a family vacation can adapt to corporate retreats, honeymoons, solo adventures, or community excursions — all while maintaining a consistent, user-friendly experience."
+              }
+            </p>
+            <p>
+              {language === "es"
+                ? "Con soporte bilingüe completo en inglés y español, colaboración en tiempo real y herramientas impulsadas por IA, PlanTheNextTrip hace que la planificación de viajes sea accesible para todos — sin importar el idioma que hablen o dónde se encuentren."
+                : "With full bilingual support in English and Spanish, real-time collaboration, and AI-powered tools, PlanTheNextTrip makes trip planning accessible to everyone — no matter what language they speak or where they're located."
+              }
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
