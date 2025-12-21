@@ -463,8 +463,57 @@ export function Home() {
         </div>
       </section>
 
-      {/* Privacy Summary Section */}
+      {/* AI Transparency Section */}
       <section className="py-16 lg:py-20 bg-background">
+        <div className="mx-auto max-w-4xl px-6">
+          <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-8 text-center" data-speakable="true">
+            {language === "es" ? "Transparencia de IA" : "AI Transparency"}
+          </h2>
+          <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
+            <p>
+              {language === "es"
+                ? "PlanTheNextTrip utiliza inteligencia artificial para mejorar tu experiencia de planificación de viajes. Creemos en ser transparentes sobre cómo funciona."
+                : "PlanTheNextTrip uses artificial intelligence to enhance your trip planning experience. We believe in being transparent about how it works."
+              }
+            </p>
+            <ul className="list-disc pl-6 space-y-3">
+              <li>
+                {language === "es"
+                  ? "Las sugerencias de itinerario son generadas por IA basándose en tus preferencias y destinos populares"
+                  : "Itinerary suggestions are AI-generated based on your preferences and popular destinations"
+                }
+              </li>
+              <li>
+                {language === "es"
+                  ? "La IA ayuda a organizar actividades y optimizar rutas de viaje"
+                  : "AI helps organize activities and optimize travel routes"
+                }
+              </li>
+              <li>
+                {language === "es"
+                  ? "Siempre tienes control total para editar, agregar o eliminar cualquier sugerencia"
+                  : "You always have full control to edit, add, or remove any suggestion"
+                }
+              </li>
+              <li>
+                {language === "es"
+                  ? "Las recomendaciones de IA se basan en datos públicos y no en tu información personal"
+                  : "AI recommendations are based on public data, not your personal information"
+                }
+              </li>
+            </ul>
+            <p>
+              {language === "es"
+                ? "La IA es una herramienta para ayudarte — las decisiones finales siempre son tuyas."
+                : "AI is a tool to assist you — the final decisions are always yours."
+              }
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Privacy Summary Section */}
+      <section className="py-16 lg:py-20 bg-muted/50">
         <div className="mx-auto max-w-4xl px-6">
           <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-8 text-center" data-speakable="true">
             {language === "es" ? "Resumen de Privacidad" : "Privacy Summary"}
