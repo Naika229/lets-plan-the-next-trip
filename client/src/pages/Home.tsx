@@ -3,6 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
   Camera,
   Compass,
   Sun,
@@ -16,6 +22,9 @@ import {
   Users,
   CheckCircle,
   X,
+  Info,
+  Bot,
+  Lock,
 } from "lucide-react";
 import { useState } from "react";
 import { popularDestinations, type YouTubeVideo } from "@shared/schema";
@@ -428,130 +437,125 @@ export function Home() {
         </div>
       </section>
 
-      {/* About the Platform Section */}
-      <section className="py-16 lg:py-20 bg-muted/50">
+      {/* Collapsible Info Section - About, AI Transparency, Privacy */}
+      <section className="py-12 lg:py-16 bg-muted/50">
         <div className="mx-auto max-w-4xl px-6">
-          <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-8 text-center" data-speakable="true">
-            {language === "es" ? "Sobre la Plataforma" : "About the Platform"}
+          <h2 className="font-serif text-2xl font-bold sm:text-3xl mb-6 text-center" data-speakable="true">
+            {language === "es" ? "Más Información" : "Learn More"}
           </h2>
-          <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
-            <p>
-              {language === "es" 
-                ? "PlanTheNextTrip es más que una herramienta de planificación — es una infraestructura modular y bilingüe diseñada para ayudar a grupos a moverse juntos con facilidad. En su esencia, la plataforma está diseñada para que cualquier experiencia — viajes, salidas grupales, actividades de equipo, eventos comunitarios o itinerarios de varios días — pueda organizarse, compartirse y actualizarse en un solo lugar."
-                : "PlanTheNextTrip is more than a planning tool — it's a modular, bilingual infrastructure built to help groups move together with ease. At its core, the platform is designed so any experience — travel, group outings, team activities, community events, or multi-day itineraries — can be organized, shared, and updated in one place."
-              }
-            </p>
-            <p>
-              {language === "es"
-                ? "En lugar de construir un nuevo sistema para cada categoría, PlanTheNextTrip funciona con un solo motor flexible. La misma arquitectura que impulsa unas vacaciones familiares puede adaptarse a retiros corporativos, luna de miel, aventuras en solitario o excursiones comunitarias — todo mientras mantiene una experiencia consistente y fácil de usar."
-                : "Instead of building a new system for every category, PlanTheNextTrip runs on a single flexible engine. The same architecture that powers a family vacation can adapt to corporate retreats, honeymoons, solo adventures, or community excursions — all while maintaining a consistent, user-friendly experience."
-              }
-            </p>
-            <p>
-              {language === "es"
-                ? "Con soporte bilingüe completo en inglés y español, colaboración en tiempo real y herramientas impulsadas por IA, PlanTheNextTrip hace que la planificación de viajes sea accesible para todos — sin importar el idioma que hablen o dónde se encuentren."
-                : "With full bilingual support in English and Spanish, real-time collaboration, and AI-powered tools, PlanTheNextTrip makes trip planning accessible to everyone — no matter what language they speak or where they're located."
-              }
-            </p>
-          </div>
-        </div>
-      </section>
+          <Accordion type="single" collapsible className="w-full">
+            {/* About the Platform */}
+            <AccordionItem value="about">
+              <AccordionTrigger className="text-left">
+                <div className="flex items-center gap-3">
+                  <Info className="h-5 w-5 text-primary shrink-0" />
+                  <span className="font-semibold">
+                    {language === "es" ? "Sobre la Plataforma" : "About the Platform"}
+                  </span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="space-y-4 text-sm leading-relaxed text-muted-foreground pt-2">
+                  <p>
+                    {language === "es" 
+                      ? "PlanTheNextTrip es más que una herramienta de planificación — es una infraestructura modular y bilingüe diseñada para ayudar a grupos a moverse juntos con facilidad."
+                      : "PlanTheNextTrip is more than a planning tool — it's a modular, bilingual infrastructure built to help groups move together with ease."
+                    }
+                  </p>
+                  <p>
+                    {language === "es"
+                      ? "La misma arquitectura que impulsa unas vacaciones familiares puede adaptarse a retiros corporativos, luna de miel, aventuras en solitario o excursiones comunitarias."
+                      : "The same architecture that powers a family vacation can adapt to corporate retreats, honeymoons, solo adventures, or community excursions."
+                    }
+                  </p>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
 
-      {/* AI Transparency Section */}
-      <section className="py-16 lg:py-20 bg-background">
-        <div className="mx-auto max-w-4xl px-6">
-          <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-8 text-center" data-speakable="true">
-            {language === "es" ? "Transparencia de IA" : "AI Transparency"}
-          </h2>
-          <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
-            <p>
-              {language === "es"
-                ? "PlanTheNextTrip utiliza inteligencia artificial para mejorar tu experiencia de planificación de viajes. Creemos en ser transparentes sobre cómo funciona."
-                : "PlanTheNextTrip uses artificial intelligence to enhance your trip planning experience. We believe in being transparent about how it works."
-              }
-            </p>
-            <ul className="list-disc pl-6 space-y-3">
-              <li>
-                {language === "es"
-                  ? "Las sugerencias de itinerario son generadas por IA basándose en tus preferencias y destinos populares"
-                  : "Itinerary suggestions are AI-generated based on your preferences and popular destinations"
-                }
-              </li>
-              <li>
-                {language === "es"
-                  ? "La IA ayuda a organizar actividades y optimizar rutas de viaje"
-                  : "AI helps organize activities and optimize travel routes"
-                }
-              </li>
-              <li>
-                {language === "es"
-                  ? "Siempre tienes control total para editar, agregar o eliminar cualquier sugerencia"
-                  : "You always have full control to edit, add, or remove any suggestion"
-                }
-              </li>
-              <li>
-                {language === "es"
-                  ? "Las recomendaciones de IA se basan en datos públicos y no en tu información personal"
-                  : "AI recommendations are based on public data, not your personal information"
-                }
-              </li>
-            </ul>
-            <p>
-              {language === "es"
-                ? "La IA es una herramienta para ayudarte — las decisiones finales siempre son tuyas."
-                : "AI is a tool to assist you — the final decisions are always yours."
-              }
-            </p>
-          </div>
-        </div>
-      </section>
+            {/* AI Transparency */}
+            <AccordionItem value="ai">
+              <AccordionTrigger className="text-left">
+                <div className="flex items-center gap-3">
+                  <Bot className="h-5 w-5 text-primary shrink-0" />
+                  <span className="font-semibold">
+                    {language === "es" ? "Transparencia de IA" : "AI Transparency"}
+                  </span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="space-y-4 text-sm leading-relaxed text-muted-foreground pt-2">
+                  <p>
+                    {language === "es"
+                      ? "Utilizamos inteligencia artificial para mejorar tu experiencia. Creemos en ser transparentes:"
+                      : "We use AI to enhance your experience. We believe in being transparent:"
+                    }
+                  </p>
+                  <ul className="list-disc pl-5 space-y-2">
+                    <li>
+                      {language === "es"
+                        ? "Las sugerencias son generadas por IA basándose en tus preferencias"
+                        : "Suggestions are AI-generated based on your preferences"
+                      }
+                    </li>
+                    <li>
+                      {language === "es"
+                        ? "Siempre tienes control total para editar cualquier sugerencia"
+                        : "You always have full control to edit any suggestion"
+                      }
+                    </li>
+                    <li>
+                      {language === "es"
+                        ? "La IA es una herramienta — las decisiones finales son tuyas"
+                        : "AI is a tool — final decisions are always yours"
+                      }
+                    </li>
+                  </ul>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
 
-      {/* Privacy Summary Section */}
-      <section className="py-16 lg:py-20 bg-muted/50">
-        <div className="mx-auto max-w-4xl px-6">
-          <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-8 text-center" data-speakable="true">
-            {language === "es" ? "Resumen de Privacidad" : "Privacy Summary"}
-          </h2>
-          <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
-            <p>
-              {language === "es"
-                ? "Tu privacidad es importante para nosotros. PlanTheNextTrip está diseñado pensando en tu seguridad y confidencialidad."
-                : "Your privacy matters to us. PlanTheNextTrip is designed with your security and confidentiality in mind."
-              }
-            </p>
-            <ul className="list-disc pl-6 space-y-3">
-              <li>
-                {language === "es"
-                  ? "No vendemos ni compartimos tu información personal con terceros"
-                  : "We do not sell or share your personal information with third parties"
-                }
-              </li>
-              <li>
-                {language === "es"
-                  ? "Tus datos de viaje se almacenan de forma segura y solo tú controlas quién puede verlos"
-                  : "Your trip data is stored securely and only you control who can view it"
-                }
-              </li>
-              <li>
-                {language === "es"
-                  ? "Usamos encriptación estándar de la industria para proteger tu información"
-                  : "We use industry-standard encryption to protect your information"
-                }
-              </li>
-              <li>
-                {language === "es"
-                  ? "Puedes eliminar tu cuenta y datos en cualquier momento"
-                  : "You can delete your account and data at any time"
-                }
-              </li>
-            </ul>
-            <p>
-              {language === "es"
-                ? "Para más detalles, consulta nuestros términos completos en el pie de página."
-                : "For more details, see our full terms in the footer."
-              }
-            </p>
-          </div>
+            {/* Privacy Summary */}
+            <AccordionItem value="privacy">
+              <AccordionTrigger className="text-left">
+                <div className="flex items-center gap-3">
+                  <Lock className="h-5 w-5 text-primary shrink-0" />
+                  <span className="font-semibold">
+                    {language === "es" ? "Resumen de Privacidad" : "Privacy Summary"}
+                  </span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="space-y-4 text-sm leading-relaxed text-muted-foreground pt-2">
+                  <p>
+                    {language === "es"
+                      ? "Tu privacidad es importante para nosotros:"
+                      : "Your privacy matters to us:"
+                    }
+                  </p>
+                  <ul className="list-disc pl-5 space-y-2">
+                    <li>
+                      {language === "es"
+                        ? "No vendemos ni compartimos tu información personal"
+                        : "We do not sell or share your personal information"
+                      }
+                    </li>
+                    <li>
+                      {language === "es"
+                        ? "Tus datos se almacenan de forma segura"
+                        : "Your data is stored securely"
+                      }
+                    </li>
+                    <li>
+                      {language === "es"
+                        ? "Puedes eliminar tu cuenta en cualquier momento"
+                        : "You can delete your account at any time"
+                      }
+                    </li>
+                  </ul>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </div>
       </section>
     </div>
