@@ -91,31 +91,37 @@ export function Home() {
       icon: Camera,
       title: t.home.mustSeeAttractions,
       description: t.home.mustSeeAttractionsDesc,
+      link: "/destinations",
     },
     {
       icon: Compass,
       title: t.home.adventureActivities,
       description: t.home.adventureActivitiesDesc,
+      link: "/plan?style=adventure",
     },
     {
       icon: Sun,
       title: t.home.weatherForecasts,
       description: t.home.weatherForecastsDesc,
+      link: "/plan",
     },
     {
       icon: DollarSign,
       title: t.home.currencyRates,
       description: t.home.currencyRatesDesc,
+      link: "/plan",
     },
     {
       icon: Play,
       title: t.home.videoInspiration,
       description: t.home.videoInspirationDesc,
+      link: "/inspiration",
     },
     {
       icon: Sparkles,
       title: t.home.aiItineraries,
       description: t.home.aiItinerariesDesc,
+      link: "/plan",
     },
   ];
 
@@ -272,7 +278,7 @@ export function Home() {
               <Card 
                 key={feature.title} 
                 className="cursor-pointer hover-elevate" 
-                onClick={() => navigate("/plan")}
+                onClick={() => navigate(feature.link)}
                 data-testid={`feature-card-${feature.title.toLowerCase().replace(/\s+/g, "-")}`}
               >
                 <CardContent className="p-6">
