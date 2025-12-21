@@ -35,35 +35,35 @@ export default function OteroFlyer() {
         >
           <div className="flex h-full flex-col">
             {/* Header with Logo */}
-            <header className="mb-6 flex items-center justify-between border-b-2 border-gray-200 pb-4">
-              <div className="flex items-center gap-3">
+            <header className="mb-8 flex items-center justify-between border-b-2 border-gray-200 pb-6">
+              <div className="flex items-center gap-4">
                 <img 
                   src="/logo.png" 
                   alt="Plan The Next Trip" 
-                  className="h-16 w-16"
+                  className="h-20 w-20"
                 />
                 <div>
-                  <p className="text-lg font-bold text-gray-800">Plan The Next Trip</p>
-                  <p className="text-sm text-gray-500">planthenexttrip.com</p>
+                  <p className="text-2xl font-bold text-gray-800">Plan The Next Trip</p>
+                  <p className="text-base text-gray-500">planthenexttrip.com</p>
                 </div>
               </div>
               <div className="text-right">
                 <h1 
-                  className="text-3xl font-bold tracking-wide"
+                  className="text-4xl font-bold tracking-wide"
                   style={{ color: "#0039A6" }}
                 >
                   OTERO VILLAGE
                 </h1>
-                <p className="text-sm text-gray-600">Licensed Partner</p>
+                <p className="text-base text-gray-600">Licensed Partner</p>
               </div>
             </header>
 
             {/* Title */}
-            <div className="mb-6 text-center">
-              <h2 className="text-2xl font-bold text-gray-800">
+            <div className="mb-8 text-center">
+              <h2 className="text-3xl font-bold text-gray-800">
                 INTERACTIVE TRIP PLANNER
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-xl text-gray-600">
                 PLANIFICADOR INTERACTIVO DE VIAJE
               </p>
             </div>
@@ -110,37 +110,37 @@ export default function OteroFlyer() {
             </div>
 
             {/* QR Code Section */}
-            <div className="my-6 flex flex-col items-center">
-              <div className="rounded-xl border-4 border-gray-800 bg-white p-4">
+            <div className="my-8 flex flex-col items-center">
+              <div className="rounded-xl border-4 border-gray-800 bg-white p-5">
                 <QRCodeSVG 
                   value={partnerUrl}
-                  size={160}
+                  size={200}
                   level="H"
                   includeMargin={false}
                 />
               </div>
-              <p className="mt-2 text-sm font-medium text-gray-600">
+              <p className="mt-3 text-base font-medium text-gray-600">
                 Scan with your phone camera
               </p>
             </div>
 
             {/* Footer */}
-            <footer className="mt-auto space-y-3 border-t-2 border-gray-200 pt-4 text-center">
-              <div className="flex items-center justify-center gap-2">
+            <footer className="mt-auto space-y-3 border-t-2 border-gray-200 pt-6 text-center">
+              <div className="flex items-center justify-center gap-3">
                 <img 
                   src="/logo.png" 
                   alt="Plan The Next Trip" 
-                  className="h-8 w-8"
+                  className="h-10 w-10"
                 />
-                <span className="text-lg font-semibold text-gray-800">
+                <span className="text-xl font-semibold text-gray-800">
                   Plan The Next Trip
                 </span>
               </div>
-              <p className="text-base font-medium text-gray-800">
+              <p className="text-lg font-medium text-gray-800">
                 This is our gift to you, completely <span className="font-bold text-green-600">FREE</span> | 
                 Este es nuestro regalo, <span className="font-bold text-green-600">GRATIS</span>
               </p>
-              <p className="text-sm text-gray-500">
+              <p className="text-base text-gray-500">
                 Simple. Fast. Mobile-friendly. | Powered by AI
               </p>
             </footer>
