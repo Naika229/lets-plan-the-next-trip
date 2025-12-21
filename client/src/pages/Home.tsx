@@ -402,6 +402,18 @@ export function Home() {
                   ? "Invita a amigos y familia a colaborar en tiempo real. Todos pueden agregar sugerencias y votar por actividades."
                   : "Invite friends and family to collaborate in real-time. Everyone can add suggestions and vote on activities."
               },
+              {
+                title: language === "es" ? "5. Actualiza una vez — todos lo ven" : "5. Update once — everyone sees it",
+                description: language === "es"
+                  ? "Cambia un horario, agrega una nota o ajusta un detalle. Todo el grupo ve la actualización al instante, manteniéndolos en la misma página."
+                  : "Change a time, add a note, or adjust a detail. The entire group sees the update instantly, keeping everyone on the same page."
+              },
+              {
+                title: language === "es" ? "6. Diseñado para expandirse" : "6. Built for expansion",
+                description: language === "es"
+                  ? "Detrás de escena, la plataforma funciona con infraestructura modular. Eso significa que nuevas categorías, socios y experiencias pueden integrarse sin reconstruir el sistema."
+                  : "Behind the scenes, the platform runs on modular infrastructure. That means new categories, partners, and experiences can plug in without rebuilding the system."
+              },
             ].map((item) => (
               <div key={item.title} className="mb-8">
                 <h3 className="text-xl font-semibold text-foreground mb-2">{item.title}</h3>
