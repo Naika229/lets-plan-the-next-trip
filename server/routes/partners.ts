@@ -1,29 +1,29 @@
 /**
  * Partner Authentication Routes
  * 
- * Handles partner registration, login, and session management.
+ * Handles partner registration, login, and session management using JWT tokens.
  * These routes are separate from end-user auth and are specifically
  * for partner businesses who have their own branded subdomain.
  * 
  * Endpoints:
  * - POST /api/partners/register - Create new partner account
- * - POST /api/partners/login - Authenticate partner
+ * - POST /api/partners/login - Authenticate partner and get JWT token
  * - GET /api/partners/me - Get current authenticated partner
- * - POST /api/partners/logout - End session
+ * - POST /api/partners/logout - End session (invalidates on client side)
  */
 
 import { Router, Request, Response, NextFunction } from "express";
-import { randomBytes } from "crypto";
 import bcrypt from "bcryptjs";
 import { db } from "../db";
 import { 
   partnerAccounts, 
-  partnerSessions,
   partnerRegisterSchema,
   partnerLoginSchema,
-  type PartnerAccount 
+  type PartnerAccount,
+  type PartnerRole,
 } from "@shared/schema";
-import { eq, and } from "drizzle-orm";
+import { eq } from "drizzle-orm";
+import { generateToken, authenticateJWT, verifyToken } from "../middleware/auth";
 
 const router = Router();
 
@@ -38,55 +38,20 @@ async function verifyPassword(password: string, hash: string): Promise<boolean> 
   return bcrypt.compare(password, hash);
 }
 
-function generateSessionToken(): string {
-  return randomBytes(32).toString("hex");
-}
-
-// Middleware to authenticate partner from session token
+// Legacy middleware for backward compatibility with existing dashboard routes
+// This wrapper makes authenticateJWT work with the old (req as any).partner pattern
 export async function authenticatePartner(
   req: Request, 
   res: Response, 
   next: NextFunction
 ) {
-  const authHeader = req.headers.authorization;
-  
-  if (!authHeader?.startsWith("Bearer ")) {
-    return res.status(401).json({ error: "No authorization token provided" });
-  }
-  
-  const token = authHeader.slice(7);
-  
-  try {
-    const [session] = await db
-      .select()
-      .from(partnerSessions)
-      .where(eq(partnerSessions.token, token));
-    
-    if (!session || session.expiresAt < new Date()) {
-      return res.status(401).json({ error: "Invalid or expired session" });
-    }
-    
-    const [partner] = await db
-      .select()
-      .from(partnerAccounts)
-      .where(eq(partnerAccounts.id, session.partnerId));
-    
-    if (!partner || !partner.isActive) {
-      return res.status(401).json({ error: "Partner account not found or inactive" });
-    }
-    
-    // Attach partner to request for downstream use
-    (req as any).partner = partner;
-    next();
-  } catch (error) {
-    console.error("Auth error:", error);
-    res.status(500).json({ error: "Authentication failed" });
-  }
+  return authenticateJWT(req, res, next);
 }
 
 /**
  * POST /api/partners/register
  * Create a new partner account
+ * Returns JWT token on successful registration
  */
 router.post("/register", async (req: Request, res: Response) => {
   try {
@@ -128,20 +93,17 @@ router.post("/register", async (req: Request, res: Response) => {
       email,
       passwordHash: hashedPassword,
       subdomain: subdomain.toLowerCase(),
+      role: "owner", // New registrations are owners by default
       branding: {},
       isActive: true,
     }).returning();
     
-    // Create session token
-    const token = generateSessionToken();
-    const expiresAt = new Date();
-    expiresAt.setDate(expiresAt.getDate() + 7); // 7 days
+    // Generate JWT token
+    const token = generateToken(partner);
     
-    await db.insert(partnerSessions).values({
-      partnerId: partner.id,
-      token,
-      expiresAt,
-    });
+    // Calculate expiry time (7 days from now)
+    const expiresAt = new Date();
+    expiresAt.setDate(expiresAt.getDate() + 7);
     
     // Return partner data (excluding password hash) and token
     const { passwordHash, ...safePartner } = partner;
@@ -149,7 +111,7 @@ router.post("/register", async (req: Request, res: Response) => {
     res.status(201).json({
       partner: safePartner,
       token,
-      expiresAt,
+      expiresAt: expiresAt.toISOString(),
     });
   } catch (error) {
     console.error("Registration error:", error);
@@ -159,7 +121,7 @@ router.post("/register", async (req: Request, res: Response) => {
 
 /**
  * POST /api/partners/login
- * Authenticate partner and create session
+ * Authenticate partner and return JWT token
  */
 router.post("/login", async (req: Request, res: Response) => {
   try {
@@ -195,16 +157,12 @@ router.post("/login", async (req: Request, res: Response) => {
       return res.status(403).json({ error: "Account is inactive" });
     }
     
-    // Create session token
-    const token = generateSessionToken();
-    const expiresAt = new Date();
-    expiresAt.setDate(expiresAt.getDate() + 7); // 7 days
+    // Generate JWT token
+    const token = generateToken(partner);
     
-    await db.insert(partnerSessions).values({
-      partnerId: partner.id,
-      token,
-      expiresAt,
-    });
+    // Calculate expiry time (7 days from now)
+    const expiresAt = new Date();
+    expiresAt.setDate(expiresAt.getDate() + 7);
     
     // Update last login
     await db.update(partnerAccounts)
@@ -215,9 +173,12 @@ router.post("/login", async (req: Request, res: Response) => {
     const { passwordHash, ...safePartner } = partner;
     
     res.json({
-      partner: safePartner,
+      partner: {
+        ...safePartner,
+        role: partner.role || "owner",
+      },
       token,
-      expiresAt,
+      expiresAt: expiresAt.toISOString(),
     });
   } catch (error) {
     console.error("Login error:", error);
@@ -228,33 +189,66 @@ router.post("/login", async (req: Request, res: Response) => {
 /**
  * GET /api/partners/me
  * Get current authenticated partner info
+ * Requires valid JWT token
  */
-router.get("/me", authenticatePartner, async (req: Request, res: Response) => {
+router.get("/me", authenticateJWT, async (req: Request, res: Response) => {
   const partner = (req as any).partner as PartnerAccount;
   const { passwordHash, ...safePartner } = partner;
-  res.json({ partner: safePartner });
+  res.json({ 
+    partner: {
+      ...safePartner,
+      role: partner.role || "owner",
+    },
+  });
 });
 
 /**
  * POST /api/partners/logout
  * End current session
+ * With JWT, logout is handled client-side by removing the token
+ * This endpoint is kept for API consistency
  */
 router.post("/logout", async (req: Request, res: Response) => {
+  // With JWT, logout is handled client-side by removing the token
+  // This endpoint just returns success for API consistency
+  res.json({ message: "Logged out successfully" });
+});
+
+/**
+ * POST /api/partners/verify-token
+ * Verify if a JWT token is still valid
+ * Useful for checking token validity before making requests
+ */
+router.post("/verify-token", async (req: Request, res: Response) => {
   const authHeader = req.headers.authorization;
   
   if (!authHeader?.startsWith("Bearer ")) {
-    return res.status(200).json({ message: "Logged out" });
+    return res.status(401).json({ valid: false, error: "No token provided" });
   }
   
   const token = authHeader.slice(7);
+  const payload = verifyToken(token);
   
-  try {
-    await db.delete(partnerSessions).where(eq(partnerSessions.token, token));
-    res.json({ message: "Logged out successfully" });
-  } catch (error) {
-    console.error("Logout error:", error);
-    res.status(500).json({ error: "Failed to logout" });
+  if (!payload) {
+    return res.status(401).json({ valid: false, error: "Invalid or expired token" });
   }
+  
+  // Check if partner still exists and is active
+  const [partner] = await db
+    .select()
+    .from(partnerAccounts)
+    .where(eq(partnerAccounts.id, payload.partnerId));
+  
+  if (!partner || !partner.isActive) {
+    return res.status(401).json({ valid: false, error: "Account not found or inactive" });
+  }
+  
+  res.json({ 
+    valid: true, 
+    partnerId: payload.partnerId,
+    role: payload.role,
+    subdomain: payload.subdomain,
+  });
 });
 
 export default router;
