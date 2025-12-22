@@ -11,6 +11,17 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 22, 2025: Real QR code generation with PNG images (Step 5)
+  - Using qrcode library to generate actual PNG images (400x400, high error correction)
+  - Images saved to /public/qr/ directory with format: qr_{subdomain}_{shortCode}.png
+  - Static file serving via /qr route for direct image access
+  - Lazy regeneration: GET /qr-codes checks filesystem and regenerates missing images on-the-fly
+  - New frontend: PartnerDashboard.tsx at /partner-dashboard route
+    - Partner login/authentication with session persistence
+    - QR code management: create, view, download
+    - Analytics display: traffic sources, device breakdown
+    - Supports future QR types: general, trip, event, program (add in generateQrSchema)
+  - QR code download: Direct PNG download from /qr/{filename}.png
 - December 22, 2025: Full analytics tracking system (Step 3)
   - New middleware: server/middleware/analyticsTracker.ts
     - Device detection (Mobile/Desktop/Tablet) from user agent
