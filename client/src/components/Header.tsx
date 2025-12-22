@@ -135,15 +135,15 @@ export function Header() {
 
           <nav className="hidden items-center gap-1 md:flex" role="navigation" aria-label="Main navigation">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href}>
-                <Button
-                  variant={location === link.href ? "secondary" : "ghost"}
-                  size="sm"
-                  data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
-                >
-                  {link.label}
-                </Button>
-              </Link>
+              <Button
+                key={link.href}
+                asChild
+                variant={location === link.href ? "secondary" : "ghost"}
+                size="sm"
+                data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
+              >
+                <Link href={link.href}>{link.label}</Link>
+              </Button>
             ))}
           </nav>
 
@@ -253,15 +253,16 @@ export function Header() {
           <nav className="border-t border-border py-4 md:hidden" role="navigation" aria-label="Mobile navigation">
             <div className="flex flex-col gap-2">
               {navLinks.map((link) => (
-                <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)}>
-                  <Button
-                    variant={location === link.href ? "secondary" : "ghost"}
-                    className="w-full justify-start"
-                    data-testid={`mobile-nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
-                  >
-                    {link.label}
-                  </Button>
-                </Link>
+                <Button
+                  key={link.href}
+                  asChild
+                  variant={location === link.href ? "secondary" : "ghost"}
+                  className="w-full justify-start"
+                  data-testid={`mobile-nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <Link href={link.href}>{link.label}</Link>
+                </Button>
               ))}
               
               <div className="border-t border-border pt-3 mt-2">
