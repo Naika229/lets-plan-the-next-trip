@@ -11,6 +11,16 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 22, 2025: Extended partner data model and dashboard endpoints
+  - Partner schema extended with: branding (typed), onboardingStatus, partnerQrCodes table
+  - Onboarding tracking: qrPrinted, brandingUploaded, firstPlanCreated, setupCompleted
+  - New dashboard endpoints:
+    - GET /api/dashboard/:partnerId/analytics - Full fake analytics with traffic sources, device/geo breakdown
+    - GET /api/dashboard/:partnerId/qr-codes - List all QR codes with scan statistics
+    - POST /api/dashboard/:partnerId/generate-qr - Create new QR code with unique shortCode
+    - POST /api/dashboard/:partnerId/onboarding/update - Update onboarding progress
+  - Fake data generators: generateFakeAnalytics() simulates 30-day traffic patterns
+  - QR codes: shortCode tracking, scan counts, daily scan stats
 - December 22, 2025: Partner authentication backend system
   - Modular route structure: server/routes/partners.ts, dashboard.ts, analytics.ts
   - Partner account schema: partnerAccounts, partnerSessions tables

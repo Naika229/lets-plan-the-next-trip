@@ -591,6 +591,30 @@ export const partnerOnboardingSchema = z.object({
 
 export type PartnerOnboarding = z.infer<typeof partnerOnboardingSchema>;
 
+// Partner analytics schema (for cached/stored analytics)
+export const partnerAnalyticsSchema = z.object({
+  totalScans: z.number().default(0),
+  totalVisits: z.number().default(0),
+  trafficSources: z.array(z.object({
+    source: z.string(),
+    visits: z.number(),
+    percentage: z.number(),
+  })).default([]),
+  deviceBreakdown: z.array(z.object({
+    device: z.string(),
+    visits: z.number(),
+    percentage: z.number(),
+  })).default([]),
+  geoBreakdown: z.array(z.object({
+    location: z.string(),
+    visits: z.number(),
+    percentage: z.number(),
+  })).default([]),
+  lastUpdated: z.string().optional(),
+});
+
+export type PartnerAnalytics = z.infer<typeof partnerAnalyticsSchema>;
+
 // Partner accounts table for multi-partner SaaS
 export const partnerAccounts = pgTable("partner_accounts", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -600,6 +624,7 @@ export const partnerAccounts = pgTable("partner_accounts", {
   subdomain: text("subdomain").notNull().unique(), // e.g., "oterovillage", "tweed"
   branding: jsonb("branding").default({}), // { primaryColor, accentColor, logoUrl, welcomeText }
   onboardingStatus: jsonb("onboarding_status").default({}), // { qrPrinted, brandingUploaded, firstPlanCreated }
+  analytics: jsonb("analytics").default({}), // { totalScans, totalVisits, trafficSources, deviceBreakdown, geoBreakdown }
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   lastLoginAt: timestamp("last_login_at"),
