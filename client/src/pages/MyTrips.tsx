@@ -22,23 +22,25 @@ import {
 } from "@/components/ui/alert-dialog";
 import { MapPin, Calendar, Users, DollarSign, Trash2, ExternalLink, Heart, Plane } from "lucide-react";
 import { type SavedTrip } from "@shared/schema";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function MyTrips() {
   const { user, isLoading: authLoading, isAuthenticated } = useAuth();
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
       toast({
-        title: "Please log in",
-        description: "You need to be logged in to view your saved trips.",
+        title: t.myTrips.pleaseLogIn,
+        description: t.myTrips.needToBeLoggedIn,
         variant: "destructive",
       });
       setTimeout(() => {
         window.location.href = "/api/login";
       }, 1000);
     }
-  }, [authLoading, isAuthenticated, toast]);
+  }, [authLoading, isAuthenticated, toast, t]);
 
   const { data: trips, isLoading } = useQuery<SavedTrip[]>({
     queryKey: ["/api/trips"],
@@ -51,13 +53,13 @@ export function MyTrips() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/trips"] });
-      toast({ title: "Trip deleted successfully" });
+      toast({ title: t.myTrips.tripDeleted });
     },
     onError: (error: Error) => {
       if (isUnauthorizedError(error)) {
         toast({
-          title: "Session expired",
-          description: "Please log in again.",
+          title: t.myTrips.sessionExpired,
+          description: t.myTrips.pleaseLogInAgain,
           variant: "destructive",
         });
         setTimeout(() => {
@@ -66,7 +68,7 @@ export function MyTrips() {
         return;
       }
       toast({
-        title: "Failed to delete trip",
+        title: t.myTrips.failedToDelete,
         description: error.message,
         variant: "destructive",
       });
@@ -101,10 +103,10 @@ export function MyTrips() {
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <Heart className="h-8 w-8 text-primary" />
-          <h1 className="font-serif text-3xl font-bold sm:text-4xl">My Saved Trips</h1>
+          <h1 className="font-serif text-3xl font-bold sm:text-4xl">{t.myTrips.title}</h1>
         </div>
         <p className="text-muted-foreground">
-          View and manage your saved trip plans. Pick up where you left off!
+          {t.myTrips.viewAndManage}
         </p>
       </div>
 
@@ -140,18 +142,18 @@ export function MyTrips() {
                       </AlertDialogTrigger>
                       <AlertDialogContent>
                         <AlertDialogHeader>
-                          <AlertDialogTitle>Delete this trip?</AlertDialogTitle>
+                          <AlertDialogTitle>{t.myTrips.deleteThisTrip}</AlertDialogTitle>
                           <AlertDialogDescription>
-                            This will permanently delete your saved trip to {trip.destination}. This action cannot be undone.
+                            {t.myTrips.deleteConfirmation.replace("{destination}", trip.destination)}
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogCancel>{t.myTrips.cancel}</AlertDialogCancel>
                           <AlertDialogAction
                             onClick={() => deleteMutation.mutate(trip.id)}
                             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                           >
-                            Delete
+                            {t.myTrips.delete}
                           </AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>
@@ -174,13 +176,13 @@ export function MyTrips() {
                     <Link href={`/plan?load=${trip.id}`} className="flex-1">
                       <Button variant="outline" className="w-full" data-testid={`button-view-trip-${trip.id}`}>
                         <ExternalLink className="mr-2 h-4 w-4" />
-                        View Trip
+                        {t.myTrips.continueTrip}
                       </Button>
                     </Link>
                   </div>
 
                   <p className="text-xs text-muted-foreground">
-                    Saved {new Date(trip.createdAt!).toLocaleDateString()}
+                    {new Date(trip.createdAt!).toLocaleDateString()}
                   </p>
                 </CardContent>
               </Card>
@@ -191,14 +193,14 @@ export function MyTrips() {
         <Card className="text-center py-12">
           <CardContent>
             <Heart className="mx-auto h-12 w-12 text-muted-foreground/50 mb-4" />
-            <h3 className="text-lg font-semibold mb-2">No saved trips yet</h3>
+            <h3 className="text-lg font-semibold mb-2">{t.myTrips.noTrips}</h3>
             <p className="text-muted-foreground mb-6">
-              Start planning your dream vacation and save it for later!
+              {t.myTrips.startPlanning}
             </p>
             <Link href="/plan">
               <Button data-testid="button-start-first-trip">
                 <Plane className="mr-2 h-4 w-4" />
-                Plan Your First Trip
+                {t.myTrips.planTrip}
               </Button>
             </Link>
           </CardContent>

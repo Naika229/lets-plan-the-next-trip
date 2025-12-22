@@ -4,6 +4,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Loader2, CheckCircle, XCircle, MapPin } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const TRIP_STORAGE_KEY = "tripplanner_current_trip";
 
@@ -11,6 +12,7 @@ export default function RetrieveTrip() {
   const [, navigate] = useLocation();
   const searchParams = useSearch();
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
   const [errorMessage, setErrorMessage] = useState("");
   const [tripInfo, setTripInfo] = useState<{ destination: string; startDate: string; endDate: string } | null>(null);
@@ -22,7 +24,7 @@ export default function RetrieveTrip() {
 
     if (!id || !token) {
       setStatus("error");
-      setErrorMessage("Invalid link. Missing trip ID or access token.");
+      setErrorMessage(t.retrieveTrip.invalidLink);
       return;
     }
 
@@ -33,11 +35,10 @@ export default function RetrieveTrip() {
 
         if (!response.ok) {
           setStatus("error");
-          setErrorMessage(data.error || "Failed to retrieve trip");
+          setErrorMessage(data.error || t.retrieveTrip.unableToLoad);
           return;
         }
 
-        // Save to localStorage - preserve full trip data including travelers, notes
         const tripData = data.tripData;
         const collaborationRoomId = `trip-${id}`;
         
@@ -59,26 +60,24 @@ export default function RetrieveTrip() {
         setStatus("success");
 
         toast({
-          title: "Trip loaded successfully!",
-          description: `Redirecting to your trip...`,
+          title: t.retrieveTrip.tripLoadedSuccess,
+          description: t.retrieveTrip.redirecting,
         });
 
-        // Auto-redirect to the plan page with collaboration enabled
         setTimeout(() => {
           navigate(`/plan?collaborate=${collaborationRoomId}`);
         }, 1500);
 
       } catch (error) {
         setStatus("error");
-        setErrorMessage("Network error. Please check your connection and try again.");
+        setErrorMessage(t.retrieveTrip.networkError);
       }
     };
 
     fetchTrip();
-  }, [searchParams, toast]);
+  }, [searchParams, toast, t]);
 
   const handleGoToTrip = () => {
-    // Navigate with collaborate parameter to join the sync room
     const params = new URLSearchParams(searchParams);
     const id = params.get("id");
     if (id) {
@@ -94,14 +93,14 @@ export default function RetrieveTrip() {
         <CardHeader className="text-center">
           <CardTitle className="flex items-center justify-center gap-2">
             <MapPin className="h-5 w-5" />
-            Trip Access
+            {t.retrieveTrip.tripAccess}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {status === "loading" && (
             <div className="text-center py-8">
               <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-muted-foreground" />
-              <p className="text-muted-foreground">Loading your trip...</p>
+              <p className="text-muted-foreground">{t.retrieveTrip.loadingTrip}</p>
             </div>
           )}
 
@@ -109,7 +108,7 @@ export default function RetrieveTrip() {
             <div className="text-center py-4 space-y-4">
               <CheckCircle className="h-12 w-12 mx-auto text-green-500" />
               <div>
-                <h3 className="font-semibold text-lg">Trip Loaded!</h3>
+                <h3 className="font-semibold text-lg">{t.retrieveTrip.tripLoaded}</h3>
                 <p className="text-muted-foreground mt-1">
                   {tripInfo.destination}
                 </p>
@@ -122,7 +121,7 @@ export default function RetrieveTrip() {
                 className="w-full"
                 data-testid="button-go-to-trip"
               >
-                View My Trip
+                {t.retrieveTrip.viewMyTrip}
               </Button>
             </div>
           )}
@@ -131,7 +130,7 @@ export default function RetrieveTrip() {
             <div className="text-center py-4 space-y-4">
               <XCircle className="h-12 w-12 mx-auto text-destructive" />
               <div>
-                <h3 className="font-semibold text-lg">Unable to Load Trip</h3>
+                <h3 className="font-semibold text-lg">{t.retrieveTrip.unableToLoad}</h3>
                 <p className="text-muted-foreground mt-1 text-sm">
                   {errorMessage}
                 </p>
@@ -143,7 +142,7 @@ export default function RetrieveTrip() {
                   className="w-full"
                   data-testid="button-start-new-trip"
                 >
-                  Start a New Trip
+                  {t.retrieveTrip.startNewTrip}
                 </Button>
                 <Button 
                   onClick={() => navigate("/")} 
@@ -151,7 +150,7 @@ export default function RetrieveTrip() {
                   className="w-full"
                   data-testid="button-go-home"
                 >
-                  Go to Homepage
+                  {t.retrieveTrip.goToHomepage}
                 </Button>
               </div>
             </div>

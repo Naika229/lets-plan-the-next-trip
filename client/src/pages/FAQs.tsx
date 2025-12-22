@@ -8,10 +8,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { HelpCircle, Plane, Hotel, Sun, DollarSign, Sparkles, Play, Shield, ArrowRight } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-const faqs = [
+const faqsEn = [
   {
-    category: "Getting Started",
+    categoryKey: "gettingStarted",
     icon: HelpCircle,
     questions: [
       {
@@ -29,7 +30,7 @@ const faqs = [
     ],
   },
   {
-    category: "Trip Planning",
+    categoryKey: "tripPlanning",
     icon: Plane,
     questions: [
       {
@@ -43,7 +44,7 @@ const faqs = [
     ],
   },
   {
-    category: "Weather & Currency",
+    categoryKey: "weatherCurrency",
     icon: Sun,
     questions: [
       {
@@ -57,7 +58,7 @@ const faqs = [
     ],
   },
   {
-    category: "AI Itineraries",
+    categoryKey: "aiItineraries",
     icon: Sparkles,
     questions: [
       {
@@ -75,7 +76,7 @@ const faqs = [
     ],
   },
   {
-    category: "Video Inspiration",
+    categoryKey: "videoInspiration",
     icon: Play,
     questions: [
       {
@@ -89,7 +90,7 @@ const faqs = [
     ],
   },
   {
-    category: "Safety & Privacy",
+    categoryKey: "safetyPrivacy",
     icon: Shield,
     questions: [
       {
@@ -104,7 +105,110 @@ const faqs = [
   },
 ];
 
+const faqsEs = [
+  {
+    categoryKey: "gettingStarted",
+    icon: HelpCircle,
+    questions: [
+      {
+        q: "Como funciona TripPlanner?",
+        a: "TripPlanner usa IA para agregar datos en tiempo real de multiples fuentes incluyendo pronosticos del clima, tasas de cambio y contenido de viaje curado. Simplemente ingresa tu destino, fechas de viaje y preferencias, y generaremos un plan de viaje completo con itinerarios personalizados.",
+      },
+      {
+        q: "Es TripPlanner gratis?",
+        a: "Si! TripPlanner es completamente gratis. Puedes planificar viajes ilimitados y generar itinerarios impulsados por IA sin costo alguno.",
+      },
+      {
+        q: "Necesito crear una cuenta?",
+        a: "No se requiere cuenta para usar TripPlanner. Sin embargo, crear una cuenta te permite guardar tus planes de viaje y acceder a ellos despues desde cualquier dispositivo.",
+      },
+    ],
+  },
+  {
+    categoryKey: "tripPlanning",
+    icon: Plane,
+    questions: [
+      {
+        q: "Puedo planificar viajes a multiples ciudades?",
+        a: "Si! Puedes planificar viajes con multiples destinos. Simplemente agrega ciudades adicionales a tu itinerario y te ayudaremos a descubrir las mejores atracciones y actividades para cada parada.",
+      },
+      {
+        q: "Donde puedo reservar vuelos y hoteles?",
+        a: "TripPlanner se enfoca en descubrir atracciones y crear itinerarios. Para reservar vuelos y hoteles, proporcionamos enlaces a socios confiables como Google Flights, Booking.com y Airbnb donde puedes comparar opciones y hacer reservaciones.",
+      },
+    ],
+  },
+  {
+    categoryKey: "weatherCurrency",
+    icon: Sun,
+    questions: [
+      {
+        q: "Que tan precisos son los pronosticos del clima?",
+        a: "Proporcionamos pronosticos del clima para tus fechas de viaje basados en datos historicos y predicciones actuales. Para viajes de mas de 7 dias, mostramos patrones climaticos tipicos para esa epoca del ano. Siempre verifica mas cerca de tu partida para el pronostico mas preciso.",
+      },
+      {
+        q: "Las tasas de cambio son en tiempo real?",
+        a: "Si, mostramos tasas de cambio actuales actualizadas regularmente durante el dia. Sin embargo, las tasas reales al cambiar dinero pueden variar ligeramente dependiendo de tu banco o servicio de cambio.",
+      },
+    ],
+  },
+  {
+    categoryKey: "aiItineraries",
+    icon: Sparkles,
+    questions: [
+      {
+        q: "Como genera la IA los itinerarios?",
+        a: "Nuestra IA analiza tus preferencias, estilo de viaje, intereses y destino para crear planes personalizados dia por dia. Considera factores como horarios de apertura, tiempo de viaje entre atracciones y recomendaciones locales.",
+      },
+      {
+        q: "Puedo personalizar el itinerario generado por IA?",
+        a: "La IA proporciona sugerencias basadas en tus preferencias. Puedes usar el itinerario generado como punto de partida y modificarlo segun tus necesidades e intereses especificos.",
+      },
+      {
+        q: "Son confiables las recomendaciones de IA?",
+        a: "Nuestra IA proporciona sugerencias utiles basadas en datos de viaje y preferencias de usuarios. Sin embargo, siempre recomendamos verificar detalles como horarios de apertura, requisitos de reservacion y disponibilidad actual antes de tu viaje.",
+      },
+    ],
+  },
+  {
+    categoryKey: "videoInspiration",
+    icon: Play,
+    questions: [
+      {
+        q: "De donde vienen los videos de viaje?",
+        a: "Curamos videos de viaje de creadores populares de YouTube que comparten guias de destinos, joyas ocultas, tours gastronomicos y experiencias locales. Puedes buscar videos sobre cualquier ciudad que planeas visitar.",
+      },
+      {
+        q: "Puedo guardar videos para despues?",
+        a: "Puedes ver videos directamente en nuestra plataforma o hacer clic para ir a YouTube y agregarlos a tus propias listas de reproduccion para referencia futura.",
+      },
+    ],
+  },
+  {
+    categoryKey: "safetyPrivacy",
+    icon: Shield,
+    questions: [
+      {
+        q: "Esta segura mi informacion personal?",
+        a: "Si, nos tomamos tu privacidad en serio. No almacenamos informacion personal sensible, y cualquier dato que proporciones se usa unicamente para generar tus planes de viaje. Consulta nuestra Politica de Privacidad para detalles completos.",
+      },
+      {
+        q: "Proporcionan informacion de seguridad de viaje?",
+        a: "Si! Cada plan de viaje incluye notas de seguridad y enlazamos a avisos de viaje gubernamentales oficiales. Recomendamos verificar estos recursos antes de viajar, especialmente para destinos internacionales.",
+      },
+    ],
+  },
+];
+
 export function FAQs() {
+  const { t, language } = useLanguage();
+  const faqs = language === "es" ? faqsEs : faqsEn;
+  
+  const getCategoryName = (categoryKey: string) => {
+    const categories = t.faqs?.categories as Record<string, string> | undefined;
+    return categories?.[categoryKey] || categoryKey;
+  };
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 lg:py-16">
       <div className="mb-12 text-center">
@@ -113,26 +217,26 @@ export function FAQs() {
           FAQs
         </Badge>
         <h1 className="font-serif text-3xl font-bold sm:text-4xl">
-          Frequently Asked Questions
+          {t.faqs?.title}
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-          Find answers to common questions about TripPlanner and how to make the most of your travel planning experience.
+          {t.faqs?.subtitle}
         </p>
       </div>
 
       <div className="space-y-8">
         {faqs.map((section) => (
-          <div key={section.category}>
+          <div key={section.categoryKey}>
             <div className="mb-4 flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary/10">
                 <section.icon className="h-4 w-4 text-primary" />
               </div>
-              <h2 className="text-lg font-semibold">{section.category}</h2>
+              <h2 className="text-lg font-semibold">{getCategoryName(section.categoryKey)}</h2>
             </div>
             <Accordion type="single" collapsible className="w-full">
               {section.questions.map((item, index) => (
-                <AccordionItem key={index} value={`${section.category}-${index}`}>
-                  <AccordionTrigger className="text-left" data-testid={`faq-q-${section.category.toLowerCase().replace(/\s+/g, "-")}-${index}`}>
+                <AccordionItem key={index} value={`${section.categoryKey}-${index}`}>
+                  <AccordionTrigger className="text-left" data-testid={`faq-q-${section.categoryKey.toLowerCase()}-${index}`}>
                     {item.q}
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground">
@@ -146,13 +250,13 @@ export function FAQs() {
       </div>
 
       <div className="mt-16 rounded-lg bg-muted p-8 text-center">
-        <h3 className="text-xl font-semibold mb-2">Still have questions?</h3>
+        <h3 className="text-xl font-semibold mb-2">{t.faqs?.stillHaveQuestions}</h3>
         <p className="text-muted-foreground mb-6">
-          Start planning your trip and experience TripPlanner firsthand.
+          {t.faqs?.startPlanningDesc}
         </p>
         <Link href="/plan?new=true">
           <Button data-testid="button-faq-start-planning">
-            Start Planning Your Trip
+            {t.faqs?.startPlanningButton}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </Link>

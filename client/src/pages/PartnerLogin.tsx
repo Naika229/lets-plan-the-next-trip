@@ -19,6 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 import { storeAuth, getToken, getPartnerData } from "@/lib/auth-utils";
 import { Loader2, LogIn, Mail, Lock, MapPin } from "lucide-react";
 import { Link } from "wouter";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -44,6 +45,7 @@ interface LoginResponse {
 export default function PartnerLogin() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [showPassword, setShowPassword] = useState(false);
 
   const existingToken = getToken();
@@ -79,14 +81,14 @@ export default function PartnerLogin() {
     onSuccess: (data) => {
       storeAuth(data.token, data.partner);
       toast({
-        title: "Welcome back!",
-        description: `Logged in as ${data.partner.name}`,
+        title: t.partnerLogin.welcomeBack,
+        description: t.partnerLogin.loggedInAs.replace("{name}", data.partner.name),
       });
       setLocation("/partner-dashboard");
     },
     onError: (error: Error) => {
       toast({
-        title: "Login failed",
+        title: t.partnerLogin.loginFailed,
         description: error.message,
         variant: "destructive",
       });
@@ -106,17 +108,17 @@ export default function PartnerLogin() {
               <MapPin className="h-8 w-8 text-primary" />
             </div>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">Partner Dashboard</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{t.partnerLogin.partnerDashboard}</h1>
           <p className="text-muted-foreground">
-            Sign in to manage your partner account
+            {t.partnerLogin.signInToManage}
           </p>
         </div>
 
         <Card>
           <CardHeader className="space-y-1">
-            <CardTitle className="text-xl">Sign In</CardTitle>
+            <CardTitle className="text-xl">{t.partnerLogin.signIn}</CardTitle>
             <CardDescription>
-              Enter your credentials to access your dashboard
+              {t.partnerLogin.enterCredentials}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -127,14 +129,14 @@ export default function PartnerLogin() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email</FormLabel>
+                      <FormLabel>{t.partnerLogin.email}</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Input
                             {...field}
                             type="email"
-                            placeholder="partner@example.com"
+                            placeholder={t.partnerLogin.emailPlaceholder}
                             className="pl-10"
                             data-testid="input-email"
                           />
@@ -150,14 +152,14 @@ export default function PartnerLogin() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Password</FormLabel>
+                      <FormLabel>{t.partnerLogin.password}</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Input
                             {...field}
                             type={showPassword ? "text" : "password"}
-                            placeholder="Enter your password"
+                            placeholder={t.partnerLogin.passwordPlaceholder}
                             className="pl-10"
                             data-testid="input-password"
                           />
@@ -177,12 +179,12 @@ export default function PartnerLogin() {
                   {loginMutation.isPending ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Signing in...
+                      {t.partnerLogin.signingIn}
                     </>
                   ) : (
                     <>
                       <LogIn className="mr-2 h-4 w-4" />
-                      Sign In
+                      {t.partnerLogin.signIn}
                     </>
                   )}
                 </Button>
@@ -191,11 +193,11 @@ export default function PartnerLogin() {
 
             <div className="mt-6 text-center text-sm">
               <p className="text-muted-foreground">
-                Not a partner yet?{" "}
+                {t.partnerLogin.dontHaveAccount}{" "}
                 <Link href="/contact" className="text-primary underline-offset-4 hover:underline">
-                  Contact us
+                  {t.partnerLogin.contactUs}
                 </Link>{" "}
-                to learn about partnership opportunities.
+                {t.partnerLogin.toGetStarted}
               </p>
             </div>
           </CardContent>

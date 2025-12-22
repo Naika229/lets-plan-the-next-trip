@@ -21,6 +21,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const SAVED_TRIPS_KEY = "tripplanner_saved_trips";
 const TRIP_STORAGE_KEY = "tripplanner_current_trip";
@@ -43,6 +44,7 @@ interface SavedTrip {
 export function SavedTrips() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
+  const { t, language } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [savedTrips, setSavedTrips] = useState<SavedTrip[]>([]);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
@@ -59,7 +61,6 @@ export function SavedTrips() {
   );
 
   const handleOpenTrip = (trip: SavedTrip) => {
-    // Normalize day numbers to ensure proper sequencing
     const normalizedPlan = { ...trip.tripPlan };
     if (normalizedPlan.itinerary && Array.isArray(normalizedPlan.itinerary)) {
       normalizedPlan.itinerary = normalizedPlan.itinerary.map((day: any, idx: number) => ({
@@ -68,7 +69,6 @@ export function SavedTrips() {
       }));
     }
     
-    // Also normalize dayNotes keys to match new day numbers
     const normalizedDayNotes: { [key: number]: string } = {};
     const oldDayNotes = trip.dayNotes || {};
     Object.keys(oldDayNotes).forEach((key, idx) => {
@@ -83,7 +83,7 @@ export function SavedTrips() {
       savedAt: Date.now(),
     }));
     navigate("/plan");
-    toast({ title: "Trip loaded!", description: `${trip.destination} is ready to edit` });
+    toast({ title: t.myTrips.tripLoaded, description: t.myTrips.readyToEdit.replace("{destination}", trip.destination) });
   };
 
   const handleDeleteTrip = () => {
@@ -94,12 +94,12 @@ export function SavedTrips() {
     setSavedTrips(updatedTrips);
     setShowDeleteDialog(false);
     setTripToDelete(null);
-    toast({ title: "Trip deleted" });
+    toast({ title: t.myTrips.tripDeleted });
   };
 
   const formatDate = (dateStr: string) => {
     try {
-      return new Date(dateStr).toLocaleDateString("en-US", {
+      return new Date(dateStr).toLocaleDateString(language === "es" ? "es-ES" : "en-US", {
         month: "short",
         day: "numeric",
         year: "numeric",
@@ -112,27 +112,26 @@ export function SavedTrips() {
   const getTimeAgo = (timestamp: number) => {
     const diff = Date.now() - timestamp;
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    if (days === 0) return "Today";
-    if (days === 1) return "Yesterday";
-    if (days < 7) return `${days} days ago`;
-    if (days < 30) return `${Math.floor(days / 7)} weeks ago`;
-    return `${Math.floor(days / 30)} months ago`;
+    if (days === 0) return t.myTrips.today;
+    if (days === 1) return t.myTrips.yesterday;
+    if (days < 7) return t.myTrips.daysAgo.replace("{count}", String(days));
+    if (days < 30) return t.myTrips.weeksAgo.replace("{count}", String(Math.floor(days / 7)));
+    return t.myTrips.monthsAgo.replace("{count}", String(Math.floor(days / 30)));
   };
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
       <div className="mb-8">
-        <h1 className="font-serif text-3xl font-bold mb-2">My Saved Trips</h1>
+        <h1 className="font-serif text-3xl font-bold mb-2">{t.myTrips.title}</h1>
         <p className="text-muted-foreground">
-          Access your last 10 saved itineraries. Click to continue planning.
+          {t.myTrips.accessLast10}
         </p>
       </div>
 
-      {/* Search */}
       <div className="relative mb-6">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
-          placeholder="Search your trips..."
+          placeholder={t.myTrips.searchYourTrips}
           className="pl-9"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -140,7 +139,6 @@ export function SavedTrips() {
         />
       </div>
 
-      {/* Trips List */}
       {filteredTrips.length > 0 ? (
         <div className="space-y-4">
           {filteredTrips.map((trip) => (
@@ -166,11 +164,11 @@ export function SavedTrips() {
                       </span>
                       <span className="flex items-center gap-1">
                         <Clock className="h-3.5 w-3.5" />
-                        {trip.days} days
+                        {trip.days} {t.myTrips.days}
                       </span>
                       <span className="flex items-center gap-1">
                         <MapPin className="h-3.5 w-3.5" />
-                        {trip.activities} activities
+                        {trip.activities} {t.myTrips.activities}
                       </span>
                     </div>
                   </div>
@@ -199,18 +197,18 @@ export function SavedTrips() {
           <CardContent className="p-8 text-center">
             {searchQuery ? (
               <>
-                <p className="text-muted-foreground mb-2">No trips matching "{searchQuery}"</p>
+                <p className="text-muted-foreground mb-2">{t.myTrips.noTripsMatching.replace("{query}", searchQuery)}</p>
                 <Button variant="outline" onClick={() => setSearchQuery("")}>
-                  Clear Search
+                  {t.myTrips.clearSearch}
                 </Button>
               </>
             ) : (
               <>
                 <p className="text-muted-foreground mb-4">
-                  You haven't saved any trips yet. Start planning your Puerto Rico adventure!
+                  {t.myTrips.noSavedTrips}
                 </p>
                 <Button onClick={() => navigate("/plan?new=true")} data-testid="button-start-planning">
-                  Start Planning
+                  {t.hero.startPlanning}
                 </Button>
               </>
             )}
@@ -218,21 +216,20 @@ export function SavedTrips() {
         </Card>
       )}
 
-      {/* Delete Confirmation Dialog */}
       <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Delete Trip?</DialogTitle>
+            <DialogTitle>{t.myTrips.deleteThisTrip}</DialogTitle>
           </DialogHeader>
-          <p className="text-sm text-muted-foreground py-4">
-            This will permanently delete this saved trip. This action cannot be undone.
+          <p className="text-sm text-muted-foreground">
+            {t.myTrips.deleteConfirmMessage}
           </p>
-          <DialogFooter>
+          <DialogFooter className="gap-2 sm:gap-0">
             <Button variant="outline" onClick={() => setShowDeleteDialog(false)}>
-              Cancel
+              {t.myTrips.cancel}
             </Button>
-            <Button variant="destructive" onClick={handleDeleteTrip} data-testid="button-confirm-delete">
-              Delete
+            <Button variant="destructive" onClick={handleDeleteTrip}>
+              {t.myTrips.delete}
             </Button>
           </DialogFooter>
         </DialogContent>

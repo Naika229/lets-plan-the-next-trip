@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { type YouTubeVideo, popularDestinations } from "@shared/schema";
 import { setVideoRedirectContext } from "@/components/ReturnBanner";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const trendingCities = [
   "San Juan",
@@ -182,11 +183,12 @@ function VideoCard({ video, onClick }: { video: YouTubeVideo; onClick: () => voi
   );
 }
 
-function VideoGrid({ videos, onVideoClick, isLoading, selectedCity }: {
+function VideoGrid({ videos, onVideoClick, isLoading, selectedCity, noVideosFoundText }: {
   videos: YouTubeVideo[] | undefined;
   onVideoClick: (video: YouTubeVideo) => void;
   isLoading: boolean;
   selectedCity: string;
+  noVideosFoundText: string;
 }) {
   if (isLoading) {
     return (
@@ -213,7 +215,7 @@ function VideoGrid({ videos, onVideoClick, isLoading, selectedCity }: {
       <div className="py-12 text-center">
         <Play className="mx-auto h-12 w-12 text-muted-foreground/50 mb-4" />
         <p className="text-muted-foreground">
-          No videos found for {selectedCity}. Try another destination!
+          {noVideosFoundText}
         </p>
       </div>
     );
@@ -229,6 +231,7 @@ function VideoGrid({ videos, onVideoClick, isLoading, selectedCity }: {
 }
 
 export function Inspiration() {
+  const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<YouTubeVideo | null>(null);
@@ -266,14 +269,13 @@ export function Inspiration() {
       <div className="mb-12 text-center">
         <Badge className="mb-4 bg-[#DC143C] text-white">
           <Star className="mr-1 h-3 w-3" />
-          Puerto Rico Video Guide
+          {t.inspiration.videoGuide}
         </Badge>
         <h1 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
-          Discover Puerto Rico Through Video
+          {t.inspiration.discoverThroughVideo}
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-          Watch curated videos from top travel influencers featuring bioluminescent bays, 
-          El Yunque rainforest, historic Old San Juan, and authentic Puerto Rican cuisine.
+          {t.inspiration.watchCurated}
         </p>
       </div>
 
@@ -283,10 +285,10 @@ export function Inspiration() {
           <div>
             <h2 className="font-serif text-2xl font-bold flex items-center gap-2">
               <Play className="h-6 w-6 text-[#DC143C]" />
-              Featured Puerto Rico Videos
+              {t.inspiration.featuredVideos}
             </h2>
             <p className="text-muted-foreground mt-1">
-              Hand-picked content from top travel creators
+              {t.inspiration.handPicked}
             </p>
           </div>
           <Badge variant="outline" className="hidden sm:flex">
@@ -310,7 +312,7 @@ export function Inspiration() {
                 <div className="flex-1 min-w-0">
                   <Badge className="mb-2 bg-[#0039A6] text-white">
                     <Star className="mr-1 h-3 w-3" />
-                    Featured
+                    {t.inspiration.featured}
                   </Badge>
                   <h4 className="line-clamp-2 text-base font-semibold leading-snug">
                     {video.title}
@@ -348,7 +350,7 @@ export function Inspiration() {
       <section className="mb-12 rounded-xl bg-muted/50 p-6">
         <h3 className="font-serif text-xl font-bold mb-4 flex items-center gap-2">
           <Users className="h-5 w-5 text-[#DC143C]" />
-          Top Puerto Rico Content Creators
+          {t.inspiration.topContentCreators}
         </h3>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {topInfluencers.map((influencer, i) => (
@@ -381,7 +383,7 @@ export function Inspiration() {
 
       {/* Search Section */}
       <div className="mb-8 text-center">
-        <h2 className="font-serif text-xl font-bold mb-4">Search More Destinations</h2>
+        <h2 className="font-serif text-xl font-bold mb-4">{t.inspiration.searchMore}</h2>
       </div>
 
       <form onSubmit={handleSearch} className="mx-auto mb-8 max-w-xl">
@@ -390,7 +392,7 @@ export function Inspiration() {
             <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search Puerto Rico destinations... (e.g., San Juan, Vieques, Rincon)"
+              placeholder={t.inspiration.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="h-12 pl-10"
@@ -398,7 +400,7 @@ export function Inspiration() {
             />
           </div>
           <Button type="submit" className="h-12 px-6" data-testid="button-search-videos">
-            Search
+            {t.inspiration.search}
           </Button>
         </div>
       </form>
@@ -406,7 +408,7 @@ export function Inspiration() {
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-4">
           <TrendingUp className="h-5 w-5 text-primary" />
-          <h2 className="font-semibold">Trending Destinations</h2>
+          <h2 className="font-semibold">{t.inspiration.trendingDestinations}</h2>
         </div>
         <div className="flex flex-wrap gap-2">
           {trendingCities.map((city) => (
@@ -430,11 +432,11 @@ export function Inspiration() {
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <CardTitle className="text-lg flex items-center gap-2">
                 <Play className="h-5 w-5 text-primary" />
-                Videos for {selectedCity}
+                {t.inspiration.videosFor.replace("{city}", selectedCity)}
               </CardTitle>
               {videos && (
                 <Badge variant="secondary">
-                  {videos.length} videos found
+                  {t.inspiration.videosFound.replace("{count}", String(videos.length))}
                 </Badge>
               )}
             </div>
@@ -443,19 +445,19 @@ export function Inspiration() {
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
               <TabsList className="mb-6 grid w-full grid-cols-4 max-w-md">
                 <TabsTrigger value="all" className="gap-1" data-testid="tab-all">
-                  All
+                  {t.inspiration.allCategories}
                 </TabsTrigger>
                 <TabsTrigger value="travel" className="gap-1" data-testid="tab-travel">
                   <Plane className="h-3 w-3" />
-                  Travel
+                  {t.inspiration.travel}
                 </TabsTrigger>
                 <TabsTrigger value="food" className="gap-1" data-testid="tab-food">
                   <Utensils className="h-3 w-3" />
-                  Food
+                  {t.inspiration.food}
                 </TabsTrigger>
                 <TabsTrigger value="places" className="gap-1" data-testid="tab-places">
                   <Camera className="h-3 w-3" />
-                  Places
+                  {t.inspiration.places}
                 </TabsTrigger>
               </TabsList>
 
@@ -464,7 +466,8 @@ export function Inspiration() {
                   videos={videos} 
                   onVideoClick={setSelectedVideo} 
                   isLoading={isLoading} 
-                  selectedCity={selectedCity} 
+                  selectedCity={selectedCity}
+                  noVideosFoundText={t.inspiration.noVideosFound.replace("{city}", selectedCity)}
                 />
               </TabsContent>
 
@@ -473,7 +476,8 @@ export function Inspiration() {
                   videos={travelVideos} 
                   onVideoClick={setSelectedVideo} 
                   isLoading={isLoading} 
-                  selectedCity={selectedCity} 
+                  selectedCity={selectedCity}
+                  noVideosFoundText={t.inspiration.noVideosFound.replace("{city}", selectedCity)}
                 />
               </TabsContent>
 
@@ -481,17 +485,18 @@ export function Inspiration() {
                 <div className="mb-4">
                   <h3 className="text-lg font-semibold flex items-center gap-2">
                     <Utensils className="h-5 w-5 text-primary" />
-                    Food Videos - {selectedCity}
+                    {t.inspiration.foodVideosFor.replace("{city}", selectedCity)}
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Discover the best food tours, restaurants, and local cuisine
+                    {t.inspiration.discoverBestFood}
                   </p>
                 </div>
                 <VideoGrid 
                   videos={foodVideos} 
                   onVideoClick={setSelectedVideo} 
                   isLoading={isLoading} 
-                  selectedCity={selectedCity} 
+                  selectedCity={selectedCity}
+                  noVideosFoundText={t.inspiration.noVideosFound.replace("{city}", selectedCity)}
                 />
               </TabsContent>
 
@@ -499,17 +504,18 @@ export function Inspiration() {
                 <div className="mb-4">
                   <h3 className="text-lg font-semibold flex items-center gap-2">
                     <Camera className="h-5 w-5 text-primary" />
-                    Places to Visit - {selectedCity}
+                    {t.inspiration.placesToVisit.replace("{city}", selectedCity)}
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Explore top attractions, landmarks, and hidden gems
+                    {t.inspiration.exploreTopAttractions}
                   </p>
                 </div>
                 <VideoGrid 
                   videos={placesVideos} 
                   onVideoClick={setSelectedVideo} 
                   isLoading={isLoading} 
-                  selectedCity={selectedCity} 
+                  selectedCity={selectedCity}
+                  noVideosFoundText={t.inspiration.noVideosFound.replace("{city}", selectedCity)}
                 />
               </TabsContent>
             </Tabs>
@@ -521,9 +527,9 @@ export function Inspiration() {
         <Card className="text-center py-12 border-2 border-dashed">
           <CardContent>
             <MapPin className="mx-auto h-12 w-12 text-[#DC143C]/50 mb-4" />
-            <h3 className="text-lg font-semibold mb-2">Explore a Municipality</h3>
+            <h3 className="text-lg font-semibold mb-2">{t.inspiration.exploreMunicipality}</h3>
             <p className="text-muted-foreground">
-              Click on a trending destination above or search for any of Puerto Rico's 78 municipalities.
+              {t.inspiration.clickTrending}
             </p>
           </CardContent>
         </Card>
@@ -531,10 +537,10 @@ export function Inspiration() {
 
       <div className="mt-12">
         <h2 className="font-serif text-2xl font-bold mb-2 text-center">
-          All 78 Puerto Rico Municipalities
+          {t.inspiration.all78}
         </h2>
         <p className="text-center text-muted-foreground mb-6">
-          Click any municipality to discover video content
+          {t.inspiration.clickAny}
         </p>
         <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {popularDestinations.map((dest) => (
@@ -566,7 +572,7 @@ export function Inspiration() {
                   <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-red-600">
                     <Play className="h-10 w-10 text-white fill-white" />
                   </div>
-                  <p className="text-white/80 text-sm">Click below to watch on YouTube</p>
+                  <p className="text-white/80 text-sm">{t.inspiration.clickToWatch}</p>
                   <Button
                     size="lg"
                     className="bg-red-600 hover:bg-red-700 text-white"
@@ -579,7 +585,7 @@ export function Inspiration() {
                       onClick={() => setVideoRedirectContext("/inspiration")}
                     >
                       <ExternalLink className="mr-2 h-5 w-5" />
-                      Watch on YouTube
+                      {t.inspiration.watchOnYouTube}
                     </a>
                   </Button>
                 </div>
@@ -605,7 +611,7 @@ export function Inspiration() {
                   onClick={() => setVideoRedirectContext("/inspiration")}
                 >
                   <ExternalLink className="mr-2 h-4 w-4" />
-                  Watch on YouTube
+                  {t.inspiration.watchOnYouTube}
                 </a>
               </Button>
             </div>
