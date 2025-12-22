@@ -22,6 +22,7 @@ import {
   Users,
 } from "lucide-react";
 import { type YouTubeVideo, popularDestinations } from "@shared/schema";
+import { setVideoRedirectContext } from "@/components/ReturnBanner";
 
 const trendingCities = [
   "San Juan",
@@ -358,6 +359,7 @@ export function Inspiration() {
               rel="noopener noreferrer"
               className="flex items-center gap-3 rounded-lg bg-background p-3 border border-border hover-elevate cursor-pointer"
               data-testid={`influencer-${i}`}
+              onClick={() => setVideoRedirectContext("/inspiration")}
             >
               <div className={`flex h-10 w-10 items-center justify-center rounded-full font-bold ${influencer.language === "Spanish" ? "bg-[#DC143C]/10 text-[#DC143C]" : "bg-[#0039A6]/10 text-[#0039A6]"}`}>
                 {influencer.name.charAt(0)}
@@ -574,6 +576,7 @@ export function Inspiration() {
                       href={`https://www.youtube.com/results?search_query=${encodeURIComponent(selectedVideo.title + ' Puerto Rico')}`}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => setVideoRedirectContext("/inspiration")}
                     >
                       <ExternalLink className="mr-2 h-5 w-5" />
                       Watch on YouTube
@@ -599,6 +602,7 @@ export function Inspiration() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="button-watch-youtube"
+                  onClick={() => setVideoRedirectContext("/inspiration")}
                 >
                   <ExternalLink className="mr-2 h-4 w-4" />
                   Watch on YouTube

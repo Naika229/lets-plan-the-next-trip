@@ -33,6 +33,7 @@ import { PuertoRicoFlag } from "@/components/PuertoRicoFlag";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PartnerBanner } from "@/components/PartnerBanner";
 import { usePartner } from "@/contexts/PartnerContext";
+import { setVideoRedirectContext } from "@/components/ReturnBanner";
 
 // Puerto Rico content - verified YouTube search links that always work
 const featuredVideos = [
@@ -253,7 +254,7 @@ export function Home() {
                   {t.home.planYourVisit}
                 </Button>
               </Link>
-              <a href="https://www.youtube.com/results?search_query=Santa+Isabel+Puerto+Rico+travel" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.youtube.com/results?search_query=Santa+Isabel+Puerto+Rico+travel" target="_blank" rel="noopener noreferrer" onClick={() => setVideoRedirectContext("/")}>
                 <Button size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/10" data-testid="button-watch-videos">
                   {t.home.watchVideos}
                   <ArrowRight className="ml-2 h-4 w-4" />
@@ -325,6 +326,7 @@ export function Home() {
                 href={video.videoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => setVideoRedirectContext("/")}
               >
                 <Card className="cursor-pointer hover-elevate" data-testid={`video-card-${video.id}`}>
                   <CardContent className="p-4">

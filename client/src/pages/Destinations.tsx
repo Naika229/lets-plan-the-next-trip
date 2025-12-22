@@ -8,6 +8,7 @@ import { puertoRicoTowns, getAllRegions } from "@/data/puertoRicoTowns";
 import { useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { setVideoRedirectContext } from "@/components/ReturnBanner";
 import {
   Accordion,
   AccordionContent,
@@ -157,7 +158,10 @@ export function Destinations() {
                     href={`https://www.youtube.com/results?search_query=${encodeURIComponent(town.name + ' Puerto Rico travel')}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setVideoRedirectContext("/destinations");
+                    }}
                   >
                     <Button variant="outline" size="sm" className="w-full">
                       <Play className="mr-2 h-4 w-4" />
