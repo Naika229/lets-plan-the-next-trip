@@ -57,3 +57,22 @@ TripPlanner is an AI-powered platform designed for destination discovery and tri
 - **Drizzle ORM**: For defining database schemas (planned integration).
 - **QR Code Library**: For generating QR code images.
 - **External Comparison Links**: Google Flights, Skyscanner, Booking.com, Hotels.com, Airbnb, Weather.com, XE.com (for external reference, not direct integration).
+
+## Admin Panel Configuration
+
+The admin panel provides founder-level access to platform metrics. It is available at `/admin/admin.html`.
+
+### Required Environment Variables:
+- **ADMIN_EMAIL**: The admin's email address for login
+- **ADMIN_PASSWORD_HASH**: A bcrypt hash of the admin password
+
+### Generating Password Hash:
+```bash
+node -e "require('bcryptjs').hash('your-password', 10).then(console.log)"
+```
+
+### Security Features:
+- JWT-based authentication with 24-hour token expiration
+- bcrypt password verification (no plaintext passwords)
+- Rate limiting: 5 failed attempts = 15-minute lockout
+- No default credentials - must be configured via environment variables

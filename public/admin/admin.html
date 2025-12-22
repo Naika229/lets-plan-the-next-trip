@@ -20,17 +20,17 @@
         <h1>Admin Panel</h1>
         <p>PlanTheNextTrip Platform</p>
       </div>
-      <form id="login-form">
+      <form id="login-form" data-testid="form-admin-login">
         <div class="form-group">
           <label for="email">Email</label>
-          <input type="email" id="email" name="email" required placeholder="admin@planthenexttrip.com">
+          <input type="email" id="email" name="email" required placeholder="admin@planthenexttrip.com" data-testid="input-admin-email">
         </div>
         <div class="form-group">
           <label for="password">Password</label>
-          <input type="password" id="password" name="password" required placeholder="Enter password">
+          <input type="password" id="password" name="password" required placeholder="Enter password" data-testid="input-admin-password">
         </div>
-        <button type="submit" class="btn btn-primary" id="login-btn">Login</button>
-        <p id="login-error" class="error-text"></p>
+        <button type="submit" class="btn btn-primary" id="login-btn" data-testid="button-admin-login">Login</button>
+        <p id="login-error" class="error-text" data-testid="text-login-error"></p>
       </form>
     </div>
   </div>
@@ -44,8 +44,8 @@
         <span class="admin-badge">Founder Access</span>
       </div>
       <div class="header-right">
-        <span id="admin-email"></span>
-        <button id="logout-btn" class="btn btn-outline">Logout</button>
+        <span id="admin-email" data-testid="text-admin-email"></span>
+        <button id="logout-btn" class="btn btn-outline" data-testid="button-admin-logout">Logout</button>
       </div>
     </header>
 
@@ -54,29 +54,29 @@
       <!-- Global Metrics Section -->
       <section class="metrics-section">
         <h2>Global Metrics</h2>
-        <div class="metrics-grid" id="global-metrics">
+        <div class="metrics-grid" id="global-metrics" data-testid="grid-global-metrics">
           <div class="metric-card">
-            <span class="metric-value" id="total-partners">--</span>
+            <span class="metric-value" id="total-partners" data-testid="metric-total-partners">--</span>
             <span class="metric-label">Total Partners</span>
           </div>
           <div class="metric-card">
-            <span class="metric-value" id="active-partners">--</span>
+            <span class="metric-value" id="active-partners" data-testid="metric-active-partners">--</span>
             <span class="metric-label">Active Partners (30d)</span>
           </div>
           <div class="metric-card">
-            <span class="metric-value" id="total-scans">--</span>
+            <span class="metric-value" id="total-scans" data-testid="metric-total-scans">--</span>
             <span class="metric-label">Total QR Scans</span>
           </div>
           <div class="metric-card">
-            <span class="metric-value" id="total-visits">--</span>
+            <span class="metric-value" id="total-visits" data-testid="metric-total-visits">--</span>
             <span class="metric-label">Total Visits</span>
           </div>
           <div class="metric-card">
-            <span class="metric-value" id="total-qr-codes">--</span>
+            <span class="metric-value" id="total-qr-codes" data-testid="metric-total-qr-codes">--</span>
             <span class="metric-label">QR Codes Generated</span>
           </div>
           <div class="metric-card">
-            <span class="metric-value" id="total-categories">--</span>
+            <span class="metric-value" id="total-categories" data-testid="metric-total-categories">--</span>
             <span class="metric-label">Categories</span>
           </div>
         </div>
@@ -101,7 +101,7 @@
       <section class="leaderboard-section">
         <h2>Partner Leaderboard</h2>
         <div class="leaderboard-table-container">
-          <table class="data-table" id="partner-leaderboard">
+          <table class="data-table" id="partner-leaderboard" data-testid="table-partner-leaderboard">
             <thead>
               <tr>
                 <th>Rank</th>
@@ -114,7 +114,7 @@
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="leaderboard-body">
+            <tbody id="leaderboard-body" data-testid="tbody-leaderboard">
               <tr>
                 <td colspan="8" class="loading-text">Loading partners...</td>
               </tr>
@@ -126,25 +126,25 @@
       <!-- System Health Section -->
       <section class="system-section">
         <h2>System Health</h2>
-        <div class="system-grid" id="system-health">
+        <div class="system-grid" id="system-health" data-testid="grid-system-health">
           <div class="system-card">
-            <div class="system-status" id="system-status-badge">--</div>
+            <div class="system-status" id="system-status-badge" data-testid="status-system-badge">--</div>
             <span class="system-label">Overall Status</span>
           </div>
           <div class="system-card">
-            <span class="system-value" id="server-uptime">--</span>
+            <span class="system-value" id="server-uptime" data-testid="metric-server-uptime">--</span>
             <span class="system-label">Server Uptime</span>
           </div>
           <div class="system-card">
-            <span class="system-value" id="memory-usage">--</span>
+            <span class="system-value" id="memory-usage" data-testid="metric-memory-usage">--</span>
             <span class="system-label">Memory Usage</span>
           </div>
           <div class="system-card">
-            <span class="system-value" id="node-version">--</span>
+            <span class="system-value" id="node-version" data-testid="metric-node-version">--</span>
             <span class="system-label">Node Version</span>
           </div>
         </div>
-        <div class="services-grid" id="services-status">
+        <div class="services-grid" id="services-status" data-testid="grid-services-status">
           <!-- Services will be populated by JavaScript -->
         </div>
         <!-- 
@@ -159,7 +159,7 @@
       <section class="partners-section">
         <h2>All Partners</h2>
         <div class="partners-table-container">
-          <table class="data-table" id="partners-table">
+          <table class="data-table" id="partners-table" data-testid="table-all-partners">
             <thead>
               <tr>
                 <th>Name</th>
@@ -171,7 +171,7 @@
                 <th>Onboarding</th>
               </tr>
             </thead>
-            <tbody id="partners-body">
+            <tbody id="partners-body" data-testid="tbody-partners">
               <tr>
                 <td colspan="7" class="loading-text">Loading partners...</td>
               </tr>
@@ -182,13 +182,13 @@
     </main>
 
     <!-- Partner Details Modal -->
-    <div id="partner-modal" class="modal" style="display: none;">
+    <div id="partner-modal" class="modal" style="display: none;" data-testid="modal-partner-details">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 id="modal-partner-name">Partner Details</h2>
-          <button class="modal-close" id="close-modal">&times;</button>
+          <h2 id="modal-partner-name" data-testid="text-modal-partner-name">Partner Details</h2>
+          <button class="modal-close" id="close-modal" data-testid="button-close-modal">&times;</button>
         </div>
-        <div class="modal-body" id="modal-body">
+        <div class="modal-body" id="modal-body" data-testid="container-modal-body">
           <!-- Partner details will be populated by JavaScript -->
         </div>
       </div>

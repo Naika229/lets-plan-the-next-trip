@@ -36,10 +36,40 @@ const router = Router();
 const JWT_SECRET = process.env.SESSION_SECRET || "dev-secret-change-in-production";
 const JWT_EXPIRES_IN = "24h";
 
-// Admin credentials from environment
-// FUTURE: Move to database with proper admin users table
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "admin@planthenexttrip.com";
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123"; // Change this in production!
+// Admin credentials from environment - NO DEFAULTS for security
+// ADMIN_EMAIL: The admin email address (required)
+// ADMIN_PASSWORD_HASH: A bcrypt hash of the admin password (required)
+// To generate a password hash: node -e "require('bcryptjs').hash('your-password', 10).then(console.log)"
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH;
+
+// Track login attempts for rate limiting
+const loginAttempts = new Map<string, { count: number; lastAttempt: number }>();
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOCKOUT_DURATION = 15 * 60 * 1000; // 15 minutes
+
+function isLoginLocked(ip: string): boolean {
+  const attempts = loginAttempts.get(ip);
+  if (!attempts) return false;
+  if (attempts.count >= MAX_LOGIN_ATTEMPTS) {
+    if (Date.now() - attempts.lastAttempt < LOCKOUT_DURATION) {
+      return true;
+    }
+    loginAttempts.delete(ip);
+  }
+  return false;
+}
+
+function recordLoginAttempt(ip: string, success: boolean): void {
+  if (success) {
+    loginAttempts.delete(ip);
+    return;
+  }
+  const attempts = loginAttempts.get(ip) || { count: 0, lastAttempt: 0 };
+  attempts.count += 1;
+  attempts.lastAttempt = Date.now();
+  loginAttempts.set(ip, attempts);
+}
 
 interface AdminJWTPayload {
   email: string;
@@ -109,17 +139,41 @@ export async function authenticateAdmin(
 router.post("/login", async (req: Request, res: Response) => {
   try {
     const { email, password } = req.body;
+    const clientIp = req.ip || req.socket.remoteAddress || "unknown";
+    
+    // Check for lockout
+    if (isLoginLocked(clientIp)) {
+      return res.status(429).json({ 
+        error: "Too many failed attempts. Please try again later." 
+      });
+    }
     
     if (!email || !password) {
       return res.status(400).json({ error: "Email and password are required" });
     }
     
-    // Verify credentials
-    // FUTURE: Replace with database lookup and proper password hashing
-    if (email !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
+    // Check if admin credentials are configured
+    if (!ADMIN_EMAIL || !ADMIN_PASSWORD_HASH) {
+      console.error("Admin credentials not configured. Set ADMIN_EMAIL and ADMIN_PASSWORD_HASH environment variables.");
+      return res.status(503).json({ 
+        error: "Admin access not configured. Contact system administrator." 
+      });
+    }
+    
+    // Verify email matches
+    if (email !== ADMIN_EMAIL) {
+      recordLoginAttempt(clientIp, false);
       return res.status(401).json({ error: "Invalid credentials" });
     }
     
+    // Verify password using bcrypt hash comparison
+    const passwordValid = await bcrypt.compare(password, ADMIN_PASSWORD_HASH);
+    if (!passwordValid) {
+      recordLoginAttempt(clientIp, false);
+      return res.status(401).json({ error: "Invalid credentials" });
+    }
+    
+    recordLoginAttempt(clientIp, true);
     const token = generateAdminToken(email);
     
     res.json({
