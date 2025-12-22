@@ -78,25 +78,28 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Initial detection
-    updatePartner();
-
-    // Listen for URL changes (popstate for back/forward, custom event for SPA navigation)
-    const handleLocationChange = () => {
+    // Use requestAnimationFrame to ensure the DOM and router are stable
+    // This prevents race conditions where detection runs before routing is complete
+    const frameId = requestAnimationFrame(() => {
       updatePartner();
+    });
+
+    // Listen for URL changes (popstate for back/forward)
+    const handleLocationChange = () => {
+      // Delay to ensure the URL has fully updated
+      requestAnimationFrame(() => {
+        updatePartner();
+      });
     };
 
     window.addEventListener("popstate", handleLocationChange);
-    window.addEventListener("pushstate", handleLocationChange);
-    window.addEventListener("replacestate", handleLocationChange);
     
     // Also check on focus in case user returns from external link
     window.addEventListener("focus", handleLocationChange);
 
     return () => {
+      cancelAnimationFrame(frameId);
       window.removeEventListener("popstate", handleLocationChange);
-      window.removeEventListener("pushstate", handleLocationChange);
-      window.removeEventListener("replacestate", handleLocationChange);
       window.removeEventListener("focus", handleLocationChange);
     };
   }, [updatePartner]);

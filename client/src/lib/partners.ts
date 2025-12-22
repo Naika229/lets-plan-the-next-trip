@@ -45,11 +45,11 @@ export function detectPartner(): PartnerConfig | null {
   }
   
   // Third, check sessionStorage (for navigation within same session)
+  // But only if we're not on a /partner/ path (URL path takes priority)
   const storedPartner = sessionStorage.getItem("activePartner");
-  if (storedPartner) {
+  if (storedPartner && !pathname.startsWith("/partner/")) {
     const partner = partners.find(p => p.subdomain === storedPartner) || null;
     if (partner) {
-      console.log("[Partner] Restored from session:", partner.name);
       return partner;
     }
   }
