@@ -1,0 +1,88 @@
+{
+  "plans": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "description": "Perfect for small businesses getting started",
+      "priceMonthly": 29,
+      "priceYearly": 290,
+      "currency": "USD",
+      "features": [
+        "Up to 3 categories",
+        "Up to 5 QR codes",
+        "Up to 2 team members",
+        "Basic analytics (30 days)",
+        "Standard branding",
+        "Email support"
+      ],
+      "limits": {
+        "categories": 3,
+        "qrCodes": 5,
+        "teamMembers": 2,
+        "analyticsRetentionDays": 30,
+        "customBranding": false,
+        "apiAccess": false,
+        "prioritySupport": false
+      },
+      "popular": false
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "description": "For growing businesses with more needs",
+      "priceMonthly": 79,
+      "priceYearly": 790,
+      "currency": "USD",
+      "features": [
+        "Up to 10 categories",
+        "Up to 25 QR codes",
+        "Up to 10 team members",
+        "Advanced analytics (90 days)",
+        "Custom branding & colors",
+        "Priority email support",
+        "API access"
+      ],
+      "limits": {
+        "categories": 10,
+        "qrCodes": 25,
+        "teamMembers": 10,
+        "analyticsRetentionDays": 90,
+        "customBranding": true,
+        "apiAccess": true,
+        "prioritySupport": false
+      },
+      "popular": true
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "description": "For large organizations with custom needs",
+      "priceMonthly": 199,
+      "priceYearly": 1990,
+      "currency": "USD",
+      "features": [
+        "Unlimited categories",
+        "Unlimited QR codes",
+        "Unlimited team members",
+        "Full analytics (365 days)",
+        "White-label branding",
+        "Dedicated account manager",
+        "Priority phone support",
+        "Custom integrations",
+        "SLA guarantee"
+      ],
+      "limits": {
+        "categories": -1,
+        "qrCodes": -1,
+        "teamMembers": -1,
+        "analyticsRetentionDays": 365,
+        "customBranding": true,
+        "apiAccess": true,
+        "prioritySupport": true
+      },
+      "popular": false
+    }
+  ],
+  "trialDays": 14,
+  "defaultPlan": "starter"
+}

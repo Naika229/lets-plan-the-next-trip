@@ -720,6 +720,17 @@ export const partnerAccounts = pgTable("partner_accounts", {
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   lastLoginAt: timestamp("last_login_at"),
+  
+  // Billing & Subscription fields
+  // FUTURE: Integrate with Stripe for real payment processing
+  plan: text("plan").default("starter"), // "starter", "pro", "enterprise"
+  subscriptionStatus: text("subscription_status").default("trial"), // "trial", "active", "past_due", "canceled", "expired"
+  subscriptionStartDate: timestamp("subscription_start_date"),
+  subscriptionEndDate: timestamp("subscription_end_date"),
+  trialEndsAt: timestamp("trial_ends_at"),
+  stripeCustomerId: text("stripe_customer_id"), // FUTURE: Stripe customer ID
+  stripeSubscriptionId: text("stripe_subscription_id"), // FUTURE: Stripe subscription ID
+  billingHistory: jsonb("billing_history").default([]), // Array of past invoices/payments
 });
 
 // Partner QR codes table for tracking individual QR codes

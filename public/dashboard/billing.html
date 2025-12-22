@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing & Subscription - Partner Dashboard</title>
+  <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="billing-header">
+    <div class="header-left">
+      <a href="/partner/dashboard" class="back-link" data-testid="link-back-dashboard">&larr; Back to Dashboard</a>
+      <h1>Billing & Subscription</h1>
+    </div>
+    <div class="header-right">
+      <span id="partner-name" data-testid="text-partner-name"></span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="billing-main">
+    <!-- Current Plan Section -->
+    <section class="current-plan-section">
+      <h2>Current Plan</h2>
+      <div class="current-plan-card" id="current-plan-card" data-testid="card-current-plan">
+        <div class="plan-header">
+          <div class="plan-info">
+            <span class="plan-name" id="current-plan-name" data-testid="text-current-plan-name">--</span>
+            <span class="plan-status" id="subscription-status" data-testid="badge-subscription-status">--</span>
+          </div>
+          <div class="plan-price">
+            <span class="price-amount" id="plan-price" data-testid="text-plan-price">$--</span>
+            <span class="price-period">/month</span>
+          </div>
+        </div>
+        <div class="plan-details">
+          <p id="plan-description" data-testid="text-plan-description"></p>
+        </div>
+        <div class="billing-info">
+          <div class="billing-item">
+            <span class="billing-label">Next billing date</span>
+            <span class="billing-value" id="next-billing-date" data-testid="text-next-billing-date">--</span>
+          </div>
+          <div class="billing-item" id="trial-info" style="display: none;">
+            <span class="billing-label">Trial ends in</span>
+            <span class="billing-value" id="trial-days-remaining" data-testid="text-trial-days">-- days</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Usage Section -->
+    <section class="usage-section">
+      <h2>Usage & Limits</h2>
+      <div class="usage-grid" id="usage-grid" data-testid="grid-usage">
+        <div class="usage-card">
+          <div class="usage-header">
+            <span class="usage-label">Categories</span>
+            <span class="usage-value" id="usage-categories" data-testid="text-usage-categories">0 / 0</span>
+          </div>
+          <div class="usage-bar">
+            <div class="usage-fill" id="usage-categories-bar" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="usage-card">
+          <div class="usage-header">
+            <span class="usage-label">QR Codes</span>
+            <span class="usage-value" id="usage-qrcodes" data-testid="text-usage-qrcodes">0 / 0</span>
+          </div>
+          <div class="usage-bar">
+            <div class="usage-fill" id="usage-qrcodes-bar" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="usage-card">
+          <div class="usage-header">
+            <span class="usage-label">Team Members</span>
+            <span class="usage-value" id="usage-team" data-testid="text-usage-team">0 / 0</span>
+          </div>
+          <div class="usage-bar">
+            <div class="usage-fill" id="usage-team-bar" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="usage-card">
+          <div class="usage-header">
+            <span class="usage-label">Analytics Retention</span>
+            <span class="usage-value" id="analytics-retention" data-testid="text-analytics-retention">-- days</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Available Plans Section -->
+    <section class="plans-section">
+      <h2>Upgrade Your Plan</h2>
+      <div class="plans-grid" id="plans-grid" data-testid="grid-plans">
+        <!-- Plans will be populated by JavaScript -->
+        <p class="loading-text">Loading plans...</p>
+      </div>
+    </section>
+
+    <!-- Payment History Section -->
+    <section class="history-section">
+      <h2>Payment History</h2>
+      <div class="history-container">
+        <table class="history-table" id="payment-history" data-testid="table-payment-history">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="history-body" data-testid="tbody-payment-history">
+            <tr>
+              <td colspan="4" class="loading-text">Loading payment history...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- 
+        PLACEHOLDER NOTE:
+        Payment history will be populated from Stripe invoices when integrated.
+        For now, it shows plan changes and mock data.
+      -->
+    </section>
+
+    <!-- Cancel Subscription Section -->
+    <section class="cancel-section" id="cancel-section" style="display: none;">
+      <h2>Cancel Subscription</h2>
+      <div class="cancel-card">
+        <p>If you cancel, your subscription will remain active until the end of your billing period.</p>
+        <button class="btn btn-danger" id="cancel-btn" data-testid="button-cancel-subscription">
+          Cancel Subscription
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Upgrade Confirmation Modal -->
+  <div id="upgrade-modal" class="modal" style="display: none;" data-testid="modal-upgrade">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Confirm Plan Change</h2>
+        <button class="modal-close" id="close-modal" data-testid="button-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="upgrade-message"></p>
+        <div class="modal-actions">
+          <button class="btn btn-outline" id="cancel-upgrade" data-testid="button-cancel-upgrade">Cancel</button>
+          <button class="btn btn-primary" id="confirm-upgrade" data-testid="button-confirm-upgrade">Confirm Upgrade</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="billing.js"></script>
+</body>
+</html>

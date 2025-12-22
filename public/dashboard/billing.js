@@ -1,0 +1,457 @@
+/**
+ * Billing Dashboard JavaScript
+ * 
+ * Handles subscription management, plan upgrades, and payment history display.
+ * 
+ * STRIPE INTEGRATION NOTES:
+ * ========================
+ * When integrating Stripe, you'll need to:
+ * 1. Replace the mock checkout flow with Stripe.js
+ * 2. Use Stripe Elements for secure card input
+ * 3. Handle Stripe redirect URLs properly
+ * 
+ * See: https://stripe.com/docs/payments/checkout
+ */
+
+// =============================================================================
+// CONFIGURATION
+// =============================================================================
+
+const API_BASE = '/api/billing';
+
+// Get partner ID from URL or localStorage
+function getPartnerId() {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get('partnerId') || localStorage.getItem('partnerId') || 'demo-partner';
+}
+
+// =============================================================================
+// API UTILITIES
+// =============================================================================
+
+async function apiRequest(endpoint, options = {}) {
+  const token = localStorage.getItem('partner_token');
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(token && { 'Authorization': `Bearer ${token}` }),
+    ...options.headers,
+  };
+
+  const response = await fetch(`${API_BASE}${endpoint}`, {
+    ...options,
+    headers,
+  });
+
+  const data = await response.json();
+  
+  if (!response.ok) {
+    throw new Error(data.error || 'Request failed');
+  }
+
+  return data;
+}
+
+// =============================================================================
+// UI UTILITIES
+// =============================================================================
+
+function formatDate(dateStr) {
+  if (!dateStr) return 'N/A';
+  return new Date(dateStr).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+}
+
+function formatCurrency(amount, currency = 'USD') {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currency,
+  }).format(amount);
+}
+
+function getStatusClass(status) {
+  const classes = {
+    'trial': 'trial',
+    'active': 'active',
+    'past_due': 'past_due',
+    'canceled': 'canceled',
+    'expired': 'canceled',
+  };
+  return classes[status] || 'active';
+}
+
+function getStatusLabel(status) {
+  const labels = {
+    'trial': 'Trial',
+    'active': 'Active',
+    'past_due': 'Past Due',
+    'canceled': 'Canceled',
+    'expired': 'Expired',
+  };
+  return labels[status] || status;
+}
+
+function calculateUsagePercent(used, limit) {
+  if (limit === -1) return 0; // Unlimited
+  return Math.min(100, Math.round((used / limit) * 100));
+}
+
+function getUsageClass(percent) {
+  if (percent >= 90) return 'danger';
+  if (percent >= 70) return 'warning';
+  return '';
+}
+
+// =============================================================================
+// DATA LOADING
+// =============================================================================
+
+let currentSubscription = null;
+let availablePlans = [];
+let selectedUpgradePlan = null;
+
+async function loadSubscriptionStatus() {
+  try {
+    const partnerId = getPartnerId();
+    const data = await apiRequest(`/subscription-status/${partnerId}`);
+    currentSubscription = data.subscription;
+    
+    // Update current plan display
+    updateCurrentPlanDisplay();
+    
+    // Update usage display
+    updateUsageDisplay();
+    
+    // Update payment history
+    updatePaymentHistory();
+    
+    // Show cancel section if active
+    if (currentSubscription.status === 'active') {
+      document.getElementById('cancel-section').style.display = 'block';
+    }
+  } catch (error) {
+    console.error('Failed to load subscription status:', error);
+    showError('Failed to load subscription information');
+  }
+}
+
+async function loadAvailablePlans() {
+  try {
+    const data = await apiRequest('/plans');
+    availablePlans = data.plans;
+    
+    renderPlansGrid();
+  } catch (error) {
+    console.error('Failed to load plans:', error);
+    document.getElementById('plans-grid').innerHTML = 
+      '<p class="loading-text">Failed to load plans</p>';
+  }
+}
+
+// =============================================================================
+// UI RENDERING
+// =============================================================================
+
+function updateCurrentPlanDisplay() {
+  if (!currentSubscription) return;
+
+  const plan = currentSubscription.planDetails;
+  
+  document.getElementById('current-plan-name').textContent = plan.name;
+  document.getElementById('plan-price').textContent = formatCurrency(plan.priceMonthly);
+  document.getElementById('plan-description').textContent = plan.description;
+  
+  // Status badge
+  const statusEl = document.getElementById('subscription-status');
+  statusEl.textContent = getStatusLabel(currentSubscription.status);
+  statusEl.className = `plan-status ${getStatusClass(currentSubscription.status)}`;
+  
+  // Billing info
+  if (currentSubscription.status === 'trial' && currentSubscription.daysRemaining !== null) {
+    document.getElementById('trial-info').style.display = 'flex';
+    document.getElementById('trial-days-remaining').textContent = 
+      `${currentSubscription.daysRemaining} days`;
+    document.getElementById('next-billing-date').textContent = 
+      formatDate(currentSubscription.trialEndsAt);
+  } else {
+    document.getElementById('next-billing-date').textContent = 
+      formatDate(currentSubscription.nextBillingDate);
+  }
+}
+
+function updateUsageDisplay() {
+  if (!currentSubscription) return;
+
+  const usage = currentSubscription.usage;
+  const limits = currentSubscription.limits;
+  
+  // Categories
+  const catLimit = limits.categories === -1 ? 'Unlimited' : limits.categories;
+  const catPercent = calculateUsagePercent(usage.categories, limits.categories);
+  document.getElementById('usage-categories').textContent = 
+    `${usage.categories} / ${catLimit}`;
+  const catBar = document.getElementById('usage-categories-bar');
+  catBar.style.width = `${limits.categories === -1 ? 10 : catPercent}%`;
+  catBar.className = `usage-fill ${getUsageClass(catPercent)}`;
+  
+  // QR Codes
+  const qrLimit = limits.qrCodes === -1 ? 'Unlimited' : limits.qrCodes;
+  const qrPercent = calculateUsagePercent(usage.qrCodes, limits.qrCodes);
+  document.getElementById('usage-qrcodes').textContent = 
+    `${usage.qrCodes} / ${qrLimit}`;
+  const qrBar = document.getElementById('usage-qrcodes-bar');
+  qrBar.style.width = `${limits.qrCodes === -1 ? 10 : qrPercent}%`;
+  qrBar.className = `usage-fill ${getUsageClass(qrPercent)}`;
+  
+  // Team Members
+  const teamLimit = limits.teamMembers === -1 ? 'Unlimited' : limits.teamMembers;
+  const teamPercent = calculateUsagePercent(usage.teamMembers, limits.teamMembers);
+  document.getElementById('usage-team').textContent = 
+    `${usage.teamMembers} / ${teamLimit}`;
+  const teamBar = document.getElementById('usage-team-bar');
+  teamBar.style.width = `${limits.teamMembers === -1 ? 10 : teamPercent}%`;
+  teamBar.className = `usage-fill ${getUsageClass(teamPercent)}`;
+  
+  // Analytics retention
+  document.getElementById('analytics-retention').textContent = 
+    `${limits.analyticsRetentionDays} days`;
+}
+
+function renderPlansGrid() {
+  const grid = document.getElementById('plans-grid');
+  
+  if (!availablePlans.length) {
+    grid.innerHTML = '<p class="loading-text">No plans available</p>';
+    return;
+  }
+
+  const currentPlanId = currentSubscription?.plan || 'starter';
+  
+  grid.innerHTML = availablePlans.map(plan => {
+    const isCurrent = plan.id === currentPlanId;
+    const isUpgrade = getPlanRank(plan.id) > getPlanRank(currentPlanId);
+    
+    return `
+      <div class="plan-card ${plan.popular ? 'popular' : ''} ${isCurrent ? 'current' : ''}" 
+           data-testid="card-plan-${plan.id}">
+        ${plan.popular ? '<span class="popular-badge">Most Popular</span>' : ''}
+        <div class="plan-card-header">
+          ${isCurrent ? '<span class="current-badge">Current Plan</span>' : ''}
+          <h3 class="plan-card-name">${plan.name}</h3>
+          <div class="plan-card-price">
+            ${formatCurrency(plan.priceMonthly)}<span>/month</span>
+          </div>
+          <p class="plan-card-description">${plan.description}</p>
+        </div>
+        <ul class="plan-features">
+          ${plan.features.map(feature => `<li>${feature}</li>`).join('')}
+        </ul>
+        ${isCurrent 
+          ? '<button class="btn btn-outline" disabled>Current Plan</button>'
+          : `<button class="btn ${isUpgrade ? 'btn-primary' : 'btn-outline'}" 
+                     onclick="selectPlanUpgrade('${plan.id}')"
+                     data-testid="button-select-${plan.id}">
+               ${isUpgrade ? 'Upgrade' : 'Switch'} to ${plan.name}
+             </button>`
+        }
+      </div>
+    `;
+  }).join('');
+}
+
+function getPlanRank(planId) {
+  const ranks = { 'starter': 1, 'pro': 2, 'enterprise': 3 };
+  return ranks[planId] || 0;
+}
+
+function updatePaymentHistory() {
+  const historyBody = document.getElementById('history-body');
+  const history = currentSubscription?.billingHistory || [];
+  
+  if (!history.length) {
+    historyBody.innerHTML = `
+      <tr>
+        <td colspan="4" class="loading-text">No payment history yet</td>
+      </tr>
+    `;
+    return;
+  }
+
+  historyBody.innerHTML = history.map(entry => {
+    let description = '';
+    let amount = '--';
+    
+    if (entry.type === 'plan_change') {
+      description = `Plan change: ${entry.fromPlan} → ${entry.toPlan}`;
+      amount = formatCurrency(entry.amount, entry.currency);
+    } else if (entry.type === 'cancellation') {
+      description = 'Subscription cancellation';
+    } else if (entry.type === 'payment') {
+      description = `Monthly subscription - ${entry.plan}`;
+      amount = formatCurrency(entry.amount, entry.currency);
+    }
+
+    return `
+      <tr>
+        <td>${formatDate(entry.date)}</td>
+        <td>${description}</td>
+        <td>${amount}</td>
+        <td>
+          <span class="plan-status ${entry.status === 'completed' ? 'active' : 'trial'}">
+            ${entry.status}
+          </span>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// =============================================================================
+// PLAN UPGRADE HANDLING
+// =============================================================================
+
+function selectPlanUpgrade(planId) {
+  selectedUpgradePlan = availablePlans.find(p => p.id === planId);
+  if (!selectedUpgradePlan) return;
+
+  const currentPlan = currentSubscription?.planDetails;
+  const isUpgrade = getPlanRank(planId) > getPlanRank(currentSubscription?.plan);
+  
+  document.getElementById('upgrade-message').innerHTML = `
+    You are about to ${isUpgrade ? 'upgrade' : 'switch'} from 
+    <strong>${currentPlan?.name || 'Starter'}</strong> to 
+    <strong>${selectedUpgradePlan.name}</strong>.
+    <br><br>
+    Your new rate will be <strong>${formatCurrency(selectedUpgradePlan.priceMonthly)}/month</strong>.
+    ${isUpgrade ? '<br><br>The change will take effect immediately.' : ''}
+  `;
+  
+  document.getElementById('upgrade-modal').style.display = 'flex';
+}
+
+async function confirmUpgrade() {
+  if (!selectedUpgradePlan) return;
+
+  const confirmBtn = document.getElementById('confirm-upgrade');
+  confirmBtn.textContent = 'Processing...';
+  confirmBtn.disabled = true;
+
+  try {
+    const partnerId = getPartnerId();
+    
+    /*
+     * STRIPE INTEGRATION PLACEHOLDER
+     * ==============================
+     * For real Stripe integration, you would:
+     * 
+     * 1. Call create-checkout-session to get a Stripe checkout URL
+     * 2. Redirect user to Stripe checkout
+     * 3. Handle success/cancel redirects
+     * 
+     * const response = await apiRequest('/create-checkout-session', {
+     *   method: 'POST',
+     *   body: JSON.stringify({ 
+     *     partnerId, 
+     *     planId: selectedUpgradePlan.id,
+     *     billingPeriod: 'monthly'
+     *   }),
+     * });
+     * window.location.href = response.url;
+     */
+    
+    // For now, directly update the plan
+    await apiRequest('/update-plan', {
+      method: 'POST',
+      body: JSON.stringify({
+        partnerId,
+        newPlanId: selectedUpgradePlan.id,
+      }),
+    });
+
+    // Reload data
+    await loadSubscriptionStatus();
+    renderPlansGrid();
+    
+    closeModal();
+    showSuccess(`Successfully upgraded to ${selectedUpgradePlan.name}!`);
+  } catch (error) {
+    console.error('Failed to upgrade plan:', error);
+    showError('Failed to upgrade plan. Please try again.');
+  } finally {
+    confirmBtn.textContent = 'Confirm Upgrade';
+    confirmBtn.disabled = false;
+  }
+}
+
+async function cancelSubscription() {
+  if (!confirm('Are you sure you want to cancel your subscription? Your access will continue until the end of your billing period.')) {
+    return;
+  }
+
+  try {
+    const partnerId = getPartnerId();
+    
+    await apiRequest('/cancel-subscription', {
+      method: 'POST',
+      body: JSON.stringify({ partnerId, immediate: false }),
+    });
+
+    await loadSubscriptionStatus();
+    showSuccess('Subscription will cancel at end of billing period.');
+  } catch (error) {
+    console.error('Failed to cancel subscription:', error);
+    showError('Failed to cancel subscription. Please try again.');
+  }
+}
+
+// =============================================================================
+// MODAL HANDLING
+// =============================================================================
+
+function closeModal() {
+  document.getElementById('upgrade-modal').style.display = 'none';
+  selectedUpgradePlan = null;
+}
+
+// =============================================================================
+// NOTIFICATIONS
+// =============================================================================
+
+function showSuccess(message) {
+  alert(message); // Replace with toast notification in production
+}
+
+function showError(message) {
+  alert('Error: ' + message); // Replace with toast notification in production
+}
+
+// =============================================================================
+// EVENT LISTENERS
+// =============================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Load data
+  loadSubscriptionStatus();
+  loadAvailablePlans();
+  
+  // Modal controls
+  document.getElementById('close-modal').addEventListener('click', closeModal);
+  document.getElementById('cancel-upgrade').addEventListener('click', closeModal);
+  document.getElementById('confirm-upgrade').addEventListener('click', confirmUpgrade);
+  document.getElementById('upgrade-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'upgrade-modal') closeModal();
+  });
+  
+  // Cancel subscription
+  document.getElementById('cancel-btn').addEventListener('click', cancelSubscription);
+  
+  // Check for checkout success/cancel from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('success') === 'true') {
+    showSuccess('Payment successful! Your subscription is now active.');
+  } else if (urlParams.get('canceled') === 'true') {
+    showError('Checkout was canceled.');
+  }
+});

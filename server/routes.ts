@@ -22,6 +22,7 @@ import partnerRoutes from "./routes/partners";
 import dashboardRoutes from "./routes/dashboard";
 import analyticsRoutes from "./routes/analytics";
 import adminRoutes from "./routes/admin";
+import billingRoutes from "./routes/billing";
 
 // Collaborative trip planning rooms
 interface TripRoom {
@@ -266,6 +267,8 @@ export async function registerRoutes(
   app.use("/api/analytics", analyticsRoutes);
   // Admin panel (founder-only access)
   app.use("/api/admin", adminRoutes);
+  // Billing and subscription management
+  app.use("/api/billing", billingRoutes);
   
   // ========== PARTNER API ROUTES ==========
   

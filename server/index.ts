@@ -14,6 +14,9 @@ app.use("/qr", express.static(path.join(process.cwd(), "public", "qr")));
 // Serve admin panel static files from /public/admin
 app.use("/admin", express.static(path.join(process.cwd(), "public", "admin")));
 
+// Serve dashboard static files from /public/dashboard
+app.use("/dashboard", express.static(path.join(process.cwd(), "public", "dashboard")));
+
 declare module "http" {
   interface IncomingMessage {
     rawBody: unknown;
