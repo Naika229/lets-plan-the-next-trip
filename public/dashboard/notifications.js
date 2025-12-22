@@ -122,10 +122,14 @@ function renderNotifications() {
   const emptyState = document.getElementById('empty-state');
 
   if (notifications.length === 0) {
+    // Clear list and show empty state
+    listEl.innerHTML = '';
+    listEl.appendChild(emptyState);
     emptyState.style.display = 'block';
     return;
   }
 
+  // Hide empty state when we have notifications
   emptyState.style.display = 'none';
 
   const notificationIcons = {
@@ -158,7 +162,9 @@ function renderNotifications() {
     `;
   }).join('');
 
-  listEl.innerHTML = html + emptyState.outerHTML;
+  // Clear list and add notification items, keeping empty state hidden
+  listEl.innerHTML = html;
+  listEl.appendChild(emptyState);
 }
 
 function showSaveIndicator() {
