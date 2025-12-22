@@ -703,6 +703,9 @@ export const partnerAnalyticsSchema = z.object({
 
 export type PartnerAnalytics = z.infer<typeof partnerAnalyticsSchema>;
 
+// Partner role type for access control
+export type PartnerRole = "owner" | "editor" | "viewer";
+
 // Partner accounts table for multi-partner SaaS
 export const partnerAccounts = pgTable("partner_accounts", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -710,6 +713,7 @@ export const partnerAccounts = pgTable("partner_accounts", {
   email: text("email").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
   subdomain: text("subdomain").notNull().unique(), // e.g., "oterovillage", "tweed"
+  role: text("role").notNull().default("owner"), // "owner", "editor", "viewer"
   branding: jsonb("branding").default({}), // { primaryColor, accentColor, logoUrl, welcomeText }
   onboardingStatus: jsonb("onboarding_status").default({}), // { qrPrinted, brandingUploaded, firstPlanCreated }
   analytics: jsonb("analytics").default({}), // { totalScans, totalVisits, trafficSources, deviceBreakdown, geoBreakdown }
