@@ -13,6 +13,19 @@ export function Footer() {
   const { partner, isPartnerSite } = usePartner();
   const { t } = useLanguage();
 
+  const getPartnerPath = (path: string) => {
+    const pathname = window.location.pathname;
+    const partnerMatch = pathname.match(/^\/partner\/([^\/]+)/);
+    if (partnerMatch) {
+      const partnerSlug = partnerMatch[1];
+      return path === "/" ? `/partner/${partnerSlug}` : `/partner/${partnerSlug}${path}`;
+    }
+    if (isPartnerSite && partner) {
+      return path === "/" ? `/?partner=${partner.subdomain}` : `${path}?partner=${partner.subdomain}`;
+    }
+    return path;
+  };
+
   return (
     <footer className="mt-10 border-t border-border" role="contentinfo">
       <div className="bg-gradient-to-r from-[hsl(355,92%,49%)] via-white to-[hsl(220,100%,47%)] h-1" />
@@ -32,21 +45,21 @@ export function Footer() {
           
           <div className="flex flex-wrap justify-center gap-4 mb-4 text-sm">
             <Link 
-              href="/destinations" 
+              href={getPartnerPath("/destinations")} 
               className="text-muted-foreground hover:text-foreground transition-colors"
               data-testid="footer-link-destinations"
             >
               {t.nav.destinations}
             </Link>
             <Link 
-              href="/inspiration" 
+              href={getPartnerPath("/inspiration")} 
               className="text-muted-foreground hover:text-foreground transition-colors"
               data-testid="footer-link-inspiration"
             >
               {t.nav.inspiration}
             </Link>
             <Link 
-              href="/contact" 
+              href={getPartnerPath("/contact")} 
               className="text-muted-foreground hover:text-foreground transition-colors"
               data-testid="footer-link-advertise"
             >

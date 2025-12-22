@@ -25,9 +25,18 @@ export function Header() {
   const { toast } = useToast();
   const { partner, isPartnerSite } = usePartner();
 
-  const shareUrl = isPartnerSite && partner 
-    ? `${window.location.origin}?partner=${partner.subdomain}&ref=share`
-    : `${window.location.origin}?ref=share`;
+  const getShareUrl = () => {
+    const pathname = window.location.pathname;
+    const partnerMatch = pathname.match(/^\/partner\/([^\/]+)/);
+    if (partnerMatch) {
+      return `${window.location.origin}/partner/${partnerMatch[1]}?ref=share`;
+    }
+    if (isPartnerSite && partner) {
+      return `${window.location.origin}/partner/${partner.subdomain}?ref=share`;
+    }
+    return `${window.location.origin}?ref=share`;
+  };
+  const shareUrl = getShareUrl();
   const shareMessage = isPartnerSite && partner 
     ? `Plan your Puerto Rico trip with ${partner.name}!`
     : "Plan your Puerto Rico trip with this awesome tool!";
@@ -55,12 +64,25 @@ export function Header() {
     window.location.href = `mailto:?subject=${subject}&body=${body}`;
   };
 
+  const getPartnerPath = (path: string) => {
+    const pathname = window.location.pathname;
+    const partnerMatch = pathname.match(/^\/partner\/([^\/]+)/);
+    if (partnerMatch) {
+      const partnerSlug = partnerMatch[1];
+      return path === "/" ? `/partner/${partnerSlug}` : `/partner/${partnerSlug}${path}`;
+    }
+    if (isPartnerSite && partner) {
+      return path === "/" ? `/?partner=${partner.subdomain}` : `${path}?partner=${partner.subdomain}`;
+    }
+    return path;
+  };
+
   const navLinks = [
-    { href: "/", label: t.nav.home },
-    { href: "/plan", label: t.nav.plan },
-    { href: "/my-trips", label: t.nav.myTrips },
-    { href: "/destinations", label: t.nav.destinations },
-    { href: "/inspiration", label: t.nav.inspiration },
+    { href: getPartnerPath("/"), label: t.nav.home },
+    { href: getPartnerPath("/plan"), label: t.nav.plan },
+    { href: getPartnerPath("/my-trips"), label: t.nav.myTrips },
+    { href: getPartnerPath("/destinations"), label: t.nav.destinations },
+    { href: getPartnerPath("/inspiration"), label: t.nav.inspiration },
   ];
 
   return (
@@ -69,7 +91,7 @@ export function Header() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2" data-testid="link-home">
+            <Link href={getPartnerPath("/")} className="flex items-center gap-2" data-testid="link-home">
               <img 
                 src="/logo.png" 
                 alt="Plan The Next Trip" 
@@ -219,7 +241,7 @@ export function Header() {
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
 
-            <Link href="/plan?new=true" className="hidden md:block">
+            <Link href={`${getPartnerPath("/plan")}${getPartnerPath("/plan").includes("?") ? "&" : "?"}new=true`} className="hidden md:block">
               <Button data-testid="button-start-planning">
                 {t.hero.startPlanning}
               </Button>
@@ -271,7 +293,7 @@ export function Header() {
                 </div>
               </div>
 
-              <Link href="/plan?new=true" onClick={() => setMobileMenuOpen(false)}>
+              <Link href={`${getPartnerPath("/plan")}${getPartnerPath("/plan").includes("?") ? "&" : "?"}new=true`} onClick={() => setMobileMenuOpen(false)}>
                 <Button className="mt-3 w-full" data-testid="mobile-button-start-planning">
                   {t.hero.startPlanning}
                 </Button>

@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useParams } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -28,6 +28,53 @@ import { SavedTrips } from "@/pages/SavedTrips";
 import RetrieveTrip from "@/pages/RetrieveTrip";
 import OteroFlyer from "@/pages/OteroFlyer";
 import NotFound from "@/pages/not-found";
+import { partners } from "@/lib/partners";
+
+function PartnerPage() {
+  const params = useParams<{ partnerName: string; rest?: string }>();
+  const partnerName = params.partnerName;
+  const rest = params.rest || "";
+  
+  const partnerExists = partners.some(p => p.subdomain === partnerName);
+  
+  const pagePath = rest ? `/${rest}` : "/";
+  
+  switch (pagePath) {
+    case "/":
+      return <Home />;
+    case "/plan":
+      return <Plan />;
+    case "/my-trips":
+      return <SavedTrips />;
+    case "/retrieve":
+      return <RetrieveTrip />;
+    case "/destinations":
+      return <Destinations />;
+    case "/inspiration":
+      return <Inspiration />;
+    case "/faqs":
+      return <FAQs />;
+    case "/privacy":
+      return <Privacy />;
+    case "/terms":
+      return <Terms />;
+    case "/cookies":
+      return <Cookies />;
+    case "/contact":
+      return <Contact />;
+    case "/admin":
+      return <Admin />;
+    case "/analytics":
+      return <Analytics />;
+    case "/qr-codes":
+      return <QRCodes />;
+    default:
+      if (!partnerExists) {
+        return <Home />;
+      }
+      return <NotFound />;
+  }
+}
 
 function Router() {
   return (
@@ -47,6 +94,8 @@ function Router() {
       <Route path="/analytics" component={Analytics} />
       <Route path="/qr-codes" component={QRCodes} />
       <Route path="/flyer/otero" component={OteroFlyer} />
+      <Route path="/partner/:partnerName" component={PartnerPage} />
+      <Route path="/partner/:partnerName/:rest*" component={PartnerPage} />
       <Route component={NotFound} />
     </Switch>
   );
