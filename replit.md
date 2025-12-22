@@ -76,3 +76,44 @@ node -e "require('bcryptjs').hash('your-password', 10).then(console.log)"
 - bcrypt password verification (no plaintext passwords)
 - Rate limiting: 5 failed attempts = 15-minute lockout
 - No default credentials - must be configured via environment variables
+
+## Billing & Subscription System
+
+The platform includes a complete billing engine for managing partner subscriptions.
+
+### Subscription Tiers (in `data/plans.json`):
+- **Starter** ($29/mo): 3 categories, 5 QR codes, 2 team members, 30-day analytics
+- **Pro** ($79/mo): 10 categories, 25 QR codes, 10 team members, 90-day analytics
+- **Enterprise** ($199/mo): Unlimited everything, 365-day analytics, priority support
+
+### Billing API Endpoints (`/api/billing/`):
+- `GET /plans` - List all subscription plans
+- `GET /subscription-status/:partnerId` - Get partner's subscription status
+- `POST /create-checkout-session` - Create payment session (Stripe placeholder)
+- `POST /webhook` - Handle payment webhooks (Stripe placeholder)
+- `POST /update-plan` - Change subscription plan
+- `POST /cancel-subscription` - Cancel subscription
+- `GET /revenue-metrics` - Get MRR, ARR, LTV, churn metrics
+
+### Billing Dashboard:
+Available at `/dashboard/billing.html` for partners to:
+- View current plan and usage
+- Compare and upgrade plans
+- View payment history
+- Cancel subscription
+
+### Stripe Integration (Future):
+The billing routes contain detailed comments explaining where to integrate Stripe:
+1. Set environment variables: `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`
+2. Install Stripe SDK: `npm install stripe`
+3. Replace placeholder functions with real Stripe API calls
+4. Create Products and Prices in Stripe Dashboard matching plan IDs
+
+### Revenue Metrics in Admin Panel:
+The admin dashboard displays:
+- MRR (Monthly Recurring Revenue)
+- ARR (Annual Recurring Revenue)
+- Customer Lifetime Value (LTV)
+- Churn rate
+- Revenue breakdown by subscription tier
+Note: Metrics are currently simulated; integrate Stripe for accurate data.
