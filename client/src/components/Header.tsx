@@ -25,8 +25,12 @@ export function Header() {
   const { toast } = useToast();
   const { partner, isPartnerSite } = usePartner();
 
-  const shareUrl = `${window.location.origin}?ref=share`;
-  const shareMessage = "Plan your Puerto Rico trip with this awesome tool!";
+  const shareUrl = isPartnerSite && partner 
+    ? `${window.location.origin}?partner=${partner.subdomain}&ref=share`
+    : `${window.location.origin}?ref=share`;
+  const shareMessage = isPartnerSite && partner 
+    ? `Plan your Puerto Rico trip with ${partner.name}!`
+    : "Plan your Puerto Rico trip with this awesome tool!";
 
   const handleCopyLink = async () => {
     try {
