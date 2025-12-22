@@ -36,6 +36,30 @@ function applyPartnerBranding(partner: PartnerConfig | null) {
   }
 }
 
+function updateBrowserUrlForPartner(partner: PartnerConfig) {
+  const pathname = window.location.pathname;
+  const search = window.location.search;
+  
+  // If already using /partner/ path format, no change needed
+  if (pathname.startsWith("/partner/")) {
+    return;
+  }
+  
+  // Rewrite URL to use /partner/ path format for consistent sharing
+  const urlParams = new URLSearchParams(search);
+  
+  // Build new URL with /partner/[subdomain] prefix
+  const newPathname = pathname === "/" ? `/partner/${partner.subdomain}` : `/partner/${partner.subdomain}${pathname}`;
+  
+  // Remove partner param from query string if present
+  urlParams.delete("partner");
+  const newSearch = urlParams.toString();
+  const newUrl = newSearch ? `${newPathname}?${newSearch}` : newPathname;
+  
+  // Replace current URL without triggering a page reload
+  window.history.replaceState({}, "", newUrl);
+}
+
 export function PartnerProvider({ children }: { children: ReactNode }) {
   const [partner, setPartner] = useState<PartnerConfig | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -44,6 +68,12 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
     const detected = detectPartner();
     setPartner(detected);
     applyPartnerBranding(detected);
+    
+    // Update browser URL to use /partner/ format for native sharing
+    if (detected) {
+      updateBrowserUrlForPartner(detected);
+    }
+    
     setIsLoading(false);
   }, []);
 
