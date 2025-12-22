@@ -568,15 +568,89 @@ export type InsertPageView = z.infer<typeof insertPageViewSchema>;
 // PARTNER ACCOUNTS - Authentication & Dashboard System
 // =============================================================================
 
-// Partner branding schema for type safety
+// =============================================================================
+// BILINGUAL CONTENT SUPPORT
+// =============================================================================
+// All text fields follow the _en / _es pattern for bilingual support.
+// 
+// HOW TO ADD MORE LANGUAGES (e.g., French, Portuguese):
+// 1. Add new fields with _fr, _pt suffixes to each schema
+// 2. Update the languageEngine.ts file with new language codes
+// 3. Add language options to the LanguageToggle component
+// Example: tagline_fr: z.string().optional(), tagline_pt: z.string().optional()
+// =============================================================================
+
+// Partner branding schema for type safety - with bilingual support
 export const partnerBrandingSchema = z.object({
+  // Colors (not translated)
   primaryColor: z.string().optional(), // HSL format: "220 80% 50%"
   accentColor: z.string().optional(),
+  
+  // Assets (not translated)
   logoUrl: z.string().optional(),
-  welcomeText: z.string().optional(),
   heroImageUrl: z.string().optional(),
+  
+  // Bilingual text fields - English
+  tagline_en: z.string().optional(),
+  welcomeText_en: z.string().optional(),
+  
+  // Bilingual text fields - Spanish
+  tagline_es: z.string().optional(),
+  welcomeText_es: z.string().optional(),
+  
+  // HOW TO ADD MORE LANGUAGES:
+  // tagline_fr: z.string().optional(),
+  // welcomeText_fr: z.string().optional(),
+  // tagline_pt: z.string().optional(),
+  // welcomeText_pt: z.string().optional(),
+  
+  // Legacy fields for backward compatibility (will be deprecated)
+  welcomeText: z.string().optional(),
   tagline: z.string().optional(),
 });
+
+// Partner content category schema for dashboard categories
+export const partnerCategorySchema = z.object({
+  id: z.string(),
+  
+  // Bilingual title
+  title_en: z.string(),
+  title_es: z.string().optional(),
+  // HOW TO ADD: title_fr: z.string().optional(), title_pt: z.string().optional()
+  
+  // Bilingual description
+  description_en: z.string().optional(),
+  description_es: z.string().optional(),
+  // HOW TO ADD: description_fr: z.string().optional(), description_pt: z.string().optional()
+  
+  icon: z.string().optional(), // Lucide icon name
+  order: z.number().default(0),
+  isActive: z.boolean().default(true),
+});
+
+export type PartnerCategory = z.infer<typeof partnerCategorySchema>;
+
+// Partner content block schema for flexible content sections
+export const partnerContentBlockSchema = z.object({
+  id: z.string(),
+  categoryId: z.string().optional(), // Links to a category if applicable
+  type: z.enum(["text", "image", "video", "link", "custom"]),
+  
+  // Bilingual content
+  title_en: z.string().optional(),
+  title_es: z.string().optional(),
+  content_en: z.string().optional(), // Main content/body text
+  content_es: z.string().optional(),
+  // HOW TO ADD: title_fr, content_fr, title_pt, content_pt
+  
+  // Non-translated fields
+  imageUrl: z.string().optional(),
+  linkUrl: z.string().optional(),
+  order: z.number().default(0),
+  isActive: z.boolean().default(true),
+});
+
+export type PartnerContentBlock = z.infer<typeof partnerContentBlockSchema>;
 
 export type PartnerBranding = z.infer<typeof partnerBrandingSchema>;
 

@@ -54,8 +54,14 @@ interface OnboardingData {
     primaryColor?: string;
     accentColor?: string;
     logoUrl?: string;
-    welcomeText?: string;
     heroImageUrl?: string;
+    // Bilingual fields
+    tagline_en?: string;
+    tagline_es?: string;
+    welcomeText_en?: string;
+    welcomeText_es?: string;
+    // Legacy (for backward compatibility)
+    welcomeText?: string;
     tagline?: string;
   };
   subdomain: string;
@@ -86,8 +92,13 @@ export default function OnboardingWizard({
   const [logoUrl, setLogoUrl] = useState("");
   const [primaryColor, setPrimaryColor] = useState("#3B82F6");
   const [accentColor, setAccentColor] = useState("#10B981");
-  const [tagline, setTagline] = useState("");
-  const [welcomeText, setWelcomeText] = useState("");
+  // Bilingual fields - English and Spanish
+  const [taglineEn, setTaglineEn] = useState("");
+  const [taglineEs, setTaglineEs] = useState("");
+  const [welcomeTextEn, setWelcomeTextEn] = useState("");
+  const [welcomeTextEs, setWelcomeTextEs] = useState("");
+  // Language preview toggle
+  const [previewLang, setPreviewLang] = useState<"en" | "es">("en");
   
   // QR form state
   const [qrLabel, setQrLabel] = useState("Front Desk Display");
@@ -110,8 +121,14 @@ export default function OnboardingWizard({
     if (onboardingData?.branding) {
       const b = onboardingData.branding;
       if (b.logoUrl) setLogoUrl(b.logoUrl);
-      if (b.tagline) setTagline(b.tagline);
-      if (b.welcomeText) setWelcomeText(b.welcomeText);
+      // Load bilingual fields
+      if (b.tagline_en) setTaglineEn(b.tagline_en);
+      if (b.tagline_es) setTaglineEs(b.tagline_es);
+      if (b.welcomeText_en) setWelcomeTextEn(b.welcomeText_en);
+      if (b.welcomeText_es) setWelcomeTextEs(b.welcomeText_es);
+      // Legacy fallback
+      if (!b.tagline_en && b.tagline) setTaglineEn(b.tagline);
+      if (!b.welcomeText_en && b.welcomeText) setWelcomeTextEn(b.welcomeText);
     }
     // Also check if they already have QR codes to skip to later step
     if (onboardingData?.hasQrCodes && currentStep === 2) {
@@ -125,8 +142,10 @@ export default function OnboardingWizard({
       logoUrl?: string; 
       primaryColor?: string; 
       accentColor?: string;
-      tagline?: string;
-      welcomeText?: string;
+      tagline_en?: string;
+      tagline_es?: string;
+      welcomeText_en?: string;
+      welcomeText_es?: string;
     }) => {
       const res = await fetch(`/api/dashboard/${partnerId}/branding`, {
         method: "POST",
@@ -206,8 +225,11 @@ export default function OnboardingWizard({
       logoUrl: logoUrl || undefined,
       primaryColor: hexToHsl(primaryColor),
       accentColor: hexToHsl(accentColor),
-      tagline: tagline || undefined,
-      welcomeText: welcomeText || undefined,
+      // Save bilingual fields
+      tagline_en: taglineEn || undefined,
+      tagline_es: taglineEs || undefined,
+      welcomeText_en: welcomeTextEn || undefined,
+      welcomeText_es: welcomeTextEs || undefined,
     });
   };
 
@@ -378,27 +400,103 @@ export default function OnboardingWizard({
                 </div>
               </div>
               
-              <div className="space-y-2">
-                <Label htmlFor="tagline">Tagline (optional)</Label>
-                <Input
-                  id="tagline"
-                  placeholder="e.g., Your Gateway to Paradise"
-                  value={tagline}
-                  onChange={(e) => setTagline(e.target.value)}
-                  data-testid="input-tagline"
-                />
-              </div>
-              
-              <div className="space-y-2">
-                <Label htmlFor="welcome-text">Welcome Message (optional)</Label>
-                <Textarea
-                  id="welcome-text"
-                  placeholder="Welcome to our partner portal! We're excited to help you plan your trip..."
-                  value={welcomeText}
-                  onChange={(e) => setWelcomeText(e.target.value)}
-                  rows={3}
-                  data-testid="input-welcome-text"
-                />
+              {/* Bilingual Content Section */}
+              <div className="border rounded-lg p-4 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h4 className="font-medium">Text Content (Bilingual)</h4>
+                  <div className="flex items-center gap-1 p-1 rounded-md bg-muted">
+                    <Button
+                      size="sm"
+                      variant={previewLang === "en" ? "default" : "ghost"}
+                      onClick={() => setPreviewLang("en")}
+                      className="h-7 px-3 text-xs"
+                      type="button"
+                      data-testid="button-lang-en"
+                    >
+                      EN
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant={previewLang === "es" ? "default" : "ghost"}
+                      onClick={() => setPreviewLang("es")}
+                      className="h-7 px-3 text-xs"
+                      type="button"
+                      data-testid="button-lang-es"
+                    >
+                      ES
+                    </Button>
+                    {/* HOW TO ADD MORE LANGUAGES: Add buttons for FR, PT, etc. */}
+                  </div>
+                </div>
+                
+                {/* English Fields */}
+                {previewLang === "en" && (
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="tagline-en">Tagline (English)</Label>
+                      <Input
+                        id="tagline-en"
+                        placeholder="e.g., Your Gateway to Paradise"
+                        value={taglineEn}
+                        onChange={(e) => setTaglineEn(e.target.value)}
+                        data-testid="input-tagline-en"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="welcome-text-en">Welcome Message (English)</Label>
+                      <Textarea
+                        id="welcome-text-en"
+                        placeholder="Welcome to our partner portal! We're excited to help you plan your trip..."
+                        value={welcomeTextEn}
+                        onChange={(e) => setWelcomeTextEn(e.target.value)}
+                        rows={3}
+                        data-testid="input-welcome-text-en"
+                      />
+                    </div>
+                  </div>
+                )}
+                
+                {/* Spanish Fields */}
+                {previewLang === "es" && (
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="tagline-es">Tagline (Espanol)</Label>
+                      <Input
+                        id="tagline-es"
+                        placeholder="ej., Tu Puerta al Paraiso"
+                        value={taglineEs}
+                        onChange={(e) => setTaglineEs(e.target.value)}
+                        data-testid="input-tagline-es"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="welcome-text-es">Welcome Message (Espanol)</Label>
+                      <Textarea
+                        id="welcome-text-es"
+                        placeholder="Bienvenidos a nuestro portal de socios! Estamos emocionados de ayudarle a planificar su viaje..."
+                        value={welcomeTextEs}
+                        onChange={(e) => setWelcomeTextEs(e.target.value)}
+                        rows={3}
+                        data-testid="input-welcome-text-es"
+                      />
+                    </div>
+                  </div>
+                )}
+                
+                {/* HOW TO ADD MORE LANGUAGES:
+                {previewLang === "fr" && (
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="tagline-fr">Tagline (Francais)</Label>
+                      <Input id="tagline-fr" ... />
+                    </div>
+                  </div>
+                )}
+                */}
+                
+                <p className="text-xs text-muted-foreground">
+                  Toggle between EN/ES to enter content in both languages
+                </p>
               </div>
 
               <div className="flex justify-end gap-2 pt-4">
