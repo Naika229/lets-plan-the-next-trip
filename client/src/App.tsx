@@ -27,6 +27,7 @@ import QRCodes from "@/pages/QRCodes";
 import { SavedTrips } from "@/pages/SavedTrips";
 import RetrieveTrip from "@/pages/RetrieveTrip";
 import OteroFlyer from "@/pages/OteroFlyer";
+import TweedFlyer from "@/pages/TweedFlyer";
 import NotFound from "@/pages/not-found";
 import { partners } from "@/lib/partners";
 
@@ -94,6 +95,7 @@ function Router() {
       <Route path="/analytics" component={Analytics} />
       <Route path="/qr-codes" component={QRCodes} />
       <Route path="/flyer/otero" component={OteroFlyer} />
+      <Route path="/flyer/tweed" component={TweedFlyer} />
       <Route path="/partner/:partnerName" component={PartnerPage} />
       <Route path="/partner/:partnerName/:rest*" component={PartnerPage} />
       <Route component={NotFound} />
@@ -108,6 +110,7 @@ function AppContent() {
     <TooltipProvider>
       <Switch>
         <Route path="/flyer/otero" component={OteroFlyer} />
+        <Route path="/flyer/tweed" component={TweedFlyer} />
         <Route>
           <div className="flex min-h-screen flex-col">
             <Header />
