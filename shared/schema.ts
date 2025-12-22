@@ -582,13 +582,16 @@ export type InsertPageView = z.infer<typeof insertPageViewSchema>;
 
 // Partner branding schema for type safety - with bilingual support
 export const partnerBrandingSchema = z.object({
-  // Colors (not translated)
-  primaryColor: z.string().optional(), // HSL format: "220 80% 50%"
+  // Colors (not translated) - HSL format: "220 80% 50%"
+  primaryColor: z.string().optional(),
+  secondaryColor: z.string().optional(), // Added for white-label theming
   accentColor: z.string().optional(),
   
   // Assets (not translated)
   logoUrl: z.string().optional(),
+  faviconUrl: z.string().optional(), // Custom favicon for white-label
   heroImageUrl: z.string().optional(),
+  backgroundImageUrl: z.string().optional(), // Custom background for white-label
   
   // Bilingual text fields - English
   tagline_en: z.string().optional(),
@@ -714,12 +717,28 @@ export const partnerAccounts = pgTable("partner_accounts", {
   passwordHash: text("password_hash").notNull(),
   subdomain: text("subdomain").notNull().unique(), // e.g., "oterovillage", "tweed"
   role: text("role").notNull().default("owner"), // "owner", "editor", "viewer"
-  branding: jsonb("branding").default({}), // { primaryColor, accentColor, logoUrl, welcomeText }
+  branding: jsonb("branding").default({}), // { primaryColor, secondaryColor, accentColor, logoUrl, faviconUrl, backgroundImageUrl, welcomeText }
   onboardingStatus: jsonb("onboarding_status").default({}), // { qrPrinted, brandingUploaded, firstPlanCreated }
   analytics: jsonb("analytics").default({}), // { totalScans, totalVisits, trafficSources, deviceBreakdown, geoBreakdown }
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   lastLoginAt: timestamp("last_login_at"),
+  
+  // =============================================================================
+  // WHITE-LABEL ENGINE FIELDS
+  // =============================================================================
+  // Custom domain for white-labeled partner pages (e.g., "travel.myhotel.com")
+  // FUTURE: Integrate with DNS verification service (Cloudflare, AWS Route53)
+  // and CDN-level domain routing (Vercel, Cloudflare Workers)
+  customDomain: text("custom_domain"), // e.g., "travel.myhotel.com"
+  customDomainVerified: boolean("custom_domain_verified").default(false),
+  customDomainVerificationToken: text("custom_domain_verification_token"), // TXT record token for DNS verification
+  
+  // Theme selection for preset themes
+  theme: text("theme").default("default"), // "default", "modern", "classic", "minimal", "vibrant"
+  
+  // Custom CSS injection for advanced customization (Pro/Enterprise only)
+  customCSS: text("custom_css"), // Raw CSS to inject into partner pages
   
   // Billing & Subscription fields
   // FUTURE: Integrate with Stripe for real payment processing
