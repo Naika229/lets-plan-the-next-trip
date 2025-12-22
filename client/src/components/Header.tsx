@@ -65,14 +65,16 @@ export function Header() {
   };
 
   const getPartnerPath = (path: string) => {
+    // Always use /partner/ format when partner is active (from any detection method)
+    if (isPartnerSite && partner) {
+      return path === "/" ? `/partner/${partner.subdomain}` : `/partner/${partner.subdomain}${path}`;
+    }
+    // Fallback: check pathname for partner prefix
     const pathname = window.location.pathname;
     const partnerMatch = pathname.match(/^\/partner\/([^\/]+)/);
     if (partnerMatch) {
       const partnerSlug = partnerMatch[1];
       return path === "/" ? `/partner/${partnerSlug}` : `/partner/${partnerSlug}${path}`;
-    }
-    if (isPartnerSite && partner) {
-      return path === "/" ? `/?partner=${partner.subdomain}` : `${path}?partner=${partner.subdomain}`;
     }
     return path;
   };
@@ -259,9 +261,8 @@ export function Header() {
                   variant={location === link.href ? "secondary" : "ghost"}
                   className="w-full justify-start"
                   data-testid={`mobile-nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
-                  onClick={() => setMobileMenuOpen(false)}
                 >
-                  <Link href={link.href}>{link.label}</Link>
+                  <Link href={link.href} onClick={() => setMobileMenuOpen(false)}>{link.label}</Link>
                 </Button>
               ))}
               
