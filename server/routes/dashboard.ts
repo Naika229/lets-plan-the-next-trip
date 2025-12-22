@@ -2,32 +2,151 @@
  * Partner Dashboard Routes
  * 
  * Provides dashboard data for authenticated partners including
- * analytics summaries, QR code stats, and engagement metrics.
+ * analytics summaries, QR code management, onboarding tracking, and engagement metrics.
  * 
  * Endpoints:
  * - GET /api/dashboard/:partnerId/summary - Get partner dashboard summary
- * - GET /api/dashboard/:partnerId/qr-stats - Get QR code scan statistics
+ * - GET /api/dashboard/:partnerId/analytics - Get detailed analytics with fake data
+ * - GET /api/dashboard/:partnerId/qr-codes - Get all QR codes for partner
+ * - POST /api/dashboard/:partnerId/generate-qr - Generate a new QR code
+ * - POST /api/dashboard/:partnerId/onboarding/update - Update onboarding status
  * - GET /api/dashboard/:partnerId/visitors - Get visitor breakdown
  */
 
 import { Router, Request, Response } from "express";
 import { authenticatePartner } from "./partners";
 import { db } from "../db";
-import { pageViews, type PartnerAccount } from "@shared/schema";
+import { 
+  pageViews, 
+  partnerAccounts,
+  partnerQrCodes,
+  type PartnerAccount,
+  type PartnerOnboarding,
+  partnerOnboardingSchema 
+} from "@shared/schema";
 import { eq, and, desc, gte, sql } from "drizzle-orm";
+import { randomBytes } from "crypto";
+import { z } from "zod";
 
 const router = Router();
+
+// =============================================================================
+// FAKE DATA GENERATORS (for demo purposes - replace with real data later)
+// =============================================================================
+
+/**
+ * Generate fake analytics data for demo purposes
+ * This simulates realistic traffic patterns for a tourism partner
+ */
+function generateFakeAnalytics(partnerId: string, subdomain: string) {
+  const now = new Date();
+  
+  // Generate daily visits for the past 30 days
+  const dailyVisits = Array.from({ length: 30 }, (_, i) => {
+    const date = new Date(now);
+    date.setDate(date.getDate() - (29 - i));
+    // Simulate weekend spikes and gradual growth
+    const isWeekend = date.getDay() === 0 || date.getDay() === 6;
+    const baseVisits = 50 + Math.floor(i * 2); // Growing trend
+    const variation = Math.floor(Math.random() * 30);
+    const weekendBoost = isWeekend ? 40 : 0;
+    
+    return {
+      date: date.toISOString().split("T")[0],
+      visits: baseVisits + variation + weekendBoost,
+      uniqueVisitors: Math.floor((baseVisits + variation + weekendBoost) * 0.7),
+      pageViews: Math.floor((baseVisits + variation + weekendBoost) * 2.3),
+    };
+  });
+
+  // Traffic sources breakdown
+  const trafficSources = [
+    { source: "QR Code Scans", visits: 450, percentage: 35 },
+    { source: "Direct", visits: 320, percentage: 25 },
+    { source: "Google Search", visits: 260, percentage: 20 },
+    { source: "Social Media", visits: 130, percentage: 10 },
+    { source: "Referral", visits: 90, percentage: 7 },
+    { source: "Other", visits: 40, percentage: 3 },
+  ];
+
+  // Device breakdown
+  const deviceBreakdown = [
+    { device: "Mobile", visits: 780, percentage: 60 },
+    { device: "Desktop", visits: 390, percentage: 30 },
+    { device: "Tablet", visits: 130, percentage: 10 },
+  ];
+
+  // Geographic breakdown (Puerto Rico focused)
+  const geoBreakdown = [
+    { location: "San Juan, PR", visits: 320, percentage: 25 },
+    { location: "Ponce, PR", visits: 190, percentage: 15 },
+    { location: "New York, NY", visits: 170, percentage: 13 },
+    { location: "Miami, FL", visits: 140, percentage: 11 },
+    { location: "Orlando, FL", visits: 100, percentage: 8 },
+    { location: "Chicago, IL", visits: 80, percentage: 6 },
+    { location: "Los Angeles, CA", visits: 70, percentage: 5 },
+    { location: "Other US", visits: 130, percentage: 10 },
+    { location: "International", visits: 100, percentage: 7 },
+  ];
+
+  // Top pages visited
+  const topPages = [
+    { page: "/", title: "Home", views: 1200 },
+    { page: "/plan", title: "Plan Trip", views: 890 },
+    { page: "/destinations", title: "Destinations", views: 650 },
+    { page: "/inspiration", title: "Inspiration", views: 420 },
+    { page: "/contact", title: "Contact", views: 180 },
+  ];
+
+  // Calculate totals
+  const totalVisits = dailyVisits.reduce((sum, day) => sum + day.visits, 0);
+  const totalPageViews = dailyVisits.reduce((sum, day) => sum + day.pageViews, 0);
+  const avgSessionDuration = "2:34"; // 2 minutes 34 seconds
+  const bounceRate = 42.5;
+
+  return {
+    summary: {
+      totalVisits,
+      totalPageViews,
+      uniqueVisitors: Math.floor(totalVisits * 0.65),
+      avgSessionDuration,
+      bounceRate,
+      conversionRate: 8.2, // Percentage who created a trip
+    },
+    dailyVisits,
+    trafficSources,
+    deviceBreakdown,
+    geoBreakdown,
+    topPages,
+    period: "Last 30 days",
+    generatedAt: new Date().toISOString(),
+  };
+}
+
+/**
+ * Generate fake QR code scan data
+ */
+function generateFakeQrScans(qrCodes: any[]) {
+  return qrCodes.map(qr => ({
+    ...qr,
+    scansByDay: Array.from({ length: 7 }, (_, i) => {
+      const date = new Date();
+      date.setDate(date.getDate() - (6 - i));
+      return {
+        date: date.toISOString().split("T")[0],
+        scans: Math.floor(Math.random() * 20) + 5,
+      };
+    }),
+  }));
+}
+
+// =============================================================================
+// ROUTE HANDLERS
+// =============================================================================
 
 /**
  * GET /api/dashboard/:partnerId/summary
  * Get partner dashboard summary with analytics overview
- * 
- * Returns:
- * - Total page views
- * - Views this week/month
- * - Top pages
- * - QR code scans (placeholder for now)
- * - Visitor locations
  */
 router.get("/:partnerId/summary", authenticatePartner, async (req: Request, res: Response) => {
   const { partnerId } = req.params;
@@ -71,6 +190,12 @@ router.get("/:partnerId/summary", authenticatePartner, async (req: Request, res:
         )
       );
     
+    // Get QR codes for this partner
+    const qrCodes = await db
+      .select()
+      .from(partnerQrCodes)
+      .where(eq(partnerQrCodes.partnerId, partnerId));
+    
     // Get top pages
     const topPages = await db
       .select({
@@ -96,11 +221,22 @@ router.get("/:partnerId/summary", authenticatePartner, async (req: Request, res:
       .orderBy(desc(sql`count(*)`))
       .limit(10);
     
+    // Parse onboarding status
+    const onboardingStatus = partner.onboardingStatus as PartnerOnboarding || {
+      qrPrinted: false,
+      brandingUploaded: false,
+      firstPlanCreated: false,
+      welcomeEmailSent: false,
+      setupCompleted: false,
+    };
+    
     res.json({
       partner: {
         id: partner.id,
         name: partner.name,
         subdomain: partner.subdomain,
+        branding: partner.branding,
+        onboardingStatus,
       },
       analytics: {
         totalViews: Number(totalViewsResult?.count || 0),
@@ -110,9 +246,9 @@ router.get("/:partnerId/summary", authenticatePartner, async (req: Request, res:
         visitorLocations,
       },
       qrCodeStats: {
-        totalScans: 0, // Placeholder - will be implemented with QR tracking
-        scansThisWeek: 0,
-        scansThisMonth: 0,
+        totalCodes: qrCodes.length,
+        totalScans: qrCodes.reduce((sum, qr) => sum + (qr.scanCount || 0), 0),
+        activeCodes: qrCodes.filter(qr => qr.isActive).length,
       },
       generatedAt: new Date().toISOString(),
     });
@@ -123,10 +259,11 @@ router.get("/:partnerId/summary", authenticatePartner, async (req: Request, res:
 });
 
 /**
- * GET /api/dashboard/:partnerId/qr-stats
- * Get QR code scan statistics (placeholder for future implementation)
+ * GET /api/dashboard/:partnerId/analytics
+ * Get detailed analytics with traffic sources, device breakdown, geo breakdown
+ * Returns fake data for demo - replace with real analytics later
  */
-router.get("/:partnerId/qr-stats", authenticatePartner, async (req: Request, res: Response) => {
+router.get("/:partnerId/analytics", authenticatePartner, async (req: Request, res: Response) => {
   const { partnerId } = req.params;
   const partner = (req as any).partner as PartnerAccount;
   
@@ -134,13 +271,174 @@ router.get("/:partnerId/qr-stats", authenticatePartner, async (req: Request, res
     return res.status(403).json({ error: "Access denied" });
   }
   
-  // Placeholder response - ready for QR tracking implementation
-  res.json({
-    message: "QR tracking coming soon",
-    qrCodes: [],
-    totalScans: 0,
-    scansByDay: [],
-  });
+  try {
+    // Generate fake analytics data for demo
+    const analytics = generateFakeAnalytics(partnerId, partner.subdomain);
+    
+    res.json({
+      partnerId,
+      partnerName: partner.name,
+      subdomain: partner.subdomain,
+      ...analytics,
+    });
+  } catch (error) {
+    console.error("Analytics error:", error);
+    res.status(500).json({ error: "Failed to fetch analytics" });
+  }
+});
+
+/**
+ * GET /api/dashboard/:partnerId/qr-codes
+ * Get all QR codes for this partner with scan statistics
+ */
+router.get("/:partnerId/qr-codes", authenticatePartner, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    const qrCodes = await db
+      .select()
+      .from(partnerQrCodes)
+      .where(eq(partnerQrCodes.partnerId, partnerId))
+      .orderBy(desc(partnerQrCodes.createdAt));
+    
+    // Add fake scan data for demo
+    const qrCodesWithStats = generateFakeQrScans(qrCodes);
+    
+    res.json({
+      qrCodes: qrCodesWithStats,
+      total: qrCodes.length,
+      totalScans: qrCodes.reduce((sum, qr) => sum + (qr.scanCount || 0), 0),
+      generatedAt: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error("QR codes error:", error);
+    res.status(500).json({ error: "Failed to fetch QR codes" });
+  }
+});
+
+/**
+ * POST /api/dashboard/:partnerId/generate-qr
+ * Generate a new QR code for the partner
+ * 
+ * Body: { label: string, targetUrl?: string }
+ */
+const generateQrSchema = z.object({
+  label: z.string().min(1).max(100),
+  targetUrl: z.string().url().optional(),
+});
+
+router.post("/:partnerId/generate-qr", authenticatePartner, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    const parseResult = generateQrSchema.safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({ 
+        error: "Validation failed", 
+        details: parseResult.error.flatten() 
+      });
+    }
+    
+    const { label, targetUrl } = parseResult.data;
+    
+    // Generate unique short code for tracking
+    const shortCode = randomBytes(4).toString("hex");
+    
+    // Default target URL is the partner's branded homepage
+    const finalTargetUrl = targetUrl || `https://planthenexttrip.com/partner/${partner.subdomain}`;
+    
+    // Create QR code record
+    const [qrCode] = await db.insert(partnerQrCodes).values({
+      partnerId,
+      label,
+      targetUrl: finalTargetUrl,
+      shortCode,
+      isActive: true,
+    }).returning();
+    
+    // Update onboarding status
+    const currentOnboarding = partner.onboardingStatus as PartnerOnboarding || {};
+    if (!currentOnboarding.qrPrinted) {
+      await db.update(partnerAccounts)
+        .set({ 
+          onboardingStatus: { ...currentOnboarding, qrPrinted: true } 
+        })
+        .where(eq(partnerAccounts.id, partnerId));
+    }
+    
+    res.status(201).json({
+      qrCode,
+      // In production, you would generate the actual QR code image here
+      // For now, return the URL that should be encoded in the QR
+      qrUrl: `https://planthenexttrip.com/qr/${shortCode}`,
+      message: "QR code created successfully. Generate the QR image from the qrUrl.",
+    });
+  } catch (error) {
+    console.error("Generate QR error:", error);
+    res.status(500).json({ error: "Failed to generate QR code" });
+  }
+});
+
+/**
+ * POST /api/dashboard/:partnerId/onboarding/update
+ * Update partner onboarding status
+ * 
+ * Body: { qrPrinted?: boolean, brandingUploaded?: boolean, firstPlanCreated?: boolean, ... }
+ */
+router.post("/:partnerId/onboarding/update", authenticatePartner, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    const parseResult = partnerOnboardingSchema.partial().safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({ 
+        error: "Validation failed", 
+        details: parseResult.error.flatten() 
+      });
+    }
+    
+    const updates = parseResult.data;
+    const currentOnboarding = partner.onboardingStatus as PartnerOnboarding || {};
+    const newOnboarding = { ...currentOnboarding, ...updates };
+    
+    // Check if all steps are completed
+    const allCompleted = 
+      newOnboarding.qrPrinted && 
+      newOnboarding.brandingUploaded && 
+      newOnboarding.firstPlanCreated;
+    
+    if (allCompleted) {
+      newOnboarding.setupCompleted = true;
+    }
+    
+    const [updated] = await db.update(partnerAccounts)
+      .set({ onboardingStatus: newOnboarding })
+      .where(eq(partnerAccounts.id, partnerId))
+      .returning();
+    
+    res.json({
+      onboardingStatus: updated.onboardingStatus,
+      message: allCompleted ? "Onboarding completed!" : "Onboarding status updated",
+    });
+  } catch (error) {
+    console.error("Onboarding update error:", error);
+    res.status(500).json({ error: "Failed to update onboarding status" });
+  }
 });
 
 /**

@@ -568,6 +568,29 @@ export type InsertPageView = z.infer<typeof insertPageViewSchema>;
 // PARTNER ACCOUNTS - Authentication & Dashboard System
 // =============================================================================
 
+// Partner branding schema for type safety
+export const partnerBrandingSchema = z.object({
+  primaryColor: z.string().optional(), // HSL format: "220 80% 50%"
+  accentColor: z.string().optional(),
+  logoUrl: z.string().optional(),
+  welcomeText: z.string().optional(),
+  heroImageUrl: z.string().optional(),
+  tagline: z.string().optional(),
+});
+
+export type PartnerBranding = z.infer<typeof partnerBrandingSchema>;
+
+// Partner onboarding status schema
+export const partnerOnboardingSchema = z.object({
+  qrPrinted: z.boolean().default(false),
+  brandingUploaded: z.boolean().default(false),
+  firstPlanCreated: z.boolean().default(false),
+  welcomeEmailSent: z.boolean().default(false),
+  setupCompleted: z.boolean().default(false),
+});
+
+export type PartnerOnboarding = z.infer<typeof partnerOnboardingSchema>;
+
 // Partner accounts table for multi-partner SaaS
 export const partnerAccounts = pgTable("partner_accounts", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -575,11 +598,36 @@ export const partnerAccounts = pgTable("partner_accounts", {
   email: text("email").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
   subdomain: text("subdomain").notNull().unique(), // e.g., "oterovillage", "tweed"
-  branding: jsonb("branding").default({}), // { primaryColor, accentColor, logoUrl, etc. }
+  branding: jsonb("branding").default({}), // { primaryColor, accentColor, logoUrl, welcomeText }
+  onboardingStatus: jsonb("onboarding_status").default({}), // { qrPrinted, brandingUploaded, firstPlanCreated }
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   lastLoginAt: timestamp("last_login_at"),
 });
+
+// Partner QR codes table for tracking individual QR codes
+export const partnerQrCodes = pgTable("partner_qr_codes", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  partnerId: varchar("partner_id").references(() => partnerAccounts.id).notNull(),
+  label: text("label").notNull(), // e.g., "Front Desk", "Room Card", "Menu"
+  targetUrl: text("target_url").notNull(), // The URL the QR code points to
+  shortCode: text("short_code").notNull().unique(), // Short identifier for tracking
+  scanCount: integer("scan_count").default(0),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  lastScannedAt: timestamp("last_scanned_at"),
+});
+
+export type PartnerQrCode = typeof partnerQrCodes.$inferSelect;
+
+export const insertPartnerQrCodeSchema = createInsertSchema(partnerQrCodes).omit({
+  id: true,
+  scanCount: true,
+  createdAt: true,
+  lastScannedAt: true,
+});
+
+export type InsertPartnerQrCode = z.infer<typeof insertPartnerQrCodeSchema>;
 
 export const insertPartnerAccountSchema = createInsertSchema(partnerAccounts).omit({
   id: true,
