@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White-Label Settings - Partner Dashboard</title>
+  <link rel="stylesheet" href="whitelabel.css">
+</head>
+<body>
+  <header class="wl-header">
+    <div class="header-left">
+      <a href="/partner/dashboard" class="back-link" data-testid="link-back-dashboard">&larr; Back to Dashboard</a>
+      <h1>White-Label Customization</h1>
+    </div>
+    <div class="header-right">
+      <span id="partner-name" data-testid="text-partner-name"></span>
+    </div>
+  </header>
+
+  <main class="wl-main">
+    <section class="theme-section">
+      <h2>Theme Selection</h2>
+      <p class="section-description">Choose a preset theme for your branded pages.</p>
+      <div class="theme-grid" id="theme-grid" data-testid="grid-themes">
+        <div class="theme-card selected" data-theme="default" data-testid="theme-default">
+          <div class="theme-preview theme-preview-default"></div>
+          <span class="theme-label">Default</span>
+        </div>
+        <div class="theme-card" data-theme="modern" data-testid="theme-modern">
+          <div class="theme-preview theme-preview-modern"></div>
+          <span class="theme-label">Modern</span>
+        </div>
+        <div class="theme-card" data-theme="classic" data-testid="theme-classic">
+          <div class="theme-preview theme-preview-classic"></div>
+          <span class="theme-label">Classic</span>
+        </div>
+        <div class="theme-card" data-theme="minimal" data-testid="theme-minimal">
+          <div class="theme-preview theme-preview-minimal"></div>
+          <span class="theme-label">Minimal</span>
+        </div>
+        <div class="theme-card" data-theme="vibrant" data-testid="theme-vibrant">
+          <div class="theme-preview theme-preview-vibrant"></div>
+          <span class="theme-label">Vibrant</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="colors-section">
+      <h2>Brand Colors</h2>
+      <p class="section-description">Customize your brand colors (HSL format: "220 80% 50%").</p>
+      <div class="colors-grid">
+        <div class="color-field">
+          <label for="primary-color">Primary Color</label>
+          <div class="color-input-group">
+            <input type="color" id="primary-color-picker" class="color-picker" data-testid="input-primary-picker">
+            <input type="text" id="primary-color" placeholder="220 80% 50%" data-testid="input-primary-color">
+          </div>
+        </div>
+        <div class="color-field">
+          <label for="secondary-color">Secondary Color</label>
+          <div class="color-input-group">
+            <input type="color" id="secondary-color-picker" class="color-picker" data-testid="input-secondary-picker">
+            <input type="text" id="secondary-color" placeholder="180 60% 40%" data-testid="input-secondary-color">
+          </div>
+        </div>
+        <div class="color-field">
+          <label for="accent-color">Accent Color</label>
+          <div class="color-input-group">
+            <input type="color" id="accent-color-picker" class="color-picker" data-testid="input-accent-picker">
+            <input type="text" id="accent-color" placeholder="45 90% 55%" data-testid="input-accent-color">
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="save-colors-btn" data-testid="button-save-colors">Save Colors</button>
+    </section>
+
+    <section class="assets-section">
+      <h2>Brand Assets</h2>
+      <p class="section-description">Upload your logo, favicon, and background images.</p>
+      <div class="assets-grid">
+        <div class="asset-field">
+          <label for="logo-url">Logo URL</label>
+          <input type="url" id="logo-url" placeholder="https://example.com/logo.png" data-testid="input-logo-url">
+          <div class="asset-preview" id="logo-preview" data-testid="preview-logo"></div>
+        </div>
+        <div class="asset-field">
+          <label for="favicon-url">Favicon URL</label>
+          <input type="url" id="favicon-url" placeholder="https://example.com/favicon.ico" data-testid="input-favicon-url">
+          <div class="asset-preview asset-preview-small" id="favicon-preview" data-testid="preview-favicon"></div>
+        </div>
+        <div class="asset-field">
+          <label for="hero-image-url">Hero Image URL</label>
+          <input type="url" id="hero-image-url" placeholder="https://example.com/hero.jpg" data-testid="input-hero-url">
+          <div class="asset-preview asset-preview-wide" id="hero-preview" data-testid="preview-hero"></div>
+        </div>
+        <div class="asset-field">
+          <label for="background-url">Background Image URL</label>
+          <input type="url" id="background-url" placeholder="https://example.com/background.jpg" data-testid="input-background-url">
+          <div class="asset-preview asset-preview-wide" id="background-preview" data-testid="preview-background"></div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="save-assets-btn" data-testid="button-save-assets">Save Assets</button>
+    </section>
+
+    <section class="domain-section">
+      <h2>Custom Domain</h2>
+      <p class="section-description">Connect your own domain for a fully branded experience.</p>
+      <div class="domain-card" id="domain-card" data-testid="card-custom-domain">
+        <div class="domain-status" id="domain-status">
+          <span class="status-label">No custom domain configured</span>
+        </div>
+        <div class="domain-input-group">
+          <input type="text" id="custom-domain" placeholder="travel.yourcompany.com" data-testid="input-custom-domain">
+          <button class="btn btn-primary" id="save-domain-btn" data-testid="button-save-domain">Save Domain</button>
+        </div>
+        <div class="domain-verification" id="domain-verification" style="display: none;">
+          <h3>Verify Domain Ownership</h3>
+          <p>Add the following TXT record to your DNS settings:</p>
+          <div class="dns-record">
+            <div class="dns-field">
+              <span class="dns-label">Record Name:</span>
+              <code id="dns-record-name" data-testid="text-dns-name"></code>
+            </div>
+            <div class="dns-field">
+              <span class="dns-label">Record Value:</span>
+              <code id="dns-record-value" data-testid="text-dns-value"></code>
+            </div>
+          </div>
+          <button class="btn btn-outline" id="verify-domain-btn" data-testid="button-verify-domain">Verify Domain</button>
+          <button class="btn btn-danger" id="remove-domain-btn" data-testid="button-remove-domain">Remove Domain</button>
+        </div>
+        <div class="domain-verified" id="domain-verified" style="display: none;">
+          <span class="verified-badge">Verified</span>
+          <span id="verified-domain" data-testid="text-verified-domain"></span>
+          <button class="btn btn-danger btn-sm" id="remove-verified-domain-btn" data-testid="button-remove-verified-domain">Remove</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="css-section" id="css-section">
+      <h2>Custom CSS <span class="pro-badge">Pro/Enterprise</span></h2>
+      <p class="section-description">Inject custom CSS for advanced styling (max 50KB).</p>
+      <div class="css-editor-container">
+        <textarea id="custom-css" placeholder="/* Your custom CSS here */
+.partner-header {
+  background: linear-gradient(to right, #your-color, #another-color);
+}
+.partner-logo {
+  max-width: 150px;
+}" data-testid="textarea-custom-css"></textarea>
+        <div class="css-info">
+          <span id="css-size" data-testid="text-css-size">0 / 50,000 characters</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="save-css-btn" data-testid="button-save-css">Save Custom CSS</button>
+      <div class="upgrade-notice" id="css-upgrade-notice" style="display: none;">
+        <p>Custom CSS is available for Pro and Enterprise plans.</p>
+        <a href="billing.html" class="btn btn-outline" data-testid="link-upgrade-plan">Upgrade Plan</a>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h2>Live Preview</h2>
+      <p class="section-description">Preview how your branded page will look.</p>
+      <div class="preview-actions">
+        <a href="#" id="preview-link" class="btn btn-outline" target="_blank" data-testid="link-preview">Open Preview</a>
+        <button class="btn btn-outline" id="refresh-preview-btn" data-testid="button-refresh-preview">Refresh Preview</button>
+      </div>
+      <div class="preview-frame-container">
+        <iframe id="preview-iframe" class="preview-iframe" data-testid="iframe-preview"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" style="display: none;" data-testid="toast-notification">
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="whitelabel.js"></script>
+</body>
+</html>
