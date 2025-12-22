@@ -21,14 +21,18 @@ import {
   pageViews, 
   partnerAccounts,
   partnerQrCodes,
+  partnerTeamMembers,
+  teamMemberInviteSchema,
+  teamMemberUpdateRoleSchema,
   type PartnerAccount,
   type PartnerOnboarding,
   type PartnerBranding,
+  type PartnerTeamMember,
   partnerOnboardingSchema,
   partnerBrandingSchema,
 } from "@shared/schema";
 import { eq, and, desc, gte, sql } from "drizzle-orm";
-import { randomBytes } from "crypto";
+import crypto, { randomBytes } from "crypto";
 import { z } from "zod";
 import QRCode from "qrcode";
 import { promises as fs } from "fs";
@@ -801,6 +805,251 @@ router.get("/:partnerId/visitors", authenticatePartner, verifyOwnership, canView
   } catch (error) {
     console.error("Visitors error:", error);
     res.status(500).json({ error: "Failed to fetch visitor data" });
+  }
+});
+
+// =============================================================================
+// TEAM MANAGEMENT ROUTES
+// =============================================================================
+// These routes handle team member invitations, role updates, and removal.
+//
+// FUTURE ENHANCEMENTS - EMAIL INTEGRATION:
+// To add real email invites, integrate with a service like SendGrid, Mailgun, or AWS SES:
+// 1. Install the email SDK: npm install @sendgrid/mail
+// 2. In the POST /team/invite route, after creating the team member:
+//    - Generate a unique invite link using the inviteToken
+//    - Send an email with the invite link using your chosen email service
+// Example:
+//    const sgMail = require('@sendgrid/mail');
+//    sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+//    await sgMail.send({
+//      to: email,
+//      from: 'noreply@yourdomain.com',
+//      subject: 'You have been invited to join a team',
+//      html: `<p>Click <a href="https://yourdomain.com/accept-invite/${inviteToken}">here</a> to join.</p>`
+//    });
+//
+// PASSWORD SETUP:
+// To add password-based login for team members:
+// 1. Add a passwordHash field to partnerTeamMembers table
+// 2. Create an /accept-invite/:token endpoint that shows a password setup form
+// 3. Hash the password using bcrypt and store it
+// 4. Update the login flow to check team members table as well
+// =============================================================================
+
+/**
+ * GET /api/dashboard/:partnerId/team
+ * Get all team members for this partner
+ */
+router.get("/:partnerId/team", authenticatePartner, verifyOwnership, canView, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    const team = await db
+      .select()
+      .from(partnerTeamMembers)
+      .where(eq(partnerTeamMembers.partnerId, partnerId))
+      .orderBy(partnerTeamMembers.createdAt);
+    
+    res.json({ team });
+  } catch (error) {
+    console.error("Team fetch error:", error);
+    res.status(500).json({ error: "Failed to fetch team members" });
+  }
+});
+
+/**
+ * POST /api/dashboard/:partnerId/team/invite
+ * Invite a new team member
+ * 
+ * Body: { name, email, role }
+ * 
+ * NOTE: Currently creates a placeholder invite.
+ * FUTURE: Integrate email service here to send actual invite emails.
+ */
+router.post("/:partnerId/team/invite", authenticatePartner, verifyOwnership, ownerOnly, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    const validation = teamMemberInviteSchema.safeParse(req.body);
+    if (!validation.success) {
+      return res.status(400).json({ error: validation.error.errors[0].message });
+    }
+    
+    const { name, email, role } = validation.data;
+    
+    // Check if team member with this email already exists for this partner
+    const existingMember = await db
+      .select()
+      .from(partnerTeamMembers)
+      .where(
+        and(
+          eq(partnerTeamMembers.partnerId, partnerId),
+          eq(partnerTeamMembers.email, email)
+        )
+      )
+      .limit(1);
+    
+    if (existingMember.length > 0) {
+      return res.status(400).json({ error: "A team member with this email already exists" });
+    }
+    
+    // Generate a temporary invite token
+    // FUTURE: Use this token to create a secure invite link for email
+    const inviteToken = crypto.randomBytes(32).toString("hex");
+    
+    const [newMember] = await db
+      .insert(partnerTeamMembers)
+      .values({
+        partnerId,
+        name,
+        email,
+        role,
+        inviteToken,
+        inviteStatus: "pending",
+      })
+      .returning();
+    
+    // FUTURE: Send invite email here
+    // Example integration point:
+    // await sendInviteEmail({
+    //   to: email,
+    //   name,
+    //   inviteToken,
+    //   partnerName: partner.name,
+    //   inviteUrl: `${process.env.APP_URL}/accept-invite/${inviteToken}`
+    // });
+    
+    res.status(201).json({
+      message: "Team member invited successfully",
+      member: newMember,
+      // PLACEHOLDER: In production, this would be sent via email
+      inviteLink: `/accept-invite/${inviteToken}`,
+    });
+  } catch (error) {
+    console.error("Team invite error:", error);
+    res.status(500).json({ error: "Failed to invite team member" });
+  }
+});
+
+/**
+ * POST /api/dashboard/:partnerId/team/update-role
+ * Update a team member's role
+ * 
+ * Body: { userId, role }
+ */
+router.post("/:partnerId/team/update-role", authenticatePartner, verifyOwnership, ownerOnly, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    const validation = teamMemberUpdateRoleSchema.safeParse(req.body);
+    if (!validation.success) {
+      return res.status(400).json({ error: validation.error.errors[0].message });
+    }
+    
+    const { userId, role } = validation.data;
+    
+    // Find the team member
+    const [existingMember] = await db
+      .select()
+      .from(partnerTeamMembers)
+      .where(
+        and(
+          eq(partnerTeamMembers.partnerId, partnerId),
+          eq(partnerTeamMembers.userId, userId)
+        )
+      )
+      .limit(1);
+    
+    if (!existingMember) {
+      return res.status(404).json({ error: "Team member not found" });
+    }
+    
+    // Update the role
+    const [updatedMember] = await db
+      .update(partnerTeamMembers)
+      .set({ role })
+      .where(eq(partnerTeamMembers.userId, userId))
+      .returning();
+    
+    res.json({
+      message: "Role updated successfully",
+      member: updatedMember,
+    });
+  } catch (error) {
+    console.error("Update role error:", error);
+    res.status(500).json({ error: "Failed to update team member role" });
+  }
+});
+
+/**
+ * POST /api/dashboard/:partnerId/team/remove
+ * Remove a team member
+ * 
+ * Body: { userId }
+ */
+router.post("/:partnerId/team/remove", authenticatePartner, verifyOwnership, ownerOnly, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    const { userId } = req.body;
+    
+    if (!userId) {
+      return res.status(400).json({ error: "User ID is required" });
+    }
+    
+    // Find the team member
+    const [existingMember] = await db
+      .select()
+      .from(partnerTeamMembers)
+      .where(
+        and(
+          eq(partnerTeamMembers.partnerId, partnerId),
+          eq(partnerTeamMembers.userId, userId)
+        )
+      )
+      .limit(1);
+    
+    if (!existingMember) {
+      return res.status(404).json({ error: "Team member not found" });
+    }
+    
+    // Delete the team member
+    await db
+      .delete(partnerTeamMembers)
+      .where(
+        and(
+          eq(partnerTeamMembers.partnerId, partnerId),
+          eq(partnerTeamMembers.userId, userId)
+        )
+      );
+    
+    res.json({
+      message: "Team member removed successfully",
+    });
+  } catch (error) {
+    console.error("Remove member error:", error);
+    res.status(500).json({ error: "Failed to remove team member" });
   }
 });
 
