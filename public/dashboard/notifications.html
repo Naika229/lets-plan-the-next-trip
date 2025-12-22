@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Settings - PlanTheNextTrip Partner Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <style>
+    .notifications-page {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .page-header {
+      margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+      font-size: 1.75rem;
+      margin: 0 0 0.5rem 0;
+      color: var(--text-primary);
+    }
+
+    .page-header p {
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .section {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0 0 1rem 0;
+      color: var(--text-primary);
+    }
+
+    .preference-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .preference-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .preference-group-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    .preference-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preference-item:last-child {
+      border-bottom: none;
+    }
+
+    .preference-info {
+      flex: 1;
+    }
+
+    .preference-label {
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .preference-description {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 48px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--border);
+      border-radius: 24px;
+      transition: background-color 0.2s;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    input:checked + .toggle-slider {
+      background-color: var(--primary);
+    }
+
+    input:checked + .toggle-slider:before {
+      transform: translateX(24px);
+    }
+
+    .notification-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .notification-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .notification-item:last-child {
+      border-bottom: none;
+    }
+
+    .notification-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .notification-icon.trial { background: #dbeafe; }
+    .notification-icon.billing { background: #dcfce7; }
+    .notification-icon.team { background: #fae8ff; }
+    .notification-icon.qr { background: #fef3c7; }
+    .notification-icon.onboarding { background: #e0e7ff; }
+    .notification-icon.admin { background: #fee2e2; }
+
+    .notification-content {
+      flex: 1;
+    }
+
+    .notification-subject {
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .notification-message {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.25rem;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .notification-time {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+    }
+
+    .notification-badge {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .badge-email { background: #dbeafe; color: #1d4ed8; }
+    .badge-sms { background: #dcfce7; color: #16a34a; }
+    .badge-push { background: #fae8ff; color: #9333ea; }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .save-indicator {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .save-indicator.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .integration-note {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+      color: #92400e;
+    }
+
+    .integration-note strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .notifications-page {
+        padding: 1rem;
+      }
+
+      .preference-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .notification-item {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .notification-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="notifications-page">
+    <header class="page-header">
+      <a href="/dashboard/" class="back-link" data-testid="link-back-dashboard">&larr; Back to Dashboard</a>
+      <h1>Notification Settings</h1>
+      <p>Manage how and when you receive notifications from PlanTheNextTrip</p>
+    </header>
+
+    <!-- Integration Note -->
+    <div class="integration-note">
+      <strong>Developer Note:</strong>
+      Email and SMS notifications are currently in placeholder mode. 
+      Integrate SendGrid for email and Twilio for SMS to enable real notifications.
+      See <code>server/services/notificationService.ts</code> for integration points.
+    </div>
+
+    <!-- Notification Preferences -->
+    <section class="section">
+      <h2 class="section-title">Notification Channels</h2>
+      
+      <div class="preference-group">
+        <div class="preference-group-title">Delivery Methods</div>
+        
+        <div class="preference-item">
+          <div class="preference-info">
+            <div class="preference-label">Email Notifications</div>
+            <div class="preference-description">Receive notifications via email</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="pref-email" data-testid="toggle-email" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="preference-item">
+          <div class="preference-info">
+            <div class="preference-label">SMS Notifications</div>
+            <div class="preference-description">Receive important alerts via text message</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="pref-sms" data-testid="toggle-sms">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="preference-item">
+          <div class="preference-info">
+            <div class="preference-label">Push Notifications</div>
+            <div class="preference-description">Browser push notifications (coming soon)</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="pref-push" data-testid="toggle-push" disabled>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notification Types -->
+    <section class="section">
+      <h2 class="section-title">Notification Types</h2>
+      
+      <div class="preference-group">
+        <div class="preference-group-title">Account & Billing</div>
+        
+        <div class="preference-item">
+          <div class="preference-info">
+            <div class="preference-label">Trial Reminders</div>
+            <div class="preference-description">Alerts when your trial is expiring (7 days, 3 days, 1 day)</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="pref-trial" data-testid="toggle-trial-reminders" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="preference-item">
+          <div class="preference-info">
+            <div class="preference-label">Billing Notifications</div>
+            <div class="preference-description">Payment receipts and subscription updates</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="pref-billing" data-testid="toggle-billing" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="preference-group">
+        <div class="preference-group-title">Activity & Insights</div>
+        
+        <div class="preference-item">
+          <div class="preference-info">
+            <div class="preference-label">QR Scan Alerts</div>
+            <div class="preference-description">Milestone notifications when your QR codes reach scan thresholds</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="pref-scans" data-testid="toggle-scan-alerts" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="preference-item">
+          <div class="preference-info">
+            <div class="preference-label">Marketing Emails</div>
+            <div class="preference-description">Tips, features, and product updates</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="pref-marketing" data-testid="toggle-marketing">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Notifications -->
+    <section class="section">
+      <h2 class="section-title">Recent Notifications</h2>
+      
+      <ul class="notification-list" id="notification-list" data-testid="list-notifications">
+        <!-- Notifications will be populated by JavaScript -->
+        <li class="empty-state" id="empty-state">
+          <div class="empty-state-icon">&#128276;</div>
+          <p>No notifications yet</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Save Indicator -->
+    <div class="save-indicator" id="save-indicator" data-testid="indicator-saved">
+      Preferences saved
+    </div>
+  </div>
+
+  <script src="notifications.js"></script>
+</body>
+</html>

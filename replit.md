@@ -161,3 +161,49 @@ Detailed placeholder comments explain how to integrate:
 - **Twilio**: For SMS notifications
 - **Cron Jobs**: For scheduled notification triggers
 See `server/middleware/checkTrial.ts` and `public/dashboard/trial.js` for integration points.
+
+## Notification System
+
+The platform includes a comprehensive notification system with placeholder logic for email/SMS.
+
+### Notification Service (`server/services/notificationService.ts`):
+Provides functions for all notification types:
+- `sendTrialReminder(partnerId, email, daysRemaining, partnerName)`
+- `sendTrialExpired(partnerId, email, partnerName)`
+- `sendOnboardingNudge(partnerId, email, nudgeType, partnerName)`
+- `sendQRScanAlert(partnerId, email, qrCodeLabel, scanCount, partnerName)`
+- `sendBillingReceipt(partnerId, email, planName, amount, invoiceUrl, partnerName)`
+- `sendTeamInvite(partnerId, inviteeEmail, inviterName, partnerName, inviteLink)`
+- `sendAdminAlert(partnerId, adminEmail, alertType, details)`
+
+### Notification API Endpoints (`/api/notifications/`):
+- `GET /:partnerId` - Get recent notifications for a partner
+- `GET /preferences/:partnerId` - Get notification preferences
+- `POST /preferences` - Update notification preferences
+- `POST /send` - Manually trigger a notification (testing/admin)
+- `GET /admin/all` - Get all notifications (admin)
+- `POST /webhook/sendgrid` - SendGrid webhook (placeholder)
+- `POST /webhook/twilio` - Twilio webhook (placeholder)
+
+### Notification Dashboard:
+Available at `/dashboard/notifications.html` for partners to:
+- Toggle email/SMS/push notification channels
+- Enable/disable specific notification types
+- View recent notification history
+
+### Email/SMS Provider Integration (Future):
+The service contains detailed comments for integrating:
+- **SendGrid**: `npm install @sendgrid/mail` + SENDGRID_API_KEY
+- **Mailgun**: `npm install mailgun.js form-data` + MAILGUN_API_KEY
+- **Resend**: `npm install resend` + RESEND_API_KEY
+- **Twilio**: `npm install twilio` + TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN
+
+### Scheduled Notifications (Cron):
+Use `node-cron` for scheduled notifications:
+```javascript
+import cron from 'node-cron';
+import { checkAndSendTrialReminders } from './services/notificationService';
+
+// Run daily at 9 AM
+cron.schedule('0 9 * * *', checkAndSendTrialReminders);
+```
