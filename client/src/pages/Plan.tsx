@@ -222,6 +222,10 @@ export function Plan() {
   const { t, language } = useLanguage();
   
   const formatLocalizedDate = (dateStr: string) => {
+    const dayMatch = dateStr.match(/^Day (\d+)$/);
+    if (dayMatch) {
+      return language === "es" ? `Día ${dayMatch[1]}` : dateStr;
+    }
     const parts = dateStr.match(/(\w+), (\w+) (\d+)/);
     if (!parts) return dateStr;
     const [, weekday, month, dayNum] = parts;
@@ -1795,20 +1799,20 @@ export function Plan() {
             className="w-full mt-4"
             onClick={() => {
               const lastDay = tripPlan.itinerary[tripPlan.itinerary.length - 1];
-              const newDayNumber = lastDay.day + 1;
+              const newDayNumber = lastDay.day;
               const newDay: ItineraryDay = {
                 day: newDayNumber,
-                date: `Day ${newDayNumber}`,
+                date: "",
                 title: `Day ${newDayNumber}`,
                 activities: [],
                 dailyBudget: 0,
               };
-              // Insert before departure (last day)
-              const updatedItinerary = [
+              const newItinerary = [
                 ...tripPlan.itinerary.slice(0, -1),
                 newDay,
-                { ...tripPlan.itinerary[tripPlan.itinerary.length - 1], day: newDayNumber + 1 },
+                tripPlan.itinerary[tripPlan.itinerary.length - 1],
               ];
+              const updatedItinerary = recalculateDayDates(newItinerary, tripPlan.preferences.startDate);
               setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
               setExpandedDays(prev => new Set([...Array.from(prev), newDayNumber]));
               toast({ title: t.plan.dayAdded, description: `${t.plan.day} ${newDayNumber} ${t.plan.dayAddedToTrip}` });
