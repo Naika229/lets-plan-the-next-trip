@@ -780,3 +780,64 @@ export const partnerSessions = pgTable("partner_sessions", {
 });
 
 export type PartnerSession = typeof partnerSessions.$inferSelect;
+
+// =============================================================================
+// PARTNER TEAM MEMBERS
+// =============================================================================
+// Allows partners to invite and manage team members with role-based access.
+// Team members can be owners (full control), editors (can modify), or viewers (read-only).
+//
+// FUTURE ENHANCEMENTS:
+// - Real email invites: Integrate with SendGrid/Mailgun to send invitation emails
+// - Password setup: Add a passwordHash field and registration flow for team members
+// - Two-factor auth: Add 2FA fields for enhanced security
+// =============================================================================
+
+export const partnerTeamMembers = pgTable("partner_team_members", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  partnerId: varchar("partner_id").references(() => partnerAccounts.id).notNull(),
+  userId: varchar("user_id").default(sql`gen_random_uuid()`), // Unique ID for this team member
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  role: text("role").notNull().default("viewer"), // "owner", "editor", "viewer"
+  
+  // Invite tracking
+  inviteToken: text("invite_token"), // Token for email invite link (placeholder for future email integration)
+  inviteStatus: text("invite_status").default("pending"), // "pending", "accepted", "expired"
+  invitedAt: timestamp("invited_at").defaultNow(),
+  acceptedAt: timestamp("accepted_at"),
+  
+  // Auth fields (for future password setup)
+  // FUTURE: Add passwordHash for team member login
+  // passwordHash: text("password_hash"),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  lastLoginAt: timestamp("last_login_at"),
+});
+
+export const insertPartnerTeamMemberSchema = createInsertSchema(partnerTeamMembers).omit({
+  id: true,
+  userId: true,
+  inviteToken: true,
+  inviteStatus: true,
+  invitedAt: true,
+  acceptedAt: true,
+  createdAt: true,
+  lastLoginAt: true,
+});
+
+export const teamMemberInviteSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email"),
+  role: z.enum(["owner", "editor", "viewer"]),
+});
+
+export const teamMemberUpdateRoleSchema = z.object({
+  userId: z.string(),
+  role: z.enum(["owner", "editor", "viewer"]),
+});
+
+export type PartnerTeamMember = typeof partnerTeamMembers.$inferSelect;
+export type InsertPartnerTeamMember = z.infer<typeof insertPartnerTeamMemberSchema>;
+export type TeamMemberInvite = z.infer<typeof teamMemberInviteSchema>;
+export type TeamMemberUpdateRole = z.infer<typeof teamMemberUpdateRoleSchema>;
