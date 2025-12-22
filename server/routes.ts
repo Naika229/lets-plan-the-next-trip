@@ -21,6 +21,7 @@ import { getAllPartners, getPartnerBySubdomain } from "@shared/partners";
 import partnerRoutes from "./routes/partners";
 import dashboardRoutes from "./routes/dashboard";
 import analyticsRoutes from "./routes/analytics";
+import adminRoutes from "./routes/admin";
 
 // Collaborative trip planning rooms
 interface TripRoom {
@@ -263,6 +264,8 @@ export async function registerRoutes(
   app.use("/api/dashboard", dashboardRoutes);
   // Analytics tracking and retrieval
   app.use("/api/analytics", analyticsRoutes);
+  // Admin panel (founder-only access)
+  app.use("/api/admin", adminRoutes);
   
   // ========== PARTNER API ROUTES ==========
   
