@@ -173,6 +173,7 @@ export const translations = {
       allRegions: "All Regions",
       attractions: "Attractions",
       visitWebsite: "Visit Website",
+      popularVideos: "Popular Videos",
     },
     myTrips: {
       title: "My Saved Trips",
@@ -391,6 +392,7 @@ export const translations = {
       allRegions: "Todas las Regiones",
       attractions: "Atracciones",
       visitWebsite: "Visitar Sitio Web",
+      popularVideos: "Videos Populares",
     },
     myTrips: {
       title: "Mis Viajes Guardados",

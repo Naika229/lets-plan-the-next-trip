@@ -3,10 +3,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { MapPin, Search, Star, ArrowRight, Thermometer, ExternalLink, Palmtree, AlertCircle } from "lucide-react";
+import { MapPin, Search, Star, ArrowRight, Thermometer, ExternalLink, Palmtree, AlertCircle, Play } from "lucide-react";
 import { puertoRicoTowns, getAllRegions } from "@/data/puertoRicoTowns";
 import { useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { useLanguage } from "@/contexts/LanguageContext";
 import {
   Accordion,
   AccordionContent,
@@ -17,6 +18,7 @@ import {
 export function Destinations() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   const regions = getAllRegions();
 
@@ -151,19 +153,18 @@ export function Destinations() {
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </Link>
-                  {town.website && (
-                    <a 
-                      href={town.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <Button variant="outline" size="sm" className="w-full">
-                        Official Website
-                        <ExternalLink className="ml-2 h-4 w-4" />
-                      </Button>
-                    </a>
-                  )}
+                  <a 
+                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(town.name + ' Puerto Rico travel')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <Button variant="outline" size="sm" className="w-full">
+                      <Play className="mr-2 h-4 w-4" />
+                      {t.destinations.popularVideos}
+                      <ExternalLink className="ml-2 h-4 w-4" />
+                    </Button>
+                  </a>
                 </div>
               </div>
             </CardContent>
