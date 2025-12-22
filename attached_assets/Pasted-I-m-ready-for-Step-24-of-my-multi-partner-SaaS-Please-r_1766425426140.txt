@@ -1,0 +1,25 @@
+I’m ready for Step 24 of my multi‑partner SaaS.Please refactor and harden my app for Multi‑Tenant Scaling + Load Balancing.1. Tenant Resolver Middleware:
+Create /middleware/tenantResolver.js that:• determines the current tenant/partner from:• JWT (for dashboard/admin routes),
+• hostname (for public partner pages with subdomains or custom domains),
+• or :partnerId route params as a fallback.
+
+• sets req.tenantId (and req.partnerId) consistently.
+2. Apply Tenant Middleware:• Update partner‑scoped routes (dashboard, billing, analytics, media, marketplace, etc.) to use tenantResolver.
+• Ensure data queries always use req.tenantId instead of relying on raw params.
+3. Multi‑Tenant Data Access:• Centralize partner fetching in a helper (e.g., /services/partnerService.js) with functions like:• getPartnerById(tenantId)
+• updatePartner(tenantId, updates)
+
+• Replace scattered partner data reads/writes with calls to this service.
+• Add comments explaining that this is where we can later plug in a real database and sharding per tenant.
+4. Stateless Scaling Prep:• Review any usage of app.locals or in‑memory partner arrays and refactor to the partner service.
+• In /services/cache.js, add comments and a small interface so it can later be swapped with Redis or a distributed cache.
+5. Public Hostname Routing:• Update the public partner route logic so that:• if the incoming request host matches a customDomain, it maps to that partner.
+• if it matches a subdomain pattern (like airportname.mydomain.com), it maps to that partner.
+
+• Use the tenant resolver to attach req.tenantId based on host.
+6. Admin Panel (Scaling Awareness):• Update admin.js to include a placeholder “Scaling & Nodes” section showing:• number of app instances (placeholder)
+• request rate (placeholder)
+• average response time (placeholder)
+
+• Add comments explaining how real load balancer / monitoring data could plug in later.
+After generating the code, explain which files were added or updated and how the multi‑tenant + scaling structure works end‑to‑end.
