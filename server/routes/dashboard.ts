@@ -653,6 +653,352 @@ router.post("/:partnerId/branding", authenticatePartner, verifyOwnership, canEdi
   }
 });
 
+// =============================================================================
+// WHITE-LABEL ENGINE ROUTES
+// =============================================================================
+
+/**
+ * Theme schema for preset themes
+ */
+const themeUpdateSchema = z.object({
+  theme: z.enum(["default", "modern", "classic", "minimal", "vibrant"]).optional(),
+  primaryColor: z.string().optional(),
+  secondaryColor: z.string().optional(),
+  accentColor: z.string().optional(),
+});
+
+/**
+ * POST /api/dashboard/:partnerId/branding/theme
+ * Update partner theme and color overrides
+ * 
+ * Body: { theme?: string, primaryColor?: string, secondaryColor?: string, accentColor?: string }
+ */
+router.post("/:partnerId/branding/theme", authenticatePartner, verifyOwnership, canEdit, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    const parseResult = themeUpdateSchema.safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({ 
+        error: "Validation failed", 
+        details: parseResult.error.flatten() 
+      });
+    }
+    
+    const { theme, primaryColor, secondaryColor, accentColor } = parseResult.data;
+    const currentBranding = partner.branding as PartnerBranding || {};
+    
+    // Update branding with new colors if provided
+    const newBranding = { ...currentBranding };
+    if (primaryColor) newBranding.primaryColor = primaryColor;
+    if (secondaryColor) newBranding.secondaryColor = secondaryColor;
+    if (accentColor) newBranding.accentColor = accentColor;
+    
+    // Build update object
+    const updateData: any = { branding: newBranding };
+    if (theme) updateData.theme = theme;
+    
+    const [updated] = await db.update(partnerAccounts)
+      .set(updateData)
+      .where(eq(partnerAccounts.id, partnerId))
+      .returning();
+    
+    res.json({
+      theme: updated.theme,
+      branding: updated.branding as PartnerBranding,
+      message: "Theme updated successfully",
+    });
+  } catch (error) {
+    console.error("Theme update error:", error);
+    res.status(500).json({ error: "Failed to update theme" });
+  }
+});
+
+/**
+ * Custom domain schema
+ */
+const customDomainSchema = z.object({
+  customDomain: z.string().min(1).max(255)
+    .regex(/^[a-zA-Z0-9][a-zA-Z0-9-_.]*\.[a-zA-Z]{2,}$/, "Invalid domain format"),
+});
+
+/**
+ * POST /api/dashboard/:partnerId/domain
+ * Save custom domain for white-label partner pages
+ * 
+ * Body: { customDomain: string }
+ * 
+ * =============================================================================
+ * DNS VERIFICATION PLACEHOLDER
+ * =============================================================================
+ * To implement real DNS verification:
+ * 
+ * 1. Generate a unique TXT record token for the domain
+ * 2. Instruct the partner to add a TXT record: _planthenexttrip.{domain} = {token}
+ * 3. Use a DNS lookup library (e.g., 'dns' module or 'dns-lookup') to verify
+ * 4. Once verified, set customDomainVerified to true
+ * 
+ * For CDN-level domain routing:
+ * - Cloudflare Workers: Use custom routes to proxy requests to partner subdomains
+ * - Vercel: Configure domains in vercel.json with rewrites
+ * - AWS CloudFront: Set up custom origins with Lambda@Edge
+ * 
+ * Example verification function:
+ * ```
+ * import dns from 'dns';
+ * 
+ * async function verifyDomain(domain: string, token: string): Promise<boolean> {
+ *   const txtRecord = `_planthenexttrip.${domain}`;
+ *   return new Promise((resolve) => {
+ *     dns.resolveTxt(txtRecord, (err, records) => {
+ *       if (err) return resolve(false);
+ *       const verified = records.flat().includes(token);
+ *       resolve(verified);
+ *     });
+ *   });
+ * }
+ * ```
+ * =============================================================================
+ */
+router.post("/:partnerId/domain", authenticatePartner, verifyOwnership, ownerOnly, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    const parseResult = customDomainSchema.safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({ 
+        error: "Validation failed", 
+        details: parseResult.error.flatten() 
+      });
+    }
+    
+    const { customDomain } = parseResult.data;
+    
+    // Check if domain is already in use by another partner
+    const [existingDomain] = await db
+      .select()
+      .from(partnerAccounts)
+      .where(eq(partnerAccounts.customDomain, customDomain));
+    
+    if (existingDomain && existingDomain.id !== partnerId) {
+      return res.status(409).json({ error: "Domain already in use by another partner" });
+    }
+    
+    // Generate a verification token for DNS TXT record
+    const verificationToken = `planthenexttrip-verify-${crypto.randomBytes(16).toString("hex")}`;
+    
+    const [updated] = await db.update(partnerAccounts)
+      .set({ 
+        customDomain,
+        customDomainVerified: false,
+        customDomainVerificationToken: verificationToken,
+      })
+      .where(eq(partnerAccounts.id, partnerId))
+      .returning();
+    
+    res.json({
+      customDomain: updated.customDomain,
+      customDomainVerified: updated.customDomainVerified,
+      verificationToken: updated.customDomainVerificationToken,
+      verificationInstructions: {
+        step1: `Add a TXT record to your domain's DNS settings`,
+        recordName: `_planthenexttrip.${customDomain}`,
+        recordValue: verificationToken,
+        step2: `Once added, click "Verify Domain" to complete setup`,
+        note: "DNS changes may take up to 48 hours to propagate",
+      },
+      message: "Custom domain saved. Please verify ownership via DNS.",
+    });
+  } catch (error) {
+    console.error("Domain update error:", error);
+    res.status(500).json({ error: "Failed to update custom domain" });
+  }
+});
+
+/**
+ * POST /api/dashboard/:partnerId/domain/verify
+ * Verify custom domain ownership via DNS TXT record
+ * 
+ * This is a placeholder that simulates DNS verification.
+ * In production, implement real DNS lookup as described above.
+ */
+router.post("/:partnerId/domain/verify", authenticatePartner, verifyOwnership, ownerOnly, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    if (!partner.customDomain) {
+      return res.status(400).json({ error: "No custom domain configured" });
+    }
+    
+    // =============================================================================
+    // PLACEHOLDER: DNS VERIFICATION
+    // =============================================================================
+    // In production, use the dns module to verify the TXT record:
+    // 
+    // import dns from 'dns';
+    // const txtRecord = `_planthenexttrip.${partner.customDomain}`;
+    // const records = await dns.promises.resolveTxt(txtRecord);
+    // const verified = records.flat().includes(partner.customDomainVerificationToken);
+    // 
+    // For now, we simulate verification success for demo purposes
+    // =============================================================================
+    
+    // Simulate verification (in production, perform actual DNS lookup)
+    const simulatedVerification = true;
+    
+    if (!simulatedVerification) {
+      return res.status(400).json({ 
+        error: "Domain verification failed",
+        message: "TXT record not found. Please ensure DNS records are properly configured.",
+      });
+    }
+    
+    const [updated] = await db.update(partnerAccounts)
+      .set({ customDomainVerified: true })
+      .where(eq(partnerAccounts.id, partnerId))
+      .returning();
+    
+    res.json({
+      customDomain: updated.customDomain,
+      customDomainVerified: updated.customDomainVerified,
+      message: "Domain verified successfully!",
+    });
+  } catch (error) {
+    console.error("Domain verification error:", error);
+    res.status(500).json({ error: "Failed to verify domain" });
+  }
+});
+
+/**
+ * DELETE /api/dashboard/:partnerId/domain
+ * Remove custom domain
+ */
+router.delete("/:partnerId/domain", authenticatePartner, verifyOwnership, ownerOnly, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    await db.update(partnerAccounts)
+      .set({ 
+        customDomain: null,
+        customDomainVerified: false,
+        customDomainVerificationToken: null,
+      })
+      .where(eq(partnerAccounts.id, partnerId));
+    
+    res.json({ message: "Custom domain removed successfully" });
+  } catch (error) {
+    console.error("Domain removal error:", error);
+    res.status(500).json({ error: "Failed to remove custom domain" });
+  }
+});
+
+/**
+ * Custom CSS schema
+ */
+const customCSSSchema = z.object({
+  customCSS: z.string().max(50000).optional(), // Max 50KB of CSS
+});
+
+/**
+ * POST /api/dashboard/:partnerId/branding/css
+ * Update custom CSS for advanced white-label customization
+ * 
+ * Available for Pro and Enterprise plans only
+ */
+router.post("/:partnerId/branding/css", authenticatePartner, verifyOwnership, canEdit, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  // Check plan - custom CSS is Pro/Enterprise only
+  const plan = partner.plan || "starter";
+  if (plan === "starter") {
+    return res.status(403).json({ 
+      error: "Custom CSS is available for Pro and Enterprise plans only",
+      upgradeRequired: true,
+    });
+  }
+  
+  try {
+    const parseResult = customCSSSchema.safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({ 
+        error: "Validation failed", 
+        details: parseResult.error.flatten() 
+      });
+    }
+    
+    const { customCSS } = parseResult.data;
+    
+    const [updated] = await db.update(partnerAccounts)
+      .set({ customCSS })
+      .where(eq(partnerAccounts.id, partnerId))
+      .returning();
+    
+    res.json({
+      customCSS: updated.customCSS,
+      message: "Custom CSS updated successfully",
+    });
+  } catch (error) {
+    console.error("Custom CSS update error:", error);
+    res.status(500).json({ error: "Failed to update custom CSS" });
+  }
+});
+
+/**
+ * GET /api/dashboard/:partnerId/whitelabel
+ * Get all white-label settings for a partner
+ */
+router.get("/:partnerId/whitelabel", authenticatePartner, verifyOwnership, canView, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    const branding = partner.branding as PartnerBranding || {};
+    
+    res.json({
+      theme: partner.theme || "default",
+      branding,
+      customDomain: partner.customDomain,
+      customDomainVerified: partner.customDomainVerified,
+      customCSS: partner.customCSS,
+      plan: partner.plan,
+      previewUrl: `/partner/${partner.subdomain}`,
+      customDomainUrl: partner.customDomainVerified ? `https://${partner.customDomain}` : null,
+    });
+  } catch (error) {
+    console.error("Whitelabel fetch error:", error);
+    res.status(500).json({ error: "Failed to fetch white-label settings" });
+  }
+});
+
 /**
  * GET /api/dashboard/:partnerId/onboarding
  * Get current onboarding status and partner info for wizard

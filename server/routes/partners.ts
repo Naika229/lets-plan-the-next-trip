@@ -251,4 +251,90 @@ router.post("/verify-token", async (req: Request, res: Response) => {
   });
 });
 
+/**
+ * GET /api/partner/by-domain/:domain
+ * Look up partner by custom domain for white-label routing
+ * 
+ * This endpoint is used by middleware to route custom domain requests
+ * to the appropriate partner's branded experience.
+ * 
+ * =============================================================================
+ * CDN-LEVEL DOMAIN ROUTING
+ * =============================================================================
+ * To implement production-grade custom domain routing:
+ * 
+ * 1. Cloudflare Workers:
+ *    - Create a Worker that intercepts requests
+ *    - Check the Host header against your database
+ *    - Proxy to the appropriate partner subdomain or origin
+ *    
+ *    Example:
+ *    ```
+ *    addEventListener('fetch', event => {
+ *      const host = event.request.headers.get('Host');
+ *      // Look up partner by custom domain
+ *      // Rewrite request to partner's origin
+ *    });
+ *    ```
+ * 
+ * 2. Vercel (vercel.json):
+ *    ```
+ *    {
+ *      "rewrites": [
+ *        { "source": "/:path*", "destination": "/api/partner-proxy/:path*" }
+ *      ]
+ *    }
+ *    ```
+ * 
+ * 3. AWS CloudFront + Lambda@Edge:
+ *    - Create a Lambda@Edge function for viewer-request
+ *    - Look up partner and modify the request origin
+ * 
+ * 4. Nginx (self-hosted):
+ *    ```
+ *    server {
+ *      server_name ~^(?<subdomain>.+)\.customdomain\.com$;
+ *      location / {
+ *        proxy_pass http://localhost:5000/partner/$subdomain;
+ *      }
+ *    }
+ *    ```
+ * =============================================================================
+ */
+router.get("/by-domain/:domain", async (req: Request, res: Response) => {
+  const { domain } = req.params;
+  
+  try {
+    // Look up partner by custom domain
+    const [partner] = await db
+      .select()
+      .from(partnerAccounts)
+      .where(eq(partnerAccounts.customDomain, domain));
+    
+    if (!partner) {
+      return res.status(404).json({ error: "Partner not found for this domain" });
+    }
+    
+    // Only return if domain is verified
+    if (!partner.customDomainVerified) {
+      return res.status(403).json({ 
+        error: "Domain not verified",
+        message: "This domain has not been verified yet",
+      });
+    }
+    
+    // Return partner data for routing (excluding sensitive fields)
+    const { passwordHash, stripeCustomerId, stripeSubscriptionId, ...safePartner } = partner;
+    
+    res.json({
+      partner: safePartner,
+      subdomain: partner.subdomain,
+      redirectUrl: `/partner/${partner.subdomain}`,
+    });
+  } catch (error) {
+    console.error("Domain lookup error:", error);
+    res.status(500).json({ error: "Failed to look up partner" });
+  }
+});
+
 export default router;
