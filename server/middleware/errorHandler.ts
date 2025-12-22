@@ -172,11 +172,17 @@ export function errorHandler(
 }
 
 /**
- * 404 handler for unmatched routes
+ * 404 handler for unmatched API routes only
+ * Note: This should only catch /api/* routes - frontend routes are handled by Vite
  */
 export function notFoundHandler(req: Request, res: Response, next: NextFunction) {
-  const err = new NotFoundError(`Route ${req.method} ${req.path} not found`);
-  next(err);
+  // Only handle API routes - let frontend routes pass through to Vite
+  if (req.path.startsWith("/api/")) {
+    const err = new NotFoundError(`Route ${req.method} ${req.path} not found`);
+    return next(err);
+  }
+  // For non-API routes, let Vite handle them
+  next();
 }
 
 /**
