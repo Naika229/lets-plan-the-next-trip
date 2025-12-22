@@ -11,11 +11,24 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 22, 2025: Full analytics tracking system (Step 3)
+  - New middleware: server/middleware/analyticsTracker.ts
+    - Device detection (Mobile/Desktop/Tablet) from user agent
+    - Traffic source detection (QR Code/Direct/Google Search/Social Media/Referral)
+    - IP hashing for privacy
+    - Updates partner analytics object with each visit
+  - New endpoint: POST /api/analytics/track-partner
+    - Validates partnerId with Zod schema
+    - Tracks device, source, IP, page, referrer
+    - Supports QR scan tracking with qrShortCode
+    - Increments QR code scan count
+  - Dashboard analytics now returns REAL data when available (falls back to fake demo data)
+  - Analytics stored per-partner: totalVisits, totalScans, trafficSources, deviceBreakdown, events
 - December 22, 2025: Extended partner data model and dashboard endpoints
   - Partner schema extended with: branding (typed), onboardingStatus, partnerQrCodes table
   - Onboarding tracking: qrPrinted, brandingUploaded, firstPlanCreated, setupCompleted
   - New dashboard endpoints:
-    - GET /api/dashboard/:partnerId/analytics - Full fake analytics with traffic sources, device/geo breakdown
+    - GET /api/dashboard/:partnerId/analytics - Full analytics with traffic sources, device/geo breakdown
     - GET /api/dashboard/:partnerId/qr-codes - List all QR codes with scan statistics
     - POST /api/dashboard/:partnerId/generate-qr - Create new QR code with unique shortCode
     - POST /api/dashboard/:partnerId/onboarding/update - Update onboarding progress

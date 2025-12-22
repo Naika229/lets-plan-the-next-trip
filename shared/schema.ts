@@ -591,6 +591,19 @@ export const partnerOnboardingSchema = z.object({
 
 export type PartnerOnboarding = z.infer<typeof partnerOnboardingSchema>;
 
+// Analytics event schema
+export const analyticsEventSchema = z.object({
+  timestamp: z.string(),
+  page: z.string(),
+  device: z.string(),
+  source: z.string(),
+  ipHash: z.string(),
+  sessionId: z.string().optional(),
+  qrCode: z.string().optional(),
+});
+
+export type AnalyticsEvent = z.infer<typeof analyticsEventSchema>;
+
 // Partner analytics schema (for cached/stored analytics)
 export const partnerAnalyticsSchema = z.object({
   totalScans: z.number().default(0),
@@ -610,6 +623,7 @@ export const partnerAnalyticsSchema = z.object({
     visits: z.number(),
     percentage: z.number(),
   })).default([]),
+  events: z.array(analyticsEventSchema).default([]),
   lastUpdated: z.string().optional(),
 });
 
