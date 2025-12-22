@@ -410,6 +410,7 @@ export default function TeamManagement() {
                         <Button
                           variant="outline"
                           onClick={() => setIsInviteOpen(false)}
+                          data-testid="button-cancel-invite"
                         >
                           Cancel
                         </Button>
@@ -635,7 +636,7 @@ export default function TeamManagement() {
             </p>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setEditingMember(null)}>
+            <Button variant="outline" onClick={() => setEditingMember(null)} data-testid="button-cancel-edit-role">
               Cancel
             </Button>
             <Button
@@ -662,7 +663,7 @@ export default function TeamManagement() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel data-testid="button-cancel-remove">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleRemove}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
