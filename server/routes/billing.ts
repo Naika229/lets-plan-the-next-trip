@@ -509,6 +509,7 @@ router.get("/trial-status/:partnerId", async (req: Request, res: Response) => {
         trialStartDate: partner.trialStartDate || partner.createdAt,
         requiresUpgrade: isExpired && partner.subscriptionStatus !== "active",
         subscriptionStatus: partner.subscriptionStatus,
+        currentPlan: partner.plan || "starter",
         message: isExpired
           ? "Trial expired - upgrade to continue using premium features"
           : `${daysRemaining} days remaining in trial`,

@@ -46,6 +46,7 @@ let trialState = {
   trialEndsAt: null,
   requiresUpgrade: false,
   subscriptionStatus: null,
+  currentPlan: 'starter', // Default to starter
 };
 
 // =============================================================================
@@ -160,29 +161,42 @@ function createUpgradeModal(featureName) {
 // =============================================================================
 
 const premiumFeatures = [
-  { id: 'advanced-analytics', name: 'Advanced Analytics', requiredPlan: 'pro' },
-  { id: 'custom-branding', name: 'Custom Branding', requiredPlan: 'pro' },
-  { id: 'data-export', name: 'Data Export', requiredPlan: 'pro' },
-  { id: 'api-access', name: 'API Access', requiredPlan: 'pro' },
-  { id: 'priority-support', name: 'Priority Support', requiredPlan: 'enterprise' },
-  { id: 'unlimited-qr', name: 'Unlimited QR Codes', requiredPlan: 'enterprise' },
-  { id: 'unlimited-team', name: 'Unlimited Team Members', requiredPlan: 'enterprise' },
+  { id: 'advanced-analytics', name: 'Advanced Analytics', requiredPlan: 'pro', starterAllowed: false },
+  { id: 'custom-branding', name: 'Custom Branding', requiredPlan: 'pro', starterAllowed: false },
+  { id: 'data-export', name: 'Data Export', requiredPlan: 'pro', starterAllowed: false },
+  { id: 'api-access', name: 'API Access', requiredPlan: 'pro', starterAllowed: false },
+  { id: 'priority-support', name: 'Priority Support', requiredPlan: 'enterprise', starterAllowed: false },
+  { id: 'unlimited-qr', name: 'Unlimited QR Codes', requiredPlan: 'enterprise', starterAllowed: false },
+  { id: 'unlimited-team', name: 'Unlimited Team Members', requiredPlan: 'enterprise', starterAllowed: false },
 ];
 
+/**
+ * Check if a feature is locked based on trial/subscription status
+ * During trial: starter plan limits apply (premium features locked)
+ * After trial expired: all premium features locked
+ * With active subscription: features based on plan level
+ */
 function isFeatureLocked(featureId) {
-  if (!trialState.requiresUpgrade && !trialState.isExpired) {
-    return false; // All features available during active trial
-  }
-  
   const feature = premiumFeatures.find(f => f.id === featureId);
   if (!feature) return false;
   
-  // If trial expired, all premium features are locked
+  // If trial expired or requires upgrade, all premium features locked
   if (trialState.requiresUpgrade || trialState.isExpired) {
     return true;
   }
   
-  return false;
+  // During active trial: starter plan limits apply
+  // Features not allowed in starter are locked during trial
+  if (trialState.isActive) {
+    return !feature.starterAllowed;
+  }
+  
+  // For active paid subscriptions, check plan level
+  const planHierarchy = { starter: 1, pro: 2, enterprise: 3 };
+  const currentPlanLevel = planHierarchy[trialState.currentPlan] || 0;
+  const requiredPlanLevel = planHierarchy[feature.requiredPlan] || 0;
+  
+  return currentPlanLevel < requiredPlanLevel;
 }
 
 function showUpgradePrompt(featureName) {
