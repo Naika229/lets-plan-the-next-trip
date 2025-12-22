@@ -15,8 +15,17 @@ import { createHash } from "crypto";
 import { db } from "../db";
 import { pageViews, insertPageViewSchema } from "@shared/schema";
 import { eq, desc, gte, sql, and } from "drizzle-orm";
+import { z } from "zod";
 
 const router = Router();
+
+// Validation schema for tracking requests
+const trackPageViewSchema = insertPageViewSchema.extend({
+  page: z.string().min(1).max(500),
+  referrer: z.string().max(2000).optional().nullable(),
+  sessionId: z.string().max(100).optional().nullable(),
+  partner: z.string().max(100).optional().nullable(),
+});
 
 /**
  * Hash IP address for privacy
@@ -34,11 +43,16 @@ function hashIP(ip: string): string {
  */
 router.post("/track", async (req: Request, res: Response) => {
   try {
-    const { page, referrer, sessionId, partner } = req.body;
-    
-    if (!page) {
-      return res.status(400).json({ error: "Page is required" });
+    // Validate request body with Zod
+    const parseResult = trackPageViewSchema.safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({ 
+        error: "Validation failed", 
+        details: parseResult.error.flatten() 
+      });
     }
+    
+    const { page, referrer, sessionId, partner } = parseResult.data;
     
     // Get IP and hash it for privacy
     const ip = req.headers["x-forwarded-for"] as string || req.socket.remoteAddress || "";

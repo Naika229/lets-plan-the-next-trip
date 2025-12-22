@@ -13,7 +13,8 @@
  */
 
 import { Router, Request, Response, NextFunction } from "express";
-import { randomBytes, createHash } from "crypto";
+import { randomBytes } from "crypto";
+import bcrypt from "bcryptjs";
 import { db } from "../db";
 import { 
   partnerAccounts, 
@@ -26,9 +27,15 @@ import { eq, and } from "drizzle-orm";
 
 const router = Router();
 
-// Simple password hashing (use bcrypt in production)
-function hashPassword(password: string): string {
-  return createHash("sha256").update(password).digest("hex");
+// Secure password hashing with bcrypt (10 salt rounds)
+const SALT_ROUNDS = 10;
+
+async function hashPassword(password: string): Promise<string> {
+  return bcrypt.hash(password, SALT_ROUNDS);
+}
+
+async function verifyPassword(password: string, hash: string): Promise<boolean> {
+  return bcrypt.compare(password, hash);
 }
 
 function generateSessionToken(): string {
@@ -114,11 +121,12 @@ router.post("/register", async (req: Request, res: Response) => {
       return res.status(409).json({ error: "Subdomain already taken" });
     }
     
-    // Create partner account
+    // Create partner account with hashed password
+    const hashedPassword = await hashPassword(password);
     const [partner] = await db.insert(partnerAccounts).values({
       name,
       email,
-      passwordHash: hashPassword(password),
+      passwordHash: hashedPassword,
       subdomain: subdomain.toLowerCase(),
       branding: {},
       isActive: true,
@@ -176,8 +184,9 @@ router.post("/login", async (req: Request, res: Response) => {
       return res.status(401).json({ error: "Invalid email or password" });
     }
     
-    // Verify password
-    if (partner.passwordHash !== hashPassword(password)) {
+    // Verify password using bcrypt
+    const passwordValid = await verifyPassword(password, partner.passwordHash);
+    if (!passwordValid) {
       return res.status(401).json({ error: "Invalid email or password" });
     }
     
