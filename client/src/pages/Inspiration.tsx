@@ -351,7 +351,14 @@ export function Inspiration() {
         </h3>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {topInfluencers.map((influencer, i) => (
-            <div key={i} className="flex items-center gap-3 rounded-lg bg-background p-3 border border-border">
+            <a 
+              key={i} 
+              href={`https://www.youtube.com/results?search_query=${encodeURIComponent(influencer.name + ' Puerto Rico')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-lg bg-background p-3 border border-border hover-elevate cursor-pointer"
+              data-testid={`influencer-${i}`}
+            >
               <div className={`flex h-10 w-10 items-center justify-center rounded-full font-bold ${influencer.language === "Spanish" ? "bg-[#DC143C]/10 text-[#DC143C]" : "bg-[#0039A6]/10 text-[#0039A6]"}`}>
                 {influencer.name.charAt(0)}
               </div>
@@ -364,7 +371,8 @@ export function Inspiration() {
                 </div>
                 <p className="text-xs text-muted-foreground">{influencer.subscribers} - {influencer.specialty}</p>
               </div>
-            </div>
+              <ExternalLink className="h-4 w-4 text-muted-foreground shrink-0" />
+            </a>
           ))}
         </div>
       </section>
