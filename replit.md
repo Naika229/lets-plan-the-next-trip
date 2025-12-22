@@ -11,6 +11,15 @@ An AI-powered trip planning platform focused exclusively on tourist attractions,
 - SuggestedActivities component with curated must-try activities, adventures, food, and cultural sites
 
 ## Recent Changes
+- December 22, 2025: Partner authentication backend system
+  - Modular route structure: server/routes/partners.ts, dashboard.ts, analytics.ts
+  - Partner account schema: partnerAccounts, partnerSessions tables
+  - Secure bcrypt password hashing (10 salt rounds)
+  - Session token authentication with 7-day expiry
+  - Endpoints: POST /api/partners/register, /api/partners/login, GET /api/partners/me
+  - Dashboard API: GET /api/dashboard/:partnerId/summary with real analytics
+  - Analytics tracking: POST /api/analytics/track with Zod validation
+  - Ready for database plugging and dashboard UI
 - December 19, 2025: Scalable white-label partner subdomain system
   - Single source of truth: shared/partners.ts (used by both client and server)
   - Server-side middleware: server/partner-middleware.ts detects partner from subdomain/query param
