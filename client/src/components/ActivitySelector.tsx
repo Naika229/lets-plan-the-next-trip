@@ -156,7 +156,7 @@ export function ActivitySelector({ onActivitiesChange, collaborative = true, roo
             <div className="flex items-center gap-2">
               <Badge variant="outline" className="gap-1">
                 <Users className="h-3 w-3" />
-                {travelerCount} {travelerCount === 1 ? "traveler" : "travelers"}
+                {travelerCount} {travelerCount === 1 ? "adventurer" : "adventurers"}
               </Badge>
               <Button
                 variant="outline"

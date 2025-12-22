@@ -615,7 +615,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
               </CardDescription>
 
               <div className="space-y-4">
-                <Label>Number of Travelers</Label>
+                <Label>Number of Adventurers</Label>
                 <div className="flex items-center gap-4">
                   <Users className="h-5 w-5 text-muted-foreground" />
                   <Select
@@ -628,7 +628,7 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                     <SelectContent>
                       {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                         <SelectItem key={num} value={String(num)}>
-                          {num} {num === 1 ? "traveler" : "travelers"}
+                          {num} {num === 1 ? "adventurer" : "adventurers"}
                         </SelectItem>
                       ))}
                     </SelectContent>

@@ -123,7 +123,7 @@ Plan your trip at: ${window.location.origin}/plan`;
         data-testid="button-invite-travelers"
       >
         <UserPlus className="mr-2 h-4 w-4" />
-        Invite Co-Travelers
+        Invite Co-Adventurers
       </Button>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
@@ -131,7 +131,7 @@ Plan your trip at: ${window.location.origin}/plan`;
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Users className="h-5 w-5 text-primary" />
-              Invite Co-Travelers
+              Invite Co-Adventurers
             </DialogTitle>
             <DialogDescription>
               Invite friends or family to view or help plan your trip to {destination}.
