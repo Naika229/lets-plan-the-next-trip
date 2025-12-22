@@ -159,3 +159,25 @@ export const canView = requireRole("owner", "editor", "viewer");
 export function hasMinimumRole(userRole: PartnerRole, minimumRole: PartnerRole): boolean {
   return roleHierarchy[userRole] >= roleHierarchy[minimumRole];
 }
+
+/**
+ * Ownership verification middleware
+ * Ensures the authenticated partner can only access their own data
+ * Must be used after authenticateJWT middleware
+ * 
+ * Checks if req.params.partnerId matches the authenticated partner's ID
+ */
+export function verifyOwnership(req: Request, res: Response, next: NextFunction) {
+  const partnerId = req.params.partnerId;
+  const authenticatedPartnerId = (req as any).partnerId;
+  
+  if (!partnerId || !authenticatedPartnerId) {
+    return res.status(400).json({ error: "Missing partner ID" });
+  }
+  
+  if (partnerId !== authenticatedPartnerId) {
+    return res.status(403).json({ error: "Access denied - you can only access your own data" });
+  }
+  
+  next();
+}

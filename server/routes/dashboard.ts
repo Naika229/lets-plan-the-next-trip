@@ -15,7 +15,7 @@
 
 import { Router, Request, Response } from "express";
 import { authenticatePartner } from "./partners";
-import { authenticateJWT, canView, canEdit, ownerOnly } from "../middleware/auth";
+import { authenticateJWT, canView, canEdit, ownerOnly, verifyOwnership } from "../middleware/auth";
 import { db } from "../db";
 import { 
   pageViews, 
@@ -154,7 +154,7 @@ function generateFakeQrScans(qrCodes: any[]) {
  * GET /api/dashboard/:partnerId/summary
  * Get partner dashboard summary with analytics overview
  */
-router.get("/:partnerId/summary", authenticatePartner, canView, async (req: Request, res: Response) => {
+router.get("/:partnerId/summary", authenticatePartner, verifyOwnership, canView, async (req: Request, res: Response) => {
   const { partnerId } = req.params;
   const partner = (req as any).partner as PartnerAccount;
   
@@ -270,7 +270,7 @@ router.get("/:partnerId/summary", authenticatePartner, canView, async (req: Requ
  * Returns real analytics from the partner's stored analytics object
  * Falls back to fake data if no real data exists yet
  */
-router.get("/:partnerId/analytics", authenticatePartner, canView, async (req: Request, res: Response) => {
+router.get("/:partnerId/analytics", authenticatePartner, verifyOwnership, canView, async (req: Request, res: Response) => {
   const { partnerId } = req.params;
   const partner = (req as any).partner as PartnerAccount;
   
@@ -366,7 +366,7 @@ router.get("/:partnerId/analytics", authenticatePartner, canView, async (req: Re
  * GET /api/dashboard/:partnerId/qr-codes
  * Get all QR codes for this partner with scan statistics
  */
-router.get("/:partnerId/qr-codes", authenticatePartner, canView, async (req: Request, res: Response) => {
+router.get("/:partnerId/qr-codes", authenticatePartner, verifyOwnership, canView, async (req: Request, res: Response) => {
   const { partnerId } = req.params;
   const partner = (req as any).partner as PartnerAccount;
   
@@ -467,7 +467,7 @@ const generateQrSchema = z.object({
   qrType: z.enum(["general", "trip", "event", "program"]).default("general"),
 });
 
-router.post("/:partnerId/generate-qr", authenticatePartner, canEdit, async (req: Request, res: Response) => {
+router.post("/:partnerId/generate-qr", authenticatePartner, verifyOwnership, canEdit, async (req: Request, res: Response) => {
   const { partnerId } = req.params;
   const partner = (req as any).partner as PartnerAccount;
   
@@ -594,7 +594,7 @@ router.post("/:partnerId/generate-qr", authenticatePartner, canEdit, async (req:
  * 
  * Body: { primaryColor?, accentColor?, logoUrl?, welcomeText?, heroImageUrl?, tagline? }
  */
-router.post("/:partnerId/branding", authenticatePartner, canEdit, async (req: Request, res: Response) => {
+router.post("/:partnerId/branding", authenticatePartner, verifyOwnership, canEdit, async (req: Request, res: Response) => {
   const { partnerId } = req.params;
   const partner = (req as any).partner as PartnerAccount;
   
@@ -653,7 +653,7 @@ router.post("/:partnerId/branding", authenticatePartner, canEdit, async (req: Re
  * GET /api/dashboard/:partnerId/onboarding
  * Get current onboarding status and partner info for wizard
  */
-router.get("/:partnerId/onboarding", authenticatePartner, canView, async (req: Request, res: Response) => {
+router.get("/:partnerId/onboarding", authenticatePartner, verifyOwnership, canView, async (req: Request, res: Response) => {
   const { partnerId } = req.params;
   const partner = (req as any).partner as PartnerAccount;
   
@@ -706,7 +706,7 @@ function calculateCompletionPercentage(onboarding: PartnerOnboarding): number {
  * 
  * Body: { qrPrinted?: boolean, brandingUploaded?: boolean, firstPlanCreated?: boolean, ... }
  */
-router.post("/:partnerId/onboarding/update", authenticatePartner, ownerOnly, async (req: Request, res: Response) => {
+router.post("/:partnerId/onboarding/update", authenticatePartner, verifyOwnership, ownerOnly, async (req: Request, res: Response) => {
   const { partnerId } = req.params;
   const partner = (req as any).partner as PartnerAccount;
   
@@ -756,7 +756,7 @@ router.post("/:partnerId/onboarding/update", authenticatePartner, ownerOnly, asy
  * GET /api/dashboard/:partnerId/visitors
  * Get detailed visitor breakdown
  */
-router.get("/:partnerId/visitors", authenticatePartner, canView, async (req: Request, res: Response) => {
+router.get("/:partnerId/visitors", authenticatePartner, verifyOwnership, canView, async (req: Request, res: Response) => {
   const { partnerId } = req.params;
   const partner = (req as any).partner as PartnerAccount;
   

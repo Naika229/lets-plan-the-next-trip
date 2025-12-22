@@ -14,7 +14,8 @@
  * - "program": Link to a loyalty/rewards program
  */
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -40,6 +41,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient } from "@/lib/queryClient";
+import { getToken, getPartnerData, clearAuth } from "@/lib/auth-utils";
 import { 
   QrCode, 
   Download, 
@@ -52,6 +54,7 @@ import {
   Link as LinkIcon,
   Loader2,
   LogIn,
+  LogOut,
   RefreshCw,
 } from "lucide-react";
 
@@ -85,17 +88,25 @@ interface AnalyticsData {
 
 export default function PartnerDashboard() {
   const { toast } = useToast();
-  const [token, setToken] = useState<string | null>(
-    () => localStorage.getItem("partnerToken")
-  );
-  const [partnerId, setPartnerId] = useState<string | null>(
-    () => localStorage.getItem("partnerId")
-  );
+  const [, setLocation] = useLocation();
   
-  // Login form state
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  // Get auth data from centralized auth utils
+  const [token, setToken] = useState<string | null>(() => getToken());
+  const [partnerId, setPartnerId] = useState<string | null>(() => {
+    const partnerData = getPartnerData();
+    return partnerData?.id || null;
+  });
+  const [partnerRole, setPartnerRole] = useState<string | null>(() => {
+    const partnerData = getPartnerData();
+    return partnerData?.role || null;
+  });
+  
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!token) {
+      setLocation("/partner-login");
+    }
+  }, [token, setLocation]);
   
   // Generate QR form state
   const [newQRLabel, setNewQRLabel] = useState("");
@@ -114,10 +125,10 @@ export default function PartnerDashboard() {
       });
       if (!res.ok) {
         if (res.status === 401) {
-          localStorage.removeItem("partnerToken");
-          localStorage.removeItem("partnerId");
+          clearAuth();
           setToken(null);
           setPartnerId(null);
+          setLocation("/partner-login");
         }
         throw new Error("Failed to fetch partner info");
       }
@@ -208,51 +219,14 @@ export default function PartnerDashboard() {
     },
   });
 
-  // Login handler
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoggingIn(true);
-    
-    try {
-      const res = await fetch("/api/partners/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-      
-      const data = await res.json();
-      
-      if (!res.ok) {
-        throw new Error(data.error || "Login failed");
-      }
-      
-      localStorage.setItem("partnerToken", data.token);
-      localStorage.setItem("partnerId", data.partner.id);
-      setToken(data.token);
-      setPartnerId(data.partner.id);
-      setEmail("");
-      setPassword("");
-      
-      toast({ title: "Welcome back!", description: `Logged in as ${data.partner.name}` });
-    } catch (error: any) {
-      toast({ 
-        title: "Login Failed", 
-        description: error.message,
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoggingIn(false);
-    }
-  };
-
   // Logout handler
   const handleLogout = () => {
-    localStorage.removeItem("partnerToken");
-    localStorage.removeItem("partnerId");
+    clearAuth();
     setToken(null);
     setPartnerId(null);
     queryClient.clear();
     toast({ title: "Logged out", description: "See you next time!" });
+    setLocation("/partner-login");
   };
 
   // Generate QR handler
@@ -280,64 +254,9 @@ export default function PartnerDashboard() {
     }
   };
 
-  // If not logged in, show login form
+  // If not logged in, redirect will happen in useEffect
   if (!token) {
-    return (
-      <div className="container mx-auto px-4 py-16 max-w-md">
-        <Card>
-          <CardHeader className="text-center">
-            <CardTitle className="text-2xl">Partner Dashboard</CardTitle>
-            <CardDescription>Login to manage your QR codes and analytics</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="partner@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  data-testid="input-email"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="Your password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  data-testid="input-password"
-                />
-              </div>
-              <Button 
-                type="submit" 
-                className="w-full" 
-                disabled={isLoggingIn}
-                data-testid="button-login"
-              >
-                {isLoggingIn ? (
-                  <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Logging in...
-                  </>
-                ) : (
-                  <>
-                    <LogIn className="w-4 h-4 mr-2" />
-                    Login
-                  </>
-                )}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-      </div>
-    );
+    return null;
   }
 
   // Loading state
@@ -401,6 +320,7 @@ export default function PartnerDashboard() {
         <div className="flex items-center gap-2">
           <Badge variant="outline">{partnerInfo?.subdomain}</Badge>
           <Button variant="ghost" size="sm" onClick={handleLogout} data-testid="button-logout">
+            <LogOut className="w-4 h-4 mr-2" />
             Logout
           </Button>
         </div>
