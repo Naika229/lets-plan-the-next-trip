@@ -82,6 +82,47 @@
         </div>
       </section>
 
+      <!-- Revenue Metrics Section -->
+      <section class="revenue-section">
+        <h2>Revenue Metrics</h2>
+        <div class="metrics-grid" id="revenue-metrics" data-testid="grid-revenue-metrics">
+          <div class="metric-card metric-revenue">
+            <span class="metric-value" id="mrr" data-testid="metric-mrr">$--</span>
+            <span class="metric-label">MRR (Monthly Recurring Revenue)</span>
+          </div>
+          <div class="metric-card metric-revenue">
+            <span class="metric-value" id="arr" data-testid="metric-arr">$--</span>
+            <span class="metric-label">ARR (Annual Recurring Revenue)</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="ltv" data-testid="metric-ltv">$--</span>
+            <span class="metric-label">Avg. Customer LTV</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="churn-rate" data-testid="metric-churn-rate">--%</span>
+            <span class="metric-label">Churn Rate</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="active-subscriptions" data-testid="metric-active-subscriptions">--</span>
+            <span class="metric-label">Active Subscriptions</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="trial-count" data-testid="metric-trial-count">--</span>
+            <span class="metric-label">Trials in Progress</span>
+          </div>
+        </div>
+        <div class="revenue-by-tier" id="revenue-by-tier" data-testid="grid-revenue-by-tier">
+          <!-- Revenue by tier will be populated by JavaScript -->
+          <p class="loading-text">Loading revenue by tier...</p>
+        </div>
+        <!-- 
+          FUTURE: Integrate with Stripe Dashboard API for real revenue data
+          - stripe.invoices.list() for actual payments
+          - stripe.subscriptions.list() for subscription data
+          - Use Stripe Sigma for advanced reporting
+        -->
+      </section>
+
       <!-- Activation Funnel Section -->
       <section class="funnel-section">
         <h2>Activation Funnel</h2>

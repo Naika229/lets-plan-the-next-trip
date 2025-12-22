@@ -547,6 +547,62 @@ section h2 {
   color: var(--text-secondary);
 }
 
+/* Revenue Section */
+.metric-revenue .metric-value {
+  color: var(--success-color);
+}
+
+.revenue-by-tier {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-top: 1rem;
+}
+
+.revenue-by-tier h3 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.tier-card {
+  background: var(--background);
+  padding: 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.tier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.tier-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.tier-count {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.tier-mrr {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--success-color);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .admin-header {

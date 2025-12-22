@@ -468,8 +468,82 @@ function closeModal() {
   document.getElementById('partner-modal').style.display = 'none';
 }
 
+async function loadRevenueMetrics() {
+  try {
+    /*
+     * STRIPE INTEGRATION PLACEHOLDER
+     * ==============================
+     * For real Stripe data, you would call the Stripe API:
+     * 
+     * const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+     * 
+     * // Get MRR from active subscriptions
+     * const subscriptions = await stripe.subscriptions.list({ status: 'active' });
+     * const mrr = subscriptions.data.reduce((sum, sub) => 
+     *   sum + sub.items.data[0].price.unit_amount / 100, 0);
+     * 
+     * // Get invoice data for churn calculation
+     * const invoices = await stripe.invoices.list({ limit: 100 });
+     * 
+     * See: https://stripe.com/docs/api/subscriptions
+     */
+    
+    const response = await fetch('/api/billing/revenue-metrics');
+    const data = await response.json();
+    
+    if (!data.success) {
+      throw new Error(data.error || 'Failed to load revenue metrics');
+    }
+
+    const metrics = data.metrics;
+
+    // Update MRR and ARR
+    document.getElementById('mrr').textContent = formatCurrency(metrics.mrr);
+    document.getElementById('arr').textContent = formatCurrency(metrics.arr);
+    
+    // Update LTV and Churn
+    document.getElementById('ltv').textContent = formatCurrency(metrics.ltv);
+    document.getElementById('churn-rate').textContent = `${metrics.churnRate}%`;
+    
+    // Update subscription counts
+    document.getElementById('active-subscriptions').textContent = formatNumber(metrics.activeSubscriptions);
+    document.getElementById('trial-count').textContent = formatNumber(metrics.trialCount);
+
+    // Render revenue by tier
+    const tierContainer = document.getElementById('revenue-by-tier');
+    tierContainer.innerHTML = `
+      <h3>Revenue by Plan</h3>
+      <div class="tier-grid">
+        ${Object.entries(metrics.revenueByTier).map(([tier, data]) => `
+          <div class="tier-card" data-testid="card-tier-${tier}">
+            <div class="tier-header">
+              <span class="tier-name">${tier.charAt(0).toUpperCase() + tier.slice(1)}</span>
+              <span class="tier-count">${data.count} partners</span>
+            </div>
+            <div class="tier-mrr">${formatCurrency(data.mrr)}/mo</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } catch (error) {
+    console.error('Failed to load revenue metrics:', error);
+    document.getElementById('revenue-by-tier').innerHTML = 
+      '<p class="loading-text">Failed to load revenue data</p>';
+  }
+}
+
+function formatCurrency(amount) {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount || 0);
+}
+
 function loadAllData() {
   loadGlobalMetrics();
+  loadRevenueMetrics();
   loadActivationFunnel();
   loadPartners();
   loadSystemHealth();
