@@ -79,7 +79,7 @@ function generateStructuredData(partner: PartnerConfig | null, locale: "en" | "e
       "@type": "TouristDestination",
       name: partner.name,
       description: seo.description,
-      url: `${BASE_URL}/${partner.subdomain}`,
+      url: `${BASE_URL}/partner/${partner.subdomain}`,
       image: seo.image.startsWith("http") ? seo.image : `${BASE_URL}${seo.image}`,
       touristType: ["Adventure seekers", "Beach lovers", "Culture enthusiasts"],
       geo: {
@@ -164,7 +164,7 @@ export function SEOHead({
     const fullImageUrl = finalImage.startsWith("http") ? finalImage : `${BASE_URL}${finalImage}`;
     const fullCanonicalUrl = canonicalUrl 
       ? (canonicalUrl.startsWith("http") ? canonicalUrl : `${BASE_URL}${canonicalUrl}`)
-      : (partner ? `${BASE_URL}/${partner.subdomain}` : BASE_URL);
+      : (partner ? `${BASE_URL}/partner/${partner.subdomain}` : BASE_URL);
     
     // Set document title
     document.title = finalTitle;
@@ -184,7 +184,7 @@ export function SEOHead({
     setLinkTag("canonical", fullCanonicalUrl);
     
     // Alternate language links
-    const baseUrl = partner ? `${BASE_URL}/${partner.subdomain}` : BASE_URL;
+    const baseUrl = partner ? `${BASE_URL}/partner/${partner.subdomain}` : BASE_URL;
     setLinkTag("alternate", `${baseUrl}?lang=en`, "en");
     setLinkTag("alternate", `${baseUrl}?lang=es`, "es");
     setLinkTag("alternate", baseUrl, "x-default");

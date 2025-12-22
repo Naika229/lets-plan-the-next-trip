@@ -35,7 +35,7 @@ router.get("/meta/:subdomain", async (req: Request, res: Response) => {
       ? `${tagline}. Explora ${partner.featuredTowns?.join(", ") || "Puerto Rico"} con nuestra guia interactiva.`
       : `${tagline}. Explore ${partner.featuredTowns?.join(", ") || "Puerto Rico"} with our interactive guide.`;
     
-    const canonicalUrl = `${BASE_URL}/${partner.subdomain}`;
+    const canonicalUrl = `${BASE_URL}/partner/${partner.subdomain}`;
     const image = partner.branding.heroImageUrl || partner.branding.logoUrl || "/og-image.png";
     const fullImageUrl = image.startsWith("http") ? image : `${BASE_URL}${image}`;
     
@@ -53,7 +53,7 @@ router.get("/meta/:subdomain", async (req: Request, res: Response) => {
         "@type": "TouristDestination",
         name: partner.name,
         description,
-        url: canonicalUrl,
+        url: `${BASE_URL}/partner/${partner.subdomain}`,
         image: fullImageUrl,
         touristType: ["Adventure seekers", "Beach lovers", "Culture enthusiasts"],
         geo: {
@@ -91,7 +91,7 @@ router.get("/sitemap.xml", async (req: Request, res: Response) => {
     
     // Partner pages
     const partnerPages = partners.map(p => ({
-      url: `/${p.subdomain}`,
+      url: `/partner/${p.subdomain}`,
       priority: "0.8",
       changefreq: "weekly",
     }));
