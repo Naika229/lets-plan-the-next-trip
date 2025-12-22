@@ -8,8 +8,17 @@ export interface PartnerBranding {
   logoUrl: string;           // Path to logo image
   faviconUrl?: string;       // Optional custom favicon
   heroImageUrl?: string;     // Optional custom hero background
-  tagline?: string;          // Custom tagline for hero section
   municipalityFlagUrl?: string; // Municipality flag/coat of arms
+  
+  // Bilingual text fields (English and Spanish)
+  // HOW TO ADD MORE LANGUAGES: Add _fr, _pt fields following the same pattern
+  tagline_en?: string;       // Tagline in English
+  tagline_es?: string;       // Tagline in Spanish
+  welcomeText_en?: string;   // Welcome message in English
+  welcomeText_es?: string;   // Welcome message in Spanish
+  
+  // Legacy field for backward compatibility
+  tagline?: string;          // Custom tagline (legacy - use _en/_es instead)
 }
 
 export interface PartnerConfig {

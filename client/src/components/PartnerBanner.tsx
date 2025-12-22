@@ -3,9 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink, Sparkles, MapPin, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import { usePartnerTranslation } from "@/hooks/usePartnerTranslation";
+import { PartnerLanguageToggle } from "@/components/PartnerLanguageToggle";
 
 export function PartnerBanner() {
   const { partner, isPartnerSite } = usePartner();
+  const { translate } = usePartnerTranslation();
 
   if (!isPartnerSite || !partner) {
     return null;
@@ -26,10 +29,14 @@ export function PartnerBanner() {
       
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-6 md:py-10">
         <div className="flex flex-col items-center text-center gap-4">
-          <Badge className="bg-white/20 text-white border-white/30 text-xs">
-            <Sparkles className="mr-1 h-3 w-3" />
-            Official Partner
-          </Badge>
+          <div className="flex items-center gap-3">
+            <Badge className="bg-white/20 text-white border-white/30 text-xs">
+              <Sparkles className="mr-1 h-3 w-3" />
+              Official Partner
+            </Badge>
+            {/* Language Toggle - lets visitors switch between EN/ES */}
+            <PartnerLanguageToggle variant="compact" />
+          </div>
           
           <div className="flex items-center gap-3">
             {partner.branding.municipalityFlagUrl && (
@@ -59,10 +66,11 @@ export function PartnerBanner() {
             </h2>
           </div>
           
-          {partner.branding.tagline && (
+          {/* Bilingual tagline - uses _en/_es fields with fallback to legacy field */}
+          {(partner.branding.tagline_en || partner.branding.tagline_es || partner.branding.tagline) && (
             <div className="bg-white/20 backdrop-blur-sm px-6 py-2 rounded-full border border-white/30 shadow-lg">
               <p className="text-xl md:text-2xl lg:text-3xl text-white font-serif italic font-bold tracking-wide" data-testid="partner-tagline">
-                {partner.branding.tagline}
+                {translate(partner.branding as unknown as Record<string, unknown>, "tagline") || partner.branding.tagline}
               </p>
             </div>
           )}
