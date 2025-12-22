@@ -27,6 +27,9 @@ import {
 import { eq, and, desc, gte, sql } from "drizzle-orm";
 import { randomBytes } from "crypto";
 import { z } from "zod";
+import QRCode from "qrcode";
+import { promises as fs } from "fs";
+import path from "path";
 
 const router = Router();
 
@@ -375,8 +378,54 @@ router.get("/:partnerId/qr-codes", authenticatePartner, async (req: Request, res
       .where(eq(partnerQrCodes.partnerId, partnerId))
       .orderBy(desc(partnerQrCodes.createdAt));
     
-    // Add fake scan data for demo
-    const qrCodesWithStats = generateFakeQrScans(qrCodes);
+    // Add image paths, checking if files exist and regenerating if missing
+    const qrDir = path.join(process.cwd(), "public", "qr");
+    const qrCodesWithPaths = await Promise.all(qrCodes.map(async (qr) => {
+      const filename = `qr_${partner.subdomain}_${qr.shortCode}.png`;
+      const filepath = path.join(qrDir, filename);
+      const imagePath = `/qr/${filename}`;
+      const qrUrl = `https://planthenexttrip.com/qr/${qr.shortCode}`;
+      
+      // Check if image exists, regenerate if missing
+      try {
+        await fs.access(filepath);
+        return {
+          ...qr,
+          imagePath,
+          downloadUrl: imagePath,
+          qrUrl,
+        };
+      } catch {
+        // Image doesn't exist, try to regenerate it
+        try {
+          await fs.mkdir(qrDir, { recursive: true });
+          await QRCode.toFile(filepath, qrUrl, {
+            type: "png",
+            width: 400,
+            margin: 2,
+            color: { dark: "#000000", light: "#FFFFFF" },
+            errorCorrectionLevel: "H",
+          });
+          return {
+            ...qr,
+            imagePath,
+            downloadUrl: imagePath,
+            qrUrl,
+          };
+        } catch (genError) {
+          // Failed to regenerate, return null paths
+          console.error(`Failed to regenerate QR for ${qr.shortCode}:`, genError);
+          return {
+            ...qr,
+            imagePath: null,
+            downloadUrl: null,
+            qrUrl,
+          };
+        }
+      }
+    }));
+    
+    const qrCodesWithStats = generateFakeQrScans(qrCodesWithPaths);
     
     res.json({
       qrCodes: qrCodesWithStats,
@@ -394,11 +443,25 @@ router.get("/:partnerId/qr-codes", authenticatePartner, async (req: Request, res
  * POST /api/dashboard/:partnerId/generate-qr
  * Generate a new QR code for the partner
  * 
- * Body: { label: string, targetUrl?: string }
+ * Body: { label: string, targetUrl?: string, qrType?: string }
+ * 
+ * QR Types (extensible for future use):
+ * - "general" (default): Links to partner's branded homepage
+ * - "trip": Future - Link to a specific trip itinerary
+ * - "event": Future - Link to a specific event or promotion
+ * - "program": Future - Link to a loyalty/rewards program
+ * 
+ * To add new QR types:
+ * 1. Add the type to the generateQrSchema enum
+ * 2. Handle the type in the switch statement below
+ * 3. Create any necessary target URL logic for the new type
  */
 const generateQrSchema = z.object({
   label: z.string().min(1).max(100),
   targetUrl: z.string().url().optional(),
+  // QR Type - extensible for different use cases
+  // Future types: "trip", "event", "program", "menu", "promo"
+  qrType: z.enum(["general", "trip", "event", "program"]).default("general"),
 });
 
 router.post("/:partnerId/generate-qr", authenticatePartner, async (req: Request, res: Response) => {
@@ -418,15 +481,74 @@ router.post("/:partnerId/generate-qr", authenticatePartner, async (req: Request,
       });
     }
     
-    const { label, targetUrl } = parseResult.data;
+    const { label, targetUrl, qrType } = parseResult.data;
     
     // Generate unique short code for tracking
     const shortCode = randomBytes(4).toString("hex");
     
-    // Default target URL is the partner's branded homepage
-    const finalTargetUrl = targetUrl || `https://planthenexttrip.com/partner/${partner.subdomain}`;
+    // =================================================================
+    // QR TYPE HANDLING
+    // Add new QR types here as the platform grows
+    // =================================================================
+    let finalTargetUrl: string;
     
-    // Create QR code record
+    switch (qrType) {
+      case "trip":
+        // Future: Link to a specific trip itinerary
+        // Example: /partner/{subdomain}/trip/{tripId}
+        finalTargetUrl = targetUrl || `https://planthenexttrip.com/partner/${partner.subdomain}`;
+        break;
+      
+      case "event":
+        // Future: Link to a specific event or promotion
+        // Example: /partner/{subdomain}/event/{eventId}
+        finalTargetUrl = targetUrl || `https://planthenexttrip.com/partner/${partner.subdomain}`;
+        break;
+      
+      case "program":
+        // Future: Link to a loyalty/rewards program
+        // Example: /partner/{subdomain}/rewards
+        finalTargetUrl = targetUrl || `https://planthenexttrip.com/partner/${partner.subdomain}`;
+        break;
+      
+      case "general":
+      default:
+        // Default: Partner's branded homepage with QR tracking
+        finalTargetUrl = targetUrl || `https://planthenexttrip.com/partner/${partner.subdomain}`;
+        break;
+    }
+    
+    // The actual URL to encode in QR - includes shortCode for tracking
+    const qrUrl = `https://planthenexttrip.com/qr/${shortCode}`;
+    
+    // =================================================================
+    // GENERATE QR CODE IMAGE
+    // =================================================================
+    
+    // Ensure the public/qr directory exists
+    const qrDir = path.join(process.cwd(), "public", "qr");
+    await fs.mkdir(qrDir, { recursive: true });
+    
+    // Generate filename with timestamp and shortCode
+    const filename = `qr_${partner.subdomain}_${shortCode}.png`;
+    const filepath = path.join(qrDir, filename);
+    
+    // Generate QR code as PNG file
+    await QRCode.toFile(filepath, qrUrl, {
+      type: "png",
+      width: 400,
+      margin: 2,
+      color: {
+        dark: "#000000",
+        light: "#FFFFFF",
+      },
+      errorCorrectionLevel: "H", // High error correction for durability
+    });
+    
+    // Public URL path for the QR image
+    const qrImagePath = `/qr/${filename}`;
+    
+    // Create QR code record in database
     const [qrCode] = await db.insert(partnerQrCodes).values({
       partnerId,
       label,
@@ -446,11 +568,15 @@ router.post("/:partnerId/generate-qr", authenticatePartner, async (req: Request,
     }
     
     res.status(201).json({
-      qrCode,
-      // In production, you would generate the actual QR code image here
-      // For now, return the URL that should be encoded in the QR
-      qrUrl: `https://planthenexttrip.com/qr/${shortCode}`,
-      message: "QR code created successfully. Generate the QR image from the qrUrl.",
+      qrCode: {
+        ...qrCode,
+        qrType,
+        imagePath: qrImagePath,
+      },
+      qrUrl,
+      imagePath: qrImagePath,
+      downloadUrl: qrImagePath,
+      message: "QR code generated successfully",
     });
   } catch (error) {
     console.error("Generate QR error:", error);

@@ -24,6 +24,7 @@ import Contact from "@/pages/Contact";
 import Admin from "@/pages/Admin";
 import Analytics from "@/pages/Analytics";
 import QRCodes from "@/pages/QRCodes";
+import PartnerDashboard from "@/pages/PartnerDashboard";
 import { SavedTrips } from "@/pages/SavedTrips";
 import RetrieveTrip from "@/pages/RetrieveTrip";
 import OteroFlyer from "@/pages/OteroFlyer";
@@ -94,6 +95,7 @@ function Router() {
       <Route path="/admin" component={Admin} />
       <Route path="/analytics" component={Analytics} />
       <Route path="/qr-codes" component={QRCodes} />
+      <Route path="/partner-dashboard" component={PartnerDashboard} />
       <Route path="/flyer/otero" component={OteroFlyer} />
       <Route path="/flyer/tweed" component={TweedFlyer} />
       <Route path="/partner/:partnerName" component={PartnerPage} />

@@ -3,9 +3,13 @@ import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
 import { partnerMiddleware } from "./partner-middleware";
+import path from "path";
 
 const app = express();
 const httpServer = createServer(app);
+
+// Serve QR code images from /public/qr
+app.use("/qr", express.static(path.join(process.cwd(), "public", "qr")));
 
 declare module "http" {
   interface IncomingMessage {
