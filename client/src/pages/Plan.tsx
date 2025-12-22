@@ -219,7 +219,30 @@ export function Plan() {
   const [, navigate] = useLocation();
   const searchParams = useSearch();
   const { toast } = useToast();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  
+  const formatLocalizedDate = (dateStr: string) => {
+    const parts = dateStr.match(/(\w+), (\w+) (\d+)/);
+    if (!parts) return dateStr;
+    const [, weekday, month, dayNum] = parts;
+    if (language === "es") {
+      const weekdayMap: Record<string, string> = {
+        "Sun": "Dom", "Mon": "Lun", "Tue": "Mar", "Wed": "Mie", "Thu": "Jue", "Fri": "Vie", "Sat": "Sab"
+      };
+      const monthMap: Record<string, string> = {
+        "Jan": "Ene", "Feb": "Feb", "Mar": "Mar", "Apr": "Abr", "May": "May", "Jun": "Jun",
+        "Jul": "Jul", "Aug": "Ago", "Sep": "Sep", "Oct": "Oct", "Nov": "Nov", "Dec": "Dic"
+      };
+      return `${weekdayMap[weekday] || weekday}, ${monthMap[month] || month} ${dayNum}`;
+    }
+    return dateStr;
+  };
+
+  const getLocalizedDayTitle = (title: string, dayIndex: number, totalDays: number) => {
+    if (title === "Arrival" || dayIndex === 0) return t.plan.arrival;
+    if (title === "Departure" || dayIndex === totalDays - 1) return t.plan.departure;
+    return `${t.plan.dayLabel} ${dayIndex + 1}`;
+  };
   
   const [step, setStep] = useState<PlanningStep>(() => {
     try {
@@ -598,8 +621,8 @@ export function Plan() {
       
       if (!data.isInitialSync) {
         toast({
-          title: "Trip updated",
-          description: `${data.updatedBy} made changes`,
+          title: t.plan.tripUpdated,
+          description: t.plan.madeChanges.replace("{name}", data.updatedBy),
         });
       }
       
@@ -783,8 +806,8 @@ export function Plan() {
     setStep("results");
     setExpandedDays(new Set([1]));
     toast({
-      title: "Trip created!",
-      description: `Start adding activities to your ${emptyPlan.itinerary.length}-day trip.`,
+      title: t.plan.tripCreated,
+      description: t.plan.startAddingActivities.replace("{count}", String(emptyPlan.itinerary.length)),
     });
   };
 
@@ -798,8 +821,8 @@ export function Plan() {
   const handleUpdateTravelers = (updatedTravelers: Array<{ id: string; name: string }>) => {
     setTravelers(updatedTravelers);
     toast({
-      title: "Travelers updated",
-      description: `Your trip now has ${updatedTravelers.length} traveler${updatedTravelers.length === 1 ? "" : "s"}.`,
+      title: t.plan.travelersUpdated,
+      description: t.plan.yourTripNowHas.replace("{count}", String(updatedTravelers.length)),
     });
   };
 
@@ -1413,7 +1436,7 @@ export function Plan() {
                     {day.day}
                   </div>
                   <div>
-                    <h3 className="font-medium">{day.date}</h3>
+                    <h3 className="font-medium">{formatLocalizedDate(day.date)}</h3>
                     <p className="text-sm text-muted-foreground">
                       {day.activities.length === 0 
                         ? t.plan.noActivities 
@@ -1477,7 +1500,7 @@ export function Plan() {
                           data-testid={`delete-day-${day.day}`}
                         >
                           <Trash2 className="h-4 w-4 mr-2" />
-                          Delete Day
+                          {t.plan.deleteDay}
                         </DropdownMenuItem>
                       )}
                     </DropdownMenuContent>
@@ -1556,13 +1579,13 @@ export function Plan() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="start">
                         {[
-                          { label: "Beach", type: "activity" },
-                          { label: "Food", type: "food" },
-                          { label: "Shopping", type: "activity" },
-                          { label: "Accommodation", type: "activity" },
-                          { label: "Attraction", type: "sightseeing" },
-                          { label: "Nightlife", type: "activity" },
-                          { label: "Adventure", type: "activity" },
+                          { label: t.plan.beach, type: "activity" },
+                          { label: t.plan.food, type: "food" },
+                          { label: t.plan.shopping, type: "activity" },
+                          { label: t.plan.accommodation, type: "activity" },
+                          { label: t.plan.attraction, type: "sightseeing" },
+                          { label: t.plan.nightlife, type: "activity" },
+                          { label: t.plan.adventure, type: "activity" },
                         ].map((item) => (
                           <DropdownMenuItem
                             key={item.label}
@@ -1606,7 +1629,7 @@ export function Plan() {
                         onValueChange={(val) => setDaySearchFilter({ ...daySearchFilter, [day.day]: val })}
                       >
                         <SelectTrigger className="w-[140px]" data-testid={`filter-region-day-${day.day}`}>
-                          <SelectValue placeholder="Filter" />
+                          <SelectValue placeholder={t.plan.filter} />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="all">{t.plan.allRegions}</SelectItem>
@@ -1819,14 +1842,14 @@ export function Plan() {
         <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
-              <DialogTitle>Add Activity to Day {selectedDay}</DialogTitle>
+              <DialogTitle>{t.plan.addActivityToDay} {selectedDay}</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2 relative">
-                <Label htmlFor="title">Activity Name *</Label>
+                <Label htmlFor="title">{t.plan.activityNameLabel} *</Label>
                 <Input
                   id="title"
-                  placeholder="e.g., Visit El Morro"
+                  placeholder={t.plan.activityPlaceholder}
                   value={customActivity.title}
                   onChange={(e) => {
                     setCustomActivity({ ...customActivity, title: e.target.value });
@@ -1879,7 +1902,7 @@ export function Plan() {
                 <Label htmlFor="location">Location</Label>
                 <Input
                   id="location"
-                  placeholder="e.g., Old San Juan"
+                  placeholder={t.plan.locationPlaceholder}
                   value={customActivity.location}
                   onChange={(e) => setCustomActivity({ ...customActivity, location: e.target.value })}
                   data-testid="input-activity-location"
@@ -1887,7 +1910,7 @@ export function Plan() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="time">Time</Label>
+                  <Label htmlFor="time">{t.plan.timeLabel}</Label>
                   <Input
                     id="time"
                     type="time"
@@ -1897,7 +1920,7 @@ export function Plan() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="duration">Duration</Label>
+                  <Label htmlFor="duration">{t.plan.durationLabel}</Label>
                   <Select 
                     value={customActivity.duration} 
                     onValueChange={(v) => setCustomActivity({ ...customActivity, duration: v })}
@@ -1906,19 +1929,19 @@ export function Plan() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="30 minutes">30 min</SelectItem>
-                      <SelectItem value="1 hour">1 hour</SelectItem>
-                      <SelectItem value="1.5 hours">1.5 hours</SelectItem>
-                      <SelectItem value="2 hours">2 hours</SelectItem>
-                      <SelectItem value="3 hours">3 hours</SelectItem>
-                      <SelectItem value="Half day">Half day</SelectItem>
-                      <SelectItem value="Full day">Full day</SelectItem>
+                      <SelectItem value="30 minutes">{t.plan.thirtyMin}</SelectItem>
+                      <SelectItem value="1 hour">{t.plan.oneHour}</SelectItem>
+                      <SelectItem value="1.5 hours">{t.plan.onePointFiveHours}</SelectItem>
+                      <SelectItem value="2 hours">{t.plan.twoHours}</SelectItem>
+                      <SelectItem value="3 hours">{t.plan.threeHours}</SelectItem>
+                      <SelectItem value="Half day">{t.plan.halfDay}</SelectItem>
+                      <SelectItem value="Full day">{t.plan.fullDay}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="type">Category</Label>
+                <Label htmlFor="type">{t.plan.categoryLabel}</Label>
                 <Select 
                   value={customActivity.type} 
                   onValueChange={(v) => setCustomActivity({ ...customActivity, type: v as SchemaActivity["type"] })}
@@ -1927,20 +1950,20 @@ export function Plan() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="sightseeing">Sightseeing</SelectItem>
-                    <SelectItem value="activity">Activity</SelectItem>
-                    <SelectItem value="food">Food & Dining</SelectItem>
-                    <SelectItem value="transport">Transport</SelectItem>
-                    <SelectItem value="accommodation">Accommodation</SelectItem>
-                    <SelectItem value="shopping">Shopping</SelectItem>
+                    <SelectItem value="sightseeing">{t.plan.sightseeing}</SelectItem>
+                    <SelectItem value="activity">{t.plan.activityType}</SelectItem>
+                    <SelectItem value="food">{t.plan.foodDining}</SelectItem>
+                    <SelectItem value="transport">{t.plan.transport}</SelectItem>
+                    <SelectItem value="accommodation">{t.plan.accommodationType}</SelectItem>
+                    <SelectItem value="shopping">{t.plan.shoppingType}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="description">Notes (optional)</Label>
+                <Label htmlFor="description">{t.plan.notesOptional}</Label>
                 <Textarea
                   id="description"
-                  placeholder="Any additional notes..."
+                  placeholder={t.plan.additionalNotes}
                   value={customActivity.description}
                   onChange={(e) => setCustomActivity({ ...customActivity, description: e.target.value })}
                   data-testid="input-activity-description"
@@ -1948,9 +1971,9 @@ export function Plan() {
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setShowAddDialog(false)}>Cancel</Button>
+              <Button variant="outline" onClick={() => setShowAddDialog(false)}>{t.plan.cancelBtn}</Button>
               <Button onClick={handleAddCustomActivity} disabled={!customActivity.title.trim()} data-testid="button-save-activity">
-                Add Activity
+                {t.plan.addActivity}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -1960,12 +1983,12 @@ export function Plan() {
         <Dialog open={showEditActivityDialog} onOpenChange={setShowEditActivityDialog}>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
-              <DialogTitle>Edit Activity</DialogTitle>
+              <DialogTitle>{t.plan.edit} {t.plan.activityType}</DialogTitle>
             </DialogHeader>
             {editingActivity && (
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
-                  <Label htmlFor="edit-title">Activity Name</Label>
+                  <Label htmlFor="edit-title">{t.plan.activityNameLabel}</Label>
                   <Input
                     id="edit-title"
                     value={editingActivity.title}
@@ -1974,7 +1997,7 @@ export function Plan() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="edit-location">Location</Label>
+                  <Label htmlFor="edit-location">{t.plan.locationLabel}</Label>
                   <Input
                     id="edit-location"
                     value={editingActivity.location}
@@ -1984,7 +2007,7 @@ export function Plan() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="edit-time">Time</Label>
+                    <Label htmlFor="edit-time">{t.plan.timeLabel}</Label>
                     <Input
                       id="edit-time"
                       type="time"
@@ -1994,7 +2017,7 @@ export function Plan() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="edit-duration">Duration</Label>
+                    <Label htmlFor="edit-duration">{t.plan.durationLabel}</Label>
                     <Select 
                       value={editingActivity.duration} 
                       onValueChange={(v) => setEditingActivity({ ...editingActivity, duration: v })}
@@ -2003,18 +2026,18 @@ export function Plan() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="30 minutes">30 min</SelectItem>
-                        <SelectItem value="1 hour">1 hour</SelectItem>
-                        <SelectItem value="1-2 hours">1-2 hours</SelectItem>
-                        <SelectItem value="2-3 hours">2-3 hours</SelectItem>
-                        <SelectItem value="Half day">Half day</SelectItem>
-                        <SelectItem value="Full day">Full day</SelectItem>
+                        <SelectItem value="30 minutes">{t.plan.thirtyMin}</SelectItem>
+                        <SelectItem value="1 hour">{t.plan.oneHour}</SelectItem>
+                        <SelectItem value="1-2 hours">{t.plan.oneToTwoHours}</SelectItem>
+                        <SelectItem value="2-3 hours">{t.plan.twoToThreeHours}</SelectItem>
+                        <SelectItem value="Half day">{t.plan.halfDay}</SelectItem>
+                        <SelectItem value="Full day">{t.plan.fullDay}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="edit-description">Description</Label>
+                  <Label htmlFor="edit-description">{t.plan.descriptionLabel}</Label>
                   <Textarea
                     id="edit-description"
                     value={editingActivity.description}
@@ -2027,10 +2050,10 @@ export function Plan() {
             )}
             <DialogFooter>
               <Button variant="outline" onClick={() => setShowEditActivityDialog(false)}>
-                Cancel
+                {t.plan.cancelBtn}
               </Button>
               <Button onClick={handleSaveEditedActivity} data-testid="button-save-edited-activity">
-                Save Changes
+                {t.plan.saveChanges}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -2040,7 +2063,7 @@ export function Plan() {
         <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
           <DialogContent className="sm:max-w-2xl max-h-[80vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Search Places to Add</DialogTitle>
+              <DialogTitle>{t.plan.searchPlacesToAdd}</DialogTitle>
             </DialogHeader>
             <PlaceSearch
               onAddPlace={(place) => {
@@ -2056,7 +2079,7 @@ export function Plan() {
         <Dialog open={showSuggestionsDialog} onOpenChange={setShowSuggestionsDialog}>
           <DialogContent className="sm:max-w-2xl max-h-[80vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Suggested Activities for Day {selectedDay}</DialogTitle>
+              <DialogTitle>{t.plan.suggestedActivitiesFor} {selectedDay}</DialogTitle>
             </DialogHeader>
             <SuggestedActivities
               destination={tripPlan.preferences.destination}
@@ -2119,7 +2142,7 @@ export function Plan() {
                         <Input
                           value={tempOwnerName}
                           onChange={(e) => setTempOwnerName(e.target.value)}
-                          placeholder="Your name"
+                          placeholder={t.plan.yourName}
                           className="h-8 text-sm"
                           onKeyDown={(e) => {
                             if (e.key === "Enter") {
