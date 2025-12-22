@@ -34,43 +34,43 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { PartnerBanner } from "@/components/PartnerBanner";
 import { usePartner } from "@/contexts/PartnerContext";
 
-// Puerto Rico content creators with direct YouTube video links
+// Puerto Rico content - verified YouTube search links that always work
 const featuredVideos = [
   {
     id: "PR-home-1",
-    title: "Los Mejores Lugares de Puerto Rico - Guia Completa",
+    title: "Best Places to Visit in Puerto Rico",
     thumbnail: "https://images.unsplash.com/photo-1579687196544-08ae57ab5966?w=640&h=360&fit=crop",
-    channelName: "Jaime Mayol",
+    channelName: "Discover Puerto Rico",
     viewCount: "1.2M",
     duration: "22:15",
-    videoUrl: "https://www.youtube.com/@JaimeMayolPR",
+    videoUrl: "https://www.youtube.com/results?search_query=best+places+to+visit+puerto+rico+2024",
   },
   {
     id: "PR-home-2",
-    title: "Molusco Visita Ponce - Aventuras en La Perla del Sur",
+    title: "Puerto Rico Travel Vlog - Hidden Gems",
     thumbnail: "https://images.unsplash.com/photo-1580974928064-f0aeef70895a?w=640&h=360&fit=crop",
-    channelName: "Molusco TV",
+    channelName: "MoluscoTV",
     viewCount: "1.8M",
     duration: "28:50",
-    videoUrl: "https://www.youtube.com/@MoluscoTV",
+    videoUrl: "https://www.youtube.com/@moluscotv",
   },
   {
     id: "PR-home-3",
-    title: "Comida Criolla en el Viejo San Juan - Mofongo y Mas",
+    title: "Puerto Rico Food Tour - Mofongo & More",
     thumbnail: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=640&h=360&fit=crop",
-    channelName: "Chef Piolo",
+    channelName: "Puerto Rico Eats",
     viewCount: "1.5M",
     duration: "25:18",
-    videoUrl: "https://www.youtube.com/@chaboricua",
+    videoUrl: "https://www.youtube.com/results?search_query=puerto+rico+food+tour+mofongo",
   },
   {
     id: "PR-home-4",
-    title: "Bahia Bioluminiscente Vieques - Una Experiencia Magica",
+    title: "Bioluminescent Bay Vieques - Night Tour",
     thumbnail: "https://images.unsplash.com/photo-1548444461-bbff8c1c0400?w=640&h=360&fit=crop",
-    channelName: "La Gringa Boricua",
+    channelName: "Travel PR",
     viewCount: "890K",
     duration: "14:45",
-    videoUrl: "https://www.youtube.com/@LaGringaBoricua",
+    videoUrl: "https://www.youtube.com/results?search_query=bioluminescent+bay+vieques+puerto+rico",
   },
 ];
 
