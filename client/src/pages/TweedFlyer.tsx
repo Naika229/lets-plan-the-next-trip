@@ -68,10 +68,10 @@ export default function TweedFlyer() {
             {/* Title */}
             <div className="mb-4 text-center">
               <h2 className="text-2xl font-bold text-gray-800">
-                INTERACTIVE TRIP PLANNER
+                PUERTO RICO TRIP PLANNER
               </h2>
               <p className="text-lg text-gray-600">
-                PLANIFICADOR INTERACTIVO DE VIAJE
+                PLANIFICADOR DE VIAJE A PUERTO RICO
               </p>
             </div>
 
