@@ -110,9 +110,11 @@ function populateForm(settings) {
   if (settings.customDomain) {
     document.getElementById('custom-domain').value = settings.customDomain;
     
+    const domainInputGroup = document.querySelector('.domain-input-group');
+    
     if (settings.customDomainVerified) {
       document.getElementById('domain-status').style.display = 'none';
-      document.getElementById('domain-input-group').style.display = 'none';
+      if (domainInputGroup) domainInputGroup.style.display = 'none';
       document.getElementById('domain-verification').style.display = 'none';
       document.getElementById('domain-verified').style.display = 'flex';
       document.getElementById('verified-domain').textContent = settings.customDomain;
@@ -348,6 +350,8 @@ async function removeDomain() {
     
     document.getElementById('custom-domain').value = '';
     document.getElementById('domain-status').style.display = 'block';
+    const domainInputGroup = document.querySelector('.domain-input-group');
+    if (domainInputGroup) domainInputGroup.style.display = 'flex';
     document.getElementById('domain-verification').style.display = 'none';
     document.getElementById('domain-verified').style.display = 'none';
     
