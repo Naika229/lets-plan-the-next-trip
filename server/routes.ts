@@ -28,7 +28,12 @@ import seoRoutes from "./routes/seo";
 import aiRoutes from "./routes/ai";
 import marketplaceRoutes from "./routes/marketplace";
 import scalingRoutes from "./routes/scaling";
+import demoRoutes from "./routes/demo";
 import { tenantResolver, requireTenant } from "./middleware/tenantResolver";
+import { validateInput, validateInputStrict } from "./middleware/validateInput";
+import { globalRateLimit, apiRateLimit, authRateLimit } from "./middleware/rateLimit";
+import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
+import { appConfig, debugLog } from "./config/appConfig";
 
 // Collaborative trip planning rooms
 interface TripRoom {
@@ -260,7 +265,32 @@ export async function registerRoutes(
   // Set up Socket.IO for real-time collaboration
   const io = setupSocketIO(httpServer);
   
-  // Set up authentication FIRST
+  // ========== SECURITY MIDDLEWARE (MUST BE FIRST) ==========
+  // Apply global rate limiting in launch mode
+  if (appConfig.launchMode) {
+    debugLog("Launch mode enabled - applying production security middleware");
+    app.use(globalRateLimit);
+  }
+  
+  // Apply input validation to all API routes BEFORE route handlers
+  app.use("/api", validateInput);
+  
+  // Apply API rate limiting
+  app.use("/api", apiRateLimit);
+  
+  // Apply stricter rate limiting and validation to auth routes
+  app.use("/api/admin/login", authRateLimit, validateInputStrict);
+  app.use("/api/partners/login", authRateLimit, validateInputStrict);
+  app.use("/api/billing", validateInputStrict);
+  
+  // Apply tenant resolver to partner-scoped routes
+  app.use("/api/partner", tenantResolver);
+  app.use("/api/dashboard", tenantResolver);
+  app.use("/api/analytics", tenantResolver);
+  app.use("/api/billing", tenantResolver);
+  
+  // ========== AUTHENTICATION SETUP ==========
+  // Set up authentication
   await setupAuth(app);
   registerAuthRoutes(app);
   
@@ -284,13 +314,7 @@ export async function registerRoutes(
   app.use("/api/ai", aiRoutes);
   app.use("/api/marketplace", marketplaceRoutes);
   app.use("/api/scaling", scalingRoutes);
-  
-  // Apply tenant resolver to partner-scoped routes
-  // This middleware determines the current tenant from JWT, hostname, or route params
-  app.use("/api/partner", tenantResolver);
-  app.use("/api/dashboard", tenantResolver);
-  app.use("/api/analytics", tenantResolver);
-  app.use("/api/billing", tenantResolver);
+  app.use("/api/demo", demoRoutes);
   
   // ========== PARTNER API ROUTES ==========
   
@@ -2046,5 +2070,9 @@ ${day.activities.map((a: any) => `  ${a.time} - ${a.title}
     });
   });
 
+  // Error handling middleware (must be last)
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+  
   return httpServer;
 }
