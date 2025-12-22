@@ -17,6 +17,11 @@ import { eq, and, asc, desc, sql, count, countDistinct } from "drizzle-orm";
 import crypto from "crypto";
 import { getAllPartners, getPartnerBySubdomain } from "@shared/partners";
 
+// Partner authentication and dashboard route modules
+import partnerRoutes from "./routes/partners";
+import dashboardRoutes from "./routes/dashboard";
+import analyticsRoutes from "./routes/analytics";
+
 // Collaborative trip planning rooms
 interface TripRoom {
   id: string;
@@ -250,6 +255,14 @@ export async function registerRoutes(
   // Set up authentication FIRST
   await setupAuth(app);
   registerAuthRoutes(app);
+  
+  // ========== MODULAR ROUTE MODULES ==========
+  // Partner authentication (register, login, me, logout)
+  app.use("/api/partners", partnerRoutes);
+  // Partner dashboard (summary, QR stats, visitors)
+  app.use("/api/dashboard", dashboardRoutes);
+  // Analytics tracking and retrieval
+  app.use("/api/analytics", analyticsRoutes);
   
   // ========== PARTNER API ROUTES ==========
   
