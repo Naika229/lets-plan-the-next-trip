@@ -65,11 +65,66 @@
  * =============================================================================
  */
 
-import { Router, Request, Response } from "express";
+import { Router, Request, Response, NextFunction } from "express";
 import os from "os";
+import jwt from "jsonwebtoken";
 import { getCacheStats } from "../services/cacheService";
 
 const router = Router();
+
+// Admin authentication for scaling routes
+const ADMIN_SECRET = process.env.SESSION_SECRET;
+
+/**
+ * Admin authentication middleware for scaling endpoints
+ * Requires valid admin JWT token to access metrics
+ */
+function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
+  const authHeader = req.headers.authorization;
+  
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    console.warn(`[SECURITY] Scaling endpoint accessed without auth from ${req.ip}`);
+    return res.status(401).json({ 
+      error: "Unauthorized", 
+      message: "Admin authentication required" 
+    });
+  }
+  
+  const token = authHeader.split(" ")[1];
+  
+  try {
+    if (!ADMIN_SECRET) {
+      console.error("[SECURITY] SESSION_SECRET not configured - admin auth will fail");
+      return res.status(500).json({
+        error: "Server configuration error",
+        message: "Authentication service unavailable"
+      });
+    }
+    
+    const decoded = jwt.verify(token, ADMIN_SECRET) as any;
+    
+    // SECURITY: Only allow admin role to access platform-wide scaling metrics
+    // Partners should not be able to see global instance data
+    if (!decoded.role || decoded.role !== "admin") {
+      console.warn(`[SECURITY] Non-admin attempted scaling access: ${decoded.email || decoded.partnerId || 'unknown'}`);
+      return res.status(403).json({ 
+        error: "Forbidden", 
+        message: "Admin access required for scaling metrics" 
+      });
+    }
+    
+    // Log successful admin access
+    console.log(`[ADMIN] Scaling metrics accessed by: ${decoded.email || 'admin'}`);
+    
+    next();
+  } catch (error) {
+    console.warn(`[SECURITY] Invalid token on scaling endpoint from ${req.ip}`);
+    return res.status(401).json({ 
+      error: "Unauthorized", 
+      message: "Invalid or expired token" 
+    });
+  }
+}
 
 // Track request metrics (in-memory for single instance)
 interface RequestMetrics {
@@ -133,8 +188,9 @@ export function trackRequestMetrics(req: Request, res: Response, next: Function)
 /**
  * GET /api/scaling/status
  * Get current instance and scaling status
+ * Protected: Requires admin authentication
  */
-router.get("/status", (req: Request, res: Response) => {
+router.get("/status", requireAdminAuth, (req: Request, res: Response) => {
   // ==========================================================================
   // PRODUCTION INTEGRATION POINT
   // ==========================================================================
@@ -189,8 +245,9 @@ router.get("/status", (req: Request, res: Response) => {
 /**
  * GET /api/scaling/metrics
  * Get request and performance metrics
+ * Protected: Requires admin authentication
  */
-router.get("/metrics", (req: Request, res: Response) => {
+router.get("/metrics", requireAdminAuth, (req: Request, res: Response) => {
   // ==========================================================================
   // PRODUCTION INTEGRATION POINT
   // ==========================================================================
@@ -258,8 +315,9 @@ router.get("/health", (req: Request, res: Response) => {
 /**
  * POST /api/scaling/reset-metrics
  * Reset metrics (admin only)
+ * Protected: Requires admin authentication
  */
-router.post("/reset-metrics", (req: Request, res: Response) => {
+router.post("/reset-metrics", requireAdminAuth, (req: Request, res: Response) => {
   metrics.totalRequests = 0;
   metrics.requestsPerMinute = [];
   metrics.avgResponseTime = 0;

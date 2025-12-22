@@ -49,7 +49,12 @@ declare global {
   }
 }
 
-const JWT_SECRET = process.env.SESSION_SECRET || "partner-secret-key";
+// SECURITY: JWT_SECRET must be set via environment variable
+// Never use a fallback in production - fail loudly if not configured
+const JWT_SECRET = process.env.SESSION_SECRET;
+if (!JWT_SECRET) {
+  console.warn("[SECURITY WARNING] SESSION_SECRET not set. JWT validation will fail.");
+}
 
 // Known platform domains (not partner subdomains)
 const PLATFORM_DOMAINS = [
@@ -89,7 +94,7 @@ function extractSubdomain(hostname: string): string | null {
  * Check if hostname is a custom domain (not a platform subdomain)
  */
 function isCustomDomain(hostname: string): boolean {
-  const host = hostname.split(":")[0];
+  const host = normalizeHostname(hostname);
   
   for (const platformDomain of PLATFORM_DOMAINS) {
     if (host === platformDomain || host.endsWith(`.${platformDomain}`)) {
@@ -100,10 +105,48 @@ function isCustomDomain(hostname: string): boolean {
   return true;
 }
 
+// Move normalizeHostname before isCustomDomain uses it
+function normalizeHostname(hostname: string): string {
+  return hostname.split(":")[0].toLowerCase().trim();
+}
+
+/**
+ * Validate host header against known patterns
+ * Prevents host header injection attacks
+ */
+function isValidHostHeader(hostname: string): boolean {
+  const normalized = normalizeHostname(hostname);
+  
+  // Reject empty or suspicious hostnames
+  if (!normalized || normalized.length > 253) {
+    return false;
+  }
+  
+  // Only allow valid hostname characters
+  const validHostPattern = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/;
+  if (!validHostPattern.test(normalized)) {
+    return false;
+  }
+  
+  // Check if it's a platform domain or registered custom domain
+  for (const platformDomain of PLATFORM_DOMAINS) {
+    if (normalized === platformDomain || normalized.endsWith(`.${platformDomain}`)) {
+      return true;
+    }
+  }
+  
+  // For custom domains, we validate during lookup
+  return true;
+}
+
 /**
  * Resolve tenant from JWT token
  */
 async function resolveFromJWT(req: Request): Promise<string | null> {
+  if (!JWT_SECRET) {
+    return null; // Cannot validate without secret
+  }
+  
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     return null;
@@ -128,6 +171,12 @@ async function resolveFromJWT(req: Request): Promise<string | null> {
  */
 async function resolveFromHostname(req: Request): Promise<{ partnerId: string | null; source: "subdomain" | "custom_domain" | null }> {
   const hostname = req.hostname || req.headers.host || "";
+  
+  // SECURITY: Validate host header before processing
+  if (!isValidHostHeader(hostname)) {
+    console.warn(`[SECURITY] Invalid host header rejected: ${hostname}`);
+    return { partnerId: null, source: null };
+  }
   
   // Try subdomain first
   const subdomain = extractSubdomain(hostname);
@@ -224,7 +273,11 @@ export async function tenantResolver(req: Request, res: Response, next: NextFunc
     next();
   } catch (error) {
     console.error("Tenant resolver error:", error);
-    next();
+    // Don't continue on error - fail safely
+    return res.status(500).json({
+      error: "Tenant resolution failed",
+      message: "Unable to determine tenant context",
+    });
   }
 }
 

@@ -605,13 +605,30 @@ async function loadScalingMetrics() {
    * ==========================================================================
    */
   
+  const token = getToken();
+  if (!token) {
+    document.getElementById('nodes-list').innerHTML = '<p class="error-text">Authentication required</p>';
+    return;
+  }
+  
+  const headers = {
+    'Authorization': `Bearer ${token}`,
+    'Content-Type': 'application/json'
+  };
+  
   try {
-    // Fetch scaling status
-    const statusResponse = await fetch('/api/scaling/status');
+    // Fetch scaling status with authentication
+    const statusResponse = await fetch('/api/scaling/status', { headers });
+    if (!statusResponse.ok) {
+      throw new Error(`Status request failed: ${statusResponse.status}`);
+    }
     const statusData = await statusResponse.json();
     
-    // Fetch performance metrics  
-    const metricsResponse = await fetch('/api/scaling/metrics');
+    // Fetch performance metrics with authentication
+    const metricsResponse = await fetch('/api/scaling/metrics', { headers });
+    if (!metricsResponse.ok) {
+      throw new Error(`Metrics request failed: ${metricsResponse.status}`);
+    }
     const metricsData = await metricsResponse.json();
     
     // Update scaling metrics
