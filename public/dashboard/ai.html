@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Content Generator - Partner Dashboard</title>
+  <style>
+    :root {
+      --primary: #FF5A5F;
+      --primary-dark: #E04850;
+      --ai-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --success: #00A699;
+      --warning: #FFB400;
+      --text-primary: #222222;
+      --text-secondary: #484848;
+      --text-muted: #767676;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f7f7f7;
+      --border-color: #ebebeb;
+      --card-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .header {
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .back-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover { color: var(--primary); }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ai-badge {
+      background: var(--ai-gradient);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-primary);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 90, 95, 0.1);
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--ai-gradient);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-color);
+    }
+
+    .btn-icon {
+      padding: 0.5rem;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-secondary);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .output-section {
+      margin-top: 2rem;
+    }
+
+    .output-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 0;
+    }
+
+    .output-tab {
+      padding: 0.75rem 1.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+
+    .output-tab:first-child {
+      border-radius: 8px 0 0 0;
+    }
+
+    .output-tab:last-child {
+      border-radius: 0 8px 0 0;
+    }
+
+    .output-tab.active {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--bg-primary);
+      margin-bottom: -1px;
+    }
+
+    .output-content {
+      border: 1px solid var(--border-color);
+      border-radius: 0 8px 8px 8px;
+      padding: 1.25rem;
+      min-height: 200px;
+      background: var(--bg-primary);
+    }
+
+    .output-text {
+      white-space: pre-wrap;
+      line-height: 1.7;
+      color: var(--text-primary);
+    }
+
+    .output-placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .output-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .meta-info {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background: var(--bg-secondary);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      padding: 1rem 1.5rem;
+      background: var(--text-primary);
+      color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .ai-disclaimer {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #f0f4ff;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #4a5568;
+    }
+
+    .ai-disclaimer-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .context-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .context-inputs { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    .section-divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <a href="/partner/dashboard" class="back-link" data-testid="link-back-dashboard">&larr; Back to Dashboard</a>
+      <h1>
+        AI Content Generator
+        <span class="ai-badge">Beta</span>
+      </h1>
+    </div>
+    <div class="header-right">
+      <span id="partner-name" data-testid="text-partner-name"></span>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="grid-layout">
+      <!-- Generate Content Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Generate New Content</h2>
+        </div>
+
+        <form id="generate-form" data-testid="form-generate">
+          <div class="form-group">
+            <label class="form-label" for="prompt">What would you like to write about?</label>
+            <textarea 
+              class="form-textarea" 
+              id="prompt" 
+              name="prompt"
+              placeholder="E.g., Beach activities and water sports, Local restaurants and cuisine, Hotel amenities and services..."
+              data-testid="input-prompt"
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="content-type">Content Type</label>
+              <select class="form-select" id="content-type" name="type" data-testid="select-content-type">
+                <option value="category_description">Category Description</option>
+                <option value="welcome_message">Welcome Message</option>
+                <option value="activity_description">Activity Description</option>
+                <option value="attraction_blurb">Attraction Blurb</option>
+                <option value="dining_description">Dining Description</option>
+                <option value="amenity_list">Amenity List</option>
+                <option value="local_tip">Local Tip</option>
+                <option value="seo_meta">SEO Meta Description</option>
+                <option value="custom">Custom Content</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="target-length">Length</label>
+              <select class="form-select" id="target-length" name="targetLength" data-testid="select-length">
+                <option value="short">Short (~50 words)</option>
+                <option value="medium" selected>Medium (~100 words)</option>
+                <option value="long">Long (~200 words)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="language">Primary Language</label>
+            <select class="form-select" id="language" name="language" data-testid="select-language">
+              <option value="en">English</option>
+              <option value="es">Spanish / Espanol</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Context (Optional)</label>
+            <div class="context-inputs">
+              <input type="text" class="form-input" id="context-partner" placeholder="Partner name" data-testid="input-context-partner">
+              <input type="text" class="form-input" id="context-category" placeholder="Category name" data-testid="input-context-category">
+              <input type="text" class="form-input" id="context-location" placeholder="Location" data-testid="input-context-location">
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary" id="generate-btn" data-testid="button-generate">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+              Generate Content
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Rewrite Content Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Rewrite Existing Content</h2>
+        </div>
+
+        <form id="rewrite-form" data-testid="form-rewrite">
+          <div class="form-group">
+            <label class="form-label" for="rewrite-text">Paste your existing content</label>
+            <textarea 
+              class="form-textarea" 
+              id="rewrite-text" 
+              name="text"
+              placeholder="Paste the content you want to rewrite..."
+              data-testid="input-rewrite-text"
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="tone">Tone</label>
+              <select class="form-select" id="tone" name="tone" data-testid="select-tone">
+                <option value="professional">Professional</option>
+                <option value="casual">Casual</option>
+                <option value="enthusiastic">Enthusiastic</option>
+                <option value="formal">Formal</option>
+                <option value="friendly">Friendly</option>
+                <option value="luxurious">Luxurious</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="length">Adjust Length</label>
+              <select class="form-select" id="length" name="length" data-testid="select-adjust-length">
+                <option value="shorter">Make Shorter</option>
+                <option value="same" selected>Keep Same</option>
+                <option value="longer">Make Longer</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="source-lang">Source Language</label>
+              <select class="form-select" id="source-lang" name="language" data-testid="select-source-lang">
+                <option value="en">English</option>
+                <option value="es">Spanish / Espanol</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="translate-to">Translate To (Optional)</label>
+              <select class="form-select" id="translate-to" name="translateTo" data-testid="select-translate-to">
+                <option value="">No translation</option>
+                <option value="en">English</option>
+                <option value="es">Spanish / Espanol</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary" id="rewrite-btn" data-testid="button-rewrite">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+              Rewrite Content
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Output Section -->
+    <section class="output-section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Generated Output</h2>
+          <div class="btn-group">
+            <button class="btn btn-secondary" id="clear-output-btn" data-testid="button-clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="output-tabs" id="output-tabs">
+          <button class="output-tab active" data-lang="en" data-testid="tab-english">English</button>
+          <button class="output-tab" data-lang="es" data-testid="tab-spanish">Espanol</button>
+        </div>
+
+        <div class="output-content">
+          <div id="output-en" class="output-panel">
+            <p class="output-placeholder" id="placeholder-en" data-testid="text-placeholder-en">
+              Your generated content will appear here...
+            </p>
+            <p class="output-text" id="output-text-en" style="display: none;" data-testid="text-output-en"></p>
+          </div>
+          <div id="output-es" class="output-panel" style="display: none;">
+            <p class="output-placeholder" id="placeholder-es" data-testid="text-placeholder-es">
+              Tu contenido generado aparecera aqui...
+            </p>
+            <p class="output-text" id="output-text-es" style="display: none;" data-testid="text-output-es"></p>
+          </div>
+        </div>
+
+        <div class="output-actions" id="output-actions" style="display: none;">
+          <button class="btn btn-icon" id="copy-btn" title="Copy to clipboard" data-testid="button-copy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+          </button>
+          <button class="btn btn-secondary" id="insert-category-btn" data-testid="button-insert-category">
+            <!-- 
+              FUTURE: Insert into Category
+              This button will open a modal to select a category and insert the generated content.
+              Integration point: Connect to categories.js createCategory or editCategory functions.
+            -->
+            Insert into Category
+          </button>
+        </div>
+
+        <div class="meta-info" id="meta-info" style="display: none;">
+          <span class="meta-item" data-testid="text-word-count">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+            </svg>
+            <span id="word-count">0</span> words
+          </span>
+          <span class="meta-item" data-testid="text-model">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            Model: <span id="model-name">placeholder-v1</span>
+          </span>
+        </div>
+
+        <!-- AI Disclaimer -->
+        <div class="ai-disclaimer">
+          <div class="ai-disclaimer-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            About AI-Generated Content
+          </div>
+          <p>
+            This is currently using placeholder logic for demonstration. In production, this will be powered by 
+            advanced AI models (OpenAI GPT-4, Anthropic Claude, or Azure OpenAI) to generate high-quality, 
+            contextually relevant content. Always review and edit AI-generated content before publishing.
+          </p>
+          <!--
+            FUTURE AI INTEGRATION POINTS:
+            1. Replace placeholder service with real AI API calls
+            2. Add streaming for real-time content generation
+            3. Implement content moderation and safety filters
+            4. Add usage tracking and billing integration
+            5. Support for custom fine-tuned models per partner
+          -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="ai.js"></script>
+</body>
+</html>
