@@ -578,6 +578,87 @@ async function loadTrialMetrics() {
   }
 }
 
+async function loadScalingMetrics() {
+  /**
+   * ==========================================================================
+   * SCALING & LOAD BALANCER METRICS
+   * ==========================================================================
+   * 
+   * In production with multiple instances behind a load balancer:
+   * 
+   * 1. KUBERNETES / ECS:
+   *    - Query Kubernetes API or ECS API for pod/task count
+   *    - Aggregate metrics from all instances via Prometheus
+   * 
+   * 2. AWS ALB + CLOUDWATCH:
+   *    - Query CloudWatch for RequestCount, TargetResponseTime
+   *    - Query ALB for healthy host count
+   * 
+   * 3. PM2 CLUSTER:
+   *    - Query PM2 API for worker status
+   *    - Aggregate metrics from each worker
+   * 
+   * 4. REDIS CLUSTER:
+   *    - Query Redis for cluster info
+   *    - Display replication status
+   * 
+   * ==========================================================================
+   */
+  
+  try {
+    // Fetch scaling status
+    const statusResponse = await fetch('/api/scaling/status');
+    const statusData = await statusResponse.json();
+    
+    // Fetch performance metrics  
+    const metricsResponse = await fetch('/api/scaling/metrics');
+    const metricsData = await metricsResponse.json();
+    
+    // Update scaling metrics
+    document.getElementById('instance-count').textContent = statusData.scaling?.totalInstances || 1;
+    document.getElementById('requests-per-minute').textContent = metricsData.throughput?.requestsPerMinute || 0;
+    document.getElementById('avg-response-time').textContent = metricsData.performance?.avgResponseTimeFormatted || '--';
+    document.getElementById('error-rate').textContent = metricsData.requests?.errorRate || '0%';
+    document.getElementById('cache-size').textContent = metricsData.cache?.size || 0;
+    document.getElementById('cache-memory').textContent = metricsData.cache?.memoryUsage || '--';
+    
+    // Update nodes list
+    const nodesList = document.getElementById('nodes-list');
+    if (statusData.scaling?.instances && statusData.scaling.instances.length > 0) {
+      nodesList.innerHTML = statusData.scaling.instances.map(instance => `
+        <div class="node-card">
+          <div class="node-status status-${instance.status}">${instance.status}</div>
+          <div class="node-info">
+            <span class="node-id">${instance.id}</span>
+            <span class="node-region">${instance.region}</span>
+          </div>
+          <div class="node-health">
+            <span class="health-label">Last Check:</span>
+            <span>${new Date(instance.lastHealthCheck).toLocaleTimeString()}</span>
+          </div>
+        </div>
+      `).join('');
+    } else {
+      nodesList.innerHTML = `
+        <div class="node-card">
+          <div class="node-status status-healthy">healthy</div>
+          <div class="node-info">
+            <span class="node-id">${statusData.instance?.id || 'primary'}</span>
+            <span class="node-region">Single Instance</span>
+          </div>
+          <div class="node-health">
+            <span class="health-label">Uptime:</span>
+            <span>${statusData.instance?.uptimeFormatted || '--'}</span>
+          </div>
+        </div>
+      `;
+    }
+  } catch (error) {
+    console.error('Failed to load scaling metrics:', error);
+    document.getElementById('nodes-list').innerHTML = '<p class="error-text">Failed to load scaling data</p>';
+  }
+}
+
 function loadAllData() {
   loadGlobalMetrics();
   loadRevenueMetrics();
@@ -585,6 +666,7 @@ function loadAllData() {
   loadActivationFunnel();
   loadPartners();
   loadSystemHealth();
+  loadScalingMetrics();
 }
 
 // =============================================================================

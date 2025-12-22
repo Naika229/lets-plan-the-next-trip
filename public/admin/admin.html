@@ -225,6 +225,75 @@
         -->
       </section>
 
+      <!-- Scaling & Nodes Section -->
+      <section class="scaling-section">
+        <h2>Scaling & Nodes</h2>
+        <div class="metrics-grid" id="scaling-metrics" data-testid="grid-scaling-metrics">
+          <div class="metric-card">
+            <span class="metric-value" id="instance-count" data-testid="metric-instance-count">1</span>
+            <span class="metric-label">App Instances</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="requests-per-minute" data-testid="metric-requests-per-minute">--</span>
+            <span class="metric-label">Requests/Min</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="avg-response-time" data-testid="metric-avg-response-time">--</span>
+            <span class="metric-label">Avg Response Time</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="error-rate" data-testid="metric-error-rate">--%</span>
+            <span class="metric-label">Error Rate</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="cache-size" data-testid="metric-cache-size">--</span>
+            <span class="metric-label">Cache Entries</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="cache-memory" data-testid="metric-cache-memory">--</span>
+            <span class="metric-label">Cache Memory</span>
+          </div>
+        </div>
+        <div class="nodes-grid" id="nodes-list" data-testid="grid-nodes-list">
+          <!-- Node instances will be populated by JavaScript -->
+          <p class="loading-text">Loading node information...</p>
+        </div>
+        <!-- 
+          ==========================================================================
+          LOAD BALANCER / MULTI-NODE INTEGRATION
+          ==========================================================================
+          
+          For production multi-instance deployments, replace placeholder data with:
+          
+          1. KUBERNETES / DOCKER SWARM:
+             - Query Kubernetes API for pod status
+             - Use kubectl proxy or service account for auth
+             - Display pod name, status, IP, CPU/memory usage
+          
+          2. AWS ELB / ALB:
+             - Query CloudWatch for target health
+             - Display healthy/unhealthy target counts
+             - Show request distribution across targets
+          
+          3. PROMETHEUS / GRAFANA:
+             - Query Prometheus for instance metrics
+             - Embed Grafana dashboards
+             - Show aggregated request rates and latencies
+          
+          4. PM2 CLUSTER MODE:
+             - Query PM2 API for cluster status
+             - Display worker count and health
+             - Show per-worker memory/CPU usage
+          
+          5. REDIS SENTINEL / CLUSTER:
+             - Query Redis for cluster topology
+             - Display master/replica status
+             - Show replication lag
+          
+          ==========================================================================
+        -->
+      </section>
+
       <!-- Partner List Section -->
       <section class="partners-section">
         <h2>All Partners</h2>

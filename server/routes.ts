@@ -27,6 +27,8 @@ import notificationsRoutes from "./routes/notifications";
 import seoRoutes from "./routes/seo";
 import aiRoutes from "./routes/ai";
 import marketplaceRoutes from "./routes/marketplace";
+import scalingRoutes from "./routes/scaling";
+import { tenantResolver, requireTenant } from "./middleware/tenantResolver";
 
 // Collaborative trip planning rooms
 interface TripRoom {
@@ -281,6 +283,14 @@ export async function registerRoutes(
   app.use("/api/seo", seoRoutes);
   app.use("/api/ai", aiRoutes);
   app.use("/api/marketplace", marketplaceRoutes);
+  app.use("/api/scaling", scalingRoutes);
+  
+  // Apply tenant resolver to partner-scoped routes
+  // This middleware determines the current tenant from JWT, hostname, or route params
+  app.use("/api/partner", tenantResolver);
+  app.use("/api/dashboard", tenantResolver);
+  app.use("/api/analytics", tenantResolver);
+  app.use("/api/billing", tenantResolver);
   
   // ========== PARTNER API ROUTES ==========
   
