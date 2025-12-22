@@ -15,7 +15,7 @@
  */
 
 import { useState, useEffect } from "react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -317,8 +317,14 @@ export default function PartnerDashboard() {
           <h1 className="text-3xl font-bold">{partnerInfo?.name || "Partner"} Dashboard</h1>
           <p className="text-muted-foreground">Manage your QR codes and track analytics</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <Badge variant="outline">{partnerInfo?.subdomain}</Badge>
+          <Link href="/partner-dashboard/team">
+            <Button variant="outline" size="sm" data-testid="button-team">
+              <Users className="w-4 h-4 mr-2" />
+              Team
+            </Button>
+          </Link>
           <Button variant="ghost" size="sm" onClick={handleLogout} data-testid="button-logout">
             <LogOut className="w-4 h-4 mr-2" />
             Logout
