@@ -207,3 +207,44 @@ import { checkAndSendTrialReminders } from './services/notificationService';
 // Run daily at 9 AM
 cron.schedule('0 9 * * *', checkAndSendTrialReminders);
 ```
+
+## SEO Infrastructure
+
+The platform includes comprehensive SEO infrastructure for partner pages.
+
+### SEO Components:
+- **AppSEO** (`client/src/components/AppSEO.tsx`): Global component that automatically updates meta tags based on partner and language context
+- **SEOHead** (`client/src/components/SEOHead.tsx`): Reusable component for custom SEO on specific pages
+
+### Meta Tags Included:
+- Title and description
+- Open Graph tags (og:title, og:description, og:image, og:url, og:type, og:locale)
+- Twitter Card tags (summary_large_image)
+- Canonical URLs with language alternates (hreflang)
+- Theme color (partner-specific)
+- Robots directives
+
+### Structured Data (schema.org):
+- WebSite schema for main pages
+- TouristDestination schema for partner pages
+- SearchAction for site search
+
+### SEO API Endpoints (`/api/seo/`):
+- `GET /meta/:subdomain` - Get SEO metadata for a partner
+- `GET /sitemap.xml` - XML sitemap with all pages
+- `GET /robots.txt` - Robots.txt file
+- `GET /og-image/:subdomain` - Dynamic OG image redirect (placeholder for generation)
+
+### Bilingual SEO:
+All pages support English and Spanish with:
+- Language-specific titles and descriptions
+- hreflang tags for alternate language versions
+- Locale-specific Open Graph tags
+
+### Partner-Specific SEO:
+Each partner page includes:
+- Partner name in title
+- Partner tagline in description
+- Partner hero image or logo as OG image
+- Partner branding colors in theme-color
+- TouristDestination structured data

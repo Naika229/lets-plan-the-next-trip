@@ -24,6 +24,7 @@ import analyticsRoutes from "./routes/analytics";
 import adminRoutes from "./routes/admin";
 import billingRoutes from "./routes/billing";
 import notificationsRoutes from "./routes/notifications";
+import seoRoutes from "./routes/seo";
 
 // Collaborative trip planning rooms
 interface TripRoom {
@@ -273,6 +274,9 @@ export async function registerRoutes(
   
   // Notifications routes (email/SMS placeholder system)
   app.use("/api/notifications", notificationsRoutes);
+  
+  // SEO routes (sitemap, robots.txt, meta API)
+  app.use("/api/seo", seoRoutes);
   
   // ========== PARTNER API ROUTES ==========
   

@@ -11,6 +11,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { LanguageSelectionModal } from "@/components/LanguageSelectionModal";
+import { AppSEO } from "@/components/AppSEO";
 import { usePageTracking } from "@/hooks/usePageTracking";
 import { Home } from "@/pages/Home";
 import { Plan } from "@/pages/Plan";
@@ -114,6 +115,7 @@ function AppContent() {
   
   return (
     <TooltipProvider>
+      <AppSEO />
       <Switch>
         <Route path="/flyer/otero" component={OteroFlyer} />
         <Route path="/flyer/tweed" component={TweedFlyer} />
