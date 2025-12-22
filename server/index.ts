@@ -11,6 +11,9 @@ const httpServer = createServer(app);
 // Serve QR code images from /public/qr
 app.use("/qr", express.static(path.join(process.cwd(), "public", "qr")));
 
+// Serve admin panel static files from /public/admin
+app.use("/admin", express.static(path.join(process.cwd(), "public", "admin")));
+
 declare module "http" {
   interface IncomingMessage {
     rawBody: unknown;

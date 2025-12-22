@@ -1,0 +1,514 @@
+/**
+ * Admin Panel JavaScript
+ * 
+ * Handles authentication, data fetching, and UI rendering for the admin dashboard.
+ * 
+ * FUTURE ENHANCEMENTS:
+ * - Add Chart.js integration for visual charts
+ * - Add real-time WebSocket updates
+ * - Add data export functionality
+ * - Add filtering and sorting for partner list
+ * - Add date range selection for metrics
+ */
+
+// =============================================================================
+// CONFIGURATION
+// =============================================================================
+
+const API_BASE = '/api/admin';
+const TOKEN_KEY = 'admin_token';
+const ADMIN_KEY = 'admin_data';
+
+// =============================================================================
+// AUTH UTILITIES
+// =============================================================================
+
+function getToken() {
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+function setToken(token) {
+  localStorage.setItem(TOKEN_KEY, token);
+}
+
+function setAdminData(admin) {
+  localStorage.setItem(ADMIN_KEY, JSON.stringify(admin));
+}
+
+function getAdminData() {
+  const data = localStorage.getItem(ADMIN_KEY);
+  return data ? JSON.parse(data) : null;
+}
+
+function clearAuth() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(ADMIN_KEY);
+}
+
+function isAuthenticated() {
+  return !!getToken();
+}
+
+// =============================================================================
+// API UTILITIES
+// =============================================================================
+
+async function apiRequest(endpoint, options = {}) {
+  const token = getToken();
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(token && { 'Authorization': `Bearer ${token}` }),
+    ...options.headers,
+  };
+
+  const response = await fetch(`${API_BASE}${endpoint}`, {
+    ...options,
+    headers,
+  });
+
+  if (response.status === 401) {
+    clearAuth();
+    showLoginScreen();
+    throw new Error('Unauthorized');
+  }
+
+  const data = await response.json();
+  
+  if (!response.ok) {
+    throw new Error(data.error || 'Request failed');
+  }
+
+  return data;
+}
+
+// =============================================================================
+// UI UTILITIES
+// =============================================================================
+
+function formatNumber(num) {
+  if (num === null || num === undefined) return '--';
+  return num.toLocaleString();
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return 'Never';
+  return new Date(dateStr).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+}
+
+function formatUptime(seconds) {
+  const days = Math.floor(seconds / 86400);
+  const hours = Math.floor((seconds % 86400) / 3600);
+  const mins = Math.floor((seconds % 3600) / 60);
+  
+  if (days > 0) return `${days}d ${hours}h`;
+  if (hours > 0) return `${hours}h ${mins}m`;
+  return `${mins}m`;
+}
+
+function formatBytes(bytes) {
+  if (!bytes) return '--';
+  const mb = bytes / (1024 * 1024);
+  return `${mb.toFixed(1)} MB`;
+}
+
+function showLoginScreen() {
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('admin-dashboard').style.display = 'none';
+}
+
+function showDashboard() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('admin-dashboard').style.display = 'block';
+  
+  const admin = getAdminData();
+  if (admin) {
+    document.getElementById('admin-email').textContent = admin.email;
+  }
+}
+
+// =============================================================================
+// LOGIN HANDLING
+// =============================================================================
+
+async function handleLogin(email, password) {
+  const loginBtn = document.getElementById('login-btn');
+  const errorEl = document.getElementById('login-error');
+  
+  loginBtn.textContent = 'Logging in...';
+  loginBtn.disabled = true;
+  errorEl.textContent = '';
+
+  try {
+    const data = await apiRequest('/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    });
+
+    setToken(data.token);
+    setAdminData(data.admin);
+    showDashboard();
+    loadAllData();
+  } catch (error) {
+    errorEl.textContent = error.message || 'Login failed';
+  } finally {
+    loginBtn.textContent = 'Login';
+    loginBtn.disabled = false;
+  }
+}
+
+function handleLogout() {
+  clearAuth();
+  showLoginScreen();
+}
+
+// =============================================================================
+// DATA LOADING
+// =============================================================================
+
+async function loadGlobalMetrics() {
+  try {
+    const data = await apiRequest('/metrics/global');
+    const metrics = data.metrics;
+
+    document.getElementById('total-partners').textContent = formatNumber(metrics.totalPartners);
+    document.getElementById('active-partners').textContent = formatNumber(metrics.activePartners);
+    document.getElementById('total-scans').textContent = formatNumber(metrics.totalScans);
+    document.getElementById('total-visits').textContent = formatNumber(metrics.totalVisits);
+    document.getElementById('total-qr-codes').textContent = formatNumber(metrics.totalQrCodes);
+    document.getElementById('total-categories').textContent = formatNumber(metrics.totalCategories);
+  } catch (error) {
+    console.error('Failed to load global metrics:', error);
+  }
+}
+
+async function loadActivationFunnel() {
+  try {
+    const data = await apiRequest('/metrics/funnel');
+    const funnel = data.funnel;
+    const container = document.getElementById('activation-funnel');
+
+    // Clear loading text
+    container.innerHTML = '';
+
+    // Render funnel bars
+    /*
+     * FUTURE: Replace this with a proper chart library
+     * 
+     * Example using Chart.js:
+     * const ctx = document.getElementById('funnelChart').getContext('2d');
+     * new Chart(ctx, {
+     *   type: 'bar',
+     *   data: {
+     *     labels: funnel.map(f => f.stage),
+     *     datasets: [{
+     *       data: funnel.map(f => f.count),
+     *       backgroundColor: 'rgba(59, 130, 246, 0.8)'
+     *     }]
+     *   },
+     *   options: { indexAxis: 'y' }
+     * });
+     */
+    
+    funnel.forEach(stage => {
+      const bar = document.createElement('div');
+      bar.className = 'funnel-bar';
+      bar.innerHTML = `
+        <span class="funnel-label">${stage.stage}</span>
+        <div class="funnel-progress">
+          <div class="funnel-fill" style="width: ${stage.percentage}%">
+            <span class="funnel-count">${stage.count}</span>
+          </div>
+        </div>
+        <span class="funnel-percentage">${stage.percentage}%</span>
+      `;
+      container.appendChild(bar);
+    });
+  } catch (error) {
+    console.error('Failed to load funnel:', error);
+    document.getElementById('activation-funnel').innerHTML = 
+      '<p class="loading-text">Failed to load funnel data</p>';
+  }
+}
+
+async function loadPartners() {
+  try {
+    const data = await apiRequest('/partners');
+    const partners = data.partners;
+
+    // Render leaderboard (sorted by scans)
+    const leaderboardBody = document.getElementById('leaderboard-body');
+    const sortedByScans = [...partners].sort((a, b) => b.totalScans - a.totalScans);
+    
+    leaderboardBody.innerHTML = sortedByScans.slice(0, 10).map((partner, idx) => `
+      <tr>
+        <td><strong>${idx + 1}</strong></td>
+        <td>${partner.name}</td>
+        <td><code>${partner.subdomain}</code></td>
+        <td>${formatNumber(partner.totalScans)}</td>
+        <td>${partner.qrCodeCount}</td>
+        <td>${partner.teamMemberCount}</td>
+        <td>
+          <span class="status-badge ${partner.isActive ? 'status-active' : 'status-inactive'}">
+            ${partner.isActive ? 'Active' : 'Inactive'}
+          </span>
+        </td>
+        <td>
+          <button class="btn btn-sm btn-outline" onclick="viewPartnerDetails('${partner.id}')">
+            View
+          </button>
+        </td>
+      </tr>
+    `).join('');
+
+    // Render full partner list
+    const partnersBody = document.getElementById('partners-body');
+    partnersBody.innerHTML = partners.map(partner => {
+      const onboarding = partner.onboardingStatus || {};
+      const steps = [onboarding.brandingUploaded, onboarding.qrPrinted, onboarding.firstPlanCreated];
+      const completed = steps.filter(Boolean).length;
+      
+      return `
+        <tr>
+          <td>${partner.name}</td>
+          <td>${partner.email}</td>
+          <td><code>${partner.subdomain}</code></td>
+          <td>${formatDate(partner.createdAt)}</td>
+          <td>${formatDate(partner.lastLoginAt)}</td>
+          <td>
+            <span class="status-badge ${partner.isActive ? 'status-active' : 'status-inactive'}">
+              ${partner.isActive ? 'Active' : 'Inactive'}
+            </span>
+          </td>
+          <td>
+            <span class="onboarding-badge">${completed + 1}/4 steps</span>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (error) {
+    console.error('Failed to load partners:', error);
+    document.getElementById('leaderboard-body').innerHTML = 
+      '<tr><td colspan="8" class="loading-text">Failed to load partners</td></tr>';
+    document.getElementById('partners-body').innerHTML = 
+      '<tr><td colspan="7" class="loading-text">Failed to load partners</td></tr>';
+  }
+}
+
+async function loadSystemHealth() {
+  try {
+    const data = await apiRequest('/metrics/system');
+    const system = data.system;
+
+    // Overall status
+    const statusBadge = document.getElementById('system-status-badge');
+    statusBadge.textContent = system.status.charAt(0).toUpperCase() + system.status.slice(1);
+    statusBadge.className = `system-status status-${system.status}`;
+
+    // Uptime
+    document.getElementById('server-uptime').textContent = formatUptime(system.uptime);
+
+    // Memory
+    document.getElementById('memory-usage').textContent = formatBytes(system.memoryUsage.heapUsed);
+
+    // Node version
+    document.getElementById('node-version').textContent = system.nodeVersion;
+
+    // Services
+    /*
+     * FUTURE: Connect to real monitoring services
+     * 
+     * Example integrations:
+     * - AWS CloudWatch: Use AWS SDK to fetch metrics
+     * - Datadog: Embed Datadog dashboard or use API
+     * - Prometheus: Query /metrics endpoint
+     * - Custom health checks: Call internal health endpoints
+     */
+    
+    const servicesGrid = document.getElementById('services-status');
+    servicesGrid.innerHTML = system.services.map(service => `
+      <div class="service-card">
+        <span class="service-name">${service.name}</span>
+        <div class="service-status">
+          <span class="status-dot ${service.status}"></span>
+          <span>${service.latency}</span>
+        </div>
+      </div>
+    `).join('');
+  } catch (error) {
+    console.error('Failed to load system health:', error);
+  }
+}
+
+async function viewPartnerDetails(partnerId) {
+  try {
+    const data = await apiRequest(`/metrics/partner/${partnerId}`);
+    const { partner, analytics, onboarding, qrCodes, teamMembers } = data;
+
+    document.getElementById('modal-partner-name').textContent = partner.name;
+    
+    const modalBody = document.getElementById('modal-body');
+    modalBody.innerHTML = `
+      <div class="modal-section">
+        <h3>Partner Info</h3>
+        <p><strong>Email:</strong> ${partner.email}</p>
+        <p><strong>Subdomain:</strong> <code>${partner.subdomain}</code></p>
+        <p><strong>Created:</strong> ${formatDate(partner.createdAt)}</p>
+        <p><strong>Last Login:</strong> ${formatDate(partner.lastLoginAt)}</p>
+      </div>
+      
+      <div class="modal-section">
+        <h3>Analytics</h3>
+        <div class="modal-grid">
+          <div class="modal-stat">
+            <span class="modal-stat-value">${analytics.totalQrCodes}</span>
+            <span class="modal-stat-label">QR Codes</span>
+          </div>
+          <div class="modal-stat">
+            <span class="modal-stat-value">${formatNumber(analytics.totalScans)}</span>
+            <span class="modal-stat-label">Total Scans</span>
+          </div>
+          <div class="modal-stat">
+            <span class="modal-stat-value">${analytics.teamMemberCount}</span>
+            <span class="modal-stat-label">Team Members</span>
+          </div>
+          <div class="modal-stat">
+            <span class="modal-stat-value">~${formatNumber(analytics.estimatedVisits)}</span>
+            <span class="modal-stat-label">Est. Visits</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal-section">
+        <h3>Onboarding Progress (${onboarding.percentComplete}%)</h3>
+        <div class="funnel-bar">
+          <span class="funnel-label">Progress</span>
+          <div class="funnel-progress">
+            <div class="funnel-fill" style="width: ${onboarding.percentComplete}%"></div>
+          </div>
+          <span class="funnel-percentage">${onboarding.completedSteps}/${onboarding.totalSteps}</span>
+        </div>
+        <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+          ${Object.entries(onboarding.status).map(([step, done]) => `
+            <li style="color: ${done ? 'var(--success-color)' : 'var(--text-secondary)'}">
+              ${done ? '✓' : '○'} ${step.replace(/([A-Z])/g, ' $1').trim()}
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+      
+      ${qrCodes.length > 0 ? `
+        <div class="modal-section">
+          <h3>QR Codes (${qrCodes.length})</h3>
+          <table class="data-table" style="font-size: 0.8rem;">
+            <thead>
+              <tr>
+                <th>Label</th>
+                <th>Short Code</th>
+                <th>Scans</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${qrCodes.map(qr => `
+                <tr>
+                  <td>${qr.label}</td>
+                  <td><code>${qr.shortCode}</code></td>
+                  <td>${qr.scanCount}</td>
+                  <td>
+                    <span class="status-badge ${qr.isActive ? 'status-active' : 'status-inactive'}">
+                      ${qr.isActive ? 'Active' : 'Inactive'}
+                    </span>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : ''}
+      
+      ${teamMembers.length > 0 ? `
+        <div class="modal-section">
+          <h3>Team Members (${teamMembers.length})</h3>
+          <table class="data-table" style="font-size: 0.8rem;">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${teamMembers.map(tm => `
+                <tr>
+                  <td>${tm.name}</td>
+                  <td>${tm.email}</td>
+                  <td>${tm.role}</td>
+                  <td>${tm.inviteStatus}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : ''}
+    `;
+
+    document.getElementById('partner-modal').style.display = 'flex';
+  } catch (error) {
+    console.error('Failed to load partner details:', error);
+    alert('Failed to load partner details');
+  }
+}
+
+function closeModal() {
+  document.getElementById('partner-modal').style.display = 'none';
+}
+
+function loadAllData() {
+  loadGlobalMetrics();
+  loadActivationFunnel();
+  loadPartners();
+  loadSystemHealth();
+}
+
+// =============================================================================
+// EVENT LISTENERS
+// =============================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Login form
+  document.getElementById('login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    handleLogin(email, password);
+  });
+
+  // Logout button
+  document.getElementById('logout-btn').addEventListener('click', handleLogout);
+
+  // Modal close
+  document.getElementById('close-modal').addEventListener('click', closeModal);
+  document.getElementById('partner-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'partner-modal') closeModal();
+  });
+
+  // Check auth state on load
+  if (isAuthenticated()) {
+    showDashboard();
+    loadAllData();
+  } else {
+    showLoginScreen();
+  }
+});
+
+// Auto-refresh data every 60 seconds
+setInterval(() => {
+  if (isAuthenticated()) {
+    loadAllData();
+  }
+}, 60000);

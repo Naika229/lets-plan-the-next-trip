@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - PlanTheNextTrip</title>
+  <link rel="stylesheet" href="admin.css">
+  <!-- 
+    FUTURE ENHANCEMENTS:
+    - Add Chart.js or similar for visualizations
+    - Add real-time updates via WebSocket
+    - Add dark mode toggle
+  -->
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>Admin Panel</h1>
+        <p>PlanTheNextTrip Platform</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="admin@planthenexttrip.com">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required placeholder="Enter password">
+        </div>
+        <button type="submit" class="btn btn-primary" id="login-btn">Login</button>
+        <p id="login-error" class="error-text"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="admin-dashboard" class="dashboard-container" style="display: none;">
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="header-left">
+        <h1>Admin Dashboard</h1>
+        <span class="admin-badge">Founder Access</span>
+      </div>
+      <div class="header-right">
+        <span id="admin-email"></span>
+        <button id="logout-btn" class="btn btn-outline">Logout</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Global Metrics Section -->
+      <section class="metrics-section">
+        <h2>Global Metrics</h2>
+        <div class="metrics-grid" id="global-metrics">
+          <div class="metric-card">
+            <span class="metric-value" id="total-partners">--</span>
+            <span class="metric-label">Total Partners</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="active-partners">--</span>
+            <span class="metric-label">Active Partners (30d)</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="total-scans">--</span>
+            <span class="metric-label">Total QR Scans</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="total-visits">--</span>
+            <span class="metric-label">Total Visits</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="total-qr-codes">--</span>
+            <span class="metric-label">QR Codes Generated</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="total-categories">--</span>
+            <span class="metric-label">Categories</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Activation Funnel Section -->
+      <section class="funnel-section">
+        <h2>Activation Funnel</h2>
+        <div class="funnel-container" id="activation-funnel">
+          <!-- Funnel bars will be populated by JavaScript -->
+          <p class="loading-text">Loading funnel data...</p>
+        </div>
+        <!-- 
+          FUTURE: Replace with a real chart library
+          - Chart.js funnel chart
+          - D3.js custom funnel visualization
+          - Recharts if using React
+        -->
+      </section>
+
+      <!-- Partner Leaderboard Section -->
+      <section class="leaderboard-section">
+        <h2>Partner Leaderboard</h2>
+        <div class="leaderboard-table-container">
+          <table class="data-table" id="partner-leaderboard">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Partner</th>
+                <th>Subdomain</th>
+                <th>QR Scans</th>
+                <th>QR Codes</th>
+                <th>Team Size</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <tr>
+                <td colspan="8" class="loading-text">Loading partners...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- System Health Section -->
+      <section class="system-section">
+        <h2>System Health</h2>
+        <div class="system-grid" id="system-health">
+          <div class="system-card">
+            <div class="system-status" id="system-status-badge">--</div>
+            <span class="system-label">Overall Status</span>
+          </div>
+          <div class="system-card">
+            <span class="system-value" id="server-uptime">--</span>
+            <span class="system-label">Server Uptime</span>
+          </div>
+          <div class="system-card">
+            <span class="system-value" id="memory-usage">--</span>
+            <span class="system-label">Memory Usage</span>
+          </div>
+          <div class="system-card">
+            <span class="system-value" id="node-version">--</span>
+            <span class="system-label">Node Version</span>
+          </div>
+        </div>
+        <div class="services-grid" id="services-status">
+          <!-- Services will be populated by JavaScript -->
+        </div>
+        <!-- 
+          FUTURE: Add real monitoring integration
+          - AWS CloudWatch metrics
+          - Datadog dashboard embed
+          - Custom Prometheus/Grafana
+        -->
+      </section>
+
+      <!-- Partner List Section -->
+      <section class="partners-section">
+        <h2>All Partners</h2>
+        <div class="partners-table-container">
+          <table class="data-table" id="partners-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Subdomain</th>
+                <th>Created</th>
+                <th>Last Login</th>
+                <th>Status</th>
+                <th>Onboarding</th>
+              </tr>
+            </thead>
+            <tbody id="partners-body">
+              <tr>
+                <td colspan="7" class="loading-text">Loading partners...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Partner Details Modal -->
+    <div id="partner-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-partner-name">Partner Details</h2>
+          <button class="modal-close" id="close-modal">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body">
+          <!-- Partner details will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
