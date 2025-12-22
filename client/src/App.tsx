@@ -10,7 +10,7 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
-import { ReturnBanner } from "@/components/ReturnBanner";
+import { LanguageSelectionModal } from "@/components/LanguageSelectionModal";
 import { usePageTracking } from "@/hooks/usePageTracking";
 import { Home } from "@/pages/Home";
 import { Plan } from "@/pages/Plan";
@@ -123,7 +123,7 @@ function AppContent() {
       </Switch>
       <Toaster />
       <CookieConsent />
-      <ReturnBanner />
+      <LanguageSelectionModal />
     </TooltipProvider>
   );
 }
