@@ -20,12 +20,22 @@ export function detectPartner(): PartnerConfig | null {
   
   const hostname = window.location.hostname;
   const pathname = window.location.pathname;
+  const fullUrl = window.location.href;
+  
+  console.log("[Partner] Detecting partner...");
+  console.log("[Partner] Full URL:", fullUrl);
+  console.log("[Partner] Pathname:", pathname);
+  console.log("[Partner] Hostname:", hostname);
   
   // First, check URL path /partner/[partnerName] (highest priority - for shared links)
   const partnerPathMatch = pathname.match(/^\/partner\/([^\/]+)/);
+  console.log("[Partner] Path match result:", partnerPathMatch);
+  
   if (partnerPathMatch) {
     const partnerSlug = partnerPathMatch[1];
+    console.log("[Partner] Partner slug from path:", partnerSlug);
     const partner = partners.find(p => p.subdomain === partnerSlug) || null;
+    console.log("[Partner] Found partner:", partner?.name || "none");
     if (partner) {
       sessionStorage.setItem("activePartner", partner.subdomain);
       console.log("[Partner] Detected from path:", partner.name);
