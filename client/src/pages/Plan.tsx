@@ -703,7 +703,7 @@ export function Plan() {
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     setShowEditActivityDialog(false);
     setEditingActivity(null);
-    toast({ title: "Activity updated!" });
+    toast({ title: t.plan.activityUpdated });
   };
 
   // Save completed plan to saved itineraries list
@@ -733,8 +733,8 @@ export function Plan() {
     localStorage.setItem(SAVED_TRIPS_KEY, JSON.stringify(updatedTrips));
     
     toast({ 
-      title: "Plan saved!", 
-      description: "Your itinerary has been saved. You can access it from 'My Saved Trips'." 
+      title: t.plan.planSaved, 
+      description: t.plan.planSavedDesc 
     });
   };
 
@@ -811,12 +811,12 @@ export function Plan() {
     };
     setTravelers([...travelers, newTraveler]);
     setNewTravelerName("");
-    toast({ title: "Traveler added", description: `${newTraveler.name} can now edit this trip` });
+    toast({ title: t.plan.travelerAdded, description: `${newTraveler.name} ${t.plan.canNowEditTrip}` });
   };
 
   const handleRemoveTraveler = (id: string) => {
     setTravelers(travelers.filter(t => t.id !== id));
-    toast({ title: "Traveler removed" });
+    toast({ title: t.plan.travelerRemoved });
   };
 
   const generateShareableLink = async () => {
@@ -851,12 +851,12 @@ export function Plan() {
         setShareableLink(link);
         // Enable real-time collaboration using the trip ID as room
         setCollaborationRoomId(`trip-${data.id}`);
-        toast({ title: "Shareable link created!", description: "Real-time sync enabled - changes will sync with collaborators" });
+        toast({ title: t.plan.shareableLinkCreated, description: t.plan.realtimeSyncEnabled });
       } else {
-        toast({ title: "Error creating link", variant: "destructive" });
+        toast({ title: t.plan.errorCreatingLink, variant: "destructive" });
       }
     } catch (error) {
-      toast({ title: "Failed to create link", variant: "destructive" });
+      toast({ title: t.plan.failedCreateLink, variant: "destructive" });
     } finally {
       setIsGeneratingLink(false);
     }
@@ -939,7 +939,7 @@ export function Plan() {
     const updatedItinerary = recalculateDayDates(newItinerary, tripPlan.preferences.startDate);
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     setExpandedDays(prev => new Set([...Array.from(prev), dayNum]));
-    toast({ title: "Day added", description: `New day inserted before Day ${dayNum}` });
+    toast({ title: t.plan.dayAdded, description: `${t.plan.dayInsertedBefore} ${dayNum}` });
   };
 
   const handleAddDayAfter = (dayNum: number) => {
@@ -963,7 +963,7 @@ export function Plan() {
     const updatedItinerary = recalculateDayDates(newItinerary, tripPlan.preferences.startDate);
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     setExpandedDays(prev => new Set([...Array.from(prev), dayNum + 1]));
-    toast({ title: "Day added", description: `New day inserted after Day ${dayNum}` });
+    toast({ title: t.plan.dayAdded, description: `${t.plan.dayInsertedAfter} ${dayNum}` });
   };
 
   const handleDeleteDay = (dayNum: number) => {
@@ -972,7 +972,7 @@ export function Plan() {
     const filteredItinerary = tripPlan.itinerary.filter(day => day.day !== dayNum);
     const updatedItinerary = recalculateDayDates(filteredItinerary, tripPlan.preferences.startDate);
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
-    toast({ title: "Day removed", description: `Day ${dayNum} has been deleted` });
+    toast({ title: t.plan.dayRemoved, description: `${t.plan.day} ${dayNum} ${t.plan.dayDeleted}` });
   };
 
   const openAddDialog = (dayNum: number) => {
@@ -1023,7 +1023,7 @@ export function Plan() {
 
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     setShowAddDialog(false);
-    toast({ title: "Activity added!", description: `${newActivity.title} added to Day ${selectedDay}` });
+    toast({ title: t.plan.activityAdded, description: `${newActivity.title} ${t.plan.activityAddedDesc} ${selectedDay}` });
   };
 
   const handleAddFromSearch = (place: {
@@ -1058,7 +1058,7 @@ export function Plan() {
     });
 
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
-    toast({ title: "Place added!", description: `${place.title} added to Day ${place.dayNumber}` });
+    toast({ title: t.plan.placeAdded, description: `${place.title} ${t.plan.activityAddedDesc} ${place.dayNumber}` });
   };
 
   const handleAddSuggestedActivity = (activity: Activity) => {
@@ -1095,7 +1095,7 @@ export function Plan() {
 
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     setShowSuggestionsDialog(false);
-    toast({ title: "Activity added!", description: `${activity.name} added to Day ${selectedDay}` });
+    toast({ title: t.plan.activityAdded, description: `${activity.name} ${t.plan.activityAddedDesc} ${selectedDay}` });
   };
 
   const handleRemoveActivity = (dayNum: number, activityId: string) => {
@@ -1109,7 +1109,7 @@ export function Plan() {
     });
 
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
-    toast({ title: "Activity removed" });
+    toast({ title: t.plan.activityRemoved });
   };
 
   const handleDownload = () => {
@@ -1142,7 +1142,7 @@ export function Plan() {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    toast({ title: "Trip plan downloaded!" });
+    toast({ title: t.plan.tripDownloaded });
   };
 
   const getTripText = () => {
@@ -1198,7 +1198,7 @@ export function Plan() {
     const subject = encodeURIComponent(`My Trip to ${tripPlan?.preferences.destination || "Puerto Rico"}`);
     const body = encodeURIComponent(text + linkSection);
     window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
-    toast({ title: "Opening email client...", description: linkToShare ? "Collaboration link included" : undefined });
+    toast({ title: t.plan.openingEmail, description: linkToShare ? t.plan.collabLinkIncluded : undefined });
   };
 
   const handleShareText = async () => {
@@ -1237,7 +1237,7 @@ export function Plan() {
     const linkSection = linkToShare ? `\n\nView trip: ${linkToShare}` : "";
     const encoded = encodeURIComponent(text + linkSection);
     window.open(`sms:?body=${encoded}`, "_blank");
-    toast({ title: "Opening messaging app...", description: linkToShare ? "Collaboration link included" : undefined });
+    toast({ title: t.plan.openingMessages, description: linkToShare ? t.plan.collabLinkIncluded : undefined });
   };
 
   const handleShareCopy = async () => {
@@ -1276,9 +1276,9 @@ export function Plan() {
     const linkSection = linkToShare ? `\n\nView and collaborate: ${linkToShare}` : "";
     try {
       await navigator.clipboard.writeText(text + linkSection);
-      toast({ title: "Copied to clipboard!", description: linkToShare ? "Collaboration link included" : undefined });
+      toast({ title: t.plan.copiedToClipboard, description: linkToShare ? t.plan.collabLinkIncluded : undefined });
     } catch {
-      toast({ title: "Could not copy", variant: "destructive" });
+      toast({ title: t.plan.couldNotCopy, variant: "destructive" });
     }
   };
 
@@ -1656,7 +1656,7 @@ export function Plan() {
                                 });
                                 setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
                                 setDaySearchQuery({ ...daySearchQuery, [day.day]: "" });
-                                toast({ title: "Added!", description: `${attr.name} added to Day ${day.day}` });
+                                toast({ title: t.plan.added, description: `${attr.name} ${t.plan.activityAddedDesc} ${day.day}` });
                               }}
                               data-testid={`attraction-result-${idx}`}
                             >
@@ -1749,7 +1749,7 @@ export function Plan() {
                                   return d;
                                 });
                                 setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
-                                toast({ title: "Added!", description: `${sugg.name} added to Day ${day.day}` });
+                                toast({ title: t.plan.added, description: `${sugg.name} ${t.plan.activityAddedDesc} ${day.day}` });
                               }}
                               data-testid={`suggestion-${sugg.name.replace(/\s+/g, '-').toLowerCase()}`}
                             >
@@ -1788,7 +1788,7 @@ export function Plan() {
               ];
               setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
               setExpandedDays(prev => new Set([...Array.from(prev), newDayNumber]));
-              toast({ title: "Day added", description: `Day ${newDayNumber} added to your trip` });
+              toast({ title: t.plan.dayAdded, description: `${t.plan.day} ${newDayNumber} ${t.plan.dayAddedToTrip}` });
             }}
             data-testid="button-add-day"
           >
