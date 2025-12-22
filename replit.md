@@ -117,3 +117,47 @@ The admin dashboard displays:
 - Churn rate
 - Revenue breakdown by subscription tier
 Note: Metrics are currently simulated; integrate Stripe for accurate data.
+
+## Trial Management System
+
+The platform includes an automated trial system with feature gating and upsell prompts.
+
+### Trial Configuration:
+- **Default Trial Period**: 14 days from partner creation
+- **Trial Limits**: Starter plan limits apply during trial
+- **Auto-Expiration**: Trial automatically expires and sets status to "expired"
+
+### Trial Schema Fields (in `partnerAccounts`):
+- `trialStartDate`: When trial began
+- `trialEndsAt`: Trial expiration date
+- `trialActive`: Boolean flag for active trial
+- `trialConvertedAt`: When trial converted to paid subscription
+
+### Trial API Endpoints (`/api/billing/`):
+- `GET /trial-status/:partnerId` - Get partner's trial status with days remaining
+- `GET /trial-metrics` - Get trial metrics (in-trial, expired, conversions, conversion rate)
+
+### Frontend Trial System (`public/dashboard/trial.js`):
+- Trial countdown banners (warning at 7 days, urgent at 3 days)
+- Upgrade modals for locked premium features
+- Feature gating based on trial/subscription status
+- Include script and call `initTrialSystem(partnerId)` on dashboard pages
+
+### Middleware (`server/middleware/checkTrial.ts`):
+- `requireActiveTrial`: Blocks requests if trial expired
+- `warnIfTrialExpired`: Attaches trial status without blocking
+- `getFeatureLimits`: Returns feature limits based on trial/plan status
+
+### Admin Trial Metrics:
+The admin dashboard displays:
+- Partners currently in trial
+- Expired trials count
+- Trial conversions count
+- Conversion rate percentage
+
+### Email/SMS Reminder Integration (Future):
+Detailed placeholder comments explain how to integrate:
+- **SendGrid/Mailgun**: For trial reminder emails (3 days, 1 day, expired)
+- **Twilio**: For SMS notifications
+- **Cron Jobs**: For scheduled notification triggers
+See `server/middleware/checkTrial.ts` and `public/dashboard/trial.js` for integration points.
