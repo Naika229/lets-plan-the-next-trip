@@ -913,8 +913,8 @@ export function Plan() {
     });
     setShowDateDialog(false);
     toast({ 
-      title: "Date updated", 
-      description: `${editingDateType === "start" ? "Start" : "End"} date changed to ${formattedDate}` 
+      title: t.plan.dateUpdated, 
+      description: t.plan.dateChangedTo.replace("{type}", editingDateType === "start" ? t.plan.startType : t.plan.endType).replace("{date}", formattedDate)
     });
   };
 
@@ -1115,19 +1115,19 @@ export function Plan() {
   const handleDownload = () => {
     if (!tripPlan) return;
     
-    let text = `My Trip to ${tripPlan.preferences.destination}\n`;
-    text += `${tripPlan.preferences.startDate} to ${tripPlan.preferences.endDate}\n`;
-    text += `Travelers: ${tripPlan.preferences.travelers}\n\n`;
+    let text = t.plan.myTripTo.replace("{destination}", tripPlan.preferences.destination) + "\n";
+    text += t.plan.toDateRange.replace("{start}", tripPlan.preferences.startDate).replace("{end}", tripPlan.preferences.endDate) + "\n";
+    text += t.plan.travelersCount.replace("{count}", String(tripPlan.preferences.travelers)) + "\n\n";
     
     tripPlan.itinerary.forEach((day) => {
-      text += `=== Day ${day.day}: ${day.date} ===\n`;
+      text += `=== ${t.plan.dayLabel} ${day.day}: ${day.date} ===\n`;
       if (day.activities.length === 0) {
-        text += "  No activities planned yet\n";
+        text += `  ${t.plan.noActivitiesPlanned}\n`;
       } else {
         day.activities.forEach((activity) => {
           text += `  ${formatTime12Hour(activity.time)} - ${activity.title}\n`;
-          text += `    Location: ${activity.location}\n`;
-          text += `    Duration: ${activity.duration}\n`;
+          text += `    ${t.plan.locationLabel}: ${activity.location}\n`;
+          text += `    ${t.plan.durationLabel}: ${activity.duration}\n`;
         });
       }
       text += "\n";
@@ -1148,12 +1148,12 @@ export function Plan() {
   const getTripText = () => {
     if (!tripPlan) return "";
     
-    let text = `My Trip to ${tripPlan.preferences.destination}\n`;
+    let text = t.plan.myTripTo.replace("{destination}", tripPlan.preferences.destination) + "\n";
     text += `${tripPlan.preferences.startDate} - ${tripPlan.preferences.endDate}\n\n`;
     
     tripPlan.itinerary.forEach((day) => {
       if (day.activities.length > 0) {
-        text += `Day ${day.day}:\n`;
+        text += `${t.plan.dayLabel} ${day.day}:\n`;
         day.activities.forEach((a) => text += `- ${formatTime12Hour(a.time)}: ${a.title}\n`);
         text += "\n";
       }
@@ -1373,18 +1373,18 @@ export function Plan() {
             <Users className={`h-5 w-5 shrink-0 mt-0.5 ${isCollabConnected ? 'text-green-600 dark:text-green-400' : 'text-yellow-600 dark:text-yellow-400'}`} />
             <div className="flex-1">
               <p className={`text-sm font-medium ${isCollabConnected ? 'text-green-900 dark:text-green-100' : 'text-yellow-900 dark:text-yellow-100'}`}>
-                {isCollabConnected ? t.plan.realtimeSyncTitle : "Connecting to collaboration..."}
+                {isCollabConnected ? t.plan.realtimeSyncTitle : t.plan.connectingCollab}
               </p>
               <p className={`text-sm ${isCollabConnected ? 'text-green-700 dark:text-green-300' : 'text-yellow-700 dark:text-yellow-300'}`}>
-                {isCollabConnected ? t.plan.realtimeSyncDesc : "Please wait while we connect you to the shared trip."}
+                {isCollabConnected ? t.plan.realtimeSyncDesc : t.plan.pleaseWaitConnect}
               </p>
               {connectedTravelers.length > 0 && (
                 <p className="text-xs text-muted-foreground mt-1">
-                  Connected travelers: {connectedTravelers.map(t => t.name).join(", ")}
+                  {t.plan.connectedTravelers} {connectedTravelers.map(tr => tr.name).join(", ")}
                 </p>
               )}
               <p className="text-xs text-muted-foreground mt-1">
-                Room: {collaborationRoomId}
+                {t.plan.room} {collaborationRoomId}
               </p>
             </div>
           </div>
@@ -1540,7 +1540,7 @@ export function Plan() {
                   {/* Empty State */}
                   {day.activities.length === 0 && (
                     <div className="text-center py-4 text-muted-foreground">
-                      <p className="text-sm">No activities yet</p>
+                      <p className="text-sm">{t.plan.noActivitiesYet}</p>
                     </div>
                   )}
 
@@ -1793,7 +1793,7 @@ export function Plan() {
             data-testid="button-add-day"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Add Day
+            {t.plan.addDay}
           </Button>
 
           {/* Complete Plan Section */}
@@ -1801,14 +1801,14 @@ export function Plan() {
             <CardContent className="p-4">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-medium">Ready to finalize your trip?</h3>
+                  <h3 className="font-medium">{t.plan.readyToFinalize}</h3>
                   <p className="text-sm text-muted-foreground">
-                    Save your plan to access it later from My Saved Trips
+                    {t.plan.savePlanDesc}
                   </p>
                 </div>
                 <Button onClick={handleCompletePlan} data-testid="button-complete-plan">
                   <Check className="h-4 w-4 mr-2" />
-                  Complete Plan
+                  {t.plan.completePlan}
                 </Button>
               </div>
             </CardContent>
@@ -2190,7 +2190,7 @@ export function Plan() {
               {/* Add new traveler */}
               <div className="flex gap-2">
                 <Input
-                  placeholder="Enter traveler name or email"
+                  placeholder={t.plan.enterTravelerNameEmail}
                   value={newTravelerName}
                   onChange={(e) => setNewTravelerName(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleAddTraveler()}
@@ -2198,15 +2198,15 @@ export function Plan() {
                 />
                 <Button onClick={handleAddTraveler} disabled={!newTravelerName.trim()} data-testid="button-add-traveler">
                   <Plus className="h-4 w-4 mr-1" />
-                  Add
+                  {t.plan.add}
                 </Button>
               </div>
 
               {/* Share with travelers section */}
               <div className="pt-4 border-t space-y-3">
-                <Label className="text-sm font-medium">Share Trip with Travelers</Label>
+                <Label className="text-sm font-medium">{t.plan.shareTripWithTravelers}</Label>
                 <p className="text-xs text-muted-foreground">
-                  Generate a link that lets anyone view and edit this trip on any device
+                  {t.plan.generateLinkDesc}
                 </p>
                 
                 {!shareableLink ? (
@@ -2218,26 +2218,27 @@ export function Plan() {
                     data-testid="button-generate-share-link"
                   >
                     {isGeneratingLink ? (
-                      <>Generating link...</>
+                      <>{t.plan.generatingLink}</>
                     ) : (
                       <>
                         <Share2 className="h-4 w-4 mr-2" />
-                        Generate Shareable Link
+                        {t.plan.generateShareableLink}
                       </>
                     )}
                   </Button>
                 ) : (
                   <div className="space-y-2">
                     <p className="text-xs text-muted-foreground text-center py-2">
-                      Link ready! Share with your travelers:
+                      {t.plan.linkReadyShare}
                     </p>
                     <Button
                       variant="default"
                       className="w-full"
                       onClick={async () => {
+                        const dest = tripPlan?.preferences.destination || "Puerto Rico";
                         const shareData = {
-                          title: `Trip to ${tripPlan?.preferences.destination || "Puerto Rico"}`,
-                          text: `Join our trip to ${tripPlan?.preferences.destination || "Puerto Rico"}! Click to view and edit the itinerary.`,
+                          title: t.plan.shareTripTitle.replace("{destination}", dest),
+                          text: t.plan.shareTripText.replace("{destination}", dest),
                           url: shareableLink,
                         };
                         
@@ -2245,19 +2246,19 @@ export function Plan() {
                           if (navigator.clipboard?.writeText) {
                             try {
                               await navigator.clipboard.writeText(shareableLink);
-                              toast({ title: "Link copied!", description: "Share it with your travelers" });
+                              toast({ title: t.plan.linkCopied, description: t.plan.shareWithTravelers });
                             } catch {
-                              toast({ title: "Link ready", description: "Copy this link: " + shareableLink });
+                              toast({ title: t.plan.linkReady, description: `${t.plan.copyThisLink} ${shareableLink}` });
                             }
                           } else {
-                            toast({ title: "Link ready", description: "Copy this link: " + shareableLink });
+                            toast({ title: t.plan.linkReady, description: `${t.plan.copyThisLink} ${shareableLink}` });
                           }
                         };
                         
                         if (navigator.share && navigator.canShare?.(shareData)) {
                           try {
                             await navigator.share(shareData);
-                            toast({ title: "Shared successfully!" });
+                            toast({ title: t.plan.sharedSuccessfully });
                           } catch (err: any) {
                             if (err.name !== "AbortError") {
                               await copyToClipboard();
@@ -2270,36 +2271,39 @@ export function Plan() {
                       data-testid="button-share-link"
                     >
                       <Share2 className="h-4 w-4 mr-2" />
-                      Share Trip Link
+                      {t.plan.shareTripLink}
                     </Button>
                     <div className="flex gap-2">
                       <Button
                         variant="outline"
                         className="flex-1"
                         onClick={() => {
-                          const subject = encodeURIComponent(`You're invited to our trip to ${tripPlan?.preferences.destination || "Puerto Rico"}!`);
-                          const travelerNames = travelers.length > 0 ? travelers.map(t => t.name).join(", ") : "friend";
-                          const body = encodeURIComponent(`Hi ${travelerNames}!\n\nI'm inviting you to collaborate on our upcoming trip.\n\nClick this link to view and edit the trip:\n${shareableLink}\n\nLooking forward to planning together!`);
+                          const dest = tripPlan?.preferences.destination || "Puerto Rico";
+                          const subject = encodeURIComponent(t.plan.emailSubject.replace("{destination}", dest));
+                          const travelerNames = travelers.length > 0 ? travelers.map(tr => tr.name).join(", ") : t.plan.friend;
+                          const bodyText = t.plan.emailGreeting.replace("{names}", travelerNames) + "\n\n" + t.plan.emailBody.replace("{link}", shareableLink);
+                          const body = encodeURIComponent(bodyText);
                           window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
-                          toast({ title: "Opening email...", description: "Send the link to your travelers" });
+                          toast({ title: t.plan.openingEmail, description: t.plan.sendLinkTravelers });
                         }}
                         data-testid="button-email-share-link"
                       >
                         <Mail className="h-4 w-4 mr-2" />
-                        Email
+                        {t.plan.email}
                       </Button>
                       <Button
                         variant="outline"
                         className="flex-1"
                         onClick={() => {
-                          const message = encodeURIComponent(`Check out our trip to ${tripPlan?.preferences.destination || "Puerto Rico"}! ${shareableLink}`);
+                          const dest = tripPlan?.preferences.destination || "Puerto Rico";
+                          const message = encodeURIComponent(t.plan.checkOutTrip.replace("{destination}", dest) + " " + shareableLink);
                           window.open(`sms:?body=${message}`, "_blank");
-                          toast({ title: "Opening messages...", description: "Send the link via text" });
+                          toast({ title: t.plan.openingMessages, description: t.plan.sendLinkViaText });
                         }}
                         data-testid="button-text-share-link"
                       >
                         <MessageSquare className="h-4 w-4 mr-2" />
-                        Text
+                        {t.plan.text}
                       </Button>
                     </div>
                     <Button
@@ -2312,7 +2316,7 @@ export function Plan() {
                       }}
                       data-testid="button-regenerate-link"
                     >
-                      Generate New Link
+                      {t.plan.generateNewLink}
                     </Button>
                   </div>
                 )}
@@ -2320,13 +2324,13 @@ export function Plan() {
 
               {/* Trip Notes */}
               <div className="space-y-2 pt-4 border-t">
-                <Label htmlFor="trip-notes">Trip Notes</Label>
+                <Label htmlFor="trip-notes">{t.plan.tripNotesLabel}</Label>
                 <p className="text-xs text-muted-foreground">
-                  Add notes, reminders, or ideas for your trip
+                  {t.plan.addNotesDesc}
                 </p>
                 <Textarea
                   id="trip-notes"
-                  placeholder="e.g., Pack sunscreen, bring snorkeling gear, remember to try mofongo..."
+                  placeholder={t.plan.tripNotesPlaceholder}
                   value={tripNotes}
                   onChange={(e) => setTripNotes(e.target.value)}
                   className="min-h-[100px]"
