@@ -22,7 +22,9 @@ import {
   partnerQrCodes,
   type PartnerAccount,
   type PartnerOnboarding,
-  partnerOnboardingSchema 
+  type PartnerBranding,
+  partnerOnboardingSchema,
+  partnerBrandingSchema,
 } from "@shared/schema";
 import { eq, and, desc, gte, sql } from "drizzle-orm";
 import { randomBytes } from "crypto";
@@ -583,6 +585,119 @@ router.post("/:partnerId/generate-qr", authenticatePartner, async (req: Request,
     res.status(500).json({ error: "Failed to generate QR code" });
   }
 });
+
+/**
+ * POST /api/dashboard/:partnerId/branding
+ * Update partner branding (colors, logo, tagline, etc.)
+ * Marks brandingUploaded as true in onboarding status
+ * 
+ * Body: { primaryColor?, accentColor?, logoUrl?, welcomeText?, heroImageUrl?, tagline? }
+ */
+router.post("/:partnerId/branding", authenticatePartner, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    const parseResult = partnerBrandingSchema.partial().safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({ 
+        error: "Validation failed", 
+        details: parseResult.error.flatten() 
+      });
+    }
+    
+    const brandingUpdates = parseResult.data;
+    const currentBranding = partner.branding as PartnerBranding || {};
+    const newBranding = { ...currentBranding, ...brandingUpdates };
+    
+    // Also mark branding as uploaded in onboarding
+    const currentOnboarding = partner.onboardingStatus as PartnerOnboarding || {};
+    const newOnboarding = { ...currentOnboarding, brandingUploaded: true };
+    
+    // Check if all steps are completed
+    const allCompleted = 
+      newOnboarding.qrPrinted && 
+      newOnboarding.brandingUploaded && 
+      newOnboarding.firstPlanCreated;
+    
+    if (allCompleted) {
+      newOnboarding.setupCompleted = true;
+    }
+    
+    const [updated] = await db.update(partnerAccounts)
+      .set({ 
+        branding: newBranding,
+        onboardingStatus: newOnboarding,
+      })
+      .where(eq(partnerAccounts.id, partnerId))
+      .returning();
+    
+    // Return freshly updated data from database (not stale partner object)
+    res.json({
+      branding: updated.branding as PartnerBranding,
+      onboardingStatus: updated.onboardingStatus as PartnerOnboarding,
+      message: "Branding updated successfully",
+    });
+  } catch (error) {
+    console.error("Branding update error:", error);
+    res.status(500).json({ error: "Failed to update branding" });
+  }
+});
+
+/**
+ * GET /api/dashboard/:partnerId/onboarding
+ * Get current onboarding status and partner info for wizard
+ */
+router.get("/:partnerId/onboarding", authenticatePartner, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  const onboarding = partner.onboardingStatus as PartnerOnboarding || {
+    qrPrinted: false,
+    brandingUploaded: false,
+    firstPlanCreated: false,
+    welcomeEmailSent: false,
+    setupCompleted: false,
+  };
+  
+  const branding = partner.branding as PartnerBranding || {};
+  
+  // Count QR codes to check if any exist
+  const qrCodes = await db
+    .select({ count: sql<number>`count(*)` })
+    .from(partnerQrCodes)
+    .where(eq(partnerQrCodes.partnerId, partnerId));
+  
+  const hasQrCodes = (qrCodes[0]?.count || 0) > 0;
+  
+  res.json({
+    onboardingStatus: onboarding,
+    branding,
+    subdomain: partner.subdomain,
+    name: partner.name,
+    hasQrCodes,
+    previewUrl: `/partner/${partner.subdomain}`,
+    completionPercentage: calculateCompletionPercentage(onboarding),
+  });
+});
+
+function calculateCompletionPercentage(onboarding: PartnerOnboarding): number {
+  const steps = [
+    onboarding.brandingUploaded,
+    onboarding.qrPrinted,
+    onboarding.firstPlanCreated,
+  ];
+  const completed = steps.filter(Boolean).length;
+  return Math.round((completed / steps.length) * 100);
+}
 
 /**
  * POST /api/dashboard/:partnerId/onboarding/update

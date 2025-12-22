@@ -21,6 +21,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import OnboardingWizard from "@/components/OnboardingWizard";
 import {
   Select,
   SelectContent,
@@ -101,6 +102,7 @@ export default function PartnerDashboard() {
   const [newQRUrl, setNewQRUrl] = useState("");
   const [newQRType, setNewQRType] = useState("general");
   const [isGenerateOpen, setIsGenerateOpen] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(true);
 
   // Fetch partner info
   const { data: partnerInfo, isLoading: isLoadingPartner } = useQuery({
@@ -145,6 +147,29 @@ export default function PartnerDashboard() {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) throw new Error("Failed to fetch analytics");
+      return res.json();
+    },
+  });
+
+  // Fetch onboarding status
+  interface OnboardingData {
+    onboardingStatus: {
+      qrPrinted?: boolean;
+      brandingUploaded?: boolean;
+      firstPlanCreated?: boolean;
+      setupCompleted?: boolean;
+    };
+    completionPercentage: number;
+  }
+  
+  const { data: onboardingData, refetch: refetchOnboarding } = useQuery<OnboardingData>({
+    queryKey: ["/api/dashboard", partnerId, "onboarding"],
+    enabled: !!token && !!partnerId,
+    queryFn: async () => {
+      const res = await fetch(`/api/dashboard/${partnerId}/onboarding`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) throw new Error("Failed to fetch onboarding status");
       return res.json();
     },
   });
@@ -327,6 +352,37 @@ export default function PartnerDashboard() {
             <Skeleton className="h-32" />
           </div>
         </div>
+      </div>
+    );
+  }
+
+  // Check if onboarding is not complete - show wizard
+  const setupCompleted = onboardingData?.onboardingStatus?.setupCompleted;
+  
+  if (showOnboarding && !setupCompleted && partnerId && token && partnerInfo) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="flex justify-end mb-4">
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            onClick={() => setShowOnboarding(false)}
+            data-testid="button-skip-onboarding"
+          >
+            Skip to Dashboard
+          </Button>
+        </div>
+        <OnboardingWizard
+          partnerId={partnerId}
+          token={token}
+          partnerName={partnerInfo.name || "Partner"}
+          subdomain={partnerInfo.subdomain || ""}
+          onComplete={() => {
+            setShowOnboarding(false);
+            refetchOnboarding();
+            queryClient.invalidateQueries({ queryKey: ["/api/dashboard", partnerId, "qr-codes"] });
+          }}
+        />
       </div>
     );
   }
