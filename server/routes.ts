@@ -1057,14 +1057,43 @@ ${day.activities.map((a: any) => `  ${a.time} - ${a.title}
   // ANALYTICS TRACKING
   // ==============================================
 
-  // Track page view
+  // Track page view with location
   app.post("/api/track", async (req, res) => {
     try {
       const { page, referrer, partner, sessionId } = req.body;
       
+      // Get real IP from various headers
+      const forwardedFor = req.headers['x-forwarded-for'];
+      const realIp = req.headers['x-real-ip'];
+      let ip = (typeof forwardedFor === 'string' ? forwardedFor.split(',')[0].trim() : null) 
+        || (typeof realIp === 'string' ? realIp : null)
+        || req.ip 
+        || 'unknown';
+      
       // Hash IP for privacy
-      const ip = req.ip || req.headers['x-forwarded-for'] || 'unknown';
       const ipHash = crypto.createHash('sha256').update(String(ip)).digest('hex').substring(0, 16);
+      
+      // Try to get location from IP (non-blocking, don't fail if it doesn't work)
+      let country = null;
+      let city = null;
+      let region = null;
+      
+      try {
+        // Use ipapi.co which supports HTTPS for privacy
+        if (ip !== 'unknown' && ip !== '127.0.0.1' && !ip.startsWith('::')) {
+          const geoResponse = await fetch(`https://ipapi.co/${ip}/json/`);
+          if (geoResponse.ok) {
+            const geoData = await geoResponse.json();
+            if (!geoData.error) {
+              country = geoData.country_name || null;
+              city = geoData.city || null;
+              region = geoData.region || null;
+            }
+          }
+        }
+      } catch (geoError) {
+        // Silently fail - location is optional
+      }
       
       await db.insert(pageViews).values({
         page: page || '/',
@@ -1073,6 +1102,9 @@ ${day.activities.map((a: any) => `  ${a.time} - ${a.title}
         ipHash,
         sessionId: sessionId || null,
         partner: partner || null,
+        country,
+        city,
+        region,
       });
       
       res.json({ success: true });
@@ -1137,6 +1169,34 @@ ${day.activities.map((a: any) => `  ${a.time} - ${a.title}
         .orderBy(desc(count()))
         .limit(10);
       
+      // Location breakdown by country
+      const countryBreakdown = await db
+        .select({
+          country: sql<string>`COALESCE(${pageViews.country}, 'Unknown')`,
+          count: count(),
+        })
+        .from(pageViews)
+        .groupBy(sql`COALESCE(${pageViews.country}, 'Unknown')`)
+        .orderBy(desc(count()))
+        .limit(15);
+      
+      // Location breakdown by city
+      const cityBreakdown = await db
+        .select({
+          city: sql<string>`COALESCE(${pageViews.city}, 'Unknown')`,
+          region: sql<string>`COALESCE(${pageViews.region}, '')`,
+          country: sql<string>`COALESCE(${pageViews.country}, '')`,
+          count: count(),
+        })
+        .from(pageViews)
+        .groupBy(
+          sql`COALESCE(${pageViews.city}, 'Unknown')`,
+          sql`COALESCE(${pageViews.region}, '')`,
+          sql`COALESCE(${pageViews.country}, '')`
+        )
+        .orderBy(desc(count()))
+        .limit(20);
+      
       res.json({
         totalPageViews,
         uniqueVisitors,
@@ -1144,6 +1204,8 @@ ${day.activities.map((a: any) => `  ${a.time} - ${a.title}
         partnerBreakdown,
         dailyViews,
         topReferrers,
+        countryBreakdown,
+        cityBreakdown,
       });
     } catch (error) {
       console.error("Failed to fetch analytics:", error);

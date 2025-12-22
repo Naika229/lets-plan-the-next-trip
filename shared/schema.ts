@@ -550,6 +550,9 @@ export const pageViews = pgTable("page_views", {
   ipHash: text("ip_hash"), // Hashed for privacy
   sessionId: text("session_id"),
   partner: text("partner"), // Partner subdomain if applicable
+  country: text("country"), // Visitor country
+  city: text("city"), // Visitor city
+  region: text("region"), // Visitor state/region
   createdAt: timestamp("created_at").defaultNow(),
 });
 

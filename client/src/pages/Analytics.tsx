@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { BarChart3, Users, Eye, TrendingUp, Calendar, Globe, Smartphone } from "lucide-react";
+import { BarChart3, Users, Eye, TrendingUp, Calendar, Globe, MapPin } from "lucide-react";
 
 interface AnalyticsData {
   totalPageViews: number;
@@ -11,7 +11,8 @@ interface AnalyticsData {
   partnerBreakdown: { partner: string; count: number }[];
   dailyViews: { date: string; count: number }[];
   topReferrers: { referrer: string; count: number }[];
-  deviceBreakdown: { device: string; count: number }[];
+  countryBreakdown: { country: string; count: number }[];
+  cityBreakdown: { city: string; region: string; country: string; count: number }[];
 }
 
 export default function Analytics() {
@@ -157,7 +158,7 @@ export default function Analytics() {
         </Card>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2 mb-8">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -200,6 +201,74 @@ export default function Analytics() {
               </div>
             ) : (
               <p className="text-muted-foreground text-sm">No referrer data yet</p>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+
+      <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+        <MapPin className="h-5 w-5" />
+        Visitor Locations
+      </h2>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card data-testid="card-visitors-by-country">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Globe className="h-5 w-5" />
+              Visitors by Country
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {data?.countryBreakdown && data.countryBreakdown.length > 0 ? (
+              <div className="space-y-3">
+                {data.countryBreakdown.map((item, index) => (
+                  <div 
+                    key={item.country} 
+                    className="flex items-center justify-between"
+                    data-testid={`row-country-${index}`}
+                  >
+                    <span className="text-sm" data-testid={`text-country-${index}`}>{item.country}</span>
+                    <Badge variant="secondary" data-testid={`badge-country-count-${index}`}>{item.count.toLocaleString()}</Badge>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-muted-foreground text-sm" data-testid="text-no-country-data">No location data yet. New visits will show locations.</p>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card data-testid="card-visitors-by-city">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <MapPin className="h-5 w-5" />
+              Visitors by City
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {data?.cityBreakdown && data.cityBreakdown.length > 0 ? (
+              <div className="space-y-3">
+                {data.cityBreakdown.filter(item => item.city !== 'Unknown').slice(0, 15).map((item, index) => (
+                  <div 
+                    key={`${item.city}-${item.region}-${index}`} 
+                    className="flex items-center justify-between"
+                    data-testid={`row-city-${index}`}
+                  >
+                    <div className="flex flex-col">
+                      <span className="text-sm font-medium" data-testid={`text-city-${index}`}>{item.city}</span>
+                      {(item.region || item.country) && (
+                        <span className="text-xs text-muted-foreground" data-testid={`text-city-region-${index}`}>
+                          {[item.region, item.country].filter(Boolean).join(', ')}
+                        </span>
+                      )}
+                    </div>
+                    <Badge variant="secondary" data-testid={`badge-city-count-${index}`}>{item.count.toLocaleString()}</Badge>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-muted-foreground text-sm" data-testid="text-no-city-data">No city data yet. New visits will show locations.</p>
             )}
           </CardContent>
         </Card>
