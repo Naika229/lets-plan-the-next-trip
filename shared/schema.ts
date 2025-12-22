@@ -563,3 +563,55 @@ export const insertPageViewSchema = createInsertSchema(pageViews).omit({
 
 export type PageView = typeof pageViews.$inferSelect;
 export type InsertPageView = z.infer<typeof insertPageViewSchema>;
+
+// =============================================================================
+// PARTNER ACCOUNTS - Authentication & Dashboard System
+// =============================================================================
+
+// Partner accounts table for multi-partner SaaS
+export const partnerAccounts = pgTable("partner_accounts", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  passwordHash: text("password_hash").notNull(),
+  subdomain: text("subdomain").notNull().unique(), // e.g., "oterovillage", "tweed"
+  branding: jsonb("branding").default({}), // { primaryColor, accentColor, logoUrl, etc. }
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  lastLoginAt: timestamp("last_login_at"),
+});
+
+export const insertPartnerAccountSchema = createInsertSchema(partnerAccounts).omit({
+  id: true,
+  createdAt: true,
+  lastLoginAt: true,
+});
+
+export const partnerLoginSchema = z.object({
+  email: z.string().email("Invalid email"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+});
+
+export const partnerRegisterSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  subdomain: z.string().min(3, "Subdomain must be at least 3 characters")
+    .regex(/^[a-z0-9-]+$/, "Subdomain can only contain lowercase letters, numbers, and hyphens"),
+});
+
+export type PartnerAccount = typeof partnerAccounts.$inferSelect;
+export type InsertPartnerAccount = z.infer<typeof insertPartnerAccountSchema>;
+export type PartnerLogin = z.infer<typeof partnerLoginSchema>;
+export type PartnerRegister = z.infer<typeof partnerRegisterSchema>;
+
+// Partner session tokens (for JWT-less auth)
+export const partnerSessions = pgTable("partner_sessions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  partnerId: varchar("partner_id").references(() => partnerAccounts.id).notNull(),
+  token: text("token").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type PartnerSession = typeof partnerSessions.$inferSelect;
