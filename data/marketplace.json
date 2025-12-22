@@ -1,0 +1,442 @@
+{
+  "items": [
+    {
+      "id": "template-luxury-hotel",
+      "type": "template",
+      "title": "Luxury Hotel Template",
+      "description": "Premium template designed for upscale hotels and resorts. Includes elegant layouts, photo galleries, and amenity showcases.",
+      "previewImage": "/images/marketplace/template-luxury-hotel.jpg",
+      "price": 0,
+      "priceTier": "free",
+      "category": "hospitality",
+      "featured": true,
+      "content": {
+        "layoutType": "luxury",
+        "sections": ["hero", "amenities", "rooms", "dining", "spa", "gallery", "contact"],
+        "colorScheme": "gold-dark",
+        "fontPairing": {
+          "heading": "Playfair Display",
+          "body": "Lato"
+        }
+      }
+    },
+    {
+      "id": "template-boutique-inn",
+      "type": "template",
+      "title": "Boutique Inn Template",
+      "description": "Charming template perfect for bed & breakfasts and boutique inns. Warm colors and cozy design elements.",
+      "previewImage": "/images/marketplace/template-boutique-inn.jpg",
+      "price": 0,
+      "priceTier": "free",
+      "category": "hospitality",
+      "featured": false,
+      "content": {
+        "layoutType": "cozy",
+        "sections": ["hero", "rooms", "breakfast", "garden", "reviews", "booking"],
+        "colorScheme": "warm-earth",
+        "fontPairing": {
+          "heading": "Merriweather",
+          "body": "Open Sans"
+        }
+      }
+    },
+    {
+      "id": "template-adventure-resort",
+      "type": "template",
+      "title": "Adventure Resort Template",
+      "description": "Dynamic template for adventure resorts and eco-lodges. Highlights outdoor activities and nature experiences.",
+      "previewImage": "/images/marketplace/template-adventure-resort.jpg",
+      "price": 29,
+      "priceTier": "premium",
+      "category": "adventure",
+      "featured": true,
+      "content": {
+        "layoutType": "adventure",
+        "sections": ["hero-video", "activities", "accommodation", "wildlife", "sustainability", "booking"],
+        "colorScheme": "forest-green",
+        "fontPairing": {
+          "heading": "Montserrat",
+          "body": "Roboto"
+        }
+      }
+    },
+    {
+      "id": "theme-tropical-sunset",
+      "type": "theme",
+      "title": "Tropical Sunset Theme",
+      "description": "Warm, vibrant color palette inspired by Caribbean sunsets. Perfect for beach destinations.",
+      "previewImage": "/images/marketplace/theme-tropical-sunset.jpg",
+      "price": 0,
+      "priceTier": "free",
+      "category": "colors",
+      "featured": true,
+      "content": {
+        "colors": {
+          "primary": "#FF6B35",
+          "secondary": "#F7931E",
+          "accent": "#FFD700",
+          "background": "#FFF8F0",
+          "text": "#2D3436"
+        },
+        "gradients": {
+          "hero": "linear-gradient(135deg, #FF6B35 0%, #FFD700 100%)",
+          "cta": "linear-gradient(90deg, #F7931E 0%, #FF6B35 100%)"
+        }
+      }
+    },
+    {
+      "id": "theme-ocean-breeze",
+      "type": "theme",
+      "title": "Ocean Breeze Theme",
+      "description": "Cool, calming blues and teals that evoke the crystal-clear waters of Puerto Rico.",
+      "previewImage": "/images/marketplace/theme-ocean-breeze.jpg",
+      "price": 0,
+      "priceTier": "free",
+      "category": "colors",
+      "featured": false,
+      "content": {
+        "colors": {
+          "primary": "#00A699",
+          "secondary": "#0077B6",
+          "accent": "#48CAE4",
+          "background": "#F0F9FF",
+          "text": "#1E3A5F"
+        },
+        "gradients": {
+          "hero": "linear-gradient(180deg, #00A699 0%, #0077B6 100%)",
+          "cta": "linear-gradient(90deg, #48CAE4 0%, #00A699 100%)"
+        }
+      }
+    },
+    {
+      "id": "theme-midnight-luxury",
+      "type": "theme",
+      "title": "Midnight Luxury Theme",
+      "description": "Elegant dark theme with gold accents. Ideal for luxury properties seeking a sophisticated look.",
+      "previewImage": "/images/marketplace/theme-midnight-luxury.jpg",
+      "price": 19,
+      "priceTier": "premium",
+      "category": "colors",
+      "featured": true,
+      "content": {
+        "colors": {
+          "primary": "#D4AF37",
+          "secondary": "#1A1A2E",
+          "accent": "#E6BE8A",
+          "background": "#0F0F1A",
+          "text": "#FFFFFF"
+        },
+        "gradients": {
+          "hero": "linear-gradient(135deg, #1A1A2E 0%, #0F0F1A 100%)",
+          "cta": "linear-gradient(90deg, #D4AF37 0%, #E6BE8A 100%)"
+        },
+        "darkMode": true
+      }
+    },
+    {
+      "id": "media-puerto-rico-beaches",
+      "type": "media",
+      "title": "Puerto Rico Beaches Collection",
+      "description": "20 high-resolution images of Puerto Rico's most beautiful beaches. Includes Flamenco, Crashboat, and more.",
+      "previewImage": "/images/marketplace/media-pr-beaches.jpg",
+      "price": 0,
+      "priceTier": "free",
+      "category": "photography",
+      "featured": true,
+      "content": {
+        "imageCount": 20,
+        "resolution": "4K",
+        "license": "commercial",
+        "images": [
+          { "id": "beach-1", "name": "Flamenco Beach Sunset", "url": "/media/beaches/flamenco-sunset.jpg" },
+          { "id": "beach-2", "name": "Crashboat Beach", "url": "/media/beaches/crashboat.jpg" },
+          { "id": "beach-3", "name": "Luquillo Beach", "url": "/media/beaches/luquillo.jpg" },
+          { "id": "beach-4", "name": "Condado Beach", "url": "/media/beaches/condado.jpg" },
+          { "id": "beach-5", "name": "Isla Verde", "url": "/media/beaches/isla-verde.jpg" }
+        ]
+      }
+    },
+    {
+      "id": "media-rainforest-collection",
+      "type": "media",
+      "title": "El Yunque Rainforest Collection",
+      "description": "15 stunning photos of El Yunque National Forest. Waterfalls, trails, and tropical flora.",
+      "previewImage": "/images/marketplace/media-rainforest.jpg",
+      "price": 14,
+      "priceTier": "premium",
+      "category": "photography",
+      "featured": false,
+      "content": {
+        "imageCount": 15,
+        "resolution": "4K",
+        "license": "commercial",
+        "images": [
+          { "id": "forest-1", "name": "La Mina Falls", "url": "/media/rainforest/la-mina.jpg" },
+          { "id": "forest-2", "name": "Yokahu Tower", "url": "/media/rainforest/yokahu.jpg" },
+          { "id": "forest-3", "name": "Tropical Canopy", "url": "/media/rainforest/canopy.jpg" }
+        ]
+      }
+    },
+    {
+      "id": "media-food-culture",
+      "type": "media",
+      "title": "Puerto Rican Cuisine Collection",
+      "description": "25 professional food photos featuring mofongo, lechon, and other Puerto Rican dishes.",
+      "previewImage": "/images/marketplace/media-food.jpg",
+      "price": 0,
+      "priceTier": "free",
+      "category": "photography",
+      "featured": false,
+      "content": {
+        "imageCount": 25,
+        "resolution": "4K",
+        "license": "commercial",
+        "images": [
+          { "id": "food-1", "name": "Mofongo", "url": "/media/food/mofongo.jpg" },
+          { "id": "food-2", "name": "Lechon Asado", "url": "/media/food/lechon.jpg" },
+          { "id": "food-3", "name": "Tostones", "url": "/media/food/tostones.jpg" }
+        ]
+      }
+    },
+    {
+      "id": "category-beaches-activities",
+      "type": "category_pack",
+      "title": "Beach Activities Pack",
+      "description": "Pre-built category structure for beach-focused properties. Includes surfing, snorkeling, kayaking, and more.",
+      "previewImage": "/images/marketplace/category-beaches.jpg",
+      "price": 0,
+      "priceTier": "free",
+      "category": "categories",
+      "featured": true,
+      "content": {
+        "categories": [
+          {
+            "name": "Surfing",
+            "icon": "waves",
+            "description_en": "Catch the perfect wave at world-class surf spots",
+            "description_es": "Atrapa la ola perfecta en lugares de surf de clase mundial"
+          },
+          {
+            "name": "Snorkeling",
+            "icon": "fish",
+            "description_en": "Explore vibrant coral reefs and marine life",
+            "description_es": "Explora arrecifes de coral vibrantes y vida marina"
+          },
+          {
+            "name": "Kayaking",
+            "icon": "anchor",
+            "description_en": "Paddle through bioluminescent bays and mangroves",
+            "description_es": "Navega por bahias bioluminiscentes y manglares"
+          },
+          {
+            "name": "Paddleboarding",
+            "icon": "sun",
+            "description_en": "Stand-up paddleboard in calm, crystal-clear waters",
+            "description_es": "Practica paddleboard en aguas cristalinas y tranquilas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "category-dining-nightlife",
+      "type": "category_pack",
+      "title": "Dining & Nightlife Pack",
+      "description": "Complete category set for restaurants, bars, and entertainment venues.",
+      "previewImage": "/images/marketplace/category-dining.jpg",
+      "price": 0,
+      "priceTier": "free",
+      "category": "categories",
+      "featured": false,
+      "content": {
+        "categories": [
+          {
+            "name": "Fine Dining",
+            "icon": "utensils",
+            "description_en": "Upscale restaurants with exquisite cuisine",
+            "description_es": "Restaurantes de lujo con cocina exquisita"
+          },
+          {
+            "name": "Local Favorites",
+            "icon": "heart",
+            "description_en": "Authentic Puerto Rican eateries loved by locals",
+            "description_es": "Restaurantes puertorriquenos autenticos amados por los locales"
+          },
+          {
+            "name": "Rooftop Bars",
+            "icon": "wine",
+            "description_en": "Trendy bars with stunning city and ocean views",
+            "description_es": "Bares de moda con impresionantes vistas a la ciudad y el oceano"
+          },
+          {
+            "name": "Live Music",
+            "icon": "music",
+            "description_en": "Venues featuring salsa, reggaeton, and live bands",
+            "description_es": "Lugares con salsa, reggaeton y bandas en vivo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "category-wellness-spa",
+      "type": "category_pack",
+      "title": "Wellness & Spa Pack",
+      "description": "Curated categories for wellness-focused properties. Spa, yoga, meditation, and holistic experiences.",
+      "previewImage": "/images/marketplace/category-wellness.jpg",
+      "price": 9,
+      "priceTier": "premium",
+      "category": "categories",
+      "featured": false,
+      "content": {
+        "categories": [
+          {
+            "name": "Spa Services",
+            "icon": "spa",
+            "description_en": "Rejuvenating massages, facials, and body treatments",
+            "description_es": "Masajes rejuvenecedores, faciales y tratamientos corporales"
+          },
+          {
+            "name": "Yoga Classes",
+            "icon": "leaf",
+            "description_en": "Daily yoga sessions for all skill levels",
+            "description_es": "Sesiones de yoga diarias para todos los niveles"
+          },
+          {
+            "name": "Meditation",
+            "icon": "moon",
+            "description_en": "Guided meditation in tranquil settings",
+            "description_es": "Meditacion guiada en entornos tranquilos"
+          },
+          {
+            "name": "Fitness Center",
+            "icon": "dumbbell",
+            "description_en": "State-of-the-art gym and fitness classes",
+            "description_es": "Gimnasio de ultima generacion y clases de fitness"
+          }
+        ]
+      }
+    },
+    {
+      "id": "addon-advanced-analytics",
+      "type": "addon",
+      "title": "Advanced Analytics",
+      "description": "Unlock detailed visitor analytics, heatmaps, conversion tracking, and custom reports.",
+      "previewImage": "/images/marketplace/addon-analytics.jpg",
+      "price": 19,
+      "priceTier": "premium",
+      "category": "analytics",
+      "featured": true,
+      "content": {
+        "features": [
+          "Visitor heatmaps",
+          "Conversion funnel tracking",
+          "A/B testing integration",
+          "Custom report builder",
+          "Real-time dashboards",
+          "Export to CSV/PDF"
+        ],
+        "planUpgrade": "analytics_pro"
+      }
+    },
+    {
+      "id": "addon-ai-content-pro",
+      "type": "addon",
+      "title": "AI Content Pro",
+      "description": "Unlimited AI content generation with GPT-4 powered descriptions, translations, and SEO optimization.",
+      "previewImage": "/images/marketplace/addon-ai.jpg",
+      "price": 29,
+      "priceTier": "premium",
+      "category": "ai",
+      "featured": true,
+      "content": {
+        "features": [
+          "Unlimited AI generations",
+          "GPT-4 powered content",
+          "Automatic SEO optimization",
+          "Multi-language support",
+          "Tone customization",
+          "Bulk content generation"
+        ],
+        "planUpgrade": "ai_pro"
+      }
+    },
+    {
+      "id": "addon-priority-support",
+      "type": "addon",
+      "title": "Priority Support",
+      "description": "24/7 priority support with dedicated account manager and 1-hour response time.",
+      "previewImage": "/images/marketplace/addon-support.jpg",
+      "price": 49,
+      "priceTier": "premium",
+      "category": "support",
+      "featured": false,
+      "content": {
+        "features": [
+          "24/7 priority support",
+          "Dedicated account manager",
+          "1-hour response time",
+          "Screen sharing sessions",
+          "Quarterly strategy calls",
+          "Custom training sessions"
+        ],
+        "planUpgrade": "priority_support"
+      }
+    },
+    {
+      "id": "addon-white-label-pro",
+      "type": "addon",
+      "title": "White Label Pro",
+      "description": "Complete white-labeling with custom domain, branded emails, and remove all platform branding.",
+      "previewImage": "/images/marketplace/addon-whitelabel.jpg",
+      "price": 39,
+      "priceTier": "premium",
+      "category": "branding",
+      "featured": true,
+      "content": {
+        "features": [
+          "Custom domain support",
+          "Branded email templates",
+          "Remove platform branding",
+          "Custom favicon",
+          "Branded mobile app",
+          "Custom email domain"
+        ],
+        "planUpgrade": "white_label_pro"
+      }
+    },
+    {
+      "id": "addon-booking-integration",
+      "type": "addon",
+      "title": "Booking Integration",
+      "description": "Connect with major booking platforms including Booking.com, Expedia, and Airbnb.",
+      "previewImage": "/images/marketplace/addon-booking.jpg",
+      "price": 24,
+      "priceTier": "premium",
+      "category": "integrations",
+      "featured": false,
+      "content": {
+        "features": [
+          "Booking.com integration",
+          "Expedia connectivity",
+          "Airbnb sync",
+          "Real-time availability",
+          "Rate management",
+          "Review aggregation"
+        ],
+        "planUpgrade": "booking_pro"
+      }
+    }
+  ],
+  "categories": [
+    { "id": "all", "label": "All Items" },
+    { "id": "template", "label": "Templates" },
+    { "id": "theme", "label": "Themes" },
+    { "id": "media", "label": "Media Packs" },
+    { "id": "category_pack", "label": "Category Packs" },
+    { "id": "addon", "label": "Add-ons" }
+  ],
+  "priceTiers": [
+    { "id": "all", "label": "All Prices" },
+    { "id": "free", "label": "Free" },
+    { "id": "premium", "label": "Premium" }
+  ]
+}

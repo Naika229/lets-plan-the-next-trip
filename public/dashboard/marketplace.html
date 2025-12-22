@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace - Partner Dashboard</title>
+  <style>
+    :root {
+      --primary: #FF5A5F;
+      --primary-dark: #E04850;
+      --success: #00A699;
+      --warning: #FFB400;
+      --premium-gold: #D4AF37;
+      --text-primary: #222222;
+      --text-secondary: #484848;
+      --text-muted: #767676;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f7f7f7;
+      --border-color: #ebebeb;
+      --card-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .header {
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .back-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover { color: var(--primary); }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      max-width: 300px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.5rem 1rem 0.5rem 2.5rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .item-card {
+      background: var(--bg-primary);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .item-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+
+    .item-image {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3rem;
+    }
+
+    .item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .item-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge-template { background: #6366f1; color: white; }
+    .badge-theme { background: #f59e0b; color: white; }
+    .badge-media { background: #10b981; color: white; }
+    .badge-category_pack { background: #8b5cf6; color: white; }
+    .badge-addon { background: #ef4444; color: white; }
+
+    .price-badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .price-free {
+      background: var(--success);
+      color: white;
+    }
+
+    .price-premium {
+      background: var(--premium-gold);
+      color: white;
+    }
+
+    .featured-star {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255,255,255,0.9);
+      padding: 0.25rem;
+      border-radius: 50%;
+      color: var(--premium-gold);
+    }
+
+    .item-content {
+      padding: 1.25rem;
+    }
+
+    .item-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-description {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .item-price {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .item-price.free {
+      color: var(--success);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-color);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-primary);
+      border-radius: 16px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 0.5rem;
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .modal-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 4rem;
+    }
+
+    .modal-description {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .modal-features {
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-features h4 {
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-list li {
+      padding: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .feature-list li::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+    }
+
+    .modal-footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .modal-price.free {
+      color: var(--success);
+    }
+
+    .modal-price.premium {
+      color: var(--premium-gold);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      padding: 4rem;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border-color);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      padding: 1rem 1.5rem;
+      background: var(--text-primary);
+      color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 1100;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.success {
+      background: var(--success);
+    }
+
+    .toast.error {
+      background: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .filters {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .filter-group {
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+      }
+      
+      .search-box {
+        max-width: none;
+      }
+      
+      .items-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <a href="/partner/dashboard" class="back-link" data-testid="link-back-dashboard">&larr; Back to Dashboard</a>
+      <h1>Marketplace</h1>
+    </div>
+    <div class="header-right">
+      <a href="/dashboard/marketplace.html?filter=installed" class="btn btn-secondary" data-testid="link-my-items">My Installed Items</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Filters -->
+    <div class="filters">
+      <div class="filter-group" id="type-filters" data-testid="filter-type">
+        <button class="filter-btn active" data-type="all" data-testid="filter-all">All</button>
+        <button class="filter-btn" data-type="template" data-testid="filter-templates">Templates</button>
+        <button class="filter-btn" data-type="theme" data-testid="filter-themes">Themes</button>
+        <button class="filter-btn" data-type="media" data-testid="filter-media">Media</button>
+        <button class="filter-btn" data-type="category_pack" data-testid="filter-categories">Categories</button>
+        <button class="filter-btn" data-type="addon" data-testid="filter-addons">Add-ons</button>
+      </div>
+
+      <div class="filter-group" id="price-filters" data-testid="filter-price">
+        <button class="filter-btn active" data-price="all" data-testid="filter-all-prices">All Prices</button>
+        <button class="filter-btn" data-price="free" data-testid="filter-free">Free</button>
+        <button class="filter-btn" data-price="premium" data-testid="filter-premium">Premium</button>
+      </div>
+
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Search marketplace..." data-testid="input-search">
+      </div>
+    </div>
+
+    <!-- Items Grid -->
+    <div class="items-grid" id="items-grid" data-testid="grid-items">
+      <!-- Items will be loaded dynamically -->
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-spinner" id="loading" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="empty-state" style="display: none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <h3>No items found</h3>
+      <p>Try adjusting your filters or search terms</p>
+    </div>
+  </main>
+
+  <!-- Preview Modal -->
+  <div class="modal-overlay" id="modal-overlay" data-testid="modal-preview">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Item Title</h2>
+        <button class="modal-close" id="modal-close" data-testid="button-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-image" id="modal-image">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <p class="modal-description" id="modal-description">Item description goes here...</p>
+        <div class="modal-features" id="modal-features">
+          <h4>Included Features</h4>
+          <ul class="feature-list" id="feature-list">
+            <!-- Features will be loaded dynamically -->
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-price" id="modal-price">Free</div>
+        <button class="btn btn-primary" id="install-btn" data-testid="button-install">
+          Install Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" data-testid="toast"></div>
+
+  <!--
+    ==========================================================================
+    FUTURE PAYMENT INTEGRATION
+    ==========================================================================
+    
+    For premium items, integrate Stripe Checkout:
+    
+    1. Include Stripe.js:
+       <script src="https://js.stripe.com/v3/"></script>
+    
+    2. Initialize Stripe:
+       const stripe = Stripe('pk_live_xxx');
+    
+    3. On premium item install, redirect to checkout:
+       const { sessionId } = await fetch('/api/marketplace/checkout', {
+         method: 'POST',
+         body: JSON.stringify({ itemId, partnerId })
+       }).then(r => r.json());
+       
+       stripe.redirectToCheckout({ sessionId });
+    
+    4. Handle success/cancel URLs:
+       const urlParams = new URLSearchParams(window.location.search);
+       if (urlParams.get('success') === 'true') {
+         showToast('Purchase successful! Item installed.');
+       }
+    ==========================================================================
+  -->
+
+  <script src="marketplace.js"></script>
+</body>
+</html>
