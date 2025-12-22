@@ -266,6 +266,22 @@ router.post("/update-plan", async (req: Request, res: Response) => {
       return res.status(400).json({ error: "Partner ID and new Plan ID are required" });
     }
 
+    // Validate partnerId format to prevent injection
+    if (typeof partnerId !== "string" || partnerId.length > 100) {
+      return res.status(400).json({ error: "Invalid partner ID format" });
+    }
+
+    const plansData = getPlans();
+    const validPlanIds = plansData.plans.map((p: any) => p.id);
+    
+    // Validate plan ID against available plans
+    if (!validPlanIds.includes(newPlanId)) {
+      return res.status(400).json({ 
+        error: "Invalid plan ID", 
+        validPlans: validPlanIds 
+      });
+    }
+
     const [partner] = await db
       .select()
       .from(partnerAccounts)
@@ -275,12 +291,7 @@ router.post("/update-plan", async (req: Request, res: Response) => {
       return res.status(404).json({ error: "Partner not found" });
     }
 
-    const plansData = getPlans();
     const newPlan = plansData.plans.find((p: any) => p.id === newPlanId);
-    
-    if (!newPlan) {
-      return res.status(400).json({ error: "Invalid plan ID" });
-    }
 
     /*
      * STRIPE PLAN UPDATE PLACEHOLDER
@@ -430,17 +441,21 @@ router.get("/revenue-metrics", async (req: Request, res: Response) => {
     }
 
     for (const partner of partners) {
-      const plan = plansData.plans.find((p: any) => p.id === partner.plan);
+      // Defensive: handle partners without billing columns (pre-migration)
+      const partnerPlan = partner.plan || "starter";
+      const partnerStatus = partner.subscriptionStatus || "trial";
+      
+      const plan = plansData.plans.find((p: any) => p.id === partnerPlan);
       if (!plan) continue;
 
-      if (partner.subscriptionStatus === "active") {
+      if (partnerStatus === "active") {
         activeSubscriptions++;
         mrr += plan.priceMonthly;
         revenueByTier[plan.id].count++;
         revenueByTier[plan.id].mrr += plan.priceMonthly;
-      } else if (partner.subscriptionStatus === "trial") {
+      } else if (partnerStatus === "trial") {
         trialCount++;
-      } else if (partner.subscriptionStatus === "canceled") {
+      } else if (partnerStatus === "canceled") {
         canceledCount++;
       }
     }
@@ -470,8 +485,9 @@ router.get("/revenue-metrics", async (req: Request, res: Response) => {
         ltv: Math.round(ltv * 100) / 100,
         churnRate: Math.round(churnRate * 100) / 100,
         revenueByTier,
+        isSimulated: true,
       },
-      note: "Some metrics are placeholder calculations. Integrate with payment provider for accurate data.",
+      note: "Revenue metrics are estimates based on subscription data. For accurate financials, integrate Stripe Dashboard API.",
     });
   } catch (error) {
     console.error("Error fetching revenue metrics:", error);
