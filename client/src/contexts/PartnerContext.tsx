@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react";
 import { detectPartner, PartnerConfig } from "@/lib/partners";
 
 interface PartnerContextValue {
@@ -40,12 +40,36 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
   const [partner, setPartner] = useState<PartnerConfig | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
+  const updatePartner = useCallback(() => {
     const detected = detectPartner();
     setPartner(detected);
     applyPartnerBranding(detected);
     setIsLoading(false);
   }, []);
+
+  useEffect(() => {
+    // Initial detection
+    updatePartner();
+
+    // Listen for URL changes (popstate for back/forward, custom event for SPA navigation)
+    const handleLocationChange = () => {
+      updatePartner();
+    };
+
+    window.addEventListener("popstate", handleLocationChange);
+    window.addEventListener("pushstate", handleLocationChange);
+    window.addEventListener("replacestate", handleLocationChange);
+    
+    // Also check on focus in case user returns from external link
+    window.addEventListener("focus", handleLocationChange);
+
+    return () => {
+      window.removeEventListener("popstate", handleLocationChange);
+      window.removeEventListener("pushstate", handleLocationChange);
+      window.removeEventListener("replacestate", handleLocationChange);
+      window.removeEventListener("focus", handleLocationChange);
+    };
+  }, [updatePartner]);
 
   return (
     <PartnerContext.Provider
