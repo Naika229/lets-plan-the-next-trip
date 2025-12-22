@@ -263,6 +263,463 @@ router.get("/partner/:subdomain", async (req: Request, res: Response) => {
   }
 });
 
+// =============================================================================
+// ENGAGEMENT ANALYTICS 2.0 ROUTES
+// =============================================================================
+// These routes handle advanced engagement tracking: category views, block clicks,
+// scroll depth, time on page, and funnel analytics.
+//
+// FUTURE ENHANCEMENTS:
+// - Real-time WebSocket updates for live dashboard
+// - Batch processing for high-volume tracking
+// - Redis caching for frequently accessed metrics
+// - Integration with external analytics (Google Analytics, Mixpanel)
+// =============================================================================
+
+import { trackEngagementSchema, engagementAnalyticsSchema, type EngagementAnalytics } from "@shared/schema";
+
+/**
+ * POST /api/analytics/track-engagement
+ * Track engagement events: category views, block clicks, scroll depth, time on page
+ * 
+ * Body:
+ * - partnerId: UUID of the partner
+ * - categoryId: ID of category being viewed (optional)
+ * - categoryName: Display name of category (optional)
+ * - blockId: ID of content block clicked (optional)
+ * - blockTitle: Title of block (optional)
+ * - blockType: Type of block (text, image, video, link) (optional)
+ * - scrollDepth: Current scroll depth 0-100 (optional)
+ * - timeOnPage: Time spent on page in seconds (optional)
+ * - device: Device type (optional)
+ * - geo: Geographic location (optional)
+ * - eventType: Type of event (pageview, category_view, block_click, scroll, time_update, session_end)
+ */
+router.post("/track-engagement", async (req: Request, res: Response) => {
+  try {
+    // Validate request body
+    const parseResult = trackEngagementSchema.safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({ 
+        error: "Validation failed", 
+        details: parseResult.error.flatten() 
+      });
+    }
+    
+    const {
+      partnerId,
+      sessionId,
+      categoryId,
+      categoryName,
+      blockId,
+      blockTitle,
+      blockType,
+      scrollDepth,
+      timeOnPage,
+      device,
+      geo,
+      eventType,
+    } = parseResult.data;
+    
+    // Get the partner account
+    const [partner] = await db
+      .select()
+      .from(partnerAccounts)
+      .where(eq(partnerAccounts.id, partnerId));
+    
+    if (!partner) {
+      return res.status(404).json({ error: "Partner not found" });
+    }
+    
+    // Get or initialize engagement data
+    const engagement: EngagementAnalytics = partner.engagement && typeof partner.engagement === 'object' 
+      ? { ...engagementAnalyticsSchema.parse(partner.engagement) }
+      : engagementAnalyticsSchema.parse({});
+    
+    const now = new Date().toISOString();
+    
+    // Update based on event type
+    if (eventType === "pageview") {
+      engagement.totalSessions = (engagement.totalSessions || 0) + 1;
+      engagement.funnel.pageViews = (engagement.funnel.pageViews || 0) + 1;
+    }
+    
+    // Track category view
+    if (categoryId && (eventType === "category_view" || eventType === "pageview")) {
+      if (!engagement.categories) engagement.categories = {};
+      if (!engagement.categories[categoryId]) {
+        engagement.categories[categoryId] = {
+          categoryId,
+          categoryName: categoryName || categoryId,
+          views: 0,
+          clicks: 0,
+          avgTimeSpent: 0,
+        };
+      }
+      engagement.categories[categoryId].views += 1;
+      engagement.categories[categoryId].lastViewed = now;
+      if (categoryName) engagement.categories[categoryId].categoryName = categoryName;
+      
+      engagement.funnel.categoryViews = (engagement.funnel.categoryViews || 0) + 1;
+    }
+    
+    // Track block click
+    if (blockId && eventType === "block_click") {
+      if (!engagement.blocks) engagement.blocks = {};
+      if (!engagement.blocks[blockId]) {
+        engagement.blocks[blockId] = {
+          blockId,
+          blockTitle: blockTitle || blockId,
+          type: blockType,
+          views: 0,
+          clicks: 0,
+          avgTimeSpent: 0,
+        };
+      }
+      engagement.blocks[blockId].clicks += 1;
+      engagement.blocks[blockId].lastInteracted = now;
+      if (blockTitle) engagement.blocks[blockId].blockTitle = blockTitle;
+      if (blockType) engagement.blocks[blockId].type = blockType;
+      
+      engagement.funnel.blockClicks = (engagement.funnel.blockClicks || 0) + 1;
+    }
+    
+    // Track scroll depth
+    if (scrollDepth !== undefined && (eventType === "scroll" || eventType === "session_end")) {
+      if (!engagement.scrollDepth || engagement.scrollDepth.length === 0) {
+        engagement.scrollDepth = [
+          { depth: 0, count: 0, percentage: 0 },
+          { depth: 25, count: 0, percentage: 0 },
+          { depth: 50, count: 0, percentage: 0 },
+          { depth: 75, count: 0, percentage: 0 },
+          { depth: 100, count: 0, percentage: 0 },
+        ];
+      }
+      
+      // Find the appropriate bucket
+      const depthBucket = scrollDepth >= 100 ? 100 : 
+                          scrollDepth >= 75 ? 75 : 
+                          scrollDepth >= 50 ? 50 : 
+                          scrollDepth >= 25 ? 25 : 0;
+      
+      const bucketIndex = engagement.scrollDepth.findIndex(d => d.depth === depthBucket);
+      if (bucketIndex !== -1) {
+        engagement.scrollDepth[bucketIndex].count += 1;
+      }
+      
+      // Update average scroll depth
+      const totalScrollEvents = engagement.scrollDepth.reduce((sum, d) => sum + d.count, 0);
+      engagement.avgScrollDepth = totalScrollEvents > 0 
+        ? engagement.scrollDepth.reduce((sum, d) => sum + (d.depth * d.count), 0) / totalScrollEvents
+        : 0;
+      
+      // Recalculate percentages
+      engagement.scrollDepth.forEach(d => {
+        d.percentage = totalScrollEvents > 0 ? (d.count / totalScrollEvents) * 100 : 0;
+      });
+      
+      // Deep engagement: scroll > 75%
+      if (scrollDepth >= 75) {
+        engagement.funnel.deepEngagement = (engagement.funnel.deepEngagement || 0) + 1;
+      }
+    }
+    
+    // Track time on page
+    if (timeOnPage !== undefined && (eventType === "time_update" || eventType === "session_end")) {
+      if (!engagement.timeOnPage || engagement.timeOnPage.length === 0) {
+        engagement.timeOnPage = [
+          { bucket: "0-15s", count: 0, percentage: 0 },
+          { bucket: "15-30s", count: 0, percentage: 0 },
+          { bucket: "30-60s", count: 0, percentage: 0 },
+          { bucket: "1-3min", count: 0, percentage: 0 },
+          { bucket: "3-5min", count: 0, percentage: 0 },
+          { bucket: "5min+", count: 0, percentage: 0 },
+        ];
+      }
+      
+      // Find the appropriate time bucket
+      let bucketName: string;
+      if (timeOnPage < 15) bucketName = "0-15s";
+      else if (timeOnPage < 30) bucketName = "15-30s";
+      else if (timeOnPage < 60) bucketName = "30-60s";
+      else if (timeOnPage < 180) bucketName = "1-3min";
+      else if (timeOnPage < 300) bucketName = "3-5min";
+      else bucketName = "5min+";
+      
+      const bucketIndex = engagement.timeOnPage.findIndex(t => t.bucket === bucketName);
+      if (bucketIndex !== -1) {
+        engagement.timeOnPage[bucketIndex].count += 1;
+      }
+      
+      // Update average time on page
+      const totalTimeEvents = engagement.timeOnPage.reduce((sum, t) => sum + t.count, 0);
+      const avgTimeMap: Record<string, number> = {
+        "0-15s": 7.5, "15-30s": 22.5, "30-60s": 45, 
+        "1-3min": 120, "3-5min": 240, "5min+": 360
+      };
+      engagement.avgTimeOnPage = totalTimeEvents > 0
+        ? engagement.timeOnPage.reduce((sum, t) => sum + (avgTimeMap[t.bucket] * t.count), 0) / totalTimeEvents
+        : 0;
+      
+      // Recalculate percentages
+      engagement.timeOnPage.forEach(t => {
+        t.percentage = totalTimeEvents > 0 ? (t.count / totalTimeEvents) * 100 : 0;
+      });
+      
+      // Update bounce rate (sessions with <15s engagement)
+      const bounceBucket = engagement.timeOnPage.find(t => t.bucket === "0-15s");
+      engagement.bounceRate = totalTimeEvents > 0 && bounceBucket
+        ? (bounceBucket.count / totalTimeEvents) * 100
+        : 0;
+      
+      // Deep engagement: time > 3 min
+      if (timeOnPage >= 180) {
+        engagement.funnel.deepEngagement = (engagement.funnel.deepEngagement || 0) + 1;
+      }
+    }
+    
+    // Track device breakdown
+    if (device && eventType === "session_end") {
+      if (!engagement.deviceBreakdown) engagement.deviceBreakdown = {};
+      if (!engagement.deviceBreakdown[device]) {
+        engagement.deviceBreakdown[device] = {
+          sessions: 0,
+          avgScrollDepth: 0,
+          avgTimeOnPage: 0,
+          bounceRate: 0,
+        };
+      }
+      engagement.deviceBreakdown[device].sessions += 1;
+      if (scrollDepth !== undefined) {
+        const prevTotal = engagement.deviceBreakdown[device].sessions - 1;
+        engagement.deviceBreakdown[device].avgScrollDepth = prevTotal > 0
+          ? ((engagement.deviceBreakdown[device].avgScrollDepth * prevTotal) + scrollDepth) / engagement.deviceBreakdown[device].sessions
+          : scrollDepth;
+      }
+      if (timeOnPage !== undefined) {
+        const prevTotal = engagement.deviceBreakdown[device].sessions - 1;
+        engagement.deviceBreakdown[device].avgTimeOnPage = prevTotal > 0
+          ? ((engagement.deviceBreakdown[device].avgTimeOnPage * prevTotal) + timeOnPage) / engagement.deviceBreakdown[device].sessions
+          : timeOnPage;
+        engagement.deviceBreakdown[device].bounceRate = timeOnPage < 15 
+          ? ((engagement.deviceBreakdown[device].bounceRate * prevTotal) + 1) / engagement.deviceBreakdown[device].sessions * 100
+          : engagement.deviceBreakdown[device].bounceRate;
+      }
+    }
+    
+    // Track geo breakdown
+    if (geo && eventType === "session_end") {
+      if (!engagement.geoBreakdown) engagement.geoBreakdown = {};
+      if (!engagement.geoBreakdown[geo]) {
+        engagement.geoBreakdown[geo] = {
+          sessions: 0,
+          avgScrollDepth: 0,
+          avgTimeOnPage: 0,
+        };
+      }
+      engagement.geoBreakdown[geo].sessions += 1;
+      if (scrollDepth !== undefined) {
+        const prevTotal = engagement.geoBreakdown[geo].sessions - 1;
+        engagement.geoBreakdown[geo].avgScrollDepth = prevTotal > 0
+          ? ((engagement.geoBreakdown[geo].avgScrollDepth * prevTotal) + scrollDepth) / engagement.geoBreakdown[geo].sessions
+          : scrollDepth;
+      }
+      if (timeOnPage !== undefined) {
+        const prevTotal = engagement.geoBreakdown[geo].sessions - 1;
+        engagement.geoBreakdown[geo].avgTimeOnPage = prevTotal > 0
+          ? ((engagement.geoBreakdown[geo].avgTimeOnPage * prevTotal) + timeOnPage) / engagement.geoBreakdown[geo].sessions
+          : timeOnPage;
+      }
+    }
+    
+    engagement.lastUpdated = now;
+    
+    // Save updated engagement data
+    await db
+      .update(partnerAccounts)
+      .set({ engagement })
+      .where(eq(partnerAccounts.id, partnerId));
+    
+    res.status(201).json({ success: true, engagement });
+  } catch (error) {
+    console.error("Track engagement error:", error);
+    res.status(500).json({ error: "Failed to track engagement" });
+  }
+});
+
+/**
+ * GET /api/analytics/engagement/:partnerId
+ * Get full engagement analytics for a partner
+ * 
+ * Returns: categories, blocks, scrollDepth, timeOnPage, deviceBreakdown, geoBreakdown, funnel
+ */
+router.get("/engagement/:partnerId", async (req: Request, res: Response) => {
+  try {
+    const { partnerId } = req.params;
+    
+    // Get the partner account
+    const [partner] = await db
+      .select()
+      .from(partnerAccounts)
+      .where(eq(partnerAccounts.id, partnerId));
+    
+    if (!partner) {
+      return res.status(404).json({ error: "Partner not found" });
+    }
+    
+    // Get or initialize engagement data
+    const engagement: EngagementAnalytics = partner.engagement && typeof partner.engagement === 'object' 
+      ? engagementAnalyticsSchema.parse(partner.engagement)
+      : engagementAnalyticsSchema.parse({});
+    
+    // Calculate top categories
+    const topCategories = Object.values(engagement.categories || {})
+      .sort((a, b) => (b.views || 0) - (a.views || 0))
+      .slice(0, 10);
+    
+    // Calculate top blocks
+    const topBlocks = Object.values(engagement.blocks || {})
+      .sort((a, b) => (b.clicks || 0) - (a.clicks || 0))
+      .slice(0, 10);
+    
+    // Calculate drop-off points (where users tend to leave)
+    const scrollDropoff = engagement.scrollDepth?.map((d, i, arr) => {
+      const nextDepth = arr[i + 1];
+      return {
+        depth: d.depth,
+        dropoffRate: nextDepth ? ((d.count - nextDepth.count) / (d.count || 1)) * 100 : 0,
+      };
+    }) || [];
+    
+    res.json({
+      partnerId,
+      partnerName: partner.name,
+      subdomain: partner.subdomain,
+      engagement,
+      insights: {
+        topCategories,
+        topBlocks,
+        scrollDropoff,
+        avgScrollDepth: engagement.avgScrollDepth || 0,
+        avgTimeOnPage: engagement.avgTimeOnPage || 0,
+        bounceRate: engagement.bounceRate || 0,
+        funnel: engagement.funnel,
+      },
+      generatedAt: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error("Get engagement error:", error);
+    res.status(500).json({ error: "Failed to fetch engagement analytics" });
+  }
+});
+
+/**
+ * GET /api/analytics/engagement-leaderboard
+ * Get engagement leaderboard for admin panel
+ * 
+ * Returns: Top partners by engagement metrics
+ */
+router.get("/engagement-leaderboard", async (req: Request, res: Response) => {
+  try {
+    // Get all partners with engagement data
+    const partners = await db
+      .select({
+        id: partnerAccounts.id,
+        name: partnerAccounts.name,
+        subdomain: partnerAccounts.subdomain,
+        engagement: partnerAccounts.engagement,
+      })
+      .from(partnerAccounts)
+      .where(eq(partnerAccounts.isActive, true));
+    
+    // Calculate engagement scores and rank partners
+    const leaderboard = partners.map(p => {
+      const engagement: EngagementAnalytics = p.engagement && typeof p.engagement === 'object'
+        ? engagementAnalyticsSchema.parse(p.engagement)
+        : engagementAnalyticsSchema.parse({});
+      
+      // Engagement score: weighted combination of metrics
+      const score = (
+        (engagement.totalSessions || 0) * 1 +
+        (engagement.avgScrollDepth || 0) * 0.5 +
+        (engagement.avgTimeOnPage || 0) * 0.1 +
+        (100 - (engagement.bounceRate || 100)) * 0.3
+      );
+      
+      return {
+        id: p.id,
+        name: p.name,
+        subdomain: p.subdomain,
+        sessions: engagement.totalSessions || 0,
+        avgScrollDepth: Math.round(engagement.avgScrollDepth || 0),
+        avgTimeOnPage: Math.round(engagement.avgTimeOnPage || 0),
+        bounceRate: Math.round(engagement.bounceRate || 0),
+        categoryViews: engagement.funnel?.categoryViews || 0,
+        blockClicks: engagement.funnel?.blockClicks || 0,
+        deepEngagement: engagement.funnel?.deepEngagement || 0,
+        score: Math.round(score),
+      };
+    }).sort((a, b) => b.score - a.score);
+    
+    res.json({
+      leaderboard: leaderboard.slice(0, 20),
+      totalPartners: partners.length,
+      generatedAt: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error("Engagement leaderboard error:", error);
+    res.status(500).json({ error: "Failed to fetch engagement leaderboard" });
+  }
+});
+
+/**
+ * GET /api/analytics/global-categories
+ * Get global category performance across all partners
+ */
+router.get("/global-categories", async (req: Request, res: Response) => {
+  try {
+    // Get all partners with engagement data
+    const partners = await db
+      .select({
+        engagement: partnerAccounts.engagement,
+      })
+      .from(partnerAccounts)
+      .where(eq(partnerAccounts.isActive, true));
+    
+    // Aggregate category data across all partners
+    const categoryMap: Record<string, { name: string; views: number; clicks: number; partners: number }> = {};
+    
+    partners.forEach(p => {
+      const engagement: EngagementAnalytics = p.engagement && typeof p.engagement === 'object'
+        ? engagementAnalyticsSchema.parse(p.engagement)
+        : engagementAnalyticsSchema.parse({});
+      
+      Object.values(engagement.categories || {}).forEach(cat => {
+        const key = cat.categoryName || cat.categoryId;
+        if (!categoryMap[key]) {
+          categoryMap[key] = { name: key, views: 0, clicks: 0, partners: 0 };
+        }
+        categoryMap[key].views += cat.views || 0;
+        categoryMap[key].clicks += cat.clicks || 0;
+        categoryMap[key].partners += 1;
+      });
+    });
+    
+    const globalCategories = Object.values(categoryMap)
+      .sort((a, b) => b.views - a.views)
+      .slice(0, 20);
+    
+    res.json({
+      globalCategories,
+      totalPartners: partners.length,
+      generatedAt: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error("Global categories error:", error);
+    res.status(500).json({ error: "Failed to fetch global categories" });
+  }
+});
+
 /**
  * GET /api/analytics/overview
  * Get overall site analytics (would require admin auth in production)

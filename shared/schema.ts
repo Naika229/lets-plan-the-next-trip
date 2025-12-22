@@ -706,6 +706,152 @@ export const partnerAnalyticsSchema = z.object({
 
 export type PartnerAnalytics = z.infer<typeof partnerAnalyticsSchema>;
 
+// =============================================================================
+// ENGAGEMENT ANALYTICS 2.0
+// =============================================================================
+// Enhanced engagement tracking for categories, content blocks, scroll depth,
+// time on page, and user interactions. Used for heatmaps and funnel analysis.
+//
+// FUTURE CHART LIBRARY INTEGRATION:
+// - Chart.js: npm install chart.js - Simple, responsive charts
+// - D3.js: npm install d3 - Complex, customizable visualizations
+// - Recharts: npm install recharts - React-specific charts
+// - ApexCharts: npm install apexcharts - Modern, interactive charts
+// 
+// FUTURE HEATMAP INTEGRATION:
+// - heatmap.js: npm install heatmap.js - Canvas-based heatmaps
+// - react-heatmap-grid: For React-based grid heatmaps
+// - Custom SVG overlay for click/scroll visualization
+// =============================================================================
+
+// Category engagement tracking
+export const categoryEngagementSchema = z.object({
+  categoryId: z.string(),
+  categoryName: z.string().optional(),
+  views: z.number().default(0),
+  clicks: z.number().default(0),
+  avgTimeSpent: z.number().default(0), // in seconds
+  lastViewed: z.string().optional(),
+});
+
+export type CategoryEngagement = z.infer<typeof categoryEngagementSchema>;
+
+// Content block engagement tracking
+export const blockEngagementSchema = z.object({
+  blockId: z.string(),
+  blockTitle: z.string().optional(),
+  type: z.string().optional(), // "text", "image", "video", "link"
+  views: z.number().default(0),
+  clicks: z.number().default(0),
+  avgTimeSpent: z.number().default(0),
+  lastInteracted: z.string().optional(),
+});
+
+export type BlockEngagement = z.infer<typeof blockEngagementSchema>;
+
+// Scroll depth tracking (percentage ranges)
+export const scrollDepthSchema = z.object({
+  depth: z.number(), // 0, 25, 50, 75, 100
+  count: z.number().default(0),
+  percentage: z.number().default(0), // of total sessions
+});
+
+export type ScrollDepth = z.infer<typeof scrollDepthSchema>;
+
+// Time on page tracking (buckets in seconds)
+export const timeOnPageSchema = z.object({
+  bucket: z.string(), // "0-15s", "15-30s", "30-60s", "1-3min", "3-5min", "5min+"
+  count: z.number().default(0),
+  percentage: z.number().default(0),
+});
+
+export type TimeOnPage = z.infer<typeof timeOnPageSchema>;
+
+// Full engagement analytics schema
+export const engagementAnalyticsSchema = z.object({
+  // Category-level engagement
+  categories: z.record(z.string(), categoryEngagementSchema).default({}),
+  
+  // Content block-level engagement
+  blocks: z.record(z.string(), blockEngagementSchema).default({}),
+  
+  // Scroll depth distribution
+  scrollDepth: z.array(scrollDepthSchema).default([
+    { depth: 0, count: 0, percentage: 0 },
+    { depth: 25, count: 0, percentage: 0 },
+    { depth: 50, count: 0, percentage: 0 },
+    { depth: 75, count: 0, percentage: 0 },
+    { depth: 100, count: 0, percentage: 0 },
+  ]),
+  
+  // Time on page distribution
+  timeOnPage: z.array(timeOnPageSchema).default([
+    { bucket: "0-15s", count: 0, percentage: 0 },
+    { bucket: "15-30s", count: 0, percentage: 0 },
+    { bucket: "30-60s", count: 0, percentage: 0 },
+    { bucket: "1-3min", count: 0, percentage: 0 },
+    { bucket: "3-5min", count: 0, percentage: 0 },
+    { bucket: "5min+", count: 0, percentage: 0 },
+  ]),
+  
+  // Device breakdown for engagement (more detailed than basic analytics)
+  deviceBreakdown: z.record(z.string(), z.object({
+    sessions: z.number().default(0),
+    avgScrollDepth: z.number().default(0),
+    avgTimeOnPage: z.number().default(0),
+    bounceRate: z.number().default(0),
+  })).default({}),
+  
+  // Geographic breakdown for engagement
+  geoBreakdown: z.record(z.string(), z.object({
+    sessions: z.number().default(0),
+    avgScrollDepth: z.number().default(0),
+    avgTimeOnPage: z.number().default(0),
+  })).default({}),
+  
+  // QR to engagement funnel metrics
+  funnel: z.object({
+    qrScans: z.number().default(0),
+    pageViews: z.number().default(0),
+    categoryViews: z.number().default(0),
+    blockClicks: z.number().default(0),
+    deepEngagement: z.number().default(0), // scroll > 75% or time > 3min
+  }).default({
+    qrScans: 0,
+    pageViews: 0,
+    categoryViews: 0,
+    blockClicks: 0,
+    deepEngagement: 0,
+  }),
+  
+  // Aggregated stats
+  totalSessions: z.number().default(0),
+  avgScrollDepth: z.number().default(0),
+  avgTimeOnPage: z.number().default(0),
+  bounceRate: z.number().default(0), // % of sessions with <15s engagement
+  lastUpdated: z.string().optional(),
+});
+
+export type EngagementAnalytics = z.infer<typeof engagementAnalyticsSchema>;
+
+// Engagement tracking request schema (for API validation)
+export const trackEngagementSchema = z.object({
+  partnerId: z.string().uuid(),
+  sessionId: z.string().optional(),
+  categoryId: z.string().optional(),
+  categoryName: z.string().optional(),
+  blockId: z.string().optional(),
+  blockTitle: z.string().optional(),
+  blockType: z.string().optional(),
+  scrollDepth: z.number().min(0).max(100).optional(),
+  timeOnPage: z.number().min(0).optional(), // in seconds
+  device: z.string().optional(),
+  geo: z.string().optional(),
+  eventType: z.enum(["pageview", "category_view", "block_click", "scroll", "time_update", "session_end"]).optional(),
+});
+
+export type TrackEngagement = z.infer<typeof trackEngagementSchema>;
+
 // Partner role type for access control
 export type PartnerRole = "owner" | "editor" | "viewer";
 
@@ -720,6 +866,7 @@ export const partnerAccounts = pgTable("partner_accounts", {
   branding: jsonb("branding").default({}), // { primaryColor, secondaryColor, accentColor, logoUrl, faviconUrl, backgroundImageUrl, welcomeText }
   onboardingStatus: jsonb("onboarding_status").default({}), // { qrPrinted, brandingUploaded, firstPlanCreated }
   analytics: jsonb("analytics").default({}), // { totalScans, totalVisits, trafficSources, deviceBreakdown, geoBreakdown }
+  engagement: jsonb("engagement").default({}), // Analytics 2.0: { categories, blocks, scrollDepth, timeOnPage, deviceBreakdown, geoBreakdown, funnel }
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   lastLoginAt: timestamp("last_login_at"),
