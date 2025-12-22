@@ -727,7 +727,13 @@ export const partnerAccounts = pgTable("partner_accounts", {
   subscriptionStatus: text("subscription_status").default("trial"), // "trial", "active", "past_due", "canceled", "expired"
   subscriptionStartDate: timestamp("subscription_start_date"),
   subscriptionEndDate: timestamp("subscription_end_date"),
+  
+  // Trial management fields
+  trialStartDate: timestamp("trial_start_date").defaultNow(),
   trialEndsAt: timestamp("trial_ends_at"),
+  trialActive: boolean("trial_active").default(true),
+  trialConvertedAt: timestamp("trial_converted_at"), // When trial converted to paid
+  
   stripeCustomerId: text("stripe_customer_id"), // FUTURE: Stripe customer ID
   stripeSubscriptionId: text("stripe_subscription_id"), // FUTURE: Stripe subscription ID
   billingHistory: jsonb("billing_history").default([]), // Array of past invoices/payments

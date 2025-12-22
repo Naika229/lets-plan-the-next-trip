@@ -552,6 +552,14 @@ section h2 {
   color: var(--success-color);
 }
 
+.metric-success {
+  color: var(--success-color) !important;
+}
+
+.metric-warning {
+  color: var(--warning-color) !important;
+}
+
 .revenue-by-tier {
   background: var(--surface);
   padding: 1.5rem;

@@ -419,6 +419,164 @@ router.post("/cancel-subscription", async (req: Request, res: Response) => {
 });
 
 // =============================================================================
+// GET /api/billing/trial-status/:partnerId
+// Returns trial status for a partner
+// =============================================================================
+router.get("/trial-status/:partnerId", async (req: Request, res: Response) => {
+  try {
+    const { partnerId } = req.params;
+
+    const [partner] = await db
+      .select()
+      .from(partnerAccounts)
+      .where(eq(partnerAccounts.id, partnerId));
+
+    if (!partner) {
+      return res.status(404).json({ error: "Partner not found" });
+    }
+
+    // If subscription is active (paid), trial doesn't matter
+    if (partner.subscriptionStatus === "active") {
+      return res.json({
+        success: true,
+        trial: {
+          isActive: false,
+          isExpired: false,
+          daysRemaining: 0,
+          trialEndsAt: null,
+          requiresUpgrade: false,
+          subscriptionStatus: "active",
+          message: "Active subscription",
+        },
+      });
+    }
+
+    const now = new Date();
+    let trialEndsAt = partner.trialEndsAt ? new Date(partner.trialEndsAt) : null;
+
+    // If no trial end date, calculate from creation date (14 days)
+    if (!trialEndsAt && partner.createdAt) {
+      trialEndsAt = new Date(partner.createdAt);
+      trialEndsAt.setDate(trialEndsAt.getDate() + 14);
+    }
+
+    if (!trialEndsAt) {
+      return res.json({
+        success: true,
+        trial: {
+          isActive: false,
+          isExpired: true,
+          daysRemaining: 0,
+          trialEndsAt: null,
+          requiresUpgrade: true,
+          subscriptionStatus: partner.subscriptionStatus,
+          message: "Trial expired - upgrade to continue",
+        },
+      });
+    }
+
+    const daysRemaining = Math.max(0, Math.ceil((trialEndsAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)));
+    const isExpired = now >= trialEndsAt;
+    const trialActive = partner.trialActive !== false && !isExpired;
+
+    // Auto-expire trial if needed
+    if (isExpired && partner.trialActive !== false) {
+      await db
+        .update(partnerAccounts)
+        .set({
+          trialActive: false,
+          subscriptionStatus: "expired",
+        })
+        .where(eq(partnerAccounts.id, partnerId));
+
+      /*
+       * FUTURE: Trigger trial expiration email/SMS here
+       * 
+       * await sendTrialExpiredNotification(partner.email, {
+       *   partnerName: partner.name,
+       *   upgradeUrl: 'https://planthenexttrip.com/dashboard/billing'
+       * });
+       */
+    }
+
+    res.json({
+      success: true,
+      trial: {
+        isActive: trialActive,
+        isExpired,
+        daysRemaining,
+        trialEndsAt: trialEndsAt.toISOString(),
+        trialStartDate: partner.trialStartDate || partner.createdAt,
+        requiresUpgrade: isExpired && partner.subscriptionStatus !== "active",
+        subscriptionStatus: partner.subscriptionStatus,
+        message: isExpired
+          ? "Trial expired - upgrade to continue using premium features"
+          : `${daysRemaining} days remaining in trial`,
+      },
+    });
+  } catch (error) {
+    console.error("Error fetching trial status:", error);
+    res.status(500).json({ error: "Failed to fetch trial status" });
+  }
+});
+
+// =============================================================================
+// GET /api/billing/trial-metrics
+// Returns trial metrics for admin dashboard
+// =============================================================================
+router.get("/trial-metrics", async (req: Request, res: Response) => {
+  try {
+    const partners = await db.select().from(partnerAccounts);
+    const now = new Date();
+
+    let inTrial = 0;
+    let expiredTrials = 0;
+    let conversions = 0;
+
+    for (const partner of partners) {
+      const status = partner.subscriptionStatus || "trial";
+      const trialActive = partner.trialActive !== false;
+
+      // Check if trial is expired
+      let trialEndsAt = partner.trialEndsAt ? new Date(partner.trialEndsAt) : null;
+      if (!trialEndsAt && partner.createdAt) {
+        trialEndsAt = new Date(partner.createdAt);
+        trialEndsAt.setDate(trialEndsAt.getDate() + 14);
+      }
+
+      const isExpired = trialEndsAt ? now >= trialEndsAt : true;
+
+      if (status === "active" && partner.trialConvertedAt) {
+        conversions++;
+      } else if (status === "trial" && trialActive && !isExpired) {
+        inTrial++;
+      } else if (isExpired && status !== "active") {
+        expiredTrials++;
+      }
+    }
+
+    const totalTrialEligible = inTrial + expiredTrials + conversions;
+    const conversionRate = totalTrialEligible > 0
+      ? Math.round((conversions / totalTrialEligible) * 100 * 100) / 100
+      : 0;
+
+    res.json({
+      success: true,
+      metrics: {
+        inTrial,
+        expiredTrials,
+        conversions,
+        conversionRate,
+        totalPartners: partners.length,
+      },
+    });
+  } catch (error) {
+    console.error("Error fetching trial metrics:", error);
+    res.status(500).json({ error: "Failed to fetch trial metrics" });
+  }
+});
+
+// =============================================================================
 // GET /api/billing/revenue-metrics
 // Returns revenue metrics for admin dashboard
 // =============================================================================

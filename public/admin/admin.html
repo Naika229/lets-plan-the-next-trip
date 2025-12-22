@@ -123,6 +123,35 @@
         -->
       </section>
 
+      <!-- Trial Metrics Section -->
+      <section class="trial-metrics-section">
+        <h2>Trial Metrics</h2>
+        <div class="metrics-grid" id="trial-metrics-grid" data-testid="grid-trial-metrics">
+          <div class="metric-card">
+            <span class="metric-value" id="partners-in-trial" data-testid="metric-in-trial">--</span>
+            <span class="metric-label">Partners in Trial</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value metric-warning" id="expired-trials" data-testid="metric-expired-trials">--</span>
+            <span class="metric-label">Expired Trials</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value metric-success" id="trial-conversions" data-testid="metric-conversions">--</span>
+            <span class="metric-label">Trial Conversions</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="conversion-rate" data-testid="metric-conversion-rate">--%</span>
+            <span class="metric-label">Conversion Rate</span>
+          </div>
+        </div>
+        <!--
+          FUTURE: Add automated email/SMS reminder integration
+          - SendGrid for email reminders (3 days, 1 day, expired)
+          - Twilio for SMS reminders
+          - Cron jobs for scheduled notifications
+        -->
+      </section>
+
       <!-- Activation Funnel Section -->
       <section class="funnel-section">
         <h2>Activation Funnel</h2>

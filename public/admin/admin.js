@@ -541,9 +541,47 @@ function formatCurrency(amount) {
   }).format(amount || 0);
 }
 
+async function loadTrialMetrics() {
+  try {
+    /*
+     * AUTOMATED REMINDER INTEGRATION PLACEHOLDER
+     * ==========================================
+     * To add automated trial reminders:
+     * 
+     * 1. EMAIL REMINDERS (SendGrid/Mailgun):
+     *    - Set up cron job to query partners with expiring trials
+     *    - Send reminder emails 3 days, 1 day before expiry
+     *    - Send "trial expired" email on expiration
+     * 
+     * 2. SMS REMINDERS (Twilio):
+     *    - Integrate Twilio for SMS notifications
+     *    - Requires phone number in partner schema
+     * 
+     * See server/middleware/checkTrial.ts for integration details
+     */
+    
+    const response = await fetch('/api/billing/trial-metrics');
+    const data = await response.json();
+    
+    if (!data.success) {
+      throw new Error(data.error || 'Failed to load trial metrics');
+    }
+
+    const metrics = data.metrics;
+
+    document.getElementById('partners-in-trial').textContent = formatNumber(metrics.inTrial);
+    document.getElementById('expired-trials').textContent = formatNumber(metrics.expiredTrials);
+    document.getElementById('trial-conversions').textContent = formatNumber(metrics.conversions);
+    document.getElementById('conversion-rate').textContent = `${metrics.conversionRate}%`;
+  } catch (error) {
+    console.error('Failed to load trial metrics:', error);
+  }
+}
+
 function loadAllData() {
   loadGlobalMetrics();
   loadRevenueMetrics();
+  loadTrialMetrics();
   loadActivationFunnel();
   loadPartners();
   loadSystemHealth();
