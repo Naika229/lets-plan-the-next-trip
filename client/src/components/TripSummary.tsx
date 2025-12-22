@@ -150,18 +150,18 @@ export function TripSummary({ tripPlan, travelers = [], onDownloadPDF, onShare, 
               <Users className="h-8 w-8 text-primary" />
               <div className="flex-1 min-w-0">
                 <p className="text-sm text-muted-foreground flex items-center gap-2">
-                  Travelers
+                  Adventurers
                   <Edit className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </p>
                 {travelers.length > 0 ? (
                   <div>
-                    <p className="text-lg font-semibold">{travelers.length} {travelers.length === 1 ? "person" : "people"}</p>
+                    <p className="text-lg font-semibold">{travelers.length} {travelers.length === 1 ? "adventurer" : "adventurers"}</p>
                     <p className="text-xs text-muted-foreground truncate">
                       {travelers.map(t => t.name).join(", ")}
                     </p>
                   </div>
                 ) : (
-                  <p className="text-lg font-semibold">{preferences.travelers} {preferences.travelers === 1 ? "person" : "people"}</p>
+                  <p className="text-lg font-semibold">{preferences.travelers} {preferences.travelers === 1 ? "adventurer" : "adventurers"}</p>
                 )}
               </div>
             </div>
@@ -181,17 +181,17 @@ export function TripSummary({ tripPlan, travelers = [], onDownloadPDF, onShare, 
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Users className="h-5 w-5" />
-              Manage Travelers
+              Manage Adventurers
             </DialogTitle>
             <DialogDescription>
-              Add, edit, or remove travelers from your trip.
+              Add, edit, or remove adventurers from your trip.
             </DialogDescription>
           </DialogHeader>
           
           <div className="space-y-4 py-4">
             <div className="flex gap-2">
               <Input
-                placeholder="Enter traveler name"
+                placeholder="Enter adventurer name"
                 value={newTravelerName}
                 onChange={(e) => setNewTravelerName(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleAddTraveler()}
@@ -204,7 +204,7 @@ export function TripSummary({ tripPlan, travelers = [], onDownloadPDF, onShare, 
 
             {editableTravelers.length === 0 ? (
               <p className="text-sm text-muted-foreground text-center py-4">
-                No travelers added yet. Add names above.
+                No adventurers added yet. Add names above.
               </p>
             ) : (
               <div className="space-y-2 max-h-60 overflow-y-auto">

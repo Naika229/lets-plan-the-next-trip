@@ -1343,7 +1343,7 @@ export function Plan() {
                   data-testid="manage-travelers"
                 >
                   <Users className="h-4 w-4" />
-                  {travelers.length > 0 ? `${travelers.length + 1} travelers` : `${tripPlan.preferences.travelers} travelers`}
+                  {travelers.length > 0 ? `${travelers.length + 1} adventurers` : `${tripPlan.preferences.travelers} adventurers`}
                   <Edit className="h-3 w-3 ml-1" />
                 </span>
                 <span className="flex items-center gap-1">
@@ -2127,11 +2127,11 @@ export function Plan() {
         <Dialog open={showTravelersDialog} onOpenChange={setShowTravelersDialog}>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
-              <DialogTitle>Manage Travelers</DialogTitle>
+              <DialogTitle>Manage Adventurers</DialogTitle>
             </DialogHeader>
             <div className="py-4 space-y-4">
               <p className="text-sm text-muted-foreground">
-                Add travelers to collaborate on this trip. Everyone can edit the plan.
+                Add adventurers to collaborate on this trip. Everyone can edit the plan.
               </p>
               
               {/* Current travelers */}
