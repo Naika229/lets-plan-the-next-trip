@@ -32,17 +32,18 @@ export function PartnerBanner() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-6 md:py-10">
         <div className="flex flex-col items-center text-center gap-4">
           <div className="flex items-center gap-3">
-            <Link href="/">
-              <Button 
-                size="sm" 
-                variant="ghost" 
-                className="text-white/80 hover:text-white hover:bg-white/20"
-                data-testid="button-return-platform"
-              >
+            <Button 
+              asChild
+              size="sm" 
+              variant="ghost" 
+              className="text-white/80 hover:text-white hover:bg-white/20"
+              data-testid="button-return-platform"
+            >
+              <Link href="/">
                 <ArrowLeft className="mr-1 h-4 w-4" />
                 {language === "es" ? "Volver" : "Return"}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             <Badge className="bg-white/20 text-white border-white/30 text-xs">
               <Sparkles className="mr-1 h-3 w-3" />
               {language === "es" ? "Socio Oficial" : "Official Partner"}
@@ -111,17 +112,18 @@ export function PartnerBanner() {
           )}
 
           <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
-            <Link href={partner.defaultDestination ? `/example-experience?destination=${encodeURIComponent(partner.defaultDestination)}` : `/example-experience`}>
-              <Button 
-                size="default" 
-                variant="outline"
-                className="border-white/50 text-white hover:bg-white/20 bg-white/10"
-                data-testid="partner-start-planning"
-              >
+            <Button 
+              asChild
+              size="default" 
+              variant="outline"
+              className="border-white/50 text-white hover:bg-white/20 bg-white/10"
+              data-testid="partner-start-planning"
+            >
+              <Link href={partner.defaultDestination ? `/example-experience?destination=${encodeURIComponent(partner.defaultDestination)}` : `/example-experience`}>
                 {t("partners.cta.startPlanning")}
                 <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             
             {partner.websiteUrl && (
               <a href={partner.websiteUrl} target="_blank" rel="noopener noreferrer">

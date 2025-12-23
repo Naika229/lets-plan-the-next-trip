@@ -916,6 +916,16 @@
     "emailGreeting": "Hi {names}!",
     "emailBody": "I'm planning a trip and wanted to share it with you! You can view and edit the itinerary here:\n\n{link}\n\nLooking forward to planning this together!"
   },
+  "plan": {
+    "categoryLabel": "Category",
+    "sightseeing": "Sightseeing",
+    "foodDining": "Food & Dining",
+    "transport": "Transport",
+    "accommodationType": "Accommodation",
+    "shoppingType": "Shopping",
+    "shopping": "Shopping",
+    "accommodation": "Accommodation"
+  },
   "partnerLogin": {
     "partnerDashboard": "Partner Dashboard",
     "signInToManage": "Sign in to manage your partner portal, view analytics, and customize experiences.",

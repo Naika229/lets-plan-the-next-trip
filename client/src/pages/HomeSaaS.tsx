@@ -301,18 +301,18 @@ export function HomeSaaS() {
               : "See how our partners use the platform to create memorable experiences for their visitors."}
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-            <Link href="/demo" asChild>
-              <Button size="lg" data-testid="button-explore-demo">
+            <Button asChild size="lg" data-testid="button-explore-demo">
+              <Link href="/demo">
                 <Play className="mr-2 h-5 w-5" />
                 {t("homeSaas.watchDemo")}
-              </Button>
-            </Link>
-            <Link href="/example-experience" asChild>
-              <Button size="lg" variant="outline" data-testid="button-view-example">
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" data-testid="button-view-example">
+              <Link href="/example-experience">
                 <Globe className="mr-2 h-5 w-5" />
                 {t("partners.cta.planTrip")}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

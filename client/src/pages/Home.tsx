@@ -152,11 +152,11 @@ export function Home() {
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <Link href="/example-experience" asChild>
-                <Button size="sm" data-testid="button-banner-start-planning">
+              <Button asChild size="sm" data-testid="button-banner-start-planning">
+                <Link href="/example-experience">
                   {t("partners.cta.startPlanning")}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <Button 
                 size="icon" 
                 variant="ghost" 
@@ -272,12 +272,12 @@ export function Home() {
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/example-experience?destination=Santa%20Isabel" asChild>
-                <Button size="lg" className="bg-white text-[#DC143C] hover:bg-white/90" data-testid="button-explore-santa-isabel">
+              <Button asChild size="lg" className="bg-white text-[#DC143C] hover:bg-white/90" data-testid="button-explore-santa-isabel">
+                <Link href="/example-experience?destination=Santa%20Isabel">
                   <Compass className="mr-2 h-5 w-5" />
                   {t("partners.cta.planTrip")}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <a href="https://www.youtube.com/results?search_query=Santa+Isabel+Puerto+Rico+travel" target="_blank" rel="noopener noreferrer" onClick={() => setVideoRedirectContext("/")}>
                 <Button size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/10" data-testid="button-watch-videos">
                   {t("home.watchVideos")}
@@ -456,12 +456,12 @@ export function Home() {
             ))}
           </div>
           <div className="mt-8">
-            <Link href="/example-experience" asChild>
-              <Button size="lg" data-testid="button-get-started">
+            <Button asChild size="lg" data-testid="button-get-started">
+              <Link href="/example-experience">
                 {t("partners.cta.startPlanning")}
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

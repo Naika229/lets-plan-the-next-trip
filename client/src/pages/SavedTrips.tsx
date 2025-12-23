@@ -207,11 +207,11 @@ export function SavedTrips() {
                 <p className="text-muted-foreground mb-4">
                   {t.myTrips.noSavedTrips}
                 </p>
-                <Link href="/example-experience" asChild>
-                  <Button data-testid="button-start-planning">
+                <Button asChild data-testid="button-start-planning">
+                  <Link href="/example-experience">
                     {t("partners.cta.startPlanning")}
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </>
             )}
           </CardContent>

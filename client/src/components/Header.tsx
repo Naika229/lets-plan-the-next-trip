@@ -301,17 +301,18 @@ export function Header() {
           </NavigationMenu>
 
           <div className="flex items-center gap-1 sm:gap-2">
-            <Link href="/example-experience" asChild>
-              <Button 
-                size="sm" 
-                variant="default"
-                className="hidden sm:flex"
-                data-testid="button-plan-trip"
-              >
+            <Button 
+              asChild
+              size="sm" 
+              variant="default"
+              className="hidden sm:flex"
+              data-testid="button-plan-trip"
+            >
+              <Link href="/example-experience">
                 <Plane className="h-4 w-4 mr-1" />
                 {t("nav.planTrip")}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             
             <div className="flex items-center border rounded-md overflow-hidden" data-testid="language-toggle">
               <Button

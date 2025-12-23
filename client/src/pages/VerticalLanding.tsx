@@ -162,26 +162,28 @@ export function VerticalLanding() {
           </p>
           
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-            <Link href="/for-partners" asChild>
-              <Button 
-                size="lg" 
-                variant="secondary" 
-                data-testid="button-cta-learn"
-              >
+            <Button 
+              asChild
+              size="lg" 
+              variant="secondary" 
+              data-testid="button-cta-learn"
+            >
+              <Link href="/for-partners">
                 {t("verticals.learnMore")}
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-            <Link href="/example-experience" asChild>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="border-primary-foreground/30 text-primary-foreground"
-                data-testid="button-cta-example"
-              >
+              </Link>
+            </Button>
+            <Button 
+              asChild
+              size="lg" 
+              variant="outline" 
+              className="border-primary-foreground/30 text-primary-foreground"
+              data-testid="button-cta-example"
+            >
+              <Link href="/example-experience">
                 {t("partners.cta.startPlanning")}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
