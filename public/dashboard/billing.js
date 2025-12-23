@@ -374,14 +374,37 @@ function selectPlanUpgrade(planId) {
   const currentPlan = currentSubscription?.planDetails;
   const isUpgrade = getPlanRank(planId) > getPlanRank(currentSubscription?.plan);
   
-  document.getElementById('upgrade-message').innerHTML = `
-    You are about to ${isUpgrade ? 'upgrade' : 'switch'} from 
-    <strong>${currentPlan?.name || 'Starter'}</strong> to 
-    <strong>${selectedUpgradePlan.name}</strong>.
-    <br><br>
-    Your new rate will be <strong>${formatCurrency(selectedUpgradePlan.priceMonthly)}/month</strong>.
-    ${isUpgrade ? '<br><br>The change will take effect immediately.' : ''}
-  `;
+  const msgContainer = document.getElementById('upgrade-message');
+  msgContainer.textContent = '';
+  
+  const line1 = document.createElement('span');
+  line1.appendChild(document.createTextNode(`You are about to ${isUpgrade ? 'upgrade' : 'switch'} from `));
+  const fromPlan = document.createElement('strong');
+  fromPlan.textContent = currentPlan?.name || 'Starter';
+  line1.appendChild(fromPlan);
+  line1.appendChild(document.createTextNode(' to '));
+  const toPlan = document.createElement('strong');
+  toPlan.textContent = selectedUpgradePlan.name;
+  line1.appendChild(toPlan);
+  line1.appendChild(document.createTextNode('.'));
+  msgContainer.appendChild(line1);
+  
+  msgContainer.appendChild(document.createElement('br'));
+  msgContainer.appendChild(document.createElement('br'));
+  
+  const line2 = document.createElement('span');
+  line2.appendChild(document.createTextNode('Your new rate will be '));
+  const price = document.createElement('strong');
+  price.textContent = `${formatCurrency(selectedUpgradePlan.priceMonthly)}/month`;
+  line2.appendChild(price);
+  line2.appendChild(document.createTextNode('.'));
+  msgContainer.appendChild(line2);
+  
+  if (isUpgrade) {
+    msgContainer.appendChild(document.createElement('br'));
+    msgContainer.appendChild(document.createElement('br'));
+    msgContainer.appendChild(document.createTextNode('The change will take effect immediately.'));
+  }
   
   document.getElementById('upgrade-modal').style.display = 'flex';
 }
