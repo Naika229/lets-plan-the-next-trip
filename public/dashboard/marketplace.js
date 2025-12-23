@@ -390,7 +390,12 @@ function openPreviewModal(item) {
   
   if (features.length > 0) {
     featuresEl.style.display = 'block';
-    featureList.innerHTML = features.map(f => `<li>${f}</li>`).join('');
+    featureList.textContent = '';
+    features.forEach(f => {
+      const li = document.createElement('li');
+      li.textContent = f;
+      featureList.appendChild(li);
+    });
   } else {
     featuresEl.style.display = 'none';
   }
