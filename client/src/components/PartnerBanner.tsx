@@ -10,7 +10,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 export function PartnerBanner() {
   const { partner, isPartnerSite } = usePartner();
   const { translate } = usePartnerTranslation();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
 
   if (!isPartnerSite || !partner) {
     return null;
@@ -118,7 +118,7 @@ export function PartnerBanner() {
                 className="border-white/50 text-white hover:bg-white/20 bg-white/10"
                 data-testid="partner-start-planning"
               >
-                {language === "es" ? "Comenzar a Planificar" : "Start Planning"}
+                {t("partners.cta.startPlanning")}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>

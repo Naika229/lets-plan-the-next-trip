@@ -172,6 +172,16 @@ export function VerticalLanding() {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
+            <Link href="/example-experience">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-primary-foreground/30 text-primary-foreground"
+                data-testid="button-cta-example"
+              >
+                {t("partners.cta.startPlanning")}
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
