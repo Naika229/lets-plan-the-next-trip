@@ -16,7 +16,7 @@ interface TierConfig {
 const tiers: TierConfig[] = [
   { key: "starter", variant: "outline", popular: false, featureCount: 5, ctaLink: "/for-partners" },
   { key: "growth", variant: "default", popular: true, featureCount: 6, ctaLink: "/contact" },
-  { key: "enterprise", variant: "outline", popular: false, featureCount: 7, ctaLink: "mailto:letsplanthenexttrip@gmail.com" },
+  { key: "enterprise", variant: "outline", popular: false, featureCount: 7, ctaLink: "" },
 ];
 
 export function Pricing() {
@@ -78,19 +78,13 @@ export function Pricing() {
                     </ul>
                   </CardContent>
                   <CardFooter>
-                    {tier.ctaLink.startsWith("mailto:") ? (
-                      <Button 
-                        asChild
-                        variant={tier.variant} 
-                        className="w-full" 
-                        size="lg"
-                        data-testid={`button-${tier.key}-cta`}
+                    {tier.ctaLink === "" ? (
+                      <div 
+                        className="w-full text-center py-3 text-sm font-medium text-muted-foreground"
+                        data-testid={`text-${tier.key}-cta`}
                       >
-                        <a href={tier.ctaLink}>
-                          {t(`pricing.${tier.key}.cta`)}
-                          <ArrowRight className="ml-2 h-4 w-4" />
-                        </a>
-                      </Button>
+                        {t(`pricing.${tier.key}.cta`)}
+                      </div>
                     ) : (
                       <Button 
                         asChild
