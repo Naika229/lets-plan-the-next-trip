@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Check, ArrowRight, Play, Users, Building2, Briefcase, UserCheck } from "lucide-react";
+import { Check, Play, Users, Building2, Briefcase, UserCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const audienceIcons = [Building2, Briefcase, Users, UserCheck];
@@ -34,14 +34,8 @@ export function Demo() {
           </p>
           
           <div className="mt-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-            <Link href="/contact">
-              <Button size="lg" data-testid="button-request-demo">
-                {t("demo.requestDemo")}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
             <Link href="/plan">
-              <Button size="lg" variant="outline" data-testid="button-explore-example">
+              <Button size="lg" data-testid="button-explore-example">
                 <Play className="mr-2 h-5 w-5" />
                 {t("demo.exploreExample")}
               </Button>
@@ -108,14 +102,6 @@ export function Demo() {
             })}
           </div>
           
-          <div className="mt-12 text-center">
-            <Link href="/contact">
-              <Button size="lg" data-testid="button-schedule-demo">
-                {t("demo.scheduleDemo")}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-          </div>
         </div>
       </section>
     </div>

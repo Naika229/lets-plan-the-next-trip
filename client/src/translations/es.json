@@ -724,6 +724,23 @@
     "viewAll": "Ver Todo",
     "learnMore": "Saber Mas"
   },
+  "partnerLogin": {
+    "partnerDashboard": "Panel de Socios",
+    "signInToManage": "Inicia sesion para administrar tu portal de socio, ver analiticas y personalizar experiencias.",
+    "signIn": "Iniciar Sesion",
+    "enterCredentials": "Ingresa tu correo y contrasena para acceder a tu cuenta.",
+    "email": "Correo",
+    "emailPlaceholder": "socio@ejemplo.com",
+    "password": "Contrasena",
+    "passwordPlaceholder": "Ingresa tu contrasena",
+    "signingIn": "Iniciando sesion...",
+    "welcomeBack": "Bienvenido de nuevo!",
+    "loggedInAs": "Conectado como {name}",
+    "loginFailed": "Error al Iniciar Sesion",
+    "dontHaveAccount": "No tienes cuenta?",
+    "contactUs": "Contactanos",
+    "toGetStarted": "para comenzar."
+  },
   "contact": {
     "title": "Contactanos",
     "subtitle": "Ponte en contacto con nuestro equipo para conocer mas sobre oportunidades de asociacion.",

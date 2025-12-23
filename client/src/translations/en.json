@@ -724,6 +724,23 @@
     "viewAll": "View All",
     "learnMore": "Learn More"
   },
+  "partnerLogin": {
+    "partnerDashboard": "Partner Dashboard",
+    "signInToManage": "Sign in to manage your partner portal, view analytics, and customize experiences.",
+    "signIn": "Sign In",
+    "enterCredentials": "Enter your email and password to access your account.",
+    "email": "Email",
+    "emailPlaceholder": "partner@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "signingIn": "Signing in...",
+    "welcomeBack": "Welcome back!",
+    "loggedInAs": "Logged in as {name}",
+    "loginFailed": "Login Failed",
+    "dontHaveAccount": "Don't have an account?",
+    "contactUs": "Contact us",
+    "toGetStarted": "to get started."
+  },
   "contact": {
     "title": "Contact Us",
     "subtitle": "Get in touch with our team to learn more about partnership opportunities.",

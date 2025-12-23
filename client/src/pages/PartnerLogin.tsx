@@ -81,14 +81,14 @@ export default function PartnerLogin() {
     onSuccess: (data) => {
       storeAuth(data.token, data.partner);
       toast({
-        title: t.partnerLogin.welcomeBack,
-        description: t.partnerLogin.loggedInAs.replace("{name}", data.partner.name),
+        title: t("partnerLogin.welcomeBack"),
+        description: t("partnerLogin.loggedInAs").replace("{name}", data.partner.name),
       });
       setLocation("/partner-dashboard");
     },
     onError: (error: Error) => {
       toast({
-        title: t.partnerLogin.loginFailed,
+        title: t("partnerLogin.loginFailed"),
         description: error.message,
         variant: "destructive",
       });
@@ -108,17 +108,17 @@ export default function PartnerLogin() {
               <MapPin className="h-8 w-8 text-primary" />
             </div>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">{t.partnerLogin.partnerDashboard}</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{t("partnerLogin.partnerDashboard")}</h1>
           <p className="text-muted-foreground">
-            {t.partnerLogin.signInToManage}
+            {t("partnerLogin.signInToManage")}
           </p>
         </div>
 
         <Card>
           <CardHeader className="space-y-1">
-            <CardTitle className="text-xl">{t.partnerLogin.signIn}</CardTitle>
+            <CardTitle className="text-xl">{t("partnerLogin.signIn")}</CardTitle>
             <CardDescription>
-              {t.partnerLogin.enterCredentials}
+              {t("partnerLogin.enterCredentials")}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -129,14 +129,14 @@ export default function PartnerLogin() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t.partnerLogin.email}</FormLabel>
+                      <FormLabel>{t("partnerLogin.email")}</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Input
                             {...field}
                             type="email"
-                            placeholder={t.partnerLogin.emailPlaceholder}
+                            placeholder={t("partnerLogin.emailPlaceholder")}
                             className="pl-10"
                             data-testid="input-email"
                           />
@@ -152,14 +152,14 @@ export default function PartnerLogin() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t.partnerLogin.password}</FormLabel>
+                      <FormLabel>{t("partnerLogin.password")}</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Input
                             {...field}
                             type={showPassword ? "text" : "password"}
-                            placeholder={t.partnerLogin.passwordPlaceholder}
+                            placeholder={t("partnerLogin.passwordPlaceholder")}
                             className="pl-10"
                             data-testid="input-password"
                           />
@@ -179,12 +179,12 @@ export default function PartnerLogin() {
                   {loginMutation.isPending ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      {t.partnerLogin.signingIn}
+                      {t("partnerLogin.signingIn")}
                     </>
                   ) : (
                     <>
                       <LogIn className="mr-2 h-4 w-4" />
-                      {t.partnerLogin.signIn}
+                      {t("partnerLogin.signIn")}
                     </>
                   )}
                 </Button>
@@ -193,11 +193,11 @@ export default function PartnerLogin() {
 
             <div className="mt-6 text-center text-sm">
               <p className="text-muted-foreground">
-                {t.partnerLogin.dontHaveAccount}{" "}
+                {t("partnerLogin.dontHaveAccount")}{" "}
                 <Link href="/contact" className="text-primary underline-offset-4 hover:underline">
-                  {t.partnerLogin.contactUs}
+                  {t("partnerLogin.contactUs")}
                 </Link>{" "}
-                {t.partnerLogin.toGetStarted}
+                {t("partnerLogin.toGetStarted")}
               </p>
             </div>
           </CardContent>

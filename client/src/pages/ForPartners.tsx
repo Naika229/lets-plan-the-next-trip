@@ -112,7 +112,7 @@ export function ForPartners() {
         </div>
       </section>
 
-      <section className="py-20 px-6 bg-muted/30">
+      <section id="use-cases" className="py-20 px-6 bg-muted/30">
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-use-cases-title">
@@ -136,7 +136,7 @@ export function ForPartners() {
         </div>
       </section>
 
-      <section className="py-20 px-6">
+      <section id="how-it-works" className="py-20 px-6">
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-how-it-works-title">
