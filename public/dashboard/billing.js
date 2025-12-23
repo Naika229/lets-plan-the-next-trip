@@ -322,7 +322,9 @@ function updatePaymentHistory() {
     return;
   }
 
-  historyBody.innerHTML = history.map(entry => {
+  historyBody.textContent = '';
+  
+  history.forEach(entry => {
     let description = '';
     let amount = '--';
     
@@ -336,19 +338,29 @@ function updatePaymentHistory() {
       amount = formatCurrency(entry.amount, entry.currency);
     }
 
-    return `
-      <tr>
-        <td>${formatDate(entry.date)}</td>
-        <td>${description}</td>
-        <td>${amount}</td>
-        <td>
-          <span class="plan-status ${entry.status === 'completed' ? 'active' : 'trial'}">
-            ${entry.status}
-          </span>
-        </td>
-      </tr>
-    `;
-  }).join('');
+    const tr = document.createElement('tr');
+    
+    const dateTd = document.createElement('td');
+    dateTd.textContent = formatDate(entry.date);
+    tr.appendChild(dateTd);
+    
+    const descTd = document.createElement('td');
+    descTd.textContent = description;
+    tr.appendChild(descTd);
+    
+    const amountTd = document.createElement('td');
+    amountTd.textContent = amount;
+    tr.appendChild(amountTd);
+    
+    const statusTd = document.createElement('td');
+    const statusSpan = document.createElement('span');
+    statusSpan.className = `plan-status ${entry.status === 'completed' ? 'active' : 'trial'}`;
+    statusSpan.textContent = entry.status;
+    statusTd.appendChild(statusSpan);
+    tr.appendChild(statusTd);
+    
+    historyBody.appendChild(tr);
+  });
 }
 
 // =============================================================================
