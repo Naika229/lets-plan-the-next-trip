@@ -231,46 +231,61 @@ export function HomeSaaS() {
           <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             <Link href="/partner/airbnb">
               <div 
-                className="bg-card rounded-xl p-6 text-left border border-border shadow-md transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg cursor-pointer h-full"
+                className="bg-card rounded-xl overflow-hidden text-left border border-border shadow-md transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg cursor-pointer h-full"
                 data-testid="partner-card-airbnb"
               >
-                <h3 className="text-xl font-semibold mb-2">Casa del Sol Airbnb</h3>
-                <p className="text-base text-muted-foreground mb-4">
-                  {t("homeSaas.partnersShowcase.airbnb.description")}
-                </p>
-                <span className="inline-block bg-muted px-3 py-1.5 rounded-full text-sm font-semibold text-foreground">
-                  {t("homeSaas.partnersShowcase.airbnb.tag")}
-                </span>
+                <div className="h-40 bg-gradient-to-br from-[#FF5A5F] to-[#FF385C] flex items-center justify-center">
+                  <Home className="h-16 w-16 text-white opacity-80" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold mb-2">Casa del Sol Airbnb</h3>
+                  <p className="text-base text-muted-foreground mb-4">
+                    {t("homeSaas.partnersShowcase.airbnb.description")}
+                  </p>
+                  <span className="inline-block bg-muted px-3 py-1.5 rounded-full text-sm font-semibold text-foreground">
+                    {t("homeSaas.partnersShowcase.airbnb.tag")}
+                  </span>
+                </div>
               </div>
             </Link>
             
             <Link href="/partner/tweed">
               <div 
-                className="bg-card rounded-xl p-6 text-left border border-border shadow-md transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg cursor-pointer h-full"
+                className="bg-card rounded-xl overflow-hidden text-left border border-border shadow-md transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg cursor-pointer h-full"
                 data-testid="partner-card-airport"
               >
-                <h3 className="text-xl font-semibold mb-2">Tweed New Haven Airport</h3>
-                <p className="text-base text-muted-foreground mb-4">
-                  {t("homeSaas.partnersShowcase.airport.description")}
-                </p>
-                <span className="inline-block bg-muted px-3 py-1.5 rounded-full text-sm font-semibold text-foreground">
-                  {t("homeSaas.partnersShowcase.airport.tag")}
-                </span>
+                <div className="h-40 bg-gradient-to-br from-[#0052cc] to-[#007fff] flex items-center justify-center">
+                  <Plane className="h-16 w-16 text-white opacity-80" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold mb-2">Tweed New Haven Airport</h3>
+                  <p className="text-base text-muted-foreground mb-4">
+                    {t("homeSaas.partnersShowcase.airport.description")}
+                  </p>
+                  <span className="inline-block bg-muted px-3 py-1.5 rounded-full text-sm font-semibold text-foreground">
+                    {t("homeSaas.partnersShowcase.airport.tag")}
+                  </span>
+                </div>
               </div>
             </Link>
             
             <Link href="/partner/santaisabel">
               <div 
-                className="bg-card rounded-xl p-6 text-left border border-border shadow-md transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg cursor-pointer h-full"
+                className="bg-card rounded-xl overflow-hidden text-left border border-border shadow-md transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg cursor-pointer h-full"
                 data-testid="partner-card-santaisabel"
               >
-                <h3 className="text-xl font-semibold mb-2">Santa Isabel Tourism Board</h3>
-                <p className="text-base text-muted-foreground mb-4">
-                  {t("homeSaas.partnersShowcase.santaisabel.description")}
-                </p>
-                <span className="inline-block bg-muted px-3 py-1.5 rounded-full text-sm font-semibold text-foreground">
-                  {t("homeSaas.partnersShowcase.santaisabel.tag")}
-                </span>
+                <div className="h-40 bg-gradient-to-br from-[#10B981] to-[#059669] flex items-center justify-center">
+                  <MapPin className="h-16 w-16 text-white opacity-80" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold mb-2">Santa Isabel Tourism Board</h3>
+                  <p className="text-base text-muted-foreground mb-4">
+                    {t("homeSaas.partnersShowcase.santaisabel.description")}
+                  </p>
+                  <span className="inline-block bg-muted px-3 py-1.5 rounded-full text-sm font-semibold text-foreground">
+                    {t("homeSaas.partnersShowcase.santaisabel.tag")}
+                  </span>
+                </div>
               </div>
             </Link>
           </div>
