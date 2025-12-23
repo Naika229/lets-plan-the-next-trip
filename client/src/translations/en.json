@@ -180,7 +180,8 @@
         "description": "Discover culture, beaches, agriculture, and authentic Puerto Rican life.",
         "tag": "Tourism"
       },
-      "poweredBy": "Powered by"
+      "poweredBy": "Powered by",
+      "exploreAll": "Explore All Partners"
     }
   },
   "forPartners": {

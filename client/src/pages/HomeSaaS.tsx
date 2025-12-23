@@ -24,7 +24,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Languages } from "lucide-react";
+import { partners } from "@shared/partners";
 
 const verticalIcons = [Plane, Calendar, Building2, Tent, Ship];
 const verticalKeys = [
@@ -292,6 +292,32 @@ export function HomeSaaS() {
           
           <div className="mt-10 text-center text-muted-foreground" data-testid="powered-by">
             <p>{t("homeSaas.partnersShowcase.poweredBy")} <strong className="text-foreground">Plan The Next Trip</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 px-5 bg-muted/30">
+        <div className="mx-auto max-w-[1100px]">
+          <h2 className="font-serif text-3xl font-bold text-center mb-10" data-testid="section-all-partners-title">
+            {t("homeSaas.partnersShowcase.exploreAll")}
+          </h2>
+          <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {partners.map((partner) => (
+              <Link key={partner.id} href={`/partner/${partner.id}`}>
+                <div 
+                  className="bg-card rounded-lg p-4 text-center border border-border shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md cursor-pointer"
+                  data-testid={`partner-tile-${partner.id}`}
+                >
+                  <div 
+                    className="w-12 h-12 rounded-full mx-auto mb-3 flex items-center justify-center text-white font-bold text-lg"
+                    style={{ backgroundColor: `hsl(${partner.branding.primaryColor})` }}
+                  >
+                    {partner.name.charAt(0)}
+                  </div>
+                  <p className="text-sm font-medium truncate">{partner.name}</p>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
