@@ -425,43 +425,32 @@
     }
   },
   "demo": {
-    "headline": "See the Platform in Action",
-    "subheadline": "Get a personalized walkthrough of Plan The Next Trip. See how leading organizations use our platform to create unforgettable experiences for their guests and attendees.",
-    "requestDemo": "Request a live demo",
-    "exploreExample": "Explore an example experience",
-    "topicsTitle": "What We Show in the Demo",
-    "topicsSubtitle": "A comprehensive look at everything the platform can do for your organization.",
-    "topics": [
-      "Full walkthrough of the partner dashboard and analytics",
-      "Creating and managing QR code campaigns",
-      "White-label customization and branding options",
-      "AI-powered itinerary generation in action",
-      "Real-time collaborative trip planning features",
-      "Team management and role-based permissions",
-      "Integration options and API capabilities",
-      "Billing, plans, and scaling your account"
-    ],
-    "audienceTitle": "Who Should Join the Demo",
-    "audienceSubtitle": "Our demos are designed for decision-makers and buyers who are serious about transforming experiences.",
-    "audiences": {
-      "tourism": {
-        "title": "Tourism & Hospitality Leaders",
-        "description": "DMO directors, hotel GMs, and resort managers looking to enhance guest experiences."
-      },
-      "events": {
-        "title": "Event & Conference Organizers",
-        "description": "Planners seeking to streamline attendee journeys and boost engagement."
-      },
-      "marketing": {
-        "title": "Marketing & Partnership Teams",
-        "description": "Teams evaluating platforms for destination marketing and partner programs."
-      },
-      "operations": {
-        "title": "Operations & IT Decision-Makers",
-        "description": "Leaders assessing integration, security, and scalability requirements."
-      }
+    "hero": {
+      "title": "See the platform in action",
+      "subtitle": "Explore a live example of our synchronized, bilingual, multi-tenant experience engine.",
+      "cta": "Open Example Experience"
     },
-    "scheduleDemo": "Schedule Your Demo"
+    "what": {
+      "title": "What you'll experience",
+      "point1": "Shared journeys with real-time sync",
+      "point2": "Add participants instantly",
+      "point3": "Curated routes and itineraries",
+      "point4": "Multi-device access with no app required",
+      "point5": "Bilingual support (EN/ES)",
+      "point6": "White-label and multi-tenant capabilities"
+    },
+    "orgs": {
+      "title": "Built for organizations",
+      "point1": "Airports: guide travelers through terminals and layovers",
+      "point2": "Hotels: offer a digital concierge experience",
+      "point3": "Events: coordinate attendees with shared schedules",
+      "point4": "Schools: support student programs and field trips",
+      "point5": "Cities: promote local routes and businesses"
+    },
+    "cta": {
+      "title": "Open the live demo",
+      "button": "Open Example Experience"
+    }
   },
   "aiFeatures": {
     "badge": "Powered by OpenAI",

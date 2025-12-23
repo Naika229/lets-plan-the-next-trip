@@ -1,0 +1,112 @@
+Update the Demo page so that it clearly showcases the platform’s synchronized trip experience and routes all demo CTAs to /example-experience. Remove any consumer-facing language and ensure the page positions the demo as an enterprise SaaS product demonstration.
+
+-----------------------------------------
+PAGE REQUIREMENTS
+-----------------------------------------
+
+1. Replace any existing demo content with the following structure:
+
+SECTION 1 — Hero
+- Headline: "See the platform in action"
+- Subheadline: "Explore a live example of our synchronized, bilingual, multi-tenant experience engine."
+- CTA: "Open Example Experience" → /example-experience
+
+SECTION 2 — What the Demo Shows
+- Title: "What you’ll experience"
+- Bullet Points:
+  - Shared journeys with real-time sync
+  - Add participants instantly
+  - Curated routes and itineraries
+  - Multi-device access with no app required
+  - Bilingual support (EN/ES)
+  - White-label and multi-tenant capabilities
+
+SECTION 3 — How Organizations Use It
+- Title: "Built for organizations"
+- Bullet Points:
+  - Airports: guide travelers through terminals and layovers
+  - Hotels: offer a digital concierge experience
+  - Events: coordinate attendees with shared schedules
+  - Schools: support student programs and field trips
+  - Cities: promote local routes and businesses
+
+SECTION 4 — CTA
+- Headline: "Open the live demo"
+- CTA Button: "Open Example Experience" → /example-experience
+
+-----------------------------------------
+ROUTING REQUIREMENTS
+-----------------------------------------
+
+1. Ensure ALL demo page CTAs route to:
+   /example-experience
+
+2. Remove any references to:
+   - /plan-trip
+   - /trip-planner
+   - /start-planning
+   - Any consumer-facing trip builder
+
+-----------------------------------------
+TRANSLATION KEYS TO ADD
+-----------------------------------------
+
+EN:
+"demo.hero.title": "See the platform in action",
+"demo.hero.subtitle": "Explore a live example of our synchronized, bilingual, multi-tenant experience engine.",
+"demo.hero.cta": "Open Example Experience",
+
+"demo.what.title": "What you’ll experience",
+"demo.what.point1": "Shared journeys with real-time sync",
+"demo.what.point2": "Add participants instantly",
+"demo.what.point3": "Curated routes and itineraries",
+"demo.what.point4": "Multi-device access with no app required",
+"demo.what.point5": "Bilingual support (EN/ES)",
+"demo.what.point6": "White-label and multi-tenant capabilities",
+
+"demo.orgs.title": "Built for organizations",
+"demo.orgs.point1": "Airports: guide travelers through terminals and layovers",
+"demo.orgs.point2": "Hotels: offer a digital concierge experience",
+"demo.orgs.point3": "Events: coordinate attendees with shared schedules",
+"demo.orgs.point4": "Schools: support student programs and field trips",
+"demo.orgs.point5": "Cities: promote local routes and businesses",
+
+"demo.cta.title": "Open the live demo",
+"demo.cta.button": "Open Example Experience"
+
+ES:
+"demo.hero.title": "Mira la plataforma en acción",
+"demo.hero.subtitle": "Explora un ejemplo en vivo de nuestro motor de experiencias sincronizadas, bilingües y multiinquilino.",
+"demo.hero.cta": "Abrir experiencia de ejemplo",
+
+"demo.what.title": "Lo que experimentarás",
+"demo.what.point1": "Viajes compartidos con sincronización en tiempo real",
+"demo.what.point2": "Agrega participantes al instante",
+"demo.what.point3": "Rutas e itinerarios curados",
+"demo.what.point4": "Acceso multidispositivo sin necesidad de app",
+"demo.what.point5": "Soporte bilingüe (EN/ES)",
+"demo.what.point6": "Capacidades de marca blanca y multiinquilino",
+
+"demo.orgs.title": "Diseñado para organizaciones",
+"demo.orgs.point1": "Aeropuertos: guía a los viajeros por terminales y escalas",
+"demo.orgs.point2": "Hoteles: ofrece una experiencia de concierge digital",
+"demo.orgs.point3": "Eventos: coordina asistentes con horarios compartidos",
+"demo.orgs.point4": "Escuelas: apoya programas estudiantiles y excursiones",
+"demo.orgs.point5": "Ciudades: promueve rutas y negocios locales",
+
+"demo.cta.title": "Abrir la demostración en vivo",
+"demo.cta.button": "Abrir experiencia de ejemplo"
+
+-----------------------------------------
+IMPLEMENTATION INSTRUCTIONS
+-----------------------------------------
+
+1. Replace all existing Demo page content with the new structure.
+2. Use the translation keys exactly as provided.
+3. Ensure the language toggle switches the entire page.
+4. Keep all existing layout and styling classes.
+5. Confirm all CTAs link to /example-experience.
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------

@@ -425,43 +425,32 @@
     }
   },
   "demo": {
-    "headline": "Mira la Plataforma en Accion",
-    "subheadline": "Obtén un recorrido personalizado de Plan The Next Trip. Descubre como las organizaciones lideres usan nuestra plataforma para crear experiencias inolvidables para sus huespedes y asistentes.",
-    "requestDemo": "Solicitar demo en vivo",
-    "exploreExample": "Explorar experiencia de ejemplo",
-    "topicsTitle": "Lo Que Mostramos en la Demo",
-    "topicsSubtitle": "Una mirada completa a todo lo que la plataforma puede hacer por tu organizacion.",
-    "topics": [
-      "Recorrido completo del panel de socios y analiticas",
-      "Creacion y gestion de campanas de codigos QR",
-      "Opciones de personalizacion de marca blanca",
-      "Generacion de itinerarios con IA en accion",
-      "Funciones de planificacion colaborativa en tiempo real",
-      "Gestion de equipos y permisos basados en roles",
-      "Opciones de integracion y capacidades API",
-      "Facturacion, planes y escalamiento de tu cuenta"
-    ],
-    "audienceTitle": "Quien Deberia Unirse a la Demo",
-    "audienceSubtitle": "Nuestras demos estan disenadas para tomadores de decisiones y compradores serios sobre transformar experiencias.",
-    "audiences": {
-      "tourism": {
-        "title": "Lideres de Turismo y Hoteleria",
-        "description": "Directores de DMO, gerentes generales de hoteles y gerentes de resorts que buscan mejorar las experiencias de huespedes."
-      },
-      "events": {
-        "title": "Organizadores de Eventos y Conferencias",
-        "description": "Planificadores que buscan optimizar las experiencias de los asistentes y aumentar el engagement."
-      },
-      "marketing": {
-        "title": "Equipos de Marketing y Alianzas",
-        "description": "Equipos evaluando plataformas para marketing de destinos y programas de socios."
-      },
-      "operations": {
-        "title": "Tomadores de Decisiones de Operaciones y TI",
-        "description": "Lideres evaluando requisitos de integracion, seguridad y escalabilidad."
-      }
+    "hero": {
+      "title": "Mira la plataforma en accion",
+      "subtitle": "Explora un ejemplo en vivo de nuestro motor de experiencias sincronizadas, bilingues y multiinquilino.",
+      "cta": "Abrir experiencia de ejemplo"
     },
-    "scheduleDemo": "Agenda tu Demo"
+    "what": {
+      "title": "Lo que experimentaras",
+      "point1": "Viajes compartidos con sincronizacion en tiempo real",
+      "point2": "Agrega participantes al instante",
+      "point3": "Rutas e itinerarios curados",
+      "point4": "Acceso multidispositivo sin necesidad de app",
+      "point5": "Soporte bilingue (EN/ES)",
+      "point6": "Capacidades de marca blanca y multiinquilino"
+    },
+    "orgs": {
+      "title": "Disenado para organizaciones",
+      "point1": "Aeropuertos: guia a los viajeros por terminales y escalas",
+      "point2": "Hoteles: ofrece una experiencia de concierge digital",
+      "point3": "Eventos: coordina asistentes con horarios compartidos",
+      "point4": "Escuelas: apoya programas estudiantiles y excursiones",
+      "point5": "Ciudades: promueve rutas y negocios locales"
+    },
+    "cta": {
+      "title": "Abrir la demostracion en vivo",
+      "button": "Abrir experiencia de ejemplo"
+    }
   },
   "aiFeatures": {
     "badge": "Impulsado por OpenAI",
