@@ -83,10 +83,12 @@ export function HomeSaaS() {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
-            <Button size="lg" variant="outline" data-testid="button-watch-demo">
-              <Play className="mr-2 h-5 w-5" />
-              {t("homeSaas.watchDemo")}
-            </Button>
+            <Link href="/demo">
+              <Button size="lg" variant="outline" data-testid="button-watch-demo">
+                <Play className="mr-2 h-5 w-5" />
+                {t("homeSaas.watchDemo")}
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

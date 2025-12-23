@@ -45,14 +45,14 @@ export default function Contact() {
       setSubmitted(true);
       form.reset();
       toast({
-        title: t.contact.requestSubmitted,
-        description: t.contact.thankYouPartner,
+        title: t("contact.requestSubmitted"),
+        description: t("contact.thankYouPartner"),
       });
     },
     onError: () => {
       toast({
-        title: t.common.error,
-        description: t.contact.errorSubmitting,
+        title: t("common.error"),
+        description: t("contact.errorSubmitting"),
         variant: "destructive",
       });
     },
@@ -66,9 +66,9 @@ export default function Contact() {
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-2xl px-4 py-12">
         <div className="text-center mb-8">
-          <h1 className="font-serif text-3xl font-bold mb-2">{t.contact.title}</h1>
+          <h1 className="font-serif text-3xl font-bold mb-2">{t("contact.title")}</h1>
           <p className="text-muted-foreground">
-            {t.contact.subtitle}
+            {t("contact.subtitle")}
           </p>
         </div>
 
@@ -76,32 +76,32 @@ export default function Contact() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Megaphone className="h-5 w-5" />
-              {t.contact.partnershipOpportunities}
+              {t("contact.partnershipOpportunities")}
             </CardTitle>
             <CardDescription>
-              {t.contact.partnershipDesc}
+              {t("contact.partnershipDesc")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             {submitted ? (
               <div className="text-center py-8" data-testid="advertising-success">
                 <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold mb-2">{t.contact.successTitle}</h3>
+                <h3 className="text-lg font-semibold mb-2">{t("contact.successTitle")}</h3>
                 <p className="text-muted-foreground mb-4">
-                  {t.contact.successMessage}
+                  {t("contact.successMessage")}
                 </p>
                 <Button variant="outline" onClick={() => setSubmitted(false)}>
-                  {t.contact.submitAnother}
+                  {t("contact.submitAnother")}
                 </Button>
               </div>
             ) : (
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="name">{t.contact.name}</Label>
+                    <Label htmlFor="name">{t("contact.name")}</Label>
                     <Input
                       id="name"
-                      placeholder={t.contact.namePlaceholder}
+                      placeholder={t("contact.namePlaceholder")}
                       {...form.register("name")}
                       data-testid="input-ad-name"
                     />
@@ -110,11 +110,11 @@ export default function Contact() {
                     )}
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email">{t.contact.email}</Label>
+                    <Label htmlFor="email">{t("contact.email")}</Label>
                     <Input
                       id="email"
                       type="email"
-                      placeholder={t.contact.emailPlaceholder}
+                      placeholder={t("contact.emailPlaceholder")}
                       {...form.register("email")}
                       data-testid="input-ad-email"
                     />
@@ -124,19 +124,19 @@ export default function Contact() {
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="subject">{t.contact.advertisingTypeOptional}</Label>
+                  <Label htmlFor="subject">{t("contact.advertisingTypeOptional")}</Label>
                   <Input
                     id="subject"
-                    placeholder={t.contact.advertisingPlaceholder}
+                    placeholder={t("contact.advertisingPlaceholder")}
                     {...form.register("subject")}
                     data-testid="input-ad-subject"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="message">{t.contact.proposal}</Label>
+                  <Label htmlFor="message">{t("contact.proposal")}</Label>
                   <Textarea
                     id="message"
-                    placeholder={t.contact.proposalPlaceholder}
+                    placeholder={t("contact.proposalPlaceholder")}
                     rows={5}
                     {...form.register("message")}
                     data-testid="input-ad-message"
@@ -147,11 +147,11 @@ export default function Contact() {
                 </div>
                 <Button type="submit" className="w-full gap-2" disabled={mutation.isPending} data-testid="button-submit-ad">
                   {mutation.isPending ? (
-                    t.contact.sending
+                    t("contact.sending")
                   ) : (
                     <>
                       <Send className="h-4 w-4" />
-                      {t.contact.submit}
+                      {t("contact.submit")}
                     </>
                   )}
                 </Button>
