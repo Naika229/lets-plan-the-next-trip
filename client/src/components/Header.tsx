@@ -62,7 +62,7 @@ export function Header() {
                 data-testid="link-back-to-main"
               >
                 <ArrowLeft className="h-3 w-3" />
-                <span className="hidden sm:inline">{language === "es" ? "Sitio principal" : "Main site"}</span>
+                <span className="hidden sm:inline">{t("nav.mainSite")}</span>
               </a>
               <div className="h-4 w-px bg-border" />
               <Link href={partnerHomeUrl} className="flex items-center gap-2" data-testid="link-partner-home">
@@ -138,29 +138,16 @@ export function Header() {
           {mobileMenuOpen && (
             <nav className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-50 shadow-lg" role="navigation">
               <div className="flex flex-col gap-2 px-4">
-                <Link 
-                  href={partnerPlanUrl}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 py-3 px-4 bg-primary text-primary-foreground rounded-md font-medium"
-                  data-testid="mobile-nav-plan-trip"
-                >
-                  <Plane className="h-4 w-4" />
-                  {language === "es" ? "Planificar un Viaje" : "Plan a Trip"}
-                </Link>
-                <Link 
-                  href={`${partnerHomeUrl}/destinations`}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-2 text-sm hover-elevate rounded-md px-2"
-                >
-                  {language === "es" ? "Destinos" : "Destinations"}
-                </Link>
-                <Link 
-                  href={`${partnerHomeUrl}/my-trips`}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-2 text-sm hover-elevate rounded-md px-2"
-                >
-                  {language === "es" ? "Mis Viajes" : "My Trips"}
-                </Link>
+                <Button asChild variant="default" className="w-full">
+                  <Link 
+                    href={partnerPlanUrl}
+                    onClick={() => setMobileMenuOpen(false)}
+                    data-testid="mobile-nav-plan-trip"
+                  >
+                    <Plane className="h-4 w-4 mr-1" />
+                    {t("nav.plan")}
+                  </Link>
+                </Button>
               </div>
             </nav>
           )}
@@ -304,13 +291,24 @@ export function Header() {
             <Button 
               asChild
               size="sm" 
-              variant="default"
+              variant="outline"
               className="hidden sm:flex"
-              data-testid="button-plan-trip"
+              data-testid="button-example-experience"
             >
               <Link href="/example-experience">
                 <Plane className="h-4 w-4 mr-1" />
-                {t("nav.planTrip")}
+                {t("nav.exampleExperience")}
+              </Link>
+            </Button>
+            <Button 
+              asChild
+              size="sm" 
+              variant="default"
+              className="hidden sm:flex"
+              data-testid="button-start-trial"
+            >
+              <Link href="/for-partners">
+                {t("nav.startTrial")}
               </Link>
             </Button>
             
@@ -366,16 +364,26 @@ export function Header() {
         {mobileMenuOpen && (
           <nav className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-50 max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg" role="navigation" aria-label="Mobile navigation">
             <div className="flex flex-col gap-2">
-              <div className="px-4 py-2">
-                <Link 
-                  href="/example-experience" 
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 py-3 px-4 bg-primary text-primary-foreground rounded-md font-medium"
-                  data-testid="mobile-nav-plan-trip"
-                >
-                  <Plane className="h-4 w-4" />
-                  {t("nav.planTrip")}
-                </Link>
+              <div className="px-4 py-2 flex flex-col gap-2">
+                <Button asChild variant="default" className="w-full">
+                  <Link 
+                    href="/for-partners" 
+                    onClick={() => setMobileMenuOpen(false)}
+                    data-testid="mobile-nav-start-trial"
+                  >
+                    {t("nav.startTrial")}
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="w-full">
+                  <Link 
+                    href="/example-experience" 
+                    onClick={() => setMobileMenuOpen(false)}
+                    data-testid="mobile-nav-example-experience"
+                  >
+                    <Plane className="h-4 w-4 mr-1" />
+                    {t("nav.exampleExperience")}
+                  </Link>
+                </Button>
               </div>
               
               <div className="px-4 py-2 border-t border-border">
