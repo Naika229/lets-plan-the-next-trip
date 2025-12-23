@@ -24,6 +24,8 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import OnboardingWizard from "@/components/OnboardingWizard";
+import BrandPreview from "@/components/BrandPreview";
+import { TenantId } from "@/lib/theme";
 import {
   Select,
   SelectContent,
@@ -674,6 +676,19 @@ export default function PartnerDashboard() {
           </Card>
         </div>
       )}
+
+      {/* Brand Preview Section */}
+      <div className="mt-8">
+        <BrandPreview 
+          tenantId={(partnerInfo?.type as TenantId) || "default"}
+          onPublish={() => {
+            toast({ 
+              title: t("preview.publishChanges"), 
+              description: t("preview.changesSaved")
+            });
+          }}
+        />
+      </div>
     </div>
   );
 }

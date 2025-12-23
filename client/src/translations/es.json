@@ -1506,6 +1506,9 @@
     "routePlaceholder": "Tu pagina de destino de marca aparecera aqui",
     "noLogo": "Sin logo configurado",
     "viewLive": "Ver en Vivo",
-    "publishChanges": "Publicar Cambios"
+    "publishChanges": "Publicar Cambios",
+    "changesSaved": "Tus cambios de marca han sido guardados.",
+    "featured": "Destacado",
+    "popular": "Popular"
   }
 }

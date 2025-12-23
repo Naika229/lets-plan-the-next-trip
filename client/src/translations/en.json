@@ -1506,6 +1506,9 @@
     "routePlaceholder": "Your branded landing page will appear here",
     "noLogo": "No logo configured",
     "viewLive": "View Live",
-    "publishChanges": "Publish Changes"
+    "publishChanges": "Publish Changes",
+    "changesSaved": "Your brand changes have been saved.",
+    "featured": "Featured",
+    "popular": "Popular"
   }
 }
