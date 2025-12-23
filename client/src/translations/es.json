@@ -792,12 +792,30 @@
     }
   },
   "footer": {
-    "partner": "Asociate con Nosotros",
-    "terms": "Terminos de Uso",
+    "platform": "Plataforma",
+    "solutions": "Soluciones",
+    "partners": "Socios",
+    "pricing": "Precios",
+    "demo": "Demostracion",
+    "example": "Experiencia de ejemplo",
+    "sol": {
+      "airports": "Aeropuertos",
+      "hotels": "Hoteles y Rentas",
+      "events": "Eventos y Conferencias",
+      "schools": "Escuelas y Universidades",
+      "cities": "Ciudades y Programas de Turismo"
+    },
+    "resources": "Recursos",
+    "trial": "Comenzar prueba gratuita",
+    "docs": "Documentacion",
+    "sales": "Contactar ventas",
+    "legal": "Legal",
+    "privacy": "Politica de privacidad",
+    "terms": "Terminos de servicio",
+    "copyright": "2025 Plan The Next Trip. Todos los derechos reservados.",
     "licensedTo": "Licenciado a",
     "poweredBy": "Impulsado por",
-    "licensedUse": "Uso Licenciado",
-    "allRights": "Todos los Derechos Reservados"
+    "licensedUse": "Uso Licenciado"
   },
   "common": {
     "loading": "Cargando...",
