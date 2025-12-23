@@ -56,6 +56,15 @@ export function Header() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex h-16 items-center justify-between gap-4">
             <div className="flex items-center gap-3">
+              <a 
+                href="/" 
+                className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                data-testid="link-back-to-main"
+              >
+                <ArrowLeft className="h-3 w-3" />
+                <span className="hidden sm:inline">{language === "es" ? "Sitio principal" : "Main site"}</span>
+              </a>
+              <div className="h-4 w-px bg-border" />
               <Link href={partnerHomeUrl} className="flex items-center gap-2" data-testid="link-partner-home">
                 {partner.branding?.logoUrl ? (
                   <img 
