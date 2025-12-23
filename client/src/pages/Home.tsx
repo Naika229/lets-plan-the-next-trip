@@ -220,7 +220,7 @@ export function Home() {
           </div>
 
           <div className="mx-auto mt-10 max-w-lg text-center">
-            <Link href={`/example-experience?destination=${encodeURIComponent(isPartnerSite && partner?.defaultDestination ? partner.defaultDestination : "Puerto Rico")}`}>
+            <Link href={`/plan?destination=${encodeURIComponent(isPartnerSite && partner?.defaultDestination ? partner.defaultDestination : "Puerto Rico")}`}>
               <Button 
                 size="lg" 
                 className="h-14 rounded-full px-10 text-lg" 
@@ -235,7 +235,7 @@ export function Home() {
               <p className="mb-3 text-sm text-white/60">{t("home.exploreMunicipality")}</p>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {["Vieques", "Culebra", "Ponce", "Rincon", "Fajardo", "Cabo Rojo"].map((dest) => (
-                  <Link key={dest} href={`/example-experience?destination=${encodeURIComponent(dest)}`}>
+                  <Link key={dest} href={`/plan?destination=${encodeURIComponent(dest)}`}>
                     <Badge 
                       variant="outline"
                       className="cursor-pointer border-white/30 text-white hover:bg-white/10"

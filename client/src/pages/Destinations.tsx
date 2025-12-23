@@ -147,7 +147,7 @@ export function Destinations() {
                 </Accordion>
 
                 <div className="flex flex-col gap-2 pt-2">
-                  <Link href={`/example-experience?destination=${encodeURIComponent(town.name)}`}>
+                  <Link href={`/plan?destination=${encodeURIComponent(town.name)}`}>
                     <Button variant="default" size="sm" className="w-full">
                       {t("partners.cta.planTrip")}
                       <ArrowRight className="ml-2 h-4 w-4" />
