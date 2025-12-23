@@ -905,7 +905,10 @@
     "locationPlaceholder": "e.g., Old San Juan",
     "onePointFiveHours": "1.5 hours",
     "twoHours": "2 hours",
-    "threeHours": "3 hours"
+    "threeHours": "3 hours",
+    "friend": "friend",
+    "emailGreeting": "Hi {names}!",
+    "emailBody": "I'm planning a trip and wanted to share it with you! You can view and edit the itinerary here:\n\n{link}\n\nLooking forward to planning this together!"
   },
   "partnerLogin": {
     "partnerDashboard": "Partner Dashboard",
