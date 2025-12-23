@@ -1085,6 +1085,37 @@ ${day.activities.map((a: any) => `  ${a.time} - ${a.title}
     }
   });
 
+  // Partner signup/onboarding
+  app.post("/api/partner-signup", async (req, res) => {
+    try {
+      const { name, type, location, email, description } = req.body;
+      
+      if (!name || !type || !location || !email || !description) {
+        return res.status(400).json({ error: "All fields are required" });
+      }
+      
+      // Log the partner application
+      console.log(`New partner application received: ${name} (${type}) from ${location}. Email: ${email}`);
+      
+      // Store the application (in production, save to database)
+      const application = {
+        id: crypto.randomUUID(),
+        name,
+        type,
+        location,
+        email,
+        description,
+        submittedAt: new Date().toISOString(),
+        status: "pending"
+      };
+      
+      res.json({ success: true, id: application.id });
+    } catch (error) {
+      console.error("Partner signup error:", error);
+      res.status(500).json({ error: "Failed to submit partner application" });
+    }
+  });
+
   // Admin: Get all inquiries
   app.get("/api/admin/inquiries", async (req, res) => {
     try {

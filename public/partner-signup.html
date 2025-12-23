@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Onboarding | Plan The Next Trip</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f9fafb;
+      color: #222;
+      min-height: 100vh;
+    }
+    .partner-signup {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 40px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .partner-signup h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .partner-signup .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+    }
+    #partnerForm {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    #partnerForm input,
+    #partnerForm textarea,
+    #partnerForm select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    #partnerForm input:focus,
+    #partnerForm textarea:focus,
+    #partnerForm select:focus {
+      outline: none;
+      border-color: #0052cc;
+      box-shadow: 0 0 0 3px rgba(0,82,204,0.1);
+    }
+    #partnerForm textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    #partnerForm button {
+      padding: 14px 24px;
+      background: #0052cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    #partnerForm button:hover {
+      background: #003f99;
+    }
+    #partnerSuccess {
+      text-align: center;
+      padding: 20px;
+      background: #d4edda;
+      color: #155724;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #0052cc;
+      text-decoration: none;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <section class="partner-signup">
+    <h1>Partner Onboarding</h1>
+    <p class="subtitle">Join our network and start powering travel experiences</p>
+
+    <form id="partnerForm">
+      <input type="text" id="partnerName" name="partnerName" placeholder="Partner Name" required>
+      <select id="partnerType" name="partnerType" required>
+        <option value="">Select Partner Type</option>
+        <option value="Airbnb Host">Airbnb Host</option>
+        <option value="Hotel">Hotel</option>
+        <option value="Regional Airport">Regional Airport</option>
+        <option value="Municipality Tourism Partner">Municipality Tourism Partner</option>
+        <option value="Event Organizer">Event Organizer</option>
+        <option value="Tour Operator">Tour Operator</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="text" id="partnerLocation" name="partnerLocation" placeholder="Location (City, Region)" required>
+      <input type="email" id="partnerEmail" name="partnerEmail" placeholder="Contact Email" required>
+      <textarea id="partnerDescription" name="partnerDescription" placeholder="Tell us about your organization and how you'd like to use our platform..." required></textarea>
+
+      <button type="submit">Submit Application</button>
+    </form>
+
+    <p id="partnerSuccess" style="display:none;">Your partner request has been submitted! We'll be in touch soon.</p>
+    
+    <a href="/" class="back-link">Back to Home</a>
+  </section>
+
+  <script src="/partner-signup.js"></script>
+</body>
+</html>
