@@ -14,7 +14,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Progress } from "@/components/ui/progress";
 import { tripPreferencesSchema, type TripPreferences, popularDestinations, travelInterests } from "@shared/schema";
 import { cn } from "@/lib/utils";
-import { DestinationStats } from "./DestinationStats";
 
 // Helper to format date as YYYY-MM-DD in local timezone (avoids UTC shift)
 function formatLocalDate(date: Date): string {
@@ -67,7 +66,6 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
   const [showDestinationSuggestions, setShowDestinationSuggestions] = useState(false);
   const [showDepartureSuggestions, setShowDepartureSuggestions] = useState(false);
   const [destinations, setDestinations] = useState<string[]>([]);
-  const [showStats, setShowStats] = useState<{ city: string; country: string } | null>(null);
   const [startDateOpen, setStartDateOpen] = useState(false);
   const [endDateOpen, setEndDateOpen] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
@@ -127,9 +125,6 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
       setValue("destination", newDestinations.join(" → "));
       setDestinationSearch("");
       setShowDestinationSuggestions(false);
-      if (cityName && countryName) {
-        setShowStats({ city: cityName, country: countryName });
-      }
     }
   };
 
@@ -353,15 +348,6 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                   )}
                   {errors.destination && (
                     <p className="text-sm text-destructive">{errors.destination.message}</p>
-                  )}
-                  {showStats && (
-                    <div className="mt-4">
-                      <DestinationStats
-                        city={showStats.city}
-                        country={showStats.country}
-                        onClose={() => setShowStats(null)}
-                      />
-                    </div>
                   )}
                 </div>
               </div>
