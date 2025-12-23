@@ -1162,6 +1162,13 @@
     "viewAll": "View All",
     "learnMore": "Learn More"
   },
+  "legal": {
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "lastUpdated": "Last updated",
+    "importantNotice": "Important Notice",
+    "pleaseReadTerms": "Please read these terms carefully before using our services. By using TripPlanner, you agree to be bound by these terms."
+  },
   "plan": {
     "arrival": "Arrival",
     "departure": "Departure",

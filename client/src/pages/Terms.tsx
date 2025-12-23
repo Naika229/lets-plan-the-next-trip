@@ -206,15 +206,15 @@ export default function Terms() {
       <div className="mx-auto max-w-4xl px-4 py-12">
         <Card>
           <CardHeader>
-            <CardTitle className="font-serif text-3xl">{t.legal.termsOfService}</CardTitle>
-            <p className="text-sm text-muted-foreground">{t.legal.lastUpdated}: December 17, 2025</p>
+            <CardTitle className="font-serif text-3xl">{t("legal.termsOfService")}</CardTitle>
+            <p className="text-sm text-muted-foreground">{t("legal.lastUpdated")}: December 17, 2025</p>
           </CardHeader>
           <CardContent className="prose prose-sm dark:prose-invert max-w-none space-y-6">
             <Alert>
               <AlertTriangle className="h-4 w-4" />
-              <AlertTitle>{t.legal.importantNotice}</AlertTitle>
+              <AlertTitle>{t("legal.importantNotice")}</AlertTitle>
               <AlertDescription>
-                {t.legal.pleaseReadTerms}
+                {t("legal.pleaseReadTerms")}
               </AlertDescription>
             </Alert>
 

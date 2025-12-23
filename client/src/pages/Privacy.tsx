@@ -175,8 +175,8 @@ export default function Privacy() {
       <div className="mx-auto max-w-4xl px-4 py-12">
         <Card>
           <CardHeader>
-            <CardTitle className="font-serif text-3xl">{t.legal.privacyPolicy}</CardTitle>
-            <p className="text-sm text-muted-foreground">{t.legal.lastUpdated}: December 17, 2025</p>
+            <CardTitle className="font-serif text-3xl">{t("legal.privacyPolicy")}</CardTitle>
+            <p className="text-sm text-muted-foreground">{t("legal.lastUpdated")}: December 17, 2025</p>
           </CardHeader>
           <CardContent className="prose prose-sm dark:prose-invert max-w-none space-y-6">
             {content.sections.map((section, index) => (
