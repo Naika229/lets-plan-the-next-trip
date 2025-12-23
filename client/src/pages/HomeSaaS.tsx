@@ -310,7 +310,7 @@ export function HomeSaaS() {
             <Link href="/example-experience">
               <Button size="lg" variant="outline" data-testid="button-view-example">
                 <Globe className="mr-2 h-5 w-5" />
-                {t("homepage.cta.planTrip")}
+                {t("partners.cta.planTrip")}
               </Button>
             </Link>
           </div>

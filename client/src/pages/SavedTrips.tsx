@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -207,9 +207,11 @@ export function SavedTrips() {
                 <p className="text-muted-foreground mb-4">
                   {t.myTrips.noSavedTrips}
                 </p>
-                <Button onClick={() => navigate("/plan?new=true")} data-testid="button-start-planning">
-                  {t.hero.startPlanning}
-                </Button>
+                <Link href="/example-experience">
+                  <Button data-testid="button-start-planning">
+                    {t("partners.cta.startPlanning")}
+                  </Button>
+                </Link>
               </>
             )}
           </CardContent>
