@@ -51,7 +51,9 @@ function PartnerPage() {
   
   const partnerExists = partners.some(p => p.subdomain === partnerName);
   
-  const pagePath = rest ? `/${rest}` : "/";
+  // Extract just the path without query parameters
+  const pathWithoutQuery = rest.split("?")[0];
+  const pagePath = pathWithoutQuery ? `/${pathWithoutQuery}` : "/";
   
   useEffect(() => {
     window.scrollTo(0, 0);
