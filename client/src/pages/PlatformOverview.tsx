@@ -1,158 +1,242 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
-  Monitor,
-  Server,
-  Database,
-  HardDrive,
-  Shield,
-  Plug,
+  Sparkles,
+  Building2,
+  Palette,
+  Languages,
+  QrCode,
+  BarChart3,
   Check,
   ArrowRight,
-  Layers,
-  Building2,
-  Puzzle,
-  TrendingUp,
+  Users,
+  Shield,
+  Settings,
+  Server,
+  Paintbrush,
+  Link2,
+  Smartphone,
+  MapPin,
+  Activity,
+  Route,
+  FileText,
+  PieChart,
+  RefreshCw,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const architectureComponents = [
-  {
-    icon: Monitor,
-    title: "Frontend",
-    description: "React-based SPA with server-side rendering capabilities. Responsive, mobile-first design with dark mode support. Built with TypeScript for type safety.",
-  },
-  {
-    icon: Server,
-    title: "Backend",
-    description: "Express.js API server with RESTful endpoints. Real-time collaboration via WebSockets. Rate limiting, validation, and comprehensive error handling.",
-  },
-  {
-    icon: Database,
-    title: "Database",
-    description: "PostgreSQL with Drizzle ORM for type-safe queries. Optimized indexes for analytics and high-volume read patterns. Automated migrations and backups.",
-  },
-  {
-    icon: HardDrive,
-    title: "Storage",
-    description: "Object storage for QR code images and partner assets. CDN-backed delivery for global performance. Automatic optimization and caching.",
-  },
-  {
-    icon: Shield,
-    title: "Authentication",
-    description: "JWT-based session management with secure token refresh. Role-based access control (RBAC) for team permissions. Optional SSO integration for Enterprise.",
-  },
-  {
-    icon: Plug,
-    title: "Integrations",
-    description: "OpenAI for AI-powered recommendations. Weather and currency APIs. Webhook support for external systems. RESTful API for custom integrations.",
-  },
+const coreCapabilities = [
+  { icon: Sparkles, key: "point1" },
+  { icon: Building2, key: "point2" },
+  { icon: Palette, key: "point3" },
+  { icon: Languages, key: "point4" },
+  { icon: QrCode, key: "point5" },
+  { icon: RefreshCw, key: "point6" },
+  { icon: BarChart3, key: "point7" },
 ];
 
-const acquisitionPoints = [
-  {
-    icon: Layers,
-    title: "Multi-Tenant by Design",
-    description: "Each partner operates in an isolated environment with dedicated subdomain routing, custom branding, and separate data stores. Built for white-label from day one.",
-  },
-  {
-    icon: Puzzle,
-    title: "Modular Architecture",
-    description: "Core platform components can be licensed independently: QR engine, itinerary builder, analytics dashboard, or the full stack. Mix and match for your needs.",
-  },
-  {
-    icon: Building2,
-    title: "Enterprise-Ready Infrastructure",
-    description: "Horizontal scaling, load balancing, and auto-recovery built in. SOC 2 compliant with audit logging. Ready for due diligence and technical evaluation.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Proven Unit Economics",
-    description: "Clear revenue attribution per tenant. Predictable cost structure with defined margins. Comprehensive analytics for LTV, churn, and expansion metrics.",
-  },
+const multiTenantPoints = [
+  { icon: Building2, key: "point1" },
+  { icon: Shield, key: "point2" },
+  { icon: Settings, key: "point3" },
+  { icon: Server, key: "point4" },
+];
+
+const whiteLabelPoints = [
+  { icon: Paintbrush, key: "point1" },
+  { icon: Palette, key: "point2" },
+  { icon: Link2, key: "point3" },
+  { icon: Settings, key: "point4" },
+];
+
+const bilingualPoints = [
+  { icon: Languages, key: "point1" },
+  { icon: FileText, key: "point2" },
+  { icon: Users, key: "point3" },
+  { icon: RefreshCw, key: "point4" },
+];
+
+const qrPoints = [
+  { icon: Smartphone, key: "point1" },
+  { icon: Sparkles, key: "point2" },
+  { icon: QrCode, key: "point3" },
+  { icon: MapPin, key: "point4" },
+];
+
+const analyticsPoints = [
+  { icon: Users, key: "point1" },
+  { icon: Route, key: "point2" },
+  { icon: Activity, key: "point3" },
+  { icon: PieChart, key: "point4" },
 ];
 
 export function PlatformOverview() {
   const { t } = useLanguage();
 
   return (
-    <div className="flex min-h-screen flex-col">
-      {/* Hero Section */}
-      <section className="py-24 px-6 bg-gradient-to-br from-background via-background to-muted">
-        <div className="mx-auto max-w-4xl text-center">
-          <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl" data-testid="hero-headline">
-            Experience Infrastructure, from Tenant to QR Scan
-          </h1>
-          
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl" data-testid="hero-subheadline">
-            A technical deep-dive into the platform architecture that powers personalized 
-            travel and event experiences at scale.
-          </p>
+    <div className="min-h-screen bg-background">
+      <section className="relative py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6" data-testid="text-platform-hero-title">
+              {t("platform.hero.title")}
+            </h1>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto" data-testid="text-platform-hero-subtitle">
+              {t("platform.hero.subtitle")}
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* High-Level Architecture */}
-      <section className="py-20 px-6 bg-muted/30">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-architecture-title">
-              High-Level Architecture
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-              Built on modern, battle-tested technologies designed for reliability, performance, and developer experience.
-            </p>
-          </div>
-          
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {architectureComponents.map((component, index) => (
-              <Card key={index} data-testid={`architecture-${index}`}>
-                <CardHeader className="pb-2">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                      <component.icon className="h-5 w-5 text-primary" />
-                    </div>
-                    <CardTitle className="text-lg">{component.title}</CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">{component.description}</p>
-                </CardContent>
-              </Card>
+      <section className="py-16 md:py-20 bg-muted/30">
+        <div className="container mx-auto px-6">
+          <h2 className="font-serif text-2xl md:text-3xl font-bold text-center mb-10" data-testid="text-platform-core-title">
+            {t("platform.core.title")}
+          </h2>
+          <div className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
+            {coreCapabilities.map((item, index) => (
+              <div key={index} className="flex items-center gap-2 px-4 py-2 rounded-full bg-background border">
+                <item.icon className="h-4 w-4 text-primary" />
+                <span className="text-sm font-medium" data-testid={`text-platform-core-${index}`}>
+                  {t(`platform.core.${item.key}`)}
+                </span>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Built for Acquisition and Licensing */}
-      <section className="py-20 px-6">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-acquisition-title">
-              Built for Acquisition and Licensing
+      <section className="py-16 md:py-20">
+        <div className="container mx-auto px-6">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+              <Sparkles className="h-8 w-8 text-primary" />
+            </div>
+            <h2 className="font-serif text-2xl md:text-3xl font-bold mb-4" data-testid="text-platform-ai-title">
+              {t("platform.ai.title")}
             </h2>
-            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-              Whether you're evaluating a strategic acquisition or exploring licensing opportunities, 
-              our platform is structured for clean handoffs and flexible deployment.
+            <p className="text-lg text-muted-foreground" data-testid="text-platform-ai-description">
+              {t("platform.ai.description")}
             </p>
           </div>
-          
-          <div className="grid gap-6 sm:grid-cols-2">
-            {acquisitionPoints.map((point, index) => (
-              <Card key={index} data-testid={`acquisition-${index}`}>
-                <CardContent className="flex items-start gap-4 pt-6">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                    <point.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg mb-1">{point.title}</h3>
-                    <p className="text-muted-foreground">{point.description}</p>
-                  </div>
-                </CardContent>
-              </Card>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-muted/30">
+        <div className="container mx-auto px-6">
+          <h2 className="font-serif text-2xl md:text-3xl font-bold text-center mb-10" data-testid="text-platform-multi-title">
+            {t("platform.multi.title")}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 max-w-3xl mx-auto">
+            {multiTenantPoints.map((item, index) => (
+              <div key={index} className="flex items-center gap-3 p-4 rounded-lg bg-background/50">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                  <item.icon className="h-4 w-4 text-primary" />
+                </div>
+                <span className="font-medium" data-testid={`text-platform-multi-${index}`}>
+                  {t(`platform.multi.${item.key}`)}
+                </span>
+              </div>
             ))}
           </div>
-          
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20">
+        <div className="container mx-auto px-6">
+          <h2 className="font-serif text-2xl md:text-3xl font-bold text-center mb-10" data-testid="text-platform-white-title">
+            {t("platform.white.title")}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 max-w-3xl mx-auto">
+            {whiteLabelPoints.map((item, index) => (
+              <div key={index} className="flex items-center gap-3 p-4 rounded-lg bg-muted/30">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center">
+                  <item.icon className="h-4 w-4 text-accent" />
+                </div>
+                <span className="font-medium" data-testid={`text-platform-white-${index}`}>
+                  {t(`platform.white.${item.key}`)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-muted/30">
+        <div className="container mx-auto px-6">
+          <h2 className="font-serif text-2xl md:text-3xl font-bold text-center mb-10" data-testid="text-platform-bilingual-title">
+            {t("platform.bilingual.title")}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 max-w-3xl mx-auto">
+            {bilingualPoints.map((item, index) => (
+              <div key={index} className="flex items-center gap-3 p-4 rounded-lg bg-background/50">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                  <item.icon className="h-4 w-4 text-primary" />
+                </div>
+                <span className="font-medium" data-testid={`text-platform-bilingual-${index}`}>
+                  {t(`platform.bilingual.${item.key}`)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20">
+        <div className="container mx-auto px-6">
+          <h2 className="font-serif text-2xl md:text-3xl font-bold text-center mb-10" data-testid="text-platform-qr-title">
+            {t("platform.qr.title")}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 max-w-3xl mx-auto">
+            {qrPoints.map((item, index) => (
+              <div key={index} className="flex items-center gap-3 p-4 rounded-lg bg-muted/30">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center">
+                  <item.icon className="h-4 w-4 text-accent" />
+                </div>
+                <span className="font-medium" data-testid={`text-platform-qr-${index}`}>
+                  {t(`platform.qr.${item.key}`)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-muted/30">
+        <div className="container mx-auto px-6">
+          <h2 className="font-serif text-2xl md:text-3xl font-bold text-center mb-10" data-testid="text-platform-analytics-title">
+            {t("platform.analytics.title")}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 max-w-3xl mx-auto">
+            {analyticsPoints.map((item, index) => (
+              <div key={index} className="flex items-center gap-3 p-4 rounded-lg bg-background/50">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                  <item.icon className="h-4 w-4 text-primary" />
+                </div>
+                <span className="font-medium" data-testid={`text-platform-analytics-${index}`}>
+                  {t(`platform.analytics.${item.key}`)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-28 bg-gradient-to-b from-background to-muted/50">
+        <div className="container mx-auto px-6">
+          <div className="max-w-2xl mx-auto text-center">
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-8" data-testid="text-platform-cta-title">
+              {t("platform.cta.title")}
+            </h2>
+            <Button asChild size="lg" data-testid="button-platform-cta">
+              <Link href="/example-experience">
+                {t("platform.cta.button")}
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>

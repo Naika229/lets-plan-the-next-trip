@@ -452,6 +452,65 @@
       "button": "Open Example Experience"
     }
   },
+  "platform": {
+    "hero": {
+      "title": "A multi-tenant, AI-powered experience platform",
+      "subtitle": "Create, manage, and publish interactive, bilingual experiences for any audience — all from one scalable platform."
+    },
+    "core": {
+      "title": "Everything you need to build interactive experiences",
+      "point1": "AI-powered experience creation",
+      "point2": "Multi-tenant management",
+      "point3": "White-label customization",
+      "point4": "Bilingual content system",
+      "point5": "QR-based access",
+      "point6": "Real-time sync",
+      "point7": "Analytics & insights"
+    },
+    "ai": {
+      "title": "AI-powered experience engine",
+      "description": "Generate curated routes, recommendations, and journeys using AI. Partners can publish experiences instantly and update them in real time."
+    },
+    "multi": {
+      "title": "Multi-tenant management",
+      "point1": "Manage multiple brands or locations",
+      "point2": "Role-based access",
+      "point3": "Organization-level settings",
+      "point4": "Scalable infrastructure"
+    },
+    "white": {
+      "title": "White-label customization",
+      "point1": "Custom branding",
+      "point2": "Logos, colors, and themes",
+      "point3": "Branded URLs",
+      "point4": "Partner-specific configurations"
+    },
+    "bilingual": {
+      "title": "Bilingual content system",
+      "point1": "EN/ES support",
+      "point2": "Translation keys",
+      "point3": "Multi-language experiences",
+      "point4": "Seamless language switching"
+    },
+    "qr": {
+      "title": "QR-based access",
+      "point1": "No app required",
+      "point2": "Instant access",
+      "point3": "Works on any device",
+      "point4": "Perfect for signage, rooms, events, and campuses"
+    },
+    "analytics": {
+      "title": "Analytics & insights",
+      "point1": "Participant engagement",
+      "point2": "Route performance",
+      "point3": "Experience usage",
+      "point4": "Organization-level reporting"
+    },
+    "cta": {
+      "title": "See the platform in action",
+      "button": "Open Example Experience"
+    }
+  },
   "usecases": {
     "airports": {
       "title": "Interactive airport experiences powered by AI",

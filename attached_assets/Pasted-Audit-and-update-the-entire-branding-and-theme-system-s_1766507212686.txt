@@ -1,0 +1,172 @@
+Audit and update the entire branding and theme system so the platform uses a unified, enterprise-grade design foundation. Replace any hardcoded colors, fonts, spacing, or styles with a scalable token-based system that supports multi-tenant white-labeling.
+
+-----------------------------------------
+GOALS
+-----------------------------------------
+
+1. Create a global theme system using design tokens.
+2. Replace all hardcoded colors, fonts, spacing, shadows, and radii.
+3. Support multi-tenant white-label overrides.
+4. Ensure consistent branding across all pages and components.
+5. Maintain bilingual compatibility (EN/ES).
+6. Preserve existing layout and component structure.
+
+-----------------------------------------
+THEME SYSTEM REQUIREMENTS
+-----------------------------------------
+
+Create or update a global theme file (e.g., theme.js, theme.ts, or tailwind.config.js) with the following tokens:
+
+COLORS:
+- primary: #3B82F6
+- primaryDark: #1E40AF
+- secondary: #6366F1
+- accent: #10B981
+- background: #FFFFFF
+- backgroundDark: #0F172A
+- surface: #F8FAFC
+- surfaceDark: #1E293B
+- textPrimary: #0F172A
+- textSecondary: #475569
+- border: #E2E8F0
+
+TYPOGRAPHY:
+- fontFamily: Inter, sans-serif
+- h1: 48px / 700
+- h2: 36px / 700
+- h3: 28px / 600
+- body: 16px / 400
+- small: 14px / 400
+
+SPACING:
+- xs: 4px
+- sm: 8px
+- md: 16px
+- lg: 24px
+- xl: 32px
+- xxl: 48px
+
+RADIUS:
+- sm: 4px
+- md: 8px
+- lg: 16px
+
+SHADOWS:
+- sm: 0 1px 2px rgba(0,0,0,0.05)
+- md: 0 4px 6px rgba(0,0,0,0.1)
+- lg: 0 10px 15px rgba(0,0,0,0.15)
+
+-----------------------------------------
+MULTI-TENANT BRANDING SUPPORT
+-----------------------------------------
+
+Add support for tenant-specific overrides:
+
+Example structure:
+
+tenantThemes = {
+  default: { ...baseTheme },
+  airport: {
+    primary: "#2563EB",
+    accent: "#0EA5E9",
+    logo: "/logos/airport.svg"
+  },
+  hotel: {
+    primary: "#D97706",
+    accent: "#F59E0B",
+    logo: "/logos/hotel.svg"
+  },
+  city: {
+    primary: "#059669",
+    accent: "#10B981",
+    logo: "/logos/city.svg"
+  }
+}
+
+Requirements:
+1. Detect tenant from URL or config.
+2. Merge tenant theme with base theme.
+3. Apply theme to all components globally.
+
+-----------------------------------------
+REPLACE HARDCODED STYLES
+-----------------------------------------
+
+Search the entire codebase for:
+- hex colors (#…)
+- rgb/rgba values
+- inline styles
+- hardcoded spacing (px)
+- hardcoded font sizes
+- hardcoded shadows
+
+Replace all of them with theme tokens, e.g.:
+
+colors.primary  
+spacing.md  
+radius.md  
+shadows.sm  
+typography.h2  
+
+-----------------------------------------
+COMPONENTS TO UPDATE
+-----------------------------------------
+
+Ensure all components use theme tokens:
+
+- Buttons
+- Navigation
+- Footer
+- Cards
+- Hero sections
+- CTAs
+- Forms
+- Modals
+- Tabs
+- Mobile menu
+- Partner pages
+- Solutions pages
+- Pricing page
+- Demo page
+- Example Experience page
+
+-----------------------------------------
+DARK MODE SUPPORT
+-----------------------------------------
+
+Add dark mode tokens:
+
+- backgroundDark
+- surfaceDark
+- textPrimaryDark
+- textSecondaryDark
+
+Ensure components switch automatically based on theme.
+
+-----------------------------------------
+TRANSLATION-SAFE UI TEXT
+-----------------------------------------
+
+Remove any hardcoded UI text inside components and replace with translation keys.
+
+Examples:
+"button.primary"
+"button.secondary"
+"nav.startTrial"
+"footer.resources"
+
+-----------------------------------------
+IMPLEMENTATION REQUIREMENTS
+-----------------------------------------
+
+1. Create or update a global theme file with all tokens.
+2. Replace all hardcoded styles with theme tokens.
+3. Add multi-tenant theme override support.
+4. Ensure dark mode works across all components.
+5. Ensure bilingual text remains functional.
+6. Do NOT change layout or component structure.
+7. Ensure the entire site uses the new theme system consistently.
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------

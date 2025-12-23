@@ -452,6 +452,65 @@
       "button": "Abrir experiencia de ejemplo"
     }
   },
+  "platform": {
+    "hero": {
+      "title": "Una plataforma de experiencias multiinquilino impulsada por IA",
+      "subtitle": "Crea, gestiona y publica experiencias interactivas y bilingües para cualquier audiencia — todo desde una plataforma escalable."
+    },
+    "core": {
+      "title": "Todo lo que necesitas para crear experiencias interactivas",
+      "point1": "Creación de experiencias con IA",
+      "point2": "Gestión multiinquilino",
+      "point3": "Personalización de marca blanca",
+      "point4": "Sistema de contenido bilingüe",
+      "point5": "Acceso basado en QR",
+      "point6": "Sincronización en tiempo real",
+      "point7": "Analíticas e insights"
+    },
+    "ai": {
+      "title": "Motor de experiencias con IA",
+      "description": "Genera rutas curadas, recomendaciones y viajes usando IA. Los socios pueden publicar experiencias al instante y actualizarlas en tiempo real."
+    },
+    "multi": {
+      "title": "Gestión multiinquilino",
+      "point1": "Gestiona múltiples marcas o ubicaciones",
+      "point2": "Acceso basado en roles",
+      "point3": "Configuraciones a nivel organización",
+      "point4": "Infraestructura escalable"
+    },
+    "white": {
+      "title": "Personalización de marca blanca",
+      "point1": "Marca personalizada",
+      "point2": "Logos, colores y temas",
+      "point3": "URLs con marca",
+      "point4": "Configuraciones específicas de socios"
+    },
+    "bilingual": {
+      "title": "Sistema de contenido bilingüe",
+      "point1": "Soporte EN/ES",
+      "point2": "Claves de traducción",
+      "point3": "Experiencias multiidioma",
+      "point4": "Cambio de idioma fluido"
+    },
+    "qr": {
+      "title": "Acceso basado en QR",
+      "point1": "No requiere aplicación",
+      "point2": "Acceso instantáneo",
+      "point3": "Funciona en cualquier dispositivo",
+      "point4": "Perfecto para señalización, habitaciones, eventos y campus"
+    },
+    "analytics": {
+      "title": "Analíticas e insights",
+      "point1": "Engagement de participantes",
+      "point2": "Rendimiento de rutas",
+      "point3": "Uso de experiencias",
+      "point4": "Reportes a nivel organización"
+    },
+    "cta": {
+      "title": "Ve la plataforma en acción",
+      "button": "Abrir experiencia de ejemplo"
+    }
+  },
   "usecases": {
     "airports": {
       "title": "Experiencias interactivas de aeropuerto impulsadas por IA",
