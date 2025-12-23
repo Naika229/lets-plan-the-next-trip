@@ -16,8 +16,6 @@ import {
   BarChart3,
   Check,
   Play,
-  Building,
-  Award,
   Lock,
   Layers,
   Bot,
@@ -36,8 +34,8 @@ const verticalKeys = [
 const featureIcons = [Bot, Layers, Globe, BarChart3, Lock];
 const featureKeys = ["aiPowered", "multiTenant", "globallyScalable", "analyticsBuiltIn", "enterpriseSecurity"];
 
-const valuePropIcons = [Zap, Users, Shield, Award];
-const valuePropKeys = ["launchFast", "builtForTeams", "enterpriseReliability", "provenRoi"];
+const valuePropIcons = [Zap, Users, Shield];
+const valuePropKeys = ["launchFast", "builtForTeams", "enterpriseReliability"];
 
 export function HomeSaaS() {
   const { t } = useLanguage();
