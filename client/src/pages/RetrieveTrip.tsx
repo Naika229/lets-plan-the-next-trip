@@ -24,7 +24,7 @@ export default function RetrieveTrip() {
 
     if (!id || !token) {
       setStatus("error");
-      setErrorMessage(t.retrieveTrip.invalidLink);
+      setErrorMessage(t("retrieveTrip.invalidLink"));
       return;
     }
 
@@ -35,7 +35,7 @@ export default function RetrieveTrip() {
 
         if (!response.ok) {
           setStatus("error");
-          setErrorMessage(data.error || t.retrieveTrip.unableToLoad);
+          setErrorMessage(data.error || t("retrieveTrip.unableToLoad"));
           return;
         }
 
@@ -60,8 +60,8 @@ export default function RetrieveTrip() {
         setStatus("success");
 
         toast({
-          title: t.retrieveTrip.tripLoadedSuccess,
-          description: t.retrieveTrip.redirecting,
+          title: t("retrieveTrip.tripLoadedSuccess"),
+          description: t("retrieveTrip.redirecting"),
         });
 
         setTimeout(() => {
@@ -70,7 +70,7 @@ export default function RetrieveTrip() {
 
       } catch (error) {
         setStatus("error");
-        setErrorMessage(t.retrieveTrip.networkError);
+        setErrorMessage(t("retrieveTrip.networkError"));
       }
     };
 
@@ -93,14 +93,14 @@ export default function RetrieveTrip() {
         <CardHeader className="text-center">
           <CardTitle className="flex items-center justify-center gap-2">
             <MapPin className="h-5 w-5" />
-            {t.retrieveTrip.tripAccess}
+            {t("retrieveTrip.tripAccess")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {status === "loading" && (
             <div className="text-center py-8">
               <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-muted-foreground" />
-              <p className="text-muted-foreground">{t.retrieveTrip.loadingTrip}</p>
+              <p className="text-muted-foreground">{t("retrieveTrip.loadingTrip")}</p>
             </div>
           )}
 
@@ -108,7 +108,7 @@ export default function RetrieveTrip() {
             <div className="text-center py-4 space-y-4">
               <CheckCircle className="h-12 w-12 mx-auto text-green-500" />
               <div>
-                <h3 className="font-semibold text-lg">{t.retrieveTrip.tripLoaded}</h3>
+                <h3 className="font-semibold text-lg">{t("retrieveTrip.tripLoaded")}</h3>
                 <p className="text-muted-foreground mt-1">
                   {tripInfo.destination}
                 </p>
@@ -121,7 +121,7 @@ export default function RetrieveTrip() {
                 className="w-full"
                 data-testid="button-go-to-trip"
               >
-                {t.retrieveTrip.viewMyTrip}
+                {t("retrieveTrip.viewMyTrip")}
               </Button>
             </div>
           )}
@@ -130,7 +130,7 @@ export default function RetrieveTrip() {
             <div className="text-center py-4 space-y-4">
               <XCircle className="h-12 w-12 mx-auto text-destructive" />
               <div>
-                <h3 className="font-semibold text-lg">{t.retrieveTrip.unableToLoad}</h3>
+                <h3 className="font-semibold text-lg">{t("retrieveTrip.unableToLoad")}</h3>
                 <p className="text-muted-foreground mt-1 text-sm">
                   {errorMessage}
                 </p>
@@ -142,7 +142,7 @@ export default function RetrieveTrip() {
                   className="w-full"
                   data-testid="button-start-new-trip"
                 >
-                  {t.retrieveTrip.startNewTrip}
+                  {t("retrieveTrip.startNewTrip")}
                 </Button>
                 <Button 
                   onClick={() => navigate("/")} 
@@ -150,7 +150,7 @@ export default function RetrieveTrip() {
                   className="w-full"
                   data-testid="button-go-home"
                 >
-                  {t.retrieveTrip.goToHomepage}
+                  {t("retrieveTrip.goToHomepage")}
                 </Button>
               </div>
             </div>

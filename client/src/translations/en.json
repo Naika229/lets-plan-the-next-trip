@@ -948,5 +948,18 @@
     "successTitle": "Thank You!",
     "successMessage": "Your partnership request has been received. Our team will review it and get back to you shortly.",
     "submitAnother": "Submit Another Request"
+  },
+  "retrieveTrip": {
+    "tripAccess": "Trip Access",
+    "loadingTrip": "Loading your trip...",
+    "tripLoaded": "Trip Loaded Successfully!",
+    "tripLoadedSuccess": "Trip loaded",
+    "redirecting": "Redirecting to your trip planner...",
+    "viewMyTrip": "View My Trip",
+    "unableToLoad": "Unable to Load Trip",
+    "invalidLink": "This link appears to be invalid or has expired.",
+    "networkError": "Network error. Please check your connection and try again.",
+    "startNewTrip": "Start a New Trip",
+    "goToHomepage": "Go to Homepage"
   }
 }

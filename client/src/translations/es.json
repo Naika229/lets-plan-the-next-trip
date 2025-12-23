@@ -948,5 +948,18 @@
     "successTitle": "Gracias!",
     "successMessage": "Tu solicitud de asociacion ha sido recibida. Nuestro equipo la revisara y te contactara pronto.",
     "submitAnother": "Enviar Otra Solicitud"
+  },
+  "retrieveTrip": {
+    "tripAccess": "Acceso al Viaje",
+    "loadingTrip": "Cargando tu viaje...",
+    "tripLoaded": "Viaje Cargado Exitosamente!",
+    "tripLoadedSuccess": "Viaje cargado",
+    "redirecting": "Redirigiendo a tu planificador de viaje...",
+    "viewMyTrip": "Ver Mi Viaje",
+    "unableToLoad": "No se Pudo Cargar el Viaje",
+    "invalidLink": "Este enlace parece ser invalido o ha expirado.",
+    "networkError": "Error de red. Por favor verifica tu conexion e intenta de nuevo.",
+    "startNewTrip": "Comenzar un Nuevo Viaje",
+    "goToHomepage": "Ir a la Pagina Principal"
   }
 }
