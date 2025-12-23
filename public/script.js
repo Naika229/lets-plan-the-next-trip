@@ -69,6 +69,8 @@ const homepageContent = {
 
 const uiText = {
   en: {
+    navHome: "Home",
+    navPlanTrip: "Plan a Trip",
     searchPlaceholder: "Search partners...",
     partnerTitle: "Featured Partners",
     partnerSubtitle: "Real-world examples of how our platform adapts across industries.",
@@ -81,6 +83,8 @@ const uiText = {
     backLink: "Back to Partners"
   },
   es: {
+    navHome: "Inicio",
+    navPlanTrip: "Planificar Viaje",
     searchPlaceholder: "Buscar socios...",
     partnerTitle: "Socios Destacados",
     partnerSubtitle: "Ejemplos reales de cómo nuestra plataforma se adapta a diferentes industrias.",
@@ -121,6 +125,13 @@ function initHomepage() {
   }
 
   const text = uiText[language];
+  
+  // Update navigation labels
+  const navHome = document.querySelector('[data-testid="nav-home"]');
+  if (navHome) navHome.textContent = text.navHome;
+  
+  const navPlanTrip = document.querySelector('[data-testid="nav-plan-trip"]');
+  if (navPlanTrip) navPlanTrip.textContent = text.navPlanTrip;
   
   const searchInput = document.getElementById("searchInput");
   if (searchInput) searchInput.placeholder = text.searchPlaceholder;

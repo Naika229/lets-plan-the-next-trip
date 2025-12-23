@@ -61,6 +61,38 @@ body {
   text-decoration: none;
 }
 
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-link {
+  padding: 8px 16px;
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.nav-link:hover {
+  background: var(--tag-bg);
+}
+
+.nav-link.active {
+  color: #0052cc;
+}
+
+.nav-cta {
+  background: #0052cc;
+  color: white !important;
+}
+
+.nav-cta:hover {
+  background: #003d99;
+}
+
 .header-right {
   display: flex;
   align-items: center;
@@ -451,6 +483,20 @@ body {
     padding: 12px 20px;
     flex-wrap: wrap;
     gap: 10px;
+  }
+
+  .header-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--card-border);
+    margin-top: 5px;
+  }
+
+  .nav-link {
+    padding: 6px 12px;
+    font-size: 0.9rem;
   }
 
   .hero h1 {
