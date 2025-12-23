@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan The Next Trip | Partner Platform</title>
+  <link rel="stylesheet" href="/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Language Toggle -->
+  <div class="language-toggle">
+    <button onclick="setLanguage('en')" id="btn-en">English</button>
+    <button onclick="setLanguage('es')" id="btn-es">Español</button>
+  </div>
+
+  <!-- Homepage Content (Dynamic) -->
+  <div id="homepageContent"></div>
+
+  <!-- Partner Search -->
+  <div class="partner-search">
+    <input type="text" id="searchInput" placeholder="Search partners...">
+  </div>
+
+  <!-- Partner Showcase Grid -->
+  <section class="partner-showcase">
+    <h2 class="partner-title" id="partnerTitle">Featured Partners</h2>
+    <p class="partner-subtitle" id="partnerSubtitle">Real-world examples of how our platform adapts across industries.</p>
+    <div class="partner-grid" id="partnerGrid"></div>
+  </section>
+
+  <!-- Become a Partner -->
+  <section class="become-partner">
+    <h2 id="becomePartnerTitle">Become a Partner</h2>
+    <p id="becomePartnerDesc">Join our growing network of hosts, airports, municipalities, and organizations using our platform to power travel and community experiences.</p>
+    <a href="/partner-signup.html" class="partner-btn" id="becomePartnerBtn">Get Started</a>
+  </section>
+
+  <!-- Powered By Badge -->
+  <div class="powered-by">
+    <p id="poweredByText">Powered by <strong>Plan The Next Trip</strong></p>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
