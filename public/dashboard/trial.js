@@ -76,7 +76,9 @@ async function fetchTrialStatus(partnerId) {
 function createTrialBanner(trialData) {
   if (!trialData) return '';
 
-  const { isActive, isExpired, daysRemaining, requiresUpgrade } = trialData;
+  const { isActive, isExpired, requiresUpgrade } = trialData;
+  // Sanitize daysRemaining to ensure it's a safe integer (defense against XSS via API response manipulation)
+  const daysRemaining = Number.isFinite(trialData.daysRemaining) ? Math.floor(trialData.daysRemaining) : 0;
 
   if (requiresUpgrade || isExpired) {
     return `
