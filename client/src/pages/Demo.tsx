@@ -50,7 +50,9 @@ export function Demo() {
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-2 mb-8">
               <Play className="h-4 w-4 text-primary" />
-              <span className="text-sm font-medium">{t("homepage.example.title")}</span>
+              <span className="text-sm font-medium">
+                {language === "es" ? "Demo en Vivo" : "Live Demo"}
+              </span>
             </div>
             
             <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl" data-testid="hero-headline">
@@ -59,10 +61,6 @@ export function Demo() {
             
             <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl" data-testid="hero-subheadline">
               {t("homepage.example.subtitle")}
-            </p>
-            
-            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              {t("homepage.example.description")}
             </p>
           </div>
 
