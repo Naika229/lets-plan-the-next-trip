@@ -184,7 +184,7 @@ export function HomeSaaS() {
           <h2 className="font-serif text-4xl font-bold mb-3" data-testid="section-partners-title">
             {t("homeSaas.partnersShowcase.title")}
           </h2>
-          <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground mb-10 max-w-3xl mx-auto">
             {t("homeSaas.partnersShowcase.subtitle")}
           </p>
           
