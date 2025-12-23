@@ -19,6 +19,7 @@ import { ForPartners } from "@/pages/ForPartners";
 import { Pricing } from "@/pages/Pricing";
 import { Demo } from "@/pages/Demo";
 import { PlatformOverview } from "@/pages/PlatformOverview";
+import { AIFeatures } from "@/pages/AIFeatures";
 import { Plan } from "@/pages/Plan";
 import { Destinations } from "@/pages/Destinations";
 import { Inspiration } from "@/pages/Inspiration";
@@ -104,6 +105,7 @@ function Router() {
       <Route path="/pricing" component={Pricing} />
       <Route path="/demo" component={Demo} />
       <Route path="/platform" component={PlatformOverview} />
+      <Route path="/ai-features" component={AIFeatures} />
       <Route path="/admin" component={Admin} />
       <Route path="/analytics" component={Analytics} />
       <Route path="/qr-codes" component={QRCodes} />
