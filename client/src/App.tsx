@@ -100,6 +100,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={HomeSaaS} />
+      <Route path="/example-experience" component={Plan} />
       <Route path="/plan" component={Plan} />
       <Route path="/my-trips" component={SavedTrips} />
       <Route path="/retrieve" component={RetrieveTrip} />

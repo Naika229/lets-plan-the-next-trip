@@ -301,7 +301,7 @@ export function Header() {
           </NavigationMenu>
 
           <div className="flex items-center gap-1 sm:gap-2">
-            <Link href="/plan">
+            <Link href="/example-experience">
               <Button 
                 size="sm" 
                 variant="default"
@@ -309,7 +309,7 @@ export function Header() {
                 data-testid="button-plan-trip"
               >
                 <Plane className="h-4 w-4 mr-1" />
-                {language === "es" ? "Planificar" : "Plan a Trip"}
+                {t("nav.planTrip")}
               </Button>
             </Link>
             
@@ -367,13 +367,13 @@ export function Header() {
             <div className="flex flex-col gap-2">
               <div className="px-4 py-2">
                 <Link 
-                  href="/plan" 
+                  href="/example-experience" 
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center justify-center gap-2 py-3 px-4 bg-primary text-primary-foreground rounded-md font-medium"
                   data-testid="mobile-nav-plan-trip"
                 >
                   <Plane className="h-4 w-4" />
-                  {language === "es" ? "Planificar un Viaje" : "Plan a Trip"}
+                  {t("nav.planTrip")}
                 </Link>
               </div>
               

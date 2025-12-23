@@ -307,10 +307,10 @@ export function HomeSaaS() {
                 {t("homeSaas.watchDemo")}
               </Button>
             </Link>
-            <Link href="/partner/santaisabel">
+            <Link href="/example-experience">
               <Button size="lg" variant="outline" data-testid="button-view-example">
                 <Globe className="mr-2 h-5 w-5" />
-                {language === "es" ? "Ver Portal de Ejemplo" : "View Example Portal"}
+                {t("homepage.cta.planTrip")}
               </Button>
             </Link>
           </div>
