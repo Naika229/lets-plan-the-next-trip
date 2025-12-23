@@ -396,47 +396,47 @@ async function viewPartnerDetails(partnerId) {
     modalBody.innerHTML = `
       <div class="modal-section">
         <h3>Partner Info</h3>
-        <p><strong>Email:</strong> ${partner.email}</p>
-        <p><strong>Subdomain:</strong> <code>${partner.subdomain}</code></p>
-        <p><strong>Created:</strong> ${formatDate(partner.createdAt)}</p>
-        <p><strong>Last Login:</strong> ${formatDate(partner.lastLoginAt)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(partner.email)}</p>
+        <p><strong>Subdomain:</strong> <code>${escapeHtml(partner.subdomain)}</code></p>
+        <p><strong>Created:</strong> ${escapeHtml(formatDate(partner.createdAt))}</p>
+        <p><strong>Last Login:</strong> ${escapeHtml(formatDate(partner.lastLoginAt))}</p>
       </div>
       
       <div class="modal-section">
         <h3>Analytics</h3>
         <div class="modal-grid">
           <div class="modal-stat">
-            <span class="modal-stat-value">${analytics.totalQrCodes}</span>
+            <span class="modal-stat-value">${escapeHtml(analytics.totalQrCodes)}</span>
             <span class="modal-stat-label">QR Codes</span>
           </div>
           <div class="modal-stat">
-            <span class="modal-stat-value">${formatNumber(analytics.totalScans)}</span>
+            <span class="modal-stat-value">${escapeHtml(formatNumber(analytics.totalScans))}</span>
             <span class="modal-stat-label">Total Scans</span>
           </div>
           <div class="modal-stat">
-            <span class="modal-stat-value">${analytics.teamMemberCount}</span>
+            <span class="modal-stat-value">${escapeHtml(analytics.teamMemberCount)}</span>
             <span class="modal-stat-label">Team Members</span>
           </div>
           <div class="modal-stat">
-            <span class="modal-stat-value">~${formatNumber(analytics.estimatedVisits)}</span>
+            <span class="modal-stat-value">~${escapeHtml(formatNumber(analytics.estimatedVisits))}</span>
             <span class="modal-stat-label">Est. Visits</span>
           </div>
         </div>
       </div>
       
       <div class="modal-section">
-        <h3>Onboarding Progress (${onboarding.percentComplete}%)</h3>
+        <h3>Onboarding Progress (${escapeHtml(onboarding.percentComplete)}%)</h3>
         <div class="funnel-bar">
           <span class="funnel-label">Progress</span>
           <div class="funnel-progress">
-            <div class="funnel-fill" style="width: ${onboarding.percentComplete}%"></div>
+            <div class="funnel-fill" style="width: ${Math.min(100, Math.max(0, Number(onboarding.percentComplete) || 0))}%"></div>
           </div>
-          <span class="funnel-percentage">${onboarding.completedSteps}/${onboarding.totalSteps}</span>
+          <span class="funnel-percentage">${escapeHtml(onboarding.completedSteps)}/${escapeHtml(onboarding.totalSteps)}</span>
         </div>
         <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
           ${Object.entries(onboarding.status).map(([step, done]) => `
             <li style="color: ${done ? 'var(--success-color)' : 'var(--text-secondary)'}">
-              ${done ? '✓' : '○'} ${step.replace(/([A-Z])/g, ' $1').trim()}
+              ${done ? '✓' : '○'} ${escapeHtml(step.replace(/([A-Z])/g, ' $1').trim())}
             </li>
           `).join('')}
         </ul>
@@ -444,7 +444,7 @@ async function viewPartnerDetails(partnerId) {
       
       ${qrCodes.length > 0 ? `
         <div class="modal-section">
-          <h3>QR Codes (${qrCodes.length})</h3>
+          <h3>QR Codes (${escapeHtml(qrCodes.length)})</h3>
           <table class="data-table" style="font-size: 0.8rem;">
             <thead>
               <tr>
@@ -457,9 +457,9 @@ async function viewPartnerDetails(partnerId) {
             <tbody>
               ${qrCodes.map(qr => `
                 <tr>
-                  <td>${qr.label}</td>
-                  <td><code>${qr.shortCode}</code></td>
-                  <td>${qr.scanCount}</td>
+                  <td>${escapeHtml(qr.label)}</td>
+                  <td><code>${escapeHtml(qr.shortCode)}</code></td>
+                  <td>${escapeHtml(qr.scanCount)}</td>
                   <td>
                     <span class="status-badge ${qr.isActive ? 'status-active' : 'status-inactive'}">
                       ${qr.isActive ? 'Active' : 'Inactive'}
@@ -474,7 +474,7 @@ async function viewPartnerDetails(partnerId) {
       
       ${teamMembers.length > 0 ? `
         <div class="modal-section">
-          <h3>Team Members (${teamMembers.length})</h3>
+          <h3>Team Members (${escapeHtml(teamMembers.length)})</h3>
           <table class="data-table" style="font-size: 0.8rem;">
             <thead>
               <tr>
@@ -487,10 +487,10 @@ async function viewPartnerDetails(partnerId) {
             <tbody>
               ${teamMembers.map(tm => `
                 <tr>
-                  <td>${tm.name}</td>
-                  <td>${tm.email}</td>
-                  <td>${tm.role}</td>
-                  <td>${tm.inviteStatus}</td>
+                  <td>${escapeHtml(tm.name)}</td>
+                  <td>${escapeHtml(tm.email)}</td>
+                  <td>${escapeHtml(tm.role)}</td>
+                  <td>${escapeHtml(tm.inviteStatus)}</td>
                 </tr>
               `).join('')}
             </tbody>
