@@ -179,15 +179,19 @@ export function HomeSaaS() {
         </div>
       </section>
 
-      <section className="py-16 px-5 text-center">
-        <div className="mx-auto max-w-[1100px]">
-          <h2 className="font-serif text-4xl font-bold mb-3" data-testid="section-partners-title">
+      <section className="py-20 px-5 text-center bg-gradient-to-r from-[#0052cc] to-[#007fff] text-white">
+        <div className="mx-auto max-w-[700px] mb-12">
+          <h2 className="font-serif text-5xl font-bold mb-5" data-testid="section-partners-title">
             {t("homeSaas.partnersShowcase.title")}
           </h2>
-          <p className="text-lg text-muted-foreground mb-10 max-w-3xl mx-auto">
+          <p className="text-xl opacity-90">
             {t("homeSaas.partnersShowcase.subtitle")}
           </p>
-          
+        </div>
+      </section>
+      
+      <section className="py-16 px-5 text-center">
+        <div className="mx-auto max-w-[1100px]">
           <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             <Link href="/partner/airbnb">
               <div 
