@@ -1,9 +1,18 @@
 {
   "id": "santaisabel",
-  "name": "Municipio de Santa Isabel",
+  "name": "Santa Isabel Tourism Board",
+  "type": "Municipality Tourism Partner",
   "subdomain": "santaisabel",
+  "location": "Santa Isabel, Puerto Rico",
   "websiteUrl": "",
-  "description": "Official municipality travel partner",
+  "description": "Discover Santa Isabel — the Land of Champions. A vibrant coastal municipality known for agriculture, culture, and authentic Puerto Rican experiences.",
+  "features": [
+    "Local attractions and landmarks",
+    "Cultural events and festivals",
+    "Beaches and outdoor activities",
+    "Bilingual visitor information",
+    "Community programs and tourism initiatives"
+  ],
   "branding": {
     "primaryColor": "50 100% 50%",
     "accentColor": "40 100% 50%",

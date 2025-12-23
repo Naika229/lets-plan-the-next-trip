@@ -86,43 +86,43 @@ export function Home() {
   const features = [
     {
       icon: Camera,
-      title: t.home.mustSeeAttractions,
-      description: t.home.mustSeeAttractionsDesc,
+      title: t("home.mustSeeAttractions"),
+      description: t("home.mustSeeAttractionsDesc"),
       link: "/destinations",
       external: false,
     },
     {
       icon: Compass,
-      title: t.home.adventureActivities,
-      description: t.home.adventureActivitiesDesc,
+      title: t("home.adventureActivities"),
+      description: t("home.adventureActivitiesDesc"),
       link: "/destinations?tag=adventure",
       external: false,
     },
     {
       icon: Sun,
-      title: t.home.weatherForecasts,
-      description: t.home.weatherForecastsDesc,
+      title: t("home.weatherForecasts"),
+      description: t("home.weatherForecastsDesc"),
       link: "https://weather.com/weather/today/l/18.2208,-66.5901",
       external: true,
     },
     {
       icon: DollarSign,
-      title: t.home.currencyRates,
-      description: t.home.currencyRatesDesc,
+      title: t("home.currencyRates"),
+      description: t("home.currencyRatesDesc"),
       link: "https://www.xe.com/currencyconverter/",
       external: true,
     },
     {
       icon: Play,
-      title: t.home.videoInspiration,
-      description: t.home.videoInspirationDesc,
+      title: t("home.videoInspiration"),
+      description: t("home.videoInspirationDesc"),
       link: "/inspiration",
       external: false,
     },
     {
       icon: Sparkles,
-      title: t.home.aiItineraries,
-      description: t.home.aiItinerariesDesc,
+      title: t("home.aiItineraries"),
+      description: t("home.aiItinerariesDesc"),
       link: "/plan",
       external: false,
     },
@@ -140,14 +140,14 @@ export function Home() {
             <div className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-primary" />
               <p className="text-sm">
-                <span className="font-medium">{t.hero.title}!</span>
-                <span className="text-muted-foreground ml-1">{t.hero.startPlanning}</span>
+                <span className="font-medium">{t("hero.title")}!</span>
+                <span className="text-muted-foreground ml-1">{t("hero.startPlanning")}</span>
               </p>
             </div>
             <div className="flex items-center gap-2">
               <Link href="/plan?new=true">
                 <Button size="sm" data-testid="button-banner-start-planning">
-                  {t.hero.startPlanning}
+                  {t("hero.startPlanning")}
                 </Button>
               </Link>
               <Button 
@@ -176,11 +176,11 @@ export function Home() {
         
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <h1 className="speakable-content font-serif text-5xl font-bold tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl" data-speakable="true">
-            {t.home.mainTitle}
+            {t("home.mainTitle")}
           </h1>
           
           <p className="mx-auto mt-6 max-w-xl text-base text-white/90 sm:text-lg">
-            {t.hero.subtitle}
+            {t("hero.subtitle")}
           </p>
           
           <div className="mx-auto mt-6 inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/10 px-4 sm:px-6 py-2 backdrop-blur-sm">
@@ -204,12 +204,12 @@ export function Home() {
               data-testid="button-start-planning"
               onClick={() => navigate("/plan?destination=Puerto%20Rico&new=true")}
             >
-              {t.hero.startPlanning}
+              {t("hero.startPlanning")}
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             
             <div className="mt-8">
-              <p className="mb-3 text-sm text-white/60">{t.home.exploreMunicipality}</p>
+              <p className="mb-3 text-sm text-white/60">{t("home.exploreMunicipality")}</p>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {["Vieques", "Culebra", "Ponce", "Rincon", "Fajardo", "Cabo Rojo"].map((dest) => (
                   <Link key={dest} href={`/plan?destination=${encodeURIComponent(dest)}`}>
@@ -239,11 +239,11 @@ export function Home() {
               <div className="text-white">
                 <Badge className="mb-2 bg-white/20 text-white border-white/30">
                   <Sparkles className="mr-1 h-3 w-3" />
-                  {t.home.featuredMunicipality}
+                  {t("home.featuredMunicipality")}
                 </Badge>
                 <h2 className="font-serif text-2xl font-bold sm:text-3xl">Santa Isabel</h2>
                 <p className="text-white/80 text-sm sm:text-base max-w-md">
-                  {t.home.santaIsabelDesc}
+                  {t("home.santaIsabelDesc")}
                 </p>
               </div>
             </div>
@@ -251,12 +251,12 @@ export function Home() {
               <Link href="/plan?destination=Santa%20Isabel">
                 <Button size="lg" className="bg-white text-[#DC143C] hover:bg-white/90" data-testid="button-explore-santa-isabel">
                   <Compass className="mr-2 h-5 w-5" />
-                  {t.home.planYourVisit}
+                  {t("home.planYourVisit")}
                 </Button>
               </Link>
               <a href="https://www.youtube.com/results?search_query=Santa+Isabel+Puerto+Rico+travel" target="_blank" rel="noopener noreferrer" onClick={() => setVideoRedirectContext("/")}>
                 <Button size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/10" data-testid="button-watch-videos">
-                  {t.home.watchVideos}
+                  {t("home.watchVideos")}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>
@@ -269,10 +269,10 @@ export function Home() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl" data-speakable="true">
-              {t.home.aiPoweredFeatures}
+              {t("home.aiPoweredFeatures")}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-              {t.home.aiPoweredFeaturesDesc}
+              {t("home.aiPoweredFeaturesDesc")}
             </p>
           </div>
 
@@ -309,13 +309,13 @@ export function Home() {
           <div className="text-center mb-12">
             <Badge className="mb-4">
               <Play className="mr-1 h-3 w-3" />
-              {t.home.videoInspiration}
+              {t("home.videoInspiration")}
             </Badge>
             <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl" data-speakable="true">
-              {t.home.prTravelVideos}
+              {t("home.prTravelVideos")}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-              {t.home.prTravelVideosDesc}
+              {t("home.prTravelVideosDesc")}
             </p>
           </div>
 
@@ -352,7 +352,7 @@ export function Home() {
           <div className="mt-8 text-center">
             <Link href="/inspiration">
               <Button variant="outline" size="lg" data-testid="button-view-more-videos">
-                {t.home.viewMoreVideos}
+                {t("home.viewMoreVideos")}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
@@ -364,10 +364,10 @@ export function Home() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl lg:text-5xl" data-speakable="true">
-              {t.home.exploreAll78}
+              {t("home.exploreAll78")}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-              {t.home.exploreAll78Desc}
+              {t("home.exploreAll78Desc")}
             </p>
           </div>
           <WorldAttractionsMap />
@@ -447,11 +447,11 @@ export function Home() {
         <div className="mx-auto max-w-4xl px-6 text-center">
           <div className="flex items-center justify-center gap-3 mb-2">
             <Sparkles className="h-5 w-5 text-primary" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-primary">{t.home.funFact}</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-primary">{t("home.funFact")}</span>
             <Sparkles className="h-5 w-5 text-primary" />
           </div>
           <p className="text-lg md:text-xl font-medium text-foreground">
-            {t.home.funFactCordero}
+            {t("home.funFactCordero")}
           </p>
         </div>
       </section>

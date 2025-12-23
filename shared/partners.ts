@@ -115,17 +115,18 @@ export const partners: PartnerConfig[] = [
   },
   {
     id: "santaisabel",
-    name: "Municipio de Santa Isabel",
+    name: "Santa Isabel Tourism Board",
     subdomain: "santaisabel",
     websiteUrl: "",
-    description: "Official municipality travel partner",
+    description: "Discover Santa Isabel — the Land of Champions. A vibrant coastal municipality known for agriculture, culture, and authentic Puerto Rican experiences.",
     branding: {
       ...defaultBranding,
-      primaryColor: "50 100% 50%",   // Yellow from Santa Isabel flag
-      accentColor: "40 100% 50%",    // Orange-yellow for more yellow look
+      primaryColor: "50 100% 50%",
+      accentColor: "40 100% 50%",
       logoUrl: "/partners/santaisabel/logo.png",
       heroImageUrl: "/partners/santaisabel/hero.jpg",
-      tagline: "Tierra de Campeones",
+      tagline_en: "Land of Champions",
+      tagline_es: "Tierra de Campeones",
     },
     contactEmail: "turismo@santaisabel.pr.gov",
     defaultDestination: "Santa Isabel",
