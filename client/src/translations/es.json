@@ -590,6 +590,64 @@
       "cta": "Prueba la Experiencia de Ejemplo"
     }
   },
+  "platformFeatures": {
+    "keyBenefits": "Beneficios Clave",
+    "cta": {
+      "title": "Listo para Comenzar?",
+      "subtitle": "Inicia tu prueba gratis y ve como nuestra plataforma puede transformar la experiencia de tus visitantes.",
+      "viewPlatform": "Ver Plataforma Completa"
+    },
+    "multiTenant": {
+      "title": "Motor Multi-Tenant",
+      "description": "Entornos de socios aislados con subdominios dedicados, marca personalizada y almacenes de datos separados. Construido para escalar desde el dia uno.",
+      "benefits": [
+        "Subdominio dedicado para cada socio (socio.planthenexttrip.com)",
+        "Aislamiento completo de datos entre inquilinos",
+        "Configuracion y ajustes independientes por socio",
+        "Escalado horizontal para soportar socios ilimitados"
+      ]
+    },
+    "whiteLabel": {
+      "title": "Marca Blanca",
+      "description": "Opciones de marca completamente personalizables que permiten a los socios presentar la plataforma como propia.",
+      "benefits": [
+        "Logos, colores y tipografia personalizados",
+        "Plantillas de correo y notificaciones con marca",
+        "Soporte de dominio personalizado (tusitio.com)",
+        "Eliminar toda la marca de Plan The Next Trip"
+      ]
+    },
+    "bilingual": {
+      "title": "Soporte Bilingue",
+      "description": "Soporte completo de ingles y espanol en toda la plataforma, haciendola accesible a una audiencia mas amplia.",
+      "benefits": [
+        "Cambio de idioma con un clic",
+        "Todos los elementos de UI traducidos",
+        "Gestion de contenido bilingue",
+        "SEO optimizado para ambos idiomas"
+      ]
+    },
+    "qr": {
+      "title": "Experiencias QR",
+      "description": "Genera y administra codigos QR que conectan puntos de contacto fisicos con experiencias digitales con analiticas completas.",
+      "benefits": [
+        "Generacion ilimitada de codigos QR",
+        "Seguimiento y analiticas de escaneos",
+        "Enlaces de destino dinamicos",
+        "Exportaciones de alta resolucion listas para imprimir"
+      ]
+    },
+    "analytics": {
+      "title": "Panel de Analiticas",
+      "description": "Informacion en tiempo real sobre el compromiso de visitantes, escaneos QR, actividad de planificacion de viajes y metricas de conversion.",
+      "benefits": [
+        "Seguimiento de visitantes en tiempo real",
+        "Mapas de calor y tendencias de escaneos QR",
+        "Analisis de embudos de conversion",
+        "Reportes y datos exportables"
+      ]
+    }
+  },
   "footer": {
     "partner": "Asociate con Nosotros",
     "terms": "Terminos de Uso",

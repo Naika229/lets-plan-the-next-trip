@@ -590,6 +590,64 @@
       "cta": "Try the Example Experience"
     }
   },
+  "platformFeatures": {
+    "keyBenefits": "Key Benefits",
+    "cta": {
+      "title": "Ready to Get Started?",
+      "subtitle": "Start your free trial and see how our platform can transform your visitor experience.",
+      "viewPlatform": "View Full Platform"
+    },
+    "multiTenant": {
+      "title": "Multi-Tenant Engine",
+      "description": "Isolated partner environments with dedicated subdomains, custom branding, and separate data stores. Built for scale from day one.",
+      "benefits": [
+        "Dedicated subdomain for each partner (partner.planthenexttrip.com)",
+        "Complete data isolation between tenants",
+        "Independent configuration and settings per partner",
+        "Horizontal scaling to support unlimited partners"
+      ]
+    },
+    "whiteLabel": {
+      "title": "White-Label Branding",
+      "description": "Fully customizable branding options that let partners present the platform as their own.",
+      "benefits": [
+        "Custom logos, colors, and typography",
+        "Branded email templates and notifications",
+        "Custom domain support (yoursite.com)",
+        "Remove all Plan The Next Trip branding"
+      ]
+    },
+    "bilingual": {
+      "title": "Bilingual Support",
+      "description": "Full English and Spanish language support throughout the platform, making it accessible to a wider audience.",
+      "benefits": [
+        "One-click language switching",
+        "All UI elements translated",
+        "Bilingual content management",
+        "SEO-optimized for both languages"
+      ]
+    },
+    "qr": {
+      "title": "QR Code Experiences",
+      "description": "Generate and manage QR codes that connect physical touchpoints to digital experiences with full analytics.",
+      "benefits": [
+        "Unlimited QR code generation",
+        "Scan tracking and analytics",
+        "Dynamic destination links",
+        "Print-ready high-resolution exports"
+      ]
+    },
+    "analytics": {
+      "title": "Analytics Dashboard",
+      "description": "Real-time insights into visitor engagement, QR scans, trip planning activity, and conversion metrics.",
+      "benefits": [
+        "Real-time visitor tracking",
+        "QR scan heatmaps and trends",
+        "Conversion funnel analysis",
+        "Exportable reports and data"
+      ]
+    }
+  },
   "footer": {
     "partner": "Partner With Us",
     "terms": "Terms of Use",
