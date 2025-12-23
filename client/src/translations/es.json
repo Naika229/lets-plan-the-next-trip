@@ -1475,5 +1475,37 @@
       "expandMenu": "Expandir menu",
       "collapseMenu": "Colapsar menu"
     }
+  },
+  "preview": {
+    "title": "Vista Previa de Marca",
+    "subtitle": "Previsualiza como lucira tu experiencia de marca para los visitantes",
+    "default": "Tema Predeterminado",
+    "tenant": "Tema de Socio",
+    "dark": "Modo Oscuro",
+    "logo": "Logo",
+    "colors": "Colores",
+    "primary": "Primario",
+    "accent": "Acento",
+    "secondary": "Secundario",
+    "typography": "Tipografia",
+    "heading": "Encabezado de Ejemplo",
+    "bodyText": "Asi es como aparecera tu texto de cuerpo para los visitantes usando tu experiencia de marca.",
+    "buttons": "Estilos de Botones",
+    "primaryButton": "Accion Primaria",
+    "secondaryButton": "Accion Secundaria",
+    "outlineButton": "Accion de Contorno",
+    "cards": "Estilos de Tarjetas",
+    "cardTitle": "Tarjeta de Ejemplo",
+    "cardDescription": "Asi es como las tarjetas mostraran contenido en tus paginas de marca.",
+    "cardContent": "Contenido de tarjeta con tu marca aplicada. Los visitantes veran un estilo consistente en todos los componentes.",
+    "ctaBlock": "Bloque de Llamada a la Accion",
+    "ctaTitle": "Listo para Explorar?",
+    "ctaDescription": "Comienza a planificar tu viaje perfecto con nuestro generador de itinerarios impulsado por IA.",
+    "ctaButton": "Comenzar a Planificar",
+    "routePreview": "Vista Previa de Ruta",
+    "routePlaceholder": "Tu pagina de destino de marca aparecera aqui",
+    "noLogo": "Sin logo configurado",
+    "viewLive": "Ver en Vivo",
+    "publishChanges": "Publicar Cambios"
   }
 }

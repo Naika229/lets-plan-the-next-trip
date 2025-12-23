@@ -1475,5 +1475,37 @@
       "expandMenu": "Expand menu",
       "collapseMenu": "Collapse menu"
     }
+  },
+  "preview": {
+    "title": "Brand Preview",
+    "subtitle": "Preview how your branded experience will look to visitors",
+    "default": "Default Theme",
+    "tenant": "Tenant Theme",
+    "dark": "Dark Mode",
+    "logo": "Logo",
+    "colors": "Colors",
+    "primary": "Primary",
+    "accent": "Accent",
+    "secondary": "Secondary",
+    "typography": "Typography",
+    "heading": "Sample Heading",
+    "bodyText": "This is how your body text will appear to visitors using your branded experience.",
+    "buttons": "Button Styles",
+    "primaryButton": "Primary Action",
+    "secondaryButton": "Secondary Action",
+    "outlineButton": "Outline Action",
+    "cards": "Card Styles",
+    "cardTitle": "Sample Card",
+    "cardDescription": "This is how cards will display content on your branded pages.",
+    "cardContent": "Card content with your branding applied. Visitors will see consistent styling across all components.",
+    "ctaBlock": "Call to Action Block",
+    "ctaTitle": "Ready to Explore?",
+    "ctaDescription": "Start planning your perfect trip with our AI-powered itinerary builder.",
+    "ctaButton": "Start Planning",
+    "routePreview": "Route Preview",
+    "routePlaceholder": "Your branded landing page will appear here",
+    "noLogo": "No logo configured",
+    "viewLive": "View Live",
+    "publishChanges": "Publish Changes"
   }
 }
