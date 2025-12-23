@@ -1,21 +1,21 @@
 {
   "id": "airport",
   "name": "New Haven Regional Airport",
-  "type": "Airport",
+  "type": "Regional Airport",
   "location": "New Haven, Connecticut",
-  "description": "Flight updates, community programs, and traveler information.",
-  "description_es": "Actualizaciones de vuelos, programas comunitarios e información para viajeros.",
+  "description": "Regional airport offering flights, updates, and community programs.",
+  "description_es": "Aeropuerto regional que ofrece vuelos, actualizaciones y programas comunitarios.",
   "features": [
-    "Flight tracking",
-    "Travel guides",
-    "QR wayfinding",
-    "Community events"
+    "Flight schedules",
+    "Airport alerts",
+    "Community events",
+    "Bilingual traveler support"
   ],
   "features_es": [
-    "Seguimiento de vuelos",
-    "Guías de viaje",
-    "Navegación con QR",
-    "Eventos comunitarios"
+    "Horarios de vuelos",
+    "Alertas del aeropuerto",
+    "Eventos comunitarios",
+    "Soporte bilingüe para viajeros"
   ],
   "branding": {
     "primaryColor": "#0052cc",
