@@ -4,52 +4,40 @@ test.describe('Tab Components', () => {
   test('Tabs are interactive', async ({ page }) => {
     await page.goto('/solutions');
     
-    const tabList = page.locator('[role="tablist"], [data-testid*="tabs"]');
+    const tabList = page.locator('[role="tablist"]');
     
-    if (await tabList.isVisible()) {
-      const tabs = tabList.locator('[role="tab"], button');
+    if (await tabList.count() > 0) {
+      const tabs = tabList.first().locator('[role="tab"]');
       const count = await tabs.count();
+      
+      expect(count, 'Tab list should have tabs').toBeGreaterThan(0);
       
       if (count > 1) {
         await tabs.nth(1).click();
-        await page.waitForTimeout(300);
+        await page.waitForTimeout(200);
         
-        const isActive = await tabs.nth(1).getAttribute('data-state');
-        expect(isActive === 'active' || isActive === null).toBeTruthy();
+        const activeState = await tabs.nth(1).getAttribute('data-state');
+        const ariaSelected = await tabs.nth(1).getAttribute('aria-selected');
+        
+        expect(
+          activeState === 'active' || ariaSelected === 'true',
+          'Clicked tab should become active'
+        ).toBe(true);
       }
     }
   });
 
-  test('Tab content changes on tab click', async ({ page }) => {
+  test('Tab panels exist for tabs', async ({ page }) => {
     await page.goto('/solutions');
     
-    const tabs = page.locator('[role="tab"]');
     const tabPanels = page.locator('[role="tabpanel"]');
+    const tabs = page.locator('[role="tab"]');
     
-    if (await tabs.first().isVisible() && await tabPanels.count() > 0) {
-      const firstPanelContent = await tabPanels.first().textContent();
-      
-      if (await tabs.nth(1).isVisible()) {
-        await tabs.nth(1).click();
-        await page.waitForTimeout(300);
-        
-        const activePanelContent = await tabPanels.locator(':visible').first().textContent();
-      }
-    }
-  });
-
-  test('Tabs support keyboard navigation', async ({ page }) => {
-    await page.goto('/solutions');
+    const tabCount = await tabs.count();
+    const panelCount = await tabPanels.count();
     
-    const firstTab = page.locator('[role="tab"]').first();
-    
-    if (await firstTab.isVisible()) {
-      await firstTab.focus();
-      await page.keyboard.press('ArrowRight');
-      await page.waitForTimeout(100);
-      
-      const focusedElement = page.locator(':focus');
-      const role = await focusedElement.getAttribute('role');
+    if (tabCount > 0) {
+      expect(panelCount, 'Should have tab panels').toBeGreaterThan(0);
     }
   });
 });

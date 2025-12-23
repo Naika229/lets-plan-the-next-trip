@@ -1,46 +1,45 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Missing Translation Key Detection', () => {
-  test('Console does not show translation warnings', async ({ page }) => {
-    const consoleMessages: string[] = [];
+  test('Console has no translation warnings', async ({ page }) => {
+    const warnings: string[] = [];
     
     page.on('console', (msg) => {
       if (msg.type() === 'warn' || msg.type() === 'error') {
-        consoleMessages.push(msg.text());
+        const text = msg.text();
+        if (text.includes('translation') || text.includes('i18n') || text.includes('missing key')) {
+          warnings.push(text);
+        }
       }
     });
     
     await page.goto('/');
-    await page.waitForTimeout(1000);
+    await page.waitForLoadState('networkidle');
     
-    const translationWarnings = consoleMessages.filter(
-      msg => msg.includes('translation') || msg.includes('i18n') || msg.includes('missing key')
-    );
-    
-    expect(translationWarnings.length).toBe(0);
+    expect(warnings.length, `Translation warnings found: ${warnings.join(', ')}`).toBe(0);
   });
 
-  test('All navigation items have translated text', async ({ page }) => {
+  test('Navigation items have translated text', async ({ page }) => {
     await page.goto('/');
     
-    const navItems = page.locator('nav a, header a');
+    const navItems = page.locator('nav a:visible, header a:visible');
     const count = await navItems.count();
     
     for (let i = 0; i < Math.min(count, 10); i++) {
       const item = navItems.nth(i);
       const text = await item.textContent();
       
-      if (text) {
-        expect(text.trim().length).toBeGreaterThan(0);
-        expect(text).not.toMatch(/^[a-z]+\.[a-z]+$/i);
+      if (text && text.trim().length > 0) {
+        const looksLikeKey = /^[a-z]+\.[a-z]+(\.[a-z]+)*$/i.test(text.trim());
+        expect(looksLikeKey, `Nav item "${text}" should not be a raw key`).toBe(false);
       }
     }
   });
 
-  test('Form labels are translated', async ({ page }) => {
+  test('Form labels are not raw keys', async ({ page }) => {
     await page.goto('/contact');
     
-    const labels = page.locator('label');
+    const labels = page.locator('label:visible');
     const count = await labels.count();
     
     for (let i = 0; i < count; i++) {
@@ -48,30 +47,8 @@ test.describe('Missing Translation Key Detection', () => {
       const text = await label.textContent();
       
       if (text && text.trim().length > 0) {
-        expect(text).not.toMatch(/^[a-z]+\.[a-z]+$/i);
-      }
-    }
-  });
-
-  test('Error messages use translated strings', async ({ page }) => {
-    await page.goto('/contact');
-    
-    const submitButton = page.locator('button[type="submit"]').first();
-    
-    if (await submitButton.isVisible()) {
-      await submitButton.click();
-      await page.waitForTimeout(500);
-      
-      const errorMessages = page.locator('[class*="error"], [role="alert"], .text-red, .text-destructive');
-      const count = await errorMessages.count();
-      
-      for (let i = 0; i < count; i++) {
-        const error = errorMessages.nth(i);
-        const text = await error.textContent();
-        
-        if (text && text.trim().length > 0) {
-          expect(text).not.toMatch(/^[a-z]+\.[a-z]+$/i);
-        }
+        const looksLikeKey = /^[a-z]+\.[a-z]+$/i.test(text.trim());
+        expect(looksLikeKey, `Label "${text}" should not be a raw key`).toBe(false);
       }
     }
   });

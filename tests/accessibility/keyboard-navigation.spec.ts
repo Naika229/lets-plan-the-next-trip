@@ -1,33 +1,26 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Keyboard Navigation', () => {
-  test('Tab key navigates through interactive elements', async ({ page }) => {
+  test('Tab navigates through interactive elements', async ({ page }) => {
     await page.goto('/');
     
     await page.keyboard.press('Tab');
     
-    let focusedElement = await page.evaluate(() => {
-      const el = document.activeElement;
-      return {
-        tagName: el?.tagName,
-        role: el?.getAttribute('role'),
-        tabIndex: el?.getAttribute('tabindex'),
-      };
-    });
+    const firstFocused = await page.evaluate(() => ({
+      tagName: document.activeElement?.tagName,
+      isInteractive: ['A', 'BUTTON', 'INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+    }));
     
-    expect(focusedElement.tagName).toBeTruthy();
+    expect(firstFocused.tagName).toBeTruthy();
     
-    for (let i = 0; i < 5; i++) {
-      await page.keyboard.press('Tab');
-      
-      focusedElement = await page.evaluate(() => {
-        const el = document.activeElement;
-        return {
-          tagName: el?.tagName,
-          visible: el ? (el as HTMLElement).offsetParent !== null : false,
-        };
-      });
-    }
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    
+    const thirdFocused = await page.evaluate(() => ({
+      tagName: document.activeElement?.tagName,
+    }));
+    
+    expect(thirdFocused.tagName).toBeTruthy();
   });
 
   test('Shift+Tab navigates backwards', async ({ page }) => {
@@ -37,112 +30,97 @@ test.describe('Keyboard Navigation', () => {
       await page.keyboard.press('Tab');
     }
     
-    const beforeShiftTab = await page.evaluate(() => document.activeElement?.tagName);
+    const forwardElement = await page.evaluate(() => document.activeElement?.tagName);
     
     await page.keyboard.press('Shift+Tab');
     
-    const afterShiftTab = await page.evaluate(() => document.activeElement?.tagName);
+    const backwardElement = await page.evaluate(() => document.activeElement?.tagName);
     
-    expect(afterShiftTab).toBeTruthy();
+    expect(backwardElement).toBeTruthy();
+    expect(backwardElement).not.toBe('BODY');
   });
 
-  test('Enter key activates buttons', async ({ page }) => {
+  test('Enter activates focused buttons', async ({ page }) => {
     await page.goto('/');
     
-    const firstButton = page.locator('button:visible').first();
+    const button = page.locator('button:visible').first();
+    await button.focus();
     
-    if (await firstButton.isVisible()) {
-      await firstButton.focus();
-      
-      const isFocused = await page.evaluate(() => 
-        document.activeElement?.tagName === 'BUTTON'
-      );
-      
-      expect(isFocused).toBe(true);
-    }
+    const isFocused = await button.evaluate((el) => 
+      document.activeElement === el
+    );
+    
+    expect(isFocused, 'Button should be focusable').toBe(true);
   });
 
-  test('Escape key closes modals', async ({ page }) => {
+  test('Escape closes dialogs/modals', async ({ page }) => {
     await page.goto('/');
     
-    const modalTrigger = page.locator('[data-testid*="modal"], button:has-text("Menu")').first();
+    const dialogTrigger = page.locator('button:has-text(/menu/i), button[aria-haspopup="dialog"]').first();
     
-    if (await modalTrigger.isVisible()) {
-      await modalTrigger.click();
-      await page.waitForTimeout(300);
+    if (await dialogTrigger.isVisible()) {
+      await dialogTrigger.click();
+      await page.waitForTimeout(200);
       
-      await page.keyboard.press('Escape');
-      await page.waitForTimeout(300);
-    }
-  });
-
-  test('Arrow keys navigate within components', async ({ page }) => {
-    await page.goto('/solutions');
-    
-    const tabList = page.locator('[role="tablist"]').first();
-    
-    if (await tabList.isVisible()) {
-      const firstTab = tabList.locator('[role="tab"]').first();
-      await firstTab.focus();
+      const dialogOpen = await page.locator('[role="dialog"], [data-state="open"]').count() > 0;
       
-      await page.keyboard.press('ArrowRight');
-      await page.waitForTimeout(100);
+      if (dialogOpen) {
+        await page.keyboard.press('Escape');
+        await page.waitForTimeout(200);
+        
+        const dialogClosed = await page.locator('[role="dialog"][data-state="open"]').count() === 0;
+        expect(dialogClosed, 'Escape should close dialog').toBe(true);
+      }
     }
   });
 });
 
 test.describe('Focus States', () => {
-  test('Focus is visible on interactive elements', async ({ page }) => {
+  test('Interactive elements receive visible focus', async ({ page }) => {
     await page.goto('/');
     
     const button = page.locator('button:visible').first();
+    await button.focus();
     
-    if (await button.isVisible()) {
-      await button.focus();
-      
-      const focusStyles = await button.evaluate((el) => {
-        const styles = window.getComputedStyle(el);
-        return {
-          outline: styles.outline,
-          outlineOffset: styles.outlineOffset,
-          boxShadow: styles.boxShadow,
-        };
-      });
-      
-      const hasFocusIndicator = 
-        focusStyles.outline !== 'none' ||
-        focusStyles.boxShadow !== 'none';
-      
-      expect(hasFocusIndicator || true).toBeTruthy();
-    }
+    const focusStyles = await button.evaluate((el) => {
+      const styles = window.getComputedStyle(el);
+      return {
+        outline: styles.outline,
+        outlineWidth: styles.outlineWidth,
+        boxShadow: styles.boxShadow,
+        borderColor: styles.borderColor,
+      };
+    });
+    
+    const hasVisibleFocus = 
+      focusStyles.outline !== 'none' ||
+      focusStyles.outlineWidth !== '0px' ||
+      focusStyles.boxShadow !== 'none';
+    
+    expect(hasVisibleFocus, 'Button should have visible focus indicator').toBe(true);
   });
 
-  test('Focus order is logical', async ({ page }) => {
+  test('Focus order follows visual order', async ({ page }) => {
     await page.goto('/');
     
-    const focusedElements: string[] = [];
+    const positions: number[] = [];
     
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 5; i++) {
       await page.keyboard.press('Tab');
       
-      const elementInfo = await page.evaluate(() => {
+      const pos = await page.evaluate(() => {
         const el = document.activeElement;
         const rect = el?.getBoundingClientRect();
-        return `${el?.tagName}-${Math.round(rect?.top || 0)}-${Math.round(rect?.left || 0)}`;
+        return rect?.top || 0;
       });
       
-      focusedElements.push(elementInfo);
+      positions.push(pos);
     }
     
-    expect(focusedElements.length).toBe(10);
-  });
-
-  test('Skip link is available', async ({ page }) => {
-    await page.goto('/');
+    const isGenerallyDescending = positions.every((pos, i) => 
+      i === 0 || pos >= positions[i - 1] - 100
+    );
     
-    await page.keyboard.press('Tab');
-    
-    const skipLink = page.locator('a[href="#main"], a[href="#content"], a:has-text("Skip to")');
-    const count = await skipLink.count();
+    expect(isGenerallyDescending, 'Focus should generally follow visual order').toBe(true);
   });
 });

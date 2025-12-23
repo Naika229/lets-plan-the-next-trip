@@ -1,75 +1,40 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Tenant Theme Override Tests', () => {
-  test('Tenant branding preview page loads', async ({ page }) => {
-    await page.goto('/tenant');
-    
+test.describe('Tenant Theme Override', () => {
+  test('Tenant page loads', async ({ page }) => {
     const response = await page.goto('/tenant');
+    
     expect(response?.status()).toBeLessThan(400);
   });
 
-  test('Theme context provides tenant colors', async ({ page }) => {
-    await page.goto('/');
-    
-    const hasThemeVars = await page.evaluate(() => {
-      const root = document.documentElement;
-      const primaryColor = getComputedStyle(root).getPropertyValue('--primary');
-      return primaryColor.length > 0;
-    });
-    
-    expect(hasThemeVars).toBe(true);
-  });
-
-  test('Custom CSS variables are applied', async ({ page }) => {
+  test('CSS variables are accessible', async ({ page }) => {
     await page.goto('/');
     
     const cssVars = await page.evaluate(() => {
       const root = document.documentElement;
       const styles = getComputedStyle(root);
       return {
-        primary: styles.getPropertyValue('--primary'),
-        secondary: styles.getPropertyValue('--secondary'),
-        background: styles.getPropertyValue('--background'),
-        foreground: styles.getPropertyValue('--foreground'),
+        primary: styles.getPropertyValue('--primary').trim(),
+        background: styles.getPropertyValue('--background').trim(),
+        foreground: styles.getPropertyValue('--foreground').trim(),
       };
     });
     
-    expect(cssVars.primary).toBeTruthy();
-    expect(cssVars.background).toBeTruthy();
+    expect(cssVars.primary.length, '--primary must be defined').toBeGreaterThan(0);
+    expect(cssVars.background.length, '--background must be defined').toBeGreaterThan(0);
+    expect(cssVars.foreground.length, '--foreground must be defined').toBeGreaterThan(0);
   });
 
-  test('Tenant colors override base theme', async ({ page }) => {
-    await page.goto('/tenant');
+  test('Theme colors apply to elements', async ({ page }) => {
+    await page.goto('/');
     
-    await page.waitForTimeout(500);
+    const bgElement = page.locator('.bg-background, body').first();
     
-    const primaryElement = page.locator('.bg-primary, [class*="bg-primary"]').first();
+    const bgColor = await bgElement.evaluate((el) => 
+      window.getComputedStyle(el).backgroundColor
+    );
     
-    if (await primaryElement.isVisible()) {
-      const bgColor = await primaryElement.evaluate((el) => 
-        window.getComputedStyle(el).backgroundColor
-      );
-      expect(bgColor).toBeTruthy();
-    }
-  });
-});
-
-test.describe('Tenant Branding Preview', () => {
-  test('Branding preview shows customizable elements', async ({ page }) => {
-    await page.goto('/tenant');
-    
-    const previewSection = page.locator('[data-testid*="preview"], [data-testid*="branding"], .preview');
-    
-    await page.waitForTimeout(500);
-  });
-
-  test('Color pickers are functional', async ({ page }) => {
-    await page.goto('/tenant');
-    
-    const colorPicker = page.locator('input[type="color"], [data-testid*="color-picker"]').first();
-    
-    if (await colorPicker.isVisible()) {
-      await colorPicker.click();
-    }
+    expect(bgColor).toBeTruthy();
+    expect(bgColor).not.toBe('rgba(0, 0, 0, 0)');
   });
 });

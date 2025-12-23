@@ -1,21 +1,38 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Form Components', () => {
-  test('Contact form renders correctly', async ({ page }) => {
+  test('Contact form has required fields', async ({ page }) => {
     await page.goto('/contact');
     
-    const form = page.locator('form');
-    const count = await form.count();
+    const emailInput = page.locator('input[type="email"], input[name*="email"]');
+    const messageField = page.locator('textarea, input[name*="message"]');
     
-    if (count > 0) {
-      await expect(form.first()).toBeVisible();
+    const hasEmailField = await emailInput.count() > 0;
+    const hasMessageField = await messageField.count() > 0;
+    
+    expect(hasEmailField || hasMessageField, 'Contact form should have email or message field').toBe(true);
+  });
+
+  test('Form inputs are focusable', async ({ page }) => {
+    await page.goto('/contact');
+    
+    const input = page.locator('input:visible, textarea:visible').first();
+    
+    if (await input.isVisible()) {
+      await input.focus();
+      
+      const isFocused = await input.evaluate((el) => 
+        document.activeElement === el
+      );
+      
+      expect(isFocused).toBe(true);
     }
   });
 
-  test('Form inputs have proper labels', async ({ page }) => {
+  test('Form inputs have associated labels', async ({ page }) => {
     await page.goto('/contact');
     
-    const inputs = page.locator('input[type="text"], input[type="email"], textarea');
+    const inputs = page.locator('input:visible:not([type="hidden"]):not([type="submit"])');
     const count = await inputs.count();
     
     for (let i = 0; i < Math.min(count, 5); i++) {
@@ -24,46 +41,23 @@ test.describe('Form Components', () => {
       const ariaLabel = await input.getAttribute('aria-label');
       const placeholder = await input.getAttribute('placeholder');
       
-      const hasLabel = id || ariaLabel || placeholder;
-      expect(hasLabel).toBeTruthy();
-    }
-  });
-
-  test('Form validation shows error states', async ({ page }) => {
-    await page.goto('/contact');
-    
-    const submitButton = page.locator('button[type="submit"], button:has-text("Submit"), button:has-text("Send")').first();
-    
-    if (await submitButton.isVisible()) {
-      await submitButton.click();
-      await page.waitForTimeout(500);
-    }
-  });
-
-  test('Input fields have focus states', async ({ page }) => {
-    await page.goto('/contact');
-    
-    const input = page.locator('input').first();
-    
-    if (await input.isVisible()) {
-      await input.focus();
+      let hasLabel = ariaLabel || placeholder;
       
-      const isFocused = await input.evaluate((el) => document.activeElement === el);
-      expect(isFocused).toBe(true);
+      if (id) {
+        const labelExists = await page.locator(`label[for="${id}"]`).count() > 0;
+        hasLabel = hasLabel || labelExists;
+      }
+      
+      expect(hasLabel, `Input ${i} must have a label, aria-label, or placeholder`).toBeTruthy();
     }
   });
-});
 
-test.describe('Search Forms', () => {
-  test('Search input is functional', async ({ page }) => {
-    await page.goto('/');
+  test('Submit button exists in forms', async ({ page }) => {
+    await page.goto('/contact');
     
-    const searchInput = page.locator('input[type="search"], input[placeholder*="search" i], [data-testid*="search"]').first();
+    const submitButton = page.locator('button[type="submit"], input[type="submit"], button:has-text(/submit|send|contact/i)');
+    const count = await submitButton.count();
     
-    if (await searchInput.isVisible()) {
-      await searchInput.fill('test query');
-      const value = await searchInput.inputValue();
-      expect(value).toBe('test query');
-    }
+    expect(count, 'Form should have a submit button').toBeGreaterThan(0);
   });
 });

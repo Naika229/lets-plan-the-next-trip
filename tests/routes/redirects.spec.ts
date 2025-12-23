@@ -1,42 +1,53 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Deprecated Route Redirects', () => {
-  const redirects = [
-    { from: '/plan-trip', to: '/example-experience', name: 'Plan Trip → Example Experience' },
-    { from: '/trip-planner', to: '/example-experience', name: 'Trip Planner → Example Experience' },
-  ];
+  test('/plan-trip redirects to /example-experience', async ({ page }) => {
+    await page.goto('/plan-trip');
+    await page.waitForURL('**/example-experience**', { timeout: 5000 });
+    
+    expect(page.url()).toContain('/example-experience');
+  });
 
-  for (const redirect of redirects) {
-    test(`${redirect.name} redirects correctly`, async ({ page }) => {
-      await page.goto(redirect.from);
-      
-      await page.waitForTimeout(1000);
-      
-      const currentUrl = page.url();
-      expect(currentUrl).toContain(redirect.to);
-    });
-  }
+  test('/trip-planner redirects to /example-experience', async ({ page }) => {
+    await page.goto('/trip-planner');
+    await page.waitForURL('**/example-experience**', { timeout: 5000 });
+    
+    expect(page.url()).toContain('/example-experience');
+  });
 });
 
-test.describe('Partner Route Protection', () => {
+test.describe('Protected Route Security', () => {
   const protectedRoutes = [
-    '/dashboard',
+    '/admin',
     '/analytics',
     '/qr-codes',
     '/partner-dashboard',
+    '/dashboard',
+    '/manage',
   ];
 
   for (const route of protectedRoutes) {
-    test(`Protected route ${route} requires authentication`, async ({ page }) => {
+    test(`${route} blocks unauthenticated access`, async ({ page }) => {
       const response = await page.goto(route);
+      const status = response?.status() || 200;
+      const finalUrl = page.url();
       
-      const currentUrl = page.url();
-      const isRedirectedToLogin = currentUrl.includes('login') || 
-                                   currentUrl.includes('auth') ||
-                                   currentUrl.includes('sign-in') ||
-                                   currentUrl === page.url();
+      const wasRedirectedToAuth = 
+        finalUrl.includes('login') || 
+        finalUrl.includes('auth') ||
+        finalUrl.includes('sign-in') ||
+        !finalUrl.includes(route);
       
-      expect(response?.status()).toBeLessThan(500);
+      const receivedUnauthorized = status === 401 || status === 403;
+      
+      const showsLoginPrompt = await page.locator('text=/sign in|log in|unauthorized|access denied|authentication required/i').count() > 0;
+      
+      const isSecure = wasRedirectedToAuth || receivedUnauthorized || showsLoginPrompt;
+      
+      expect(
+        isSecure,
+        `Protected route ${route} must redirect to login, return 401/403, or show login prompt. Got status ${status} at ${finalUrl}`
+      ).toBe(true);
     });
   }
 });

@@ -1,21 +1,19 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Footer Component', () => {
-  test('Footer is visible on main pages', async ({ page }) => {
+  test('Footer is present on page', async ({ page }) => {
     await page.goto('/');
     
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(300);
     
-    const footer = page.locator('footer, [data-testid*="footer"]');
-    
+    const footer = page.locator('footer');
     const count = await footer.count();
-    if (count > 0) {
-      await expect(footer.first()).toBeVisible();
-    }
+    
+    expect(count, 'Page should have footer element').toBeGreaterThan(0);
   });
 
-  test('Footer contains navigation links', async ({ page }) => {
+  test('Footer contains links', async ({ page }) => {
     await page.goto('/');
     
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
@@ -23,33 +21,22 @@ test.describe('Footer Component', () => {
     const footerLinks = page.locator('footer a');
     const count = await footerLinks.count();
     
-    expect(count).toBeGreaterThanOrEqual(0);
+    expect(count, 'Footer should have navigation links').toBeGreaterThan(0);
   });
 
-  test('Footer contains copyright information', async ({ page }) => {
+  test('Footer links are valid', async ({ page }) => {
     await page.goto('/');
     
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     
-    const copyright = page.locator('footer').getByText(/©|copyright|2024|2025|all rights reserved/i);
+    const footerLinks = page.locator('footer a');
+    const count = await footerLinks.count();
     
-    const count = await copyright.count();
-  });
-
-  test('Social links in footer work', async ({ page }) => {
-    await page.goto('/');
-    
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    
-    const socialLinks = page.locator('footer a[href*="twitter"], footer a[href*="linkedin"], footer a[href*="facebook"], footer a[href*="instagram"]');
-    
-    const count = await socialLinks.count();
-    if (count > 0) {
-      for (let i = 0; i < count; i++) {
-        const link = socialLinks.nth(i);
-        const href = await link.getAttribute('href');
-        expect(href).toBeTruthy();
-      }
+    for (let i = 0; i < Math.min(count, 5); i++) {
+      const link = footerLinks.nth(i);
+      const href = await link.getAttribute('href');
+      
+      expect(href, `Footer link ${i} should have href`).toBeTruthy();
     }
   });
 });

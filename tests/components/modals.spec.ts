@@ -1,57 +1,10 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Modal Components', () => {
-  test('Modals open when triggered', async ({ page }) => {
+test.describe('Modal/Dialog Components', () => {
+  test('Modals have proper ARIA attributes when open', async ({ page }) => {
     await page.goto('/');
     
-    const modalTrigger = page.locator('[data-testid*="modal-trigger"], button:has-text("Demo"), button:has-text("Contact")').first();
-    
-    if (await modalTrigger.isVisible()) {
-      await modalTrigger.click();
-      await page.waitForTimeout(500);
-      
-      const modal = page.locator('[role="dialog"], [data-state="open"], .fixed.inset-0');
-      const isOpen = await modal.isVisible().catch(() => false);
-    }
-  });
-
-  test('Modals close on escape key', async ({ page }) => {
-    await page.goto('/');
-    
-    const modalTrigger = page.locator('[data-testid*="modal"], button:has-text("Open")').first();
-    
-    if (await modalTrigger.isVisible()) {
-      await modalTrigger.click();
-      await page.waitForTimeout(300);
-      
-      await page.keyboard.press('Escape');
-      await page.waitForTimeout(300);
-    }
-  });
-
-  test('Modal overlay closes modal on click', async ({ page }) => {
-    await page.goto('/');
-    
-    const modalTrigger = page.locator('[data-testid*="modal"]').first();
-    
-    if (await modalTrigger.isVisible()) {
-      await modalTrigger.click();
-      await page.waitForTimeout(300);
-      
-      const overlay = page.locator('[data-testid*="overlay"], .fixed.inset-0.bg-black, [role="dialog"] + div');
-      
-      if (await overlay.isVisible()) {
-        await overlay.click({ position: { x: 10, y: 10 } });
-      }
-    }
-  });
-});
-
-test.describe('Dialog Components', () => {
-  test('Dialogs have proper ARIA attributes', async ({ page }) => {
-    await page.goto('/');
-    
-    const dialogTrigger = page.locator('button').first();
+    const dialogTrigger = page.locator('button[aria-haspopup="dialog"], [data-testid*="modal"]').first();
     
     if (await dialogTrigger.isVisible()) {
       await dialogTrigger.click();
@@ -61,8 +14,23 @@ test.describe('Dialog Components', () => {
       
       if (await dialog.isVisible()) {
         const ariaModal = await dialog.getAttribute('aria-modal');
-        expect(ariaModal === 'true' || ariaModal === null).toBeTruthy();
+        expect(ariaModal).toBe('true');
       }
+    }
+  });
+
+  test('Mobile menu opens on trigger', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('/');
+    
+    const menuTrigger = page.locator('button[aria-label*="menu" i], button:has(svg)').first();
+    
+    if (await menuTrigger.isVisible()) {
+      await menuTrigger.click();
+      await page.waitForTimeout(300);
+      
+      const menuVisible = await page.locator('[role="menu"], [role="dialog"], [data-state="open"]').count() > 0;
+      expect(menuVisible, 'Menu should open').toBe(true);
     }
   });
 });

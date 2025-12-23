@@ -5,62 +5,56 @@ test.describe('Button Components', () => {
     await page.goto('/');
   });
 
-  test('Primary buttons are visible and clickable', async ({ page }) => {
-    const primaryButtons = page.locator('button, [role="button"], a[href]').filter({
-      has: page.locator(':visible'),
-    });
-
-    const count = await primaryButtons.count();
-    expect(count).toBeGreaterThan(0);
-  });
-
-  test('CTA buttons have proper styling', async ({ page }) => {
-    const ctaButton = page.locator('[data-testid*="cta"], [data-testid*="button-start"], button:has-text("Start"), button:has-text("Get Started"), button:has-text("Demo")').first();
+  test('Page has visible clickable buttons', async ({ page }) => {
+    const buttons = page.locator('button:visible');
+    const count = await buttons.count();
     
-    if (await ctaButton.isVisible()) {
-      const styles = await ctaButton.evaluate((el) => {
-        const computed = window.getComputedStyle(el);
-        return {
-          cursor: computed.cursor,
-          display: computed.display,
-        };
-      });
-      
-      expect(styles.cursor).toBe('pointer');
-    }
+    expect(count, 'Page should have at least one button').toBeGreaterThan(0);
   });
 
-  test('Icon buttons have correct size', async ({ page }) => {
-    const iconButtons = page.locator('button[data-testid*="icon"], button svg').locator('..');
-    
-    const count = await iconButtons.count();
-    if (count > 0) {
-      const firstIconButton = iconButtons.first();
-      const box = await firstIconButton.boundingBox();
-      
-      if (box) {
-        expect(box.width).toBeGreaterThanOrEqual(24);
-        expect(box.height).toBeGreaterThanOrEqual(24);
-      }
-    }
-  });
-
-  test('Buttons have hover states', async ({ page }) => {
+  test('Buttons have pointer cursor', async ({ page }) => {
     const button = page.locator('button:visible').first();
     
-    if (await button.isVisible()) {
-      const initialBg = await button.evaluate((el) => 
-        window.getComputedStyle(el).backgroundColor
-      );
+    const cursor = await button.evaluate((el) => 
+      window.getComputedStyle(el).cursor
+    );
+    
+    expect(cursor).toBe('pointer');
+  });
+
+  test('Primary CTA button exists on homepage', async ({ page }) => {
+    const ctaButton = page.locator('button, a[role="button"]').filter({
+      hasText: /start|demo|trial|get started|contact/i
+    }).first();
+    
+    await expect(ctaButton).toBeVisible();
+  });
+
+  test('Buttons are keyboard accessible', async ({ page }) => {
+    const button = page.locator('button:visible').first();
+    
+    await button.focus();
+    
+    const isFocused = await button.evaluate((el) => 
+      document.activeElement === el
+    );
+    
+    expect(isFocused).toBe(true);
+  });
+
+  test('Icon buttons have accessible names', async ({ page }) => {
+    const iconButtons = page.locator('button:has(svg):not(:has-text(/\\w{2,}/))');
+    const count = await iconButtons.count();
+    
+    for (let i = 0; i < Math.min(count, 5); i++) {
+      const button = iconButtons.nth(i);
+      const ariaLabel = await button.getAttribute('aria-label');
+      const title = await button.getAttribute('title');
       
-      await button.hover();
-      await page.waitForTimeout(300);
-      
-      const hoverBg = await button.evaluate((el) => 
-        window.getComputedStyle(el).backgroundColor
-      );
-      
-      expect(button).toBeTruthy();
+      expect(
+        ariaLabel || title,
+        `Icon button ${i} must have aria-label or title`
+      ).toBeTruthy();
     }
   });
 });

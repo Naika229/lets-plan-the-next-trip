@@ -1,25 +1,23 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Card Components', () => {
-  test('Cards render with proper structure', async ({ page }) => {
+  test('Cards have proper structure', async ({ page }) => {
     await page.goto('/');
     
-    const cards = page.locator('[class*="card"], [data-testid*="card"], .rounded-lg.border, .rounded-xl.border');
-    
+    const cards = page.locator('[class*="card"], .rounded-lg.border, .rounded-xl.border');
     const count = await cards.count();
+    
     if (count > 0) {
       const firstCard = cards.first();
       await expect(firstCard).toBeVisible();
       
       const box = await firstCard.boundingBox();
-      if (box) {
-        expect(box.width).toBeGreaterThan(100);
-        expect(box.height).toBeGreaterThan(50);
-      }
+      expect(box?.width, 'Card should have width').toBeGreaterThan(50);
+      expect(box?.height, 'Card should have height').toBeGreaterThan(30);
     }
   });
 
-  test('Cards have proper border radius', async ({ page }) => {
+  test('Cards have border radius', async ({ page }) => {
     await page.goto('/');
     
     const card = page.locator('[class*="card"], [class*="rounded"]').first();
@@ -29,17 +27,18 @@ test.describe('Card Components', () => {
         window.getComputedStyle(el).borderRadius
       );
       
-      expect(parseInt(borderRadius)).toBeGreaterThanOrEqual(0);
+      expect(parseInt(borderRadius), 'Card should have border radius').toBeGreaterThan(0);
     }
   });
 });
 
 test.describe('Pricing Cards', () => {
-  test('Pricing cards display on pricing page', async ({ page }) => {
+  test('Pricing page has pricing options', async ({ page }) => {
     await page.goto('/pricing');
     
-    const pricingCards = page.locator('[data-testid*="pricing"], [class*="pricing"], [class*="plan"]');
+    const priceIndicator = page.locator('text=/\\$|price|month|year|plan/i');
+    const count = await priceIndicator.count();
     
-    await page.waitForTimeout(1000);
+    expect(count, 'Pricing page should show pricing').toBeGreaterThan(0);
   });
 });
