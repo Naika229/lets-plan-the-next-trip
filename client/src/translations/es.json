@@ -47,7 +47,38 @@
     }
   },
   "hero": {
+    "title": "Bienvenido a Plan The Next Trip",
+    "subtitle": "Descubre la magia de Puerto Rico con planificacion de viajes impulsada por IA. Desde playas pristinas hasta sitios historicos, crea tu itinerario perfecto.",
     "startPlanning": "Comenzar a Planificar"
+  },
+  "home": {
+    "mainTitle": "Descubre Puerto Rico",
+    "exploreMunicipality": "Explora por municipio",
+    "featuredMunicipality": "Municipio Destacado",
+    "santaIsabelDesc": "Conocido como la Tierra de Campeones, descubre agricultura, cultura y belleza costera.",
+    "planYourVisit": "Planifica tu Visita",
+    "watchVideos": "Ver Videos",
+    "aiPoweredFeatures": "Funciones de Viaje con IA",
+    "aiPoweredFeaturesDesc": "Todo lo que necesitas para planificar tu aventura perfecta en Puerto Rico, impulsado por inteligencia artificial.",
+    "mustSeeAttractions": "Atracciones Imperdibles",
+    "mustSeeAttractionsDesc": "Descubre lugares iconicos, joyas ocultas y tesoros culturales en toda la isla.",
+    "adventureActivities": "Actividades de Aventura",
+    "adventureActivitiesDesc": "Desde surf hasta senderismo, encuentra experiencias emocionantes al aire libre para todos los niveles.",
+    "weatherForecasts": "Pronostico del Tiempo",
+    "weatherForecastsDesc": "Planifica con anticipacion con predicciones meteorologicas precisas para tus fechas de viaje.",
+    "currencyRates": "Tasas de Cambio",
+    "currencyRatesDesc": "Consulta las tasas de cambio actuales y administra tu presupuesto de viaje efectivamente.",
+    "videoInspiration": "Inspiracion en Video",
+    "videoInspirationDesc": "Mira videos de viaje seleccionados para inspirar tu proxima aventura.",
+    "aiItineraries": "Itinerarios con IA",
+    "aiItinerariesDesc": "Obten planes de viaje dia a dia personalizados creados por inteligencia artificial.",
+    "prTravelVideos": "Videos de Viaje de Puerto Rico",
+    "prTravelVideosDesc": "Inspirate con los mejores creadores de contenido de viaje explorando la isla.",
+    "viewMoreVideos": "Ver Mas Videos",
+    "exploreAll78": "Explora los 78 Municipios",
+    "exploreAll78Desc": "Desde las montanas de Jayuya hasta las playas de Rincon, descubre cada rincon de la isla.",
+    "funFact": "Dato Curioso",
+    "funFactCordero": "Puerto Rico ha producido mas campeones mundiales de boxeo per capita que cualquier otra nacion!"
   },
   "homeSaas": {
     "badge": "Infraestructura de Experiencias con IA",

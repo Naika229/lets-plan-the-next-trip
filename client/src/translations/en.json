@@ -47,7 +47,38 @@
     }
   },
   "hero": {
+    "title": "Welcome to Plan The Next Trip",
+    "subtitle": "Discover the magic of Puerto Rico with AI-powered trip planning. From pristine beaches to historic sites, create your perfect itinerary.",
     "startPlanning": "Start Planning"
+  },
+  "home": {
+    "mainTitle": "Discover Puerto Rico",
+    "exploreMunicipality": "Explore by municipality",
+    "featuredMunicipality": "Featured Municipality",
+    "santaIsabelDesc": "Known as the Land of Champions, discover agriculture, culture, and coastal beauty.",
+    "planYourVisit": "Plan Your Visit",
+    "watchVideos": "Watch Videos",
+    "aiPoweredFeatures": "AI-Powered Travel Features",
+    "aiPoweredFeaturesDesc": "Everything you need to plan your perfect Puerto Rico adventure, powered by artificial intelligence.",
+    "mustSeeAttractions": "Must-See Attractions",
+    "mustSeeAttractionsDesc": "Discover iconic landmarks, hidden gems, and cultural treasures across the island.",
+    "adventureActivities": "Adventure Activities",
+    "adventureActivitiesDesc": "From surfing to hiking, find thrilling outdoor experiences for every skill level.",
+    "weatherForecasts": "Weather Forecasts",
+    "weatherForecastsDesc": "Plan ahead with accurate weather predictions for your travel dates.",
+    "currencyRates": "Currency Rates",
+    "currencyRatesDesc": "Check current exchange rates and manage your travel budget effectively.",
+    "videoInspiration": "Video Inspiration",
+    "videoInspirationDesc": "Watch curated travel videos to inspire your next adventure.",
+    "aiItineraries": "AI Itineraries",
+    "aiItinerariesDesc": "Get personalized day-by-day trip plans created by artificial intelligence.",
+    "prTravelVideos": "Puerto Rico Travel Videos",
+    "prTravelVideosDesc": "Get inspired by the best travel content creators exploring the island.",
+    "viewMoreVideos": "View More Videos",
+    "exploreAll78": "Explore All 78 Municipalities",
+    "exploreAll78Desc": "From the mountains of Jayuya to the beaches of Rincon, discover every corner of the island.",
+    "funFact": "Fun Fact",
+    "funFactCordero": "Puerto Rico has produced more world boxing champions per capita than any other nation!"
   },
   "homeSaas": {
     "badge": "AI-Powered Experience Infrastructure",

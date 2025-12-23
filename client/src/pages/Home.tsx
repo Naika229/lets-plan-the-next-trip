@@ -176,21 +176,37 @@ export function Home() {
         
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <h1 className="speakable-content font-serif text-5xl font-bold tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl" data-speakable="true">
-            {t("home.mainTitle")}
+            {isPartnerSite && partner?.defaultDestination ? partner.defaultDestination : t("home.mainTitle")}
           </h1>
           
           <p className="mx-auto mt-6 max-w-xl text-base text-white/90 sm:text-lg">
-            {t("hero.subtitle")}
+            {isPartnerSite && partner?.branding ? 
+              (language === 'es' ? partner.branding.tagline_es || partner.branding.tagline : partner.branding.tagline_en || partner.branding.tagline) || partner.description
+              : t("hero.subtitle")}
           </p>
           
           <div className="mx-auto mt-6 inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/10 px-4 sm:px-6 py-2 backdrop-blur-sm">
             <Sparkles className="h-4 w-4 text-yellow-300 shrink-0" />
             <span className="text-sm font-medium text-white text-center">
-              <span className="block sm:inline">"La Isla del Encanto"</span>
-              {language === 'en' && (
+              {isPartnerSite && partner?.branding?.tagline_es ? (
                 <>
-                  <span className="hidden sm:inline"> - </span>
-                  <span className="block sm:inline text-white/80">The Island of Enchantment</span>
+                  <span className="block sm:inline">"{partner.branding.tagline_es}"</span>
+                  {language === 'en' && partner.branding.tagline_en && (
+                    <>
+                      <span className="hidden sm:inline"> - </span>
+                      <span className="block sm:inline text-white/80">{partner.branding.tagline_en}</span>
+                    </>
+                  )}
+                </>
+              ) : (
+                <>
+                  <span className="block sm:inline">"La Isla del Encanto"</span>
+                  {language === 'en' && (
+                    <>
+                      <span className="hidden sm:inline"> - </span>
+                      <span className="block sm:inline text-white/80">The Island of Enchantment</span>
+                    </>
+                  )}
                 </>
               )}
             </span>
@@ -202,7 +218,7 @@ export function Home() {
               size="lg" 
               className="h-14 rounded-full px-10 text-lg" 
               data-testid="button-start-planning"
-              onClick={() => navigate("/plan?destination=Puerto%20Rico&new=true")}
+              onClick={() => navigate(`/plan?destination=${encodeURIComponent(isPartnerSite && partner?.defaultDestination ? partner.defaultDestination : "Puerto Rico")}&new=true`)}
             >
               {t("hero.startPlanning")}
               <ArrowRight className="ml-2 h-5 w-5" />
