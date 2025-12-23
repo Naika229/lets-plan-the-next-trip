@@ -202,11 +202,11 @@ function renderRecommendations(recommendations) {
   }
   
   container.innerHTML = recommendations.map(rec => `
-    <div class="recommendation-card priority-${rec.priority}" data-type="${rec.type}" data-testid="card-recommendation-${rec.id}">
+    <div class="recommendation-card priority-${escapeAttr(rec.priority)}" data-type="${escapeAttr(rec.type)}" data-testid="card-recommendation-${escapeAttr(rec.id)}">
       <div class="rec-header">
         <h3 class="rec-title">${escapeHtml(rec.title)}</h3>
         <div class="rec-badges">
-          <span class="rec-badge priority-${rec.priority}">${rec.priority}</span>
+          <span class="rec-badge priority-${escapeAttr(rec.priority)}">${escapeHtml(rec.priority)}</span>
           <span class="rec-badge type">${formatType(rec.type)}</span>
           ${rec.aiGenerated ? '<span class="rec-badge type">AI</span>' : ''}
         </div>
@@ -218,14 +218,14 @@ function renderRecommendations(recommendations) {
             <div class="rec-metrics">
               <div class="rec-metric">
                 <span class="metric-label">${escapeHtml(rec.metric)}</span>
-                <span class="metric-value">${rec.metricValue !== undefined ? rec.metricValue : '--'}${rec.metric.includes('Rate') || rec.metric.includes('Depth') ? '%' : ''}</span>
+                <span class="metric-value">${escapeHtml(rec.metricValue !== undefined ? String(rec.metricValue) : '--')}${rec.metric.includes('Rate') || rec.metric.includes('Depth') ? '%' : ''}</span>
               </div>
             </div>
           ` : ''}
           ${rec.impact ? `<div class="rec-impact">${escapeHtml(rec.impact)}</div>` : ''}
         </div>
         ${rec.actionUrl ? `
-          <a href="${rec.actionUrl}" class="rec-action" data-testid="link-action-${rec.id}">
+          <a href="${sanitizeUrl(rec.actionUrl)}" class="rec-action" data-testid="link-action-${escapeAttr(rec.id)}">
             ${escapeHtml(rec.actionLabel || 'Take Action')}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -268,6 +268,22 @@ function escapeHtml(text) {
   const div = document.createElement('div');
   div.textContent = text;
   return div.innerHTML;
+}
+
+function escapeAttr(value) {
+  if (value === null || value === undefined) return '';
+  return String(value).replace(/[&"'<>]/g, c => ({
+    '&': '&amp;', '"': '&quot;', "'": '&#39;', '<': '&lt;', '>': '&gt;'
+  }[c]));
+}
+
+function sanitizeUrl(url) {
+  if (!url) return '';
+  const trimmed = url.trim().toLowerCase();
+  if (trimmed.startsWith('javascript:') || trimmed.startsWith('data:') || trimmed.startsWith('vbscript:')) {
+    return '';
+  }
+  return escapeAttr(url);
 }
 
 function formatType(type) {
