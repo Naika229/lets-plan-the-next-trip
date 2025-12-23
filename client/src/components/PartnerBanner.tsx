@@ -98,7 +98,7 @@ export function PartnerBanner() {
               <MapPin className="h-4 w-4 text-white/80" />
               <span className="text-sm text-white/80">{language === "es" ? "Destacados:" : "Featured:"}</span>
               {partner.featuredTowns.slice(0, 4).map((town) => (
-                <Link key={town} href={`/partner/${partner.subdomain}/plan?destination=${encodeURIComponent(town)}`}>
+                <Link key={town} href={`/example-experience?destination=${encodeURIComponent(town)}`}>
                   <Badge 
                     variant="secondary" 
                     className="bg-white/20 text-white border-0 text-xs cursor-pointer hover:bg-white/30"
@@ -111,7 +111,7 @@ export function PartnerBanner() {
           )}
 
           <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
-            <Link href={partner.defaultDestination ? `/partner/${partner.subdomain}/plan?destination=${encodeURIComponent(partner.defaultDestination)}` : `/partner/${partner.subdomain}/plan`}>
+            <Link href={partner.defaultDestination ? `/example-experience?destination=${encodeURIComponent(partner.defaultDestination)}` : `/example-experience`}>
               <Button 
                 size="default" 
                 variant="outline"

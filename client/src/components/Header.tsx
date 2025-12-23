@@ -48,7 +48,7 @@ export function Header() {
   ];
 
   const partnerHomeUrl = partner ? `/partner/${partner.subdomain}` : "/";
-  const partnerPlanUrl = partner ? `/partner/${partner.subdomain}/plan` : "/plan";
+  const partnerPlanUrl = "/example-experience";
 
   if (isPartnerSite && partner) {
     return (
