@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Switch, Route, useParams, useLocation } from "wouter";
+import { Switch, Route, useParams, useLocation, Redirect } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -14,6 +14,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { LanguageSelectionModal } from "@/components/LanguageSelectionModal";
 import { AppSEO } from "@/components/AppSEO";
 import { usePageTracking } from "@/hooks/usePageTracking";
+import { RouteGuard, RouteRedirect } from "@/components/RouteGuard";
 import { Home } from "@/pages/Home";
 import { HomeSaaS } from "@/pages/HomeSaaS";
 import { ForPartners } from "@/pages/ForPartners";
@@ -25,7 +26,6 @@ import { AIFeatures } from "@/pages/AIFeatures";
 import { VerticalLanding } from "@/pages/VerticalLanding";
 import { Solutions } from "@/pages/Solutions";
 import { Plan } from "@/pages/Plan";
-import { Destinations } from "@/pages/Destinations";
 import { Inspiration } from "@/pages/Inspiration";
 import { FAQs } from "@/pages/FAQs";
 import Privacy from "@/pages/Privacy";
@@ -48,6 +48,11 @@ import OteroFlyer from "@/pages/OteroFlyer";
 import TweedFlyer from "@/pages/TweedFlyer";
 import NotFound from "@/pages/not-found";
 import { partners } from "@/lib/partners";
+
+function SpanishSolutionsRedirect() {
+  const params = useParams<{ vertical: string }>();
+  return <Redirect to={`/solutions/${params.vertical || ""}`} />;
+}
 
 function PartnerPage() {
   const params = useParams<{ partnerName: string; rest?: string }>();
@@ -73,8 +78,6 @@ function PartnerPage() {
       return <SavedTrips />;
     case "/retrieve":
       return <RetrieveTrip />;
-    case "/destinations":
-      return <Destinations />;
     case "/inspiration":
       return <Inspiration />;
     case "/faqs":
@@ -106,11 +109,30 @@ function Router() {
     <Switch>
       <Route path="/" component={HomeSaaS} />
       <Route path="/example-experience" component={ExampleExperience} />
+      
+      {/* Consumer routes kept for partner sites but redirect to enterprise alternatives from main site */}
       <Route path="/plan" component={Plan} />
       <Route path="/my-trips" component={SavedTrips} />
       <Route path="/retrieve" component={RetrieveTrip} />
-      <Route path="/destinations" component={Destinations} />
       <Route path="/inspiration" component={Inspiration} />
+      
+      {/* Legacy route redirects */}
+      <Route path="/destinations">{() => <Redirect to="/solutions/cities" />}</Route>
+      <Route path="/plan-trip">{() => <Redirect to="/example-experience" />}</Route>
+      <Route path="/trip-planner">{() => <Redirect to="/example-experience" />}</Route>
+      <Route path="/start-planning">{() => <Redirect to="/example-experience" />}</Route>
+      
+      {/* Spanish route support */}
+      <Route path="/es">{() => <Redirect to="/" />}</Route>
+      <Route path="/es/platform">{() => <Redirect to="/platform" />}</Route>
+      <Route path="/es/solutions">{() => <Redirect to="/solutions" />}</Route>
+      <Route path="/es/solutions/:vertical" component={SpanishSolutionsRedirect} />
+      <Route path="/es/pricing">{() => <Redirect to="/pricing" />}</Route>
+      <Route path="/es/demo">{() => <Redirect to="/demo" />}</Route>
+      <Route path="/es/docs">{() => <Redirect to="/docs" />}</Route>
+      <Route path="/es/contact">{() => <Redirect to="/contact" />}</Route>
+      <Route path="/es/start-trial">{() => <Redirect to="/start-trial" />}</Route>
+      <Route path="/es/example-experience">{() => <Redirect to="/example-experience" />}</Route>
       <Route path="/faqs" component={FAQs} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
@@ -128,12 +150,65 @@ function Router() {
       <Route path="/solutions" component={Solutions} />
       <Route path="/solutions/:vertical" component={VerticalLanding} />
       <Route path="/use-cases/:vertical" component={UseCase} />
-      <Route path="/admin" component={Admin} />
-      <Route path="/analytics" component={Analytics} />
-      <Route path="/qr-codes" component={QRCodes} />
+      <Route path="/admin">
+        {() => (
+          <RouteGuard requireAdmin>
+            <Admin />
+          </RouteGuard>
+        )}
+      </Route>
+      <Route path="/analytics">
+        {() => (
+          <RouteGuard requirePartner>
+            <Analytics />
+          </RouteGuard>
+        )}
+      </Route>
+      <Route path="/qr-codes">
+        {() => (
+          <RouteGuard requirePartner>
+            <QRCodes />
+          </RouteGuard>
+        )}
+      </Route>
       <Route path="/partner-login" component={PartnerLogin} />
-      <Route path="/partner-dashboard" component={PartnerDashboard} />
-      <Route path="/partner-dashboard/team" component={TeamManagement} />
+      <Route path="/partner-dashboard">
+        {() => (
+          <RouteGuard requirePartner>
+            <PartnerDashboard />
+          </RouteGuard>
+        )}
+      </Route>
+      <Route path="/partner-dashboard/team">
+        {() => (
+          <RouteGuard requirePartner>
+            <TeamManagement />
+          </RouteGuard>
+        )}
+      </Route>
+      
+      {/* Enterprise route aliases with guards */}
+      <Route path="/dashboard">
+        {() => (
+          <RouteGuard requirePartner>
+            <PartnerDashboard />
+          </RouteGuard>
+        )}
+      </Route>
+      <Route path="/tenant">
+        {() => (
+          <RouteGuard requirePartner>
+            <PartnerDashboard />
+          </RouteGuard>
+        )}
+      </Route>
+      <Route path="/manage">
+        {() => (
+          <RouteGuard requirePartner>
+            <PartnerDashboard />
+          </RouteGuard>
+        )}
+      </Route>
       <Route path="/flyer/otero" component={OteroFlyer} />
       <Route path="/flyer/tweed" component={TweedFlyer} />
       <Route path="/partner/:partnerName" component={PartnerPage} />

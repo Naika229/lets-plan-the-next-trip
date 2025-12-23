@@ -7,13 +7,14 @@ import {
   detectTenantFromUrl,
 } from "@/lib/theme";
 
-type ThemeMode = "light" | "dark";
+type ThemeMode = "light" | "dark" | "system" | "tenant";
 
 interface ThemeContextType {
   theme: ThemeMode;
+  resolvedTheme: "light" | "dark";
   themeTokens: ThemeTokens;
   tenantId: TenantId;
-  toggleTheme: () => void;
+  hasTenant: boolean;
   setTheme: (theme: ThemeMode) => void;
   setTenantId: (id: TenantId) => void;
 }
@@ -25,14 +26,20 @@ interface ThemeProviderProps {
   defaultTenantId?: TenantId;
 }
 
+function getSystemTheme(): "light" | "dark" {
+  if (typeof window === "undefined") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
 export function ThemeProvider({ children, defaultTenantId }: ThemeProviderProps) {
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem("theme") as ThemeMode;
-      if (stored) return stored;
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      if (stored && ["light", "dark", "system", "tenant"].includes(stored)) {
+        return stored;
+      }
     }
-    return "light";
+    return "system";
   });
 
   const [tenantId, setTenantId] = useState<TenantId>(
@@ -43,6 +50,14 @@ export function ThemeProvider({ children, defaultTenantId }: ThemeProviderProps)
     getMergedTheme(tenantId)
   );
 
+  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">(() => {
+    if (theme === "system") return getSystemTheme();
+    if (theme === "tenant") return "light";
+    return theme;
+  });
+
+  const hasTenant = tenantId !== "default";
+
   useEffect(() => {
     const newTheme = getMergedTheme(tenantId);
     setThemeTokens(newTheme);
@@ -50,18 +65,45 @@ export function ThemeProvider({ children, defaultTenantId }: ThemeProviderProps)
   }, [tenantId]);
 
   useEffect(() => {
+    let resolved: "light" | "dark";
+    
+    if (theme === "system") {
+      resolved = getSystemTheme();
+    } else if (theme === "tenant") {
+      resolved = "light";
+    } else {
+      resolved = theme;
+    }
+    
+    setResolvedTheme(resolved);
+    
     const root = document.documentElement;
-    if (theme === "dark") {
+    if (resolved === "dark") {
       root.classList.add("dark");
     } else {
       root.classList.remove("dark");
     }
+    
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setThemeState((prev) => (prev === "light" ? "dark" : "light"));
-  };
+  useEffect(() => {
+    if (theme !== "system") return;
+    
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleChange = (e: MediaQueryListEvent) => {
+      setResolvedTheme(e.matches ? "dark" : "light");
+      const root = document.documentElement;
+      if (e.matches) {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
+    };
+    
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, [theme]);
 
   const setTheme = (newTheme: ThemeMode) => {
     setThemeState(newTheme);
@@ -71,9 +113,10 @@ export function ThemeProvider({ children, defaultTenantId }: ThemeProviderProps)
     <ThemeContext.Provider
       value={{
         theme,
+        resolvedTheme,
         themeTokens,
         tenantId,
-        toggleTheme,
+        hasTenant,
         setTheme,
         setTenantId,
       }}

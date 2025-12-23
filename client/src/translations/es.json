@@ -1476,6 +1476,14 @@
       "collapseMenu": "Colapsar menu"
     }
   },
+  "theme": {
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema",
+    "tenant": "Tema de Socio",
+    "switchTheme": "Cambiar tema",
+    "appearance": "Apariencia"
+  },
   "preview": {
     "title": "Vista Previa de Marca",
     "subtitle": "Previsualiza como lucira tu experiencia de marca para los visitantes",

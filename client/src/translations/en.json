@@ -1476,6 +1476,14 @@
       "collapseMenu": "Collapse menu"
     }
   },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "tenant": "Tenant Theme",
+    "switchTheme": "Switch theme",
+    "appearance": "Appearance"
+  },
   "preview": {
     "title": "Brand Preview",
     "subtitle": "Preview how your branded experience will look to visitors",

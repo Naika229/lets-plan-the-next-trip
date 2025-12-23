@@ -1,8 +1,9 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/lib/theme-context";
-import { Moon, Sun, Menu, X, ChevronDown, Plane, Building, Calendar, GraduationCap, MapPin, Bot, Layers, Globe, Languages, QrCode, BarChart3, ArrowLeft } from "lucide-react";
+import { Menu, X, ChevronDown, Plane, Building, Calendar, GraduationCap, MapPin, Bot, Layers, Globe, Languages, QrCode, BarChart3, ArrowLeft } from "lucide-react";
 import { useState } from "react";
+import { ThemeSwitcher, ThemeSwitcherMobile } from "@/components/ThemeSwitcher";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -16,7 +17,7 @@ import { usePartner } from "@/contexts/PartnerContext";
 import { cn } from "@/lib/utils";
 
 export function Header() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const { language, setLanguage, t } = useLanguage();
   const { partner, isPartnerSite } = usePartner();
   const [location, setLocation] = useLocation();
@@ -108,19 +109,7 @@ export function Header() {
                 </button>
               </div>
 
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={toggleTheme}
-                aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-                data-testid="button-theme-toggle"
-              >
-                {theme === "light" ? (
-                  <Moon className="h-5 w-5" />
-                ) : (
-                  <Sun className="h-5 w-5" />
-                )}
-              </Button>
+              <ThemeSwitcher data-testid="button-theme-toggle" />
 
               <Button
                 variant="ghost"
@@ -137,7 +126,7 @@ export function Header() {
 
           {mobileMenuOpen && (
             <nav className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-50 shadow-lg" role="navigation">
-              <div className="flex flex-col gap-2 px-4">
+              <div className="flex flex-col gap-3 px-4">
                 <Button asChild variant="default" className="w-full">
                   <Link 
                     href={partnerPlanUrl}
@@ -148,6 +137,7 @@ export function Header() {
                     {t("nav.plan")}
                   </Link>
                 </Button>
+                <ThemeSwitcherMobile />
               </div>
             </nav>
           )}
@@ -333,19 +323,7 @@ export function Header() {
               </Button>
             </div>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-              data-testid="button-theme-toggle"
-            >
-              {theme === "light" ? (
-                <Moon className="h-5 w-5" />
-              ) : (
-                <Sun className="h-5 w-5" />
-              )}
-            </Button>
+            <ThemeSwitcher data-testid="button-theme-toggle" />
 
             <Button
               variant="ghost"
@@ -456,6 +434,10 @@ export function Header() {
                 >
                   {t("nav.demo")}
                 </Link>
+              </div>
+
+              <div className="px-4 py-3 border-t border-border">
+                <ThemeSwitcherMobile />
               </div>
 
             </div>

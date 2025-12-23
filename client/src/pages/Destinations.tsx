@@ -159,7 +159,7 @@ export function Destinations() {
                     rel="noopener noreferrer"
                     onClick={(e) => {
                       e.stopPropagation();
-                      setVideoRedirectContext("/destinations");
+                      setVideoRedirectContext("/solutions/cities");
                     }}
                   >
                     <Button variant="outline" size="sm" className="w-full">

@@ -1,0 +1,161 @@
+Perform a full-site audit to ensure the entire platform is consistent with an enterprise SaaS product. Remove all consumer-facing language, enforce translation keys, enforce theme tokens, and ensure all routing, CTAs, and components align with the updated system.
+
+-----------------------------------------
+AUDIT SCOPE
+-----------------------------------------
+
+Audit ALL files across:
+
+- Pages
+- Components
+- Layouts
+- Navigation
+- Footer
+- Modals
+- Forms
+- Hooks
+- Utilities
+- Theme system
+- Tenant system
+- Translation files
+
+-----------------------------------------
+AUDIT REQUIREMENTS
+-----------------------------------------
+
+1. REMOVE ALL CONSUMER-FACING LANGUAGE
+   Search for and remove any text referencing:
+   - “trip planner”
+   - “plan your trip”
+   - “destinations”
+   - “Puerto Rico”
+   - “travel tips”
+   - “vacation”
+   - “start planning”
+   - “itinerary builder”
+   Replace with enterprise SaaS language:
+   - “experience”
+   - “journey”
+   - “route”
+   - “organization”
+   - “partner”
+   - “tenant”
+   - “participant”
+
+2. ENFORCE TRANSLATION KEYS
+   - No hardcoded text anywhere.
+   - Every string must use t("...").
+   - Add missing keys to EN + ES files.
+   - Remove unused keys.
+
+3. ENFORCE THEME TOKENS
+   Replace ALL hardcoded:
+   - colors (#hex, rgb)
+   - spacing (px)
+   - font sizes
+   - shadows
+   - radii
+   - inline styles
+   With theme tokens:
+   - colors.primary
+   - spacing.md
+   - typography.h2
+   - radius.md
+   - shadows.sm
+
+4. ENFORCE MULTI-TENANT BRANDING
+   - All components must accept tenant overrides.
+   - No hardcoded logos.
+   - No hardcoded brand colors.
+   - Tenant theme must merge with base theme.
+
+5. ENFORCE ROUTING CONSISTENCY
+   Replace outdated routes:
+   - /plan-trip → /example-experience
+   - /trip-planner → /example-experience
+   - /start-planning → /example-experience
+   - /destinations → /solutions/cities
+
+   Ensure all CTAs use:
+   - /platform
+   - /solutions
+   - /partners
+   - /pricing
+   - /demo
+   - /example-experience
+   - /start-trial
+   - /docs
+   - /contact
+
+6. AUDIT NAVIGATION & FOOTER
+   - Ensure nav + footer match the new SaaS structure.
+   - Ensure bilingual support.
+   - Ensure theme tokens.
+   - Ensure correct routing.
+
+7. AUDIT ALL PAGE TEMPLATES
+   Ensure every page uses:
+   - Updated hero structure
+   - Updated CTAs
+   - Updated enterprise messaging
+   - Updated translation keys
+   - Updated theme tokens
+   - Updated component library
+
+8. AUDIT COMPONENT LIBRARY
+   Ensure all components:
+   - Use theme tokens
+   - Use translation keys
+   - Support tenant overrides
+   - Are accessible (ARIA, focus states)
+   - Have consistent API patterns
+
+9. AUDIT DARK MODE
+   - Ensure all components switch correctly.
+   - Ensure no hardcoded light/dark colors remain.
+
+10. AUDIT MOBILE RESPONSIVENESS
+   - Ensure all updated components remain responsive.
+   - Ensure spacing tokens scale correctly.
+
+11. AUDIT SEO & METADATA
+   - Ensure titles, descriptions, and OG tags reflect SaaS positioning.
+   - Remove any travel-blog style metadata.
+
+12. AUDIT FILE CLEANUP
+   Remove:
+   - Unused components
+   - Old pages
+   - Old translation keys
+   - Old CSS files
+   - Deprecated utilities
+
+-----------------------------------------
+FINAL VALIDATION
+-----------------------------------------
+
+After updates, validate:
+
+1. Every page loads with:
+   - Correct theme
+   - Correct tenant overrides
+   - Correct translation keys
+   - Correct routing
+   - No consumer-facing language
+
+2. Every component uses:
+   - Theme tokens
+   - Translation keys
+   - Tenant overrides
+
+3. The entire platform feels:
+   - Enterprise SaaS
+   - Multi-tenant
+   - White-label ready
+   - Bilingual
+   - Consistent
+   - Acquisition-ready
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------

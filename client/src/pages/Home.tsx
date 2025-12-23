@@ -95,14 +95,14 @@ export function Home() {
       icon: Camera,
       title: t("home.mustSeeAttractions"),
       description: t("home.mustSeeAttractionsDesc"),
-      link: "/destinations",
+      link: "/solutions/cities",
       external: false,
     },
     {
       icon: Compass,
       title: t("home.adventureActivities"),
       description: t("home.adventureActivitiesDesc"),
-      link: "/destinations?tag=adventure",
+      link: "/solutions/cities",
       external: false,
     },
     {

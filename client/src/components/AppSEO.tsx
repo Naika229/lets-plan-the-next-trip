@@ -28,11 +28,11 @@ const pageSEO: Record<string, PageSEO> = {
     description: "Discover Puerto Rico with AI-powered itineraries, real-time weather, and local guides. Plan your perfect adventure.",
     descriptionEs: "Descubre Puerto Rico con itinerarios de IA, clima en tiempo real y guias locales. Planifica tu aventura perfecta.",
   },
-  "/destinations": {
-    title: "Destinations - Explore Puerto Rico",
-    titleEs: "Destinos - Explora Puerto Rico",
-    description: "Explore 78 municipalities and hundreds of attractions across Puerto Rico. Find beaches, mountains, culture, and adventure.",
-    descriptionEs: "Explora 78 municipios y cientos de atracciones en Puerto Rico. Encuentra playas, montanas, cultura y aventura.",
+  "/solutions/cities": {
+    title: "Cities & Tourism - Destination Solutions",
+    titleEs: "Ciudades y Turismo - Soluciones para Destinos",
+    description: "White-label trip planning for cities, DMOs, and tourism programs. Engage visitors with AI-powered itineraries.",
+    descriptionEs: "Planificacion de viajes de marca blanca para ciudades, DMOs y programas turisticos. Involucra a los visitantes con itinerarios impulsados por IA.",
   },
   "/plan": {
     title: "Plan Your Trip - AI Itinerary Builder",
@@ -216,7 +216,7 @@ export function AppSEO() {
       inLanguage: isSpanish ? "es-PR" : "en-US",
       potentialAction: {
         "@type": "SearchAction",
-        target: `${BASE_URL}/destinations?q={search_term_string}`,
+        target: `${BASE_URL}/solutions/cities?q={search_term_string}`,
         "query-input": "required name=search_term_string",
       },
     };

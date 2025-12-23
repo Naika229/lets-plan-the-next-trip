@@ -68,7 +68,7 @@ function generateStructuredData(partner: PartnerConfig | null, locale: "en" | "e
     inLanguage: locale === "es" ? "es-PR" : "en-US",
     potentialAction: {
       "@type": "SearchAction",
-      target: `${BASE_URL}/destinations?q={search_term_string}`,
+      target: `${BASE_URL}/solutions/cities?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };
