@@ -16,7 +16,7 @@ interface TierConfig {
 const tiers: TierConfig[] = [
   { key: "starter", variant: "outline", popular: false, featureCount: 5, ctaLink: "/for-partners" },
   { key: "growth", variant: "default", popular: true, featureCount: 6, ctaLink: "/contact" },
-  { key: "enterprise", variant: "outline", popular: false, featureCount: 7, ctaLink: "/demo" },
+  { key: "enterprise", variant: "outline", popular: false, featureCount: 7, ctaLink: "mailto:letsplanthenexttrip@gmail.com" },
 ];
 
 export function Pricing() {
@@ -78,18 +78,33 @@ export function Pricing() {
                     </ul>
                   </CardContent>
                   <CardFooter>
-                    <Button 
-                      asChild
-                      variant={tier.variant} 
-                      className="w-full" 
-                      size="lg"
-                      data-testid={`button-${tier.key}-cta`}
-                    >
-                      <Link href={tier.ctaLink}>
-                        {t(`pricing.${tier.key}.cta`)}
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Link>
-                    </Button>
+                    {tier.ctaLink.startsWith("mailto:") ? (
+                      <Button 
+                        asChild
+                        variant={tier.variant} 
+                        className="w-full" 
+                        size="lg"
+                        data-testid={`button-${tier.key}-cta`}
+                      >
+                        <a href={tier.ctaLink}>
+                          {t(`pricing.${tier.key}.cta`)}
+                          <ArrowRight className="ml-2 h-4 w-4" />
+                        </a>
+                      </Button>
+                    ) : (
+                      <Button 
+                        asChild
+                        variant={tier.variant} 
+                        className="w-full" 
+                        size="lg"
+                        data-testid={`button-${tier.key}-cta`}
+                      >
+                        <Link href={tier.ctaLink}>
+                          {t(`pricing.${tier.key}.cta`)}
+                          <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                      </Button>
+                    )}
                   </CardFooter>
                 </Card>
               );
