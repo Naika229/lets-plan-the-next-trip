@@ -49,6 +49,40 @@ const defaultBranding: PartnerBranding = {
 // All partner configurations
 export const partners: PartnerConfig[] = [
   {
+    id: "airbnb",
+    name: "Airbnb Puerto Rico",
+    subdomain: "airbnb",
+    websiteUrl: "https://www.airbnb.com",
+    description: "Find unique places to stay in Puerto Rico",
+    branding: {
+      ...defaultBranding,
+      primaryColor: "350 100% 56%",
+      accentColor: "350 80% 46%",
+      logoUrl: "/partners/airbnb/logo.png",
+      tagline_en: "Book Your Puerto Rico Stay",
+      tagline_es: "Reserva Tu Estancia en Puerto Rico",
+    },
+    defaultDestination: "San Juan",
+    featuredTowns: ["San Juan", "Rincon", "Vieques", "Fajardo"],
+  },
+  {
+    id: "airport",
+    name: "SJU Airport",
+    subdomain: "airport",
+    websiteUrl: "https://www.sanjuanairport.com",
+    description: "Luis Munoz Marin International Airport visitor services",
+    branding: {
+      ...defaultBranding,
+      primaryColor: prFlagBlue,
+      accentColor: "220 80% 35%",
+      logoUrl: "/partners/airport/logo.png",
+      tagline_en: "Welcome to Puerto Rico",
+      tagline_es: "Bienvenidos a Puerto Rico",
+    },
+    defaultDestination: "San Juan",
+    featuredTowns: ["San Juan", "Carolina", "Condado", "Old San Juan"],
+  },
+  {
     id: "atm",
     name: "A Transparent Marriage",
     subdomain: "atm",

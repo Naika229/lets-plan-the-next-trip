@@ -1,0 +1,18 @@
+{
+  "id": "santaisabel",
+  "name": "Municipio de Santa Isabel",
+  "subdomain": "santaisabel",
+  "websiteUrl": "",
+  "description": "Official municipality travel partner",
+  "branding": {
+    "primaryColor": "50 100% 50%",
+    "accentColor": "40 100% 50%",
+    "logoUrl": "/partners/santaisabel/logo.png",
+    "heroImageUrl": "/partners/santaisabel/hero.jpg",
+    "tagline_en": "Land of Champions",
+    "tagline_es": "Tierra de Campeones"
+  },
+  "contactEmail": "turismo@santaisabel.pr.gov",
+  "defaultDestination": "Santa Isabel",
+  "featuredTowns": ["Santa Isabel", "Coamo", "Juana Diaz", "Salinas"]
+}

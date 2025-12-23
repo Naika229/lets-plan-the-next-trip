@@ -1,0 +1,16 @@
+{
+  "id": "airbnb",
+  "name": "Airbnb Puerto Rico",
+  "subdomain": "airbnb",
+  "websiteUrl": "https://www.airbnb.com",
+  "description": "Find unique places to stay in Puerto Rico",
+  "branding": {
+    "primaryColor": "350 100% 56%",
+    "accentColor": "350 80% 46%",
+    "logoUrl": "/partners/airbnb/logo.png",
+    "tagline_en": "Book Your Puerto Rico Stay",
+    "tagline_es": "Reserva Tu Estancia en Puerto Rico"
+  },
+  "defaultDestination": "San Juan",
+  "featuredTowns": ["San Juan", "Rincon", "Vieques", "Fajardo"]
+}
