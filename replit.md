@@ -248,3 +248,53 @@ Each partner page includes:
 - Partner hero image or logo as OG image
 - Partner branding colors in theme-color
 - TouristDestination structured data
+
+## i18n Translation Diff Tool
+
+The platform includes an automated translation key diff script for maintaining bilingual (EN/ES) parity.
+
+### Running the Tool:
+```bash
+npx tsx scripts/i18n-diff.ts
+# Or: ./scripts/i18n-diff.sh
+```
+
+### What It Detects:
+- **Missing Keys**: Translation keys used in code but not in translation files
+- **Unused Keys**: Keys in translation files but not used in code
+- **Hardcoded Strings**: Potential text that should use translation keys
+- **EN-only Keys**: Present in English but missing in Spanish
+- **ES-only Keys**: Present in Spanish but missing in English
+
+### Output Files:
+- `reports/i18n-diff-report.json` - Machine-readable JSON
+- `reports/i18n-diff-report.md` - Human-readable Markdown
+
+### Translation Files:
+- `client/src/translations/en.json` - English translations
+- `client/src/translations/es.json` - Spanish translations
+
+### Exit Codes:
+- `0` - All translations in sync
+- `1` - Translation issues detected
+
+## Testing Infrastructure
+
+### Playwright Test Suite:
+Located in `tests/` directory with comprehensive coverage:
+- Route validation for all EN and ES routes
+- Bilingual content verification with exact es.json matching
+- Component rendering tests
+- Theme system tests (light/dark/tenant)
+- Multi-tenant tests
+- Accessibility tests (ARIA labels)
+
+### Running Tests:
+```bash
+npx playwright test
+npx playwright test tests/routes/bilingual-routes.spec.ts
+```
+
+### Configuration:
+- `playwright.config.ts` - Multi-browser configuration
+- `tests/README.md` - Test documentation
