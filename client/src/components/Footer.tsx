@@ -33,10 +33,10 @@ export function Footer() {
           <div className="flex items-center justify-center gap-2 mb-4">
             <img 
               src="/logo.png" 
-              alt="Plan The Next Trip" 
+              alt={t("brand.name")} 
               className="h-8 w-8"
             />
-            <span className="font-serif text-lg font-semibold">Plan The Next Trip</span>
+            <span className="font-serif text-lg font-semibold">{t("brand.name")}</span>
           </div>
           
           <div className="flex flex-wrap justify-center gap-4 mb-4 text-sm">

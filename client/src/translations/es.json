@@ -1,4 +1,13 @@
 {
+  "brand": {
+    "name": "Planifica el Proximo Viaje",
+    "licensedTo": "Licenciado a",
+    "currency": "Moneda",
+    "share": "Compartir",
+    "copyLink": "Copiar Enlace",
+    "textMessage": "Mensaje de Texto",
+    "email": "Correo"
+  },
   "nav": {
     "home": "Inicio",
     "plan": "Planificar Viaje",

@@ -1,4 +1,13 @@
 {
+  "brand": {
+    "name": "Plan The Next Trip",
+    "licensedTo": "Licensed to",
+    "currency": "Currency",
+    "share": "Share",
+    "copyLink": "Copy Link",
+    "textMessage": "Text Message",
+    "email": "Email"
+  },
   "nav": {
     "home": "Home",
     "plan": "Plan Trip",

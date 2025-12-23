@@ -93,18 +93,18 @@ export function Header() {
             <Link href={getPartnerPath("/")} className="flex items-center gap-2" data-testid="link-home">
               <img 
                 src="/logo.png" 
-                alt="Plan The Next Trip" 
+                alt={t("brand.name")} 
                 className="h-8 w-8 sm:h-9 sm:w-9 shrink-0"
               />
               <span className="font-serif text-sm sm:text-lg font-semibold tracking-tight leading-tight truncate">
-                  Plan The Next Trip
+                  {t("brand.name")}
                 </span>
             </Link>
             
             {isPartnerSite && partner && (
               <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-border">
                 <Badge variant="secondary" className="text-xs">
-                  Licensed to
+                  {t("brand.licensedTo")}
                 </Badge>
                 {partner.websiteUrl ? (
                   <a 
@@ -196,15 +196,15 @@ export function Header() {
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={handleCopyLink} data-testid="share-copy-link">
                   <Copy className="h-4 w-4 mr-2" />
-                  Copy Link
+                  {t("brand.copyLink")}
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleShareText} data-testid="share-text-message">
                   <MessageCircle className="h-4 w-4 mr-2" />
-                  Text Message
+                  {t("brand.textMessage")}
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleShareEmail} data-testid="share-email">
                   <Mail className="h-4 w-4 mr-2" />
-                  Email
+                  {t("brand.email")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -258,7 +258,7 @@ export function Header() {
               ))}
               
               <div className="border-t border-border pt-3 mt-2">
-                <p className="text-xs text-muted-foreground mb-2 px-4">Currency</p>
+                <p className="text-xs text-muted-foreground mb-2 px-4">{t("brand.currency")}</p>
                 <div className="flex flex-wrap gap-1 px-4">
                   {currencies.map((c) => (
                     <Button
@@ -275,13 +275,13 @@ export function Header() {
               </div>
 
               <div className="border-t border-border pt-3 mt-2">
-                <p className="text-xs text-muted-foreground mb-2 px-4">Share</p>
+                <p className="text-xs text-muted-foreground mb-2 px-4">{t("brand.share")}</p>
                 <div className="flex gap-2 px-4">
                   <Button variant="outline" size="sm" onClick={handleCopyLink} data-testid="mobile-share-copy">
-                    <Copy className="h-4 w-4 mr-1" /> Copy Link
+                    <Copy className="h-4 w-4 mr-1" /> {t("brand.copyLink")}
                   </Button>
                   <Button variant="outline" size="sm" onClick={handleShareText} data-testid="mobile-share-text">
-                    <MessageCircle className="h-4 w-4 mr-1" /> Text
+                    <MessageCircle className="h-4 w-4 mr-1" /> {t("brand.textMessage")}
                   </Button>
                 </div>
               </div>
