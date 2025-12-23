@@ -1,21 +1,23 @@
 {
   "id": "santaisabel",
   "name": "Santa Isabel Tourism Board",
-  "type": "Tourism Board",
+  "type": "Municipality Tourism Partner",
   "location": "Santa Isabel, Puerto Rico",
-  "description": "Culture, beaches, and agriculture in the Land of Champions.",
-  "description_es": "Cultura, playas y agricultura en la Tierra de Campeones.",
+  "description": "Discover Santa Isabel — the Land of Champions. A vibrant coastal municipality known for agriculture, culture, and authentic Puerto Rican experiences.",
+  "description_es": "Descubre Santa Isabel — la Tierra de los Campeones. Un municipio costero vibrante conocido por su agricultura, cultura y experiencias auténticas puertorriqueñas.",
   "features": [
-    "Local attractions",
-    "Cultural events",
-    "Beach guides",
-    "Agricultural tours"
+    "Local attractions and landmarks",
+    "Cultural events and festivals",
+    "Beaches and outdoor activities",
+    "Bilingual visitor information",
+    "Community programs and tourism initiatives"
   ],
   "features_es": [
-    "Atracciones locales",
-    "Eventos culturales",
-    "Guías de playas",
-    "Tours agrícolas"
+    "Atracciones y lugares históricos",
+    "Eventos culturales y festivales",
+    "Playas y actividades al aire libre",
+    "Información bilingüe para visitantes",
+    "Programas comunitarios e iniciativas turísticas"
   ],
   "branding": {
     "primaryColor": "#10B981",
