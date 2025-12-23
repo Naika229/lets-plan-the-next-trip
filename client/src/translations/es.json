@@ -1,0 +1,582 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "plan": "Planificar Viaje",
+    "destinations": "Destinos",
+    "inspiration": "Inspiracion",
+    "myTrips": "Mis Viajes",
+    "contact": "Contacto",
+    "forPartners": "Para Socios",
+    "pricing": "Precios",
+    "demo": "Demo",
+    "aiFeatures": "Funciones de IA"
+  },
+  "hero": {
+    "startPlanning": "Comenzar a Planificar"
+  },
+  "homeSaas": {
+    "badge": "Infraestructura de Experiencias con IA",
+    "headline": "Plan The Next Trip",
+    "subheadline": "Infraestructura de experiencias impulsada por IA para viajes, eventos y mas. Crea experiencias personalizadas y atractivas que convierten visitantes en reservas.",
+    "startTrial": "Inicia una prueba gratis",
+    "watchDemo": "Ver demo de la plataforma",
+    "verticalsTitle": "Una Plataforma, Muchos Sectores",
+    "verticalsSubtitle": "Desde marketing de destinos hasta eventos corporativos, nuestra infraestructura impulsa experiencias en todas las industrias.",
+    "verticals": {
+      "destinationMarketing": {
+        "title": "Marketing de Destinos",
+        "description": "Ayuda a las oficinas de turismo y DMOs a crear experiencias digitales inmersivas para visitantes."
+      },
+      "eventsConferences": {
+        "title": "Eventos y Conferencias",
+        "description": "Impulsa las experiencias de asistentes en festivales, ferias comerciales y reuniones corporativas."
+      },
+      "hospitalityResorts": {
+        "title": "Hoteleria y Resorts",
+        "description": "Permite a hoteles y resorts crear itinerarios personalizados para huespedes."
+      },
+      "outdoorAdventure": {
+        "title": "Aventura al Aire Libre",
+        "description": "Guia a los aventureros a traves de parques, senderos y experiencias en la naturaleza."
+      },
+      "cruiseTours": {
+        "title": "Cruceros y Tours",
+        "description": "Organiza viajes con multiples paradas para lineas de cruceros y operadores de tours."
+      }
+    },
+    "capabilitiesTitle": "Lo Que Puedes Construir",
+    "capabilitiesSubtitle": "Todo lo que necesitas para crear experiencias de viajes y eventos de clase mundial.",
+    "capabilities": [
+      "Itinerarios personalizados generados por IA",
+      "Planificacion de viajes colaborativa en tiempo real",
+      "Portales de socios con marca personalizada",
+      "Campanas de codigos QR con analiticas de escaneo",
+      "Soporte multilingue (EN/ES)",
+      "Widgets integrables para cualquier sitio web",
+      "Aplicacion web progresiva optimizada para moviles",
+      "Acceso API para integraciones personalizadas"
+    ],
+    "featuresTitle": "Impulsado por IA, Multi-Tenant y Construido para Escalar",
+    "featuresSubtitle": "Infraestructura de nivel empresarial disenada para socios que demandan confiabilidad y rendimiento.",
+    "features": {
+      "aiPowered": {
+        "title": "Impulsado por IA",
+        "description": "Recomendaciones impulsadas por OpenAI que aprenden de preferencias y contexto."
+      },
+      "multiTenant": {
+        "title": "Multi-Tenant",
+        "description": "Entornos de socios aislados con enrutamiento de subdominios y temas personalizados."
+      },
+      "globallyScalable": {
+        "title": "Escalable Globalmente",
+        "description": "Infraestructura optimizada para millones de usuarios simultaneos."
+      },
+      "analyticsBuiltIn": {
+        "title": "Analiticas Integradas",
+        "description": "Paneles en tiempo real para visitas, escaneos, conversiones y engagement."
+      },
+      "enterpriseSecurity": {
+        "title": "Seguridad Empresarial",
+        "description": "Autenticacion JWT, acceso basado en roles y datos encriptados en reposo."
+      }
+    },
+    "valuePropsTitle": "Por Que las Organizaciones Eligen Plan The Next Trip",
+    "valueProps": {
+      "launchFast": {
+        "title": "Lanza en Dias, No Meses",
+        "description": "Plantillas predefinidas y onboarding guiado para lanzar rapidamente."
+      },
+      "builtForTeams": {
+        "title": "Disenado para Equipos",
+        "description": "Invita miembros ilimitados con permisos de roles granulares."
+      },
+      "enterpriseReliability": {
+        "title": "Confiabilidad Empresarial",
+        "description": "SLA de 99.9% de uptime con backups automaticos y recuperacion ante desastres."
+      },
+      "provenRoi": {
+        "title": "ROI Comprobado",
+        "description": "Los socios ven un aumento de 3x en engagement y atribucion de reservas medible."
+      }
+    },
+    "trustTitle": "Listo para Compradores Serios y Socios Serios",
+    "trustSubtitle": "Confianza empresarial, agilidad de startup. Te encontramos donde estes.",
+    "trustSignals": [
+      "Infraestructura compatible con SOC 2 Tipo II",
+      "Controles de privacidad GDPR y CCPA",
+      "Gerente de exito dedicado para Enterprise",
+      "SLAs personalizados y soporte prioritario",
+      "Facturacion flexible: mensual, anual o basada en uso"
+    ],
+    "ctaTitle": "Listo para Transformar tu Plataforma de Experiencias?",
+    "ctaSubtitle": "Unete a las organizaciones lideres que usan Plan The Next Trip para crear experiencias memorables.",
+    "ctaTrialButton": "Inicia tu Prueba Gratis",
+    "ctaContactButton": "Hablar con Ventas"
+  },
+  "forPartners": {
+    "headline": "Asociate con Plan The Next Trip",
+    "subheadline": "Brinda a tus huespedes, asistentes y visitantes una forma fluida de descubrir y planificar experiencias. Nuestra plataforma de marca blanca te convierte en el heroe de su viaje.",
+    "startTrial": "Inicia una prueba gratis",
+    "verticalsTitle": "Si Recibes Personas, Esta Plataforma es para Ti",
+    "verticalsSubtitle": "Ya sea que recibas viajeros, estudiantes o asistentes a eventos, te ayudamos a ofrecer experiencias inolvidables.",
+    "verticals": {
+      "airports": {
+        "title": "Aeropuertos y Centros de Transito",
+        "description": "Ayuda a los viajeros a explorar atracciones cercanas durante escalas o retrasos."
+      },
+      "hotels": {
+        "title": "Hoteles y Resorts",
+        "description": "Crea itinerarios personalizados para huespedes que extiendan estancias y aumenten la satisfaccion."
+      },
+      "events": {
+        "title": "Organizadores de Eventos",
+        "description": "Guia a los asistentes a traves de conferencias, festivales y experiencias de varios dias."
+      },
+      "schools": {
+        "title": "Escuelas y Universidades",
+        "description": "Planifica excursiones estudiantiles, tours de campus y viajes educativos sin problemas."
+      },
+      "cities": {
+        "title": "Programas de Ciudad y DMOs",
+        "description": "Promueve el turismo local y experiencias culturales para visitantes y residentes."
+      }
+    },
+    "benefitsTitle": "Lo Que Obtienes como Socio",
+    "benefitsSubtitle": "Todo lo que necesitas para lanzar, gestionar y hacer crecer tu plataforma de experiencias.",
+    "benefits": [
+      "Portal con tu marca, logo y colores",
+      "Campanas ilimitadas de codigos QR con analiticas en tiempo real",
+      "Sugerencias de itinerarios con IA adaptadas a tu audiencia",
+      "Soporte multilingue (Ingles y Espanol)",
+      "Panel de socio dedicado con metricas de trafico y engagement",
+      "Cuentas de equipo con control de acceso basado en roles",
+      "Widgets integrables para tu sitio web o app",
+      "Soporte prioritario y asistencia de onboarding"
+    ],
+    "useCasesTitle": "Ejemplos de Casos de Uso",
+    "useCasesSubtitle": "Mira como organizaciones como la tuya usan Plan The Next Trip.",
+    "useCases": {
+      "airport": {
+        "title": "Mesa de Bienvenida del Aeropuerto",
+        "scenario": "Un viajero escanea un codigo QR en el kiosko de informacion del aeropuerto y recibe instantaneamente un itinerario de 3 dias basado en sus intereses y horario de vuelo."
+      },
+      "hotel": {
+        "title": "Tablet del Concierge del Hotel",
+        "scenario": "Los huespedes en el check-in acceden a un planificador de viajes con la marca del hotel precargado con restaurantes locales, tours y atracciones recomendadas."
+      },
+      "conference": {
+        "title": "App de Asistentes a Conferencias",
+        "scenario": "Los asistentes escanean el QR de su credencial para ver sesiones, eventos de networking y restaurantes cercanos en un itinerario colaborativo."
+      },
+      "school": {
+        "title": "Coordinador de Excursiones Escolares",
+        "scenario": "Los maestros crean y comparten itinerarios educativos con los padres, rastreando confirmaciones y enviando actualizaciones en tiempo real durante el viaje."
+      }
+    },
+    "howItWorksTitle": "Como Funciona",
+    "howItWorksSubtitle": "Comienza en cuatro simples pasos.",
+    "steps": {
+      "signUp": {
+        "number": "1",
+        "title": "Registrate",
+        "description": "Crea tu cuenta de socio gratuita en menos de 2 minutos."
+      },
+      "customize": {
+        "number": "2",
+        "title": "Personaliza",
+        "description": "Agrega tu marca, configura categorias y personaliza tu portal."
+      },
+      "deploy": {
+        "number": "3",
+        "title": "Implementa",
+        "description": "Genera codigos QR e integra widgets en tus propiedades o materiales."
+      },
+      "analyze": {
+        "number": "4",
+        "title": "Analiza",
+        "description": "Rastrea escaneos, visitas y engagement desde tu panel de socio."
+      }
+    },
+    "getStarted": "Comenzar Ahora"
+  },
+  "pricing": {
+    "headline": "Precios Simples para Experiencias Serias",
+    "subheadline": "Comienza con una prueba gratis de 14 dias. No se requiere tarjeta de credito. Mejora, reduce o cancela en cualquier momento.",
+    "mostPopular": "Mas Popular",
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "price": "$29",
+        "period": "/mes",
+        "bestFor": "Ideal para pequenos negocios y propiedades individuales que comienzan con experiencias digitales.",
+        "features": [
+          "1 portal de socio con marca",
+          "Hasta 5 campanas de codigos QR",
+          "Panel de analiticas basico",
+          "Soporte por email",
+          "2 asientos para miembros del equipo",
+          "Plantillas de itinerarios estandar"
+        ],
+        "cta": "Iniciar Prueba Gratis"
+      },
+      "growth": {
+        "name": "Growth",
+        "price": "$99",
+        "period": "/mes",
+        "bestFor": "Ideal para organizaciones en crecimiento que necesitan funciones avanzadas e insights mas profundos.",
+        "features": [
+          "3 portales de socio con marca",
+          "Campanas de codigos QR ilimitadas",
+          "Analiticas avanzadas con exportacion",
+          "Soporte prioritario por email y chat",
+          "10 asientos para miembros del equipo",
+          "Plantillas de itinerarios personalizadas",
+          "Acceso API",
+          "Widgets integrables"
+        ],
+        "cta": "Iniciar Prueba Gratis"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Personalizado",
+        "period": "",
+        "bestFor": "Ideal para grandes organizaciones con necesidades complejas, multiples propiedades y alto trafico.",
+        "features": [
+          "Portales con marca ilimitados",
+          "Campanas QR ilimitadas",
+          "Analiticas y paneles en tiempo real",
+          "Gerente de exito dedicado",
+          "Asientos de equipo ilimitados",
+          "Integraciones personalizadas",
+          "SSO y seguridad avanzada",
+          "Garantia de SLA y uptime",
+          "Onboarding premium"
+        ],
+        "cta": "Contactar Ventas"
+      }
+    },
+    "closingTitle": "No Solo Compras Software. Compras un Motor.",
+    "closingText": "Plan The Next Trip no es solo una herramienta, es la infraestructura que impulsa experiencias memorables para tus huespedes, asistentes y visitantes. Cada funcion esta disenada para convertir la curiosidad en accion, y la accion en lealtad. Invierte en experiencias que escalan.",
+    "startTrial": "Inicia tu Prueba Gratis"
+  },
+  "demo": {
+    "headline": "Mira la Plataforma en Accion",
+    "subheadline": "Obtén un recorrido personalizado de Plan The Next Trip. Descubre como las organizaciones lideres usan nuestra plataforma para crear experiencias inolvidables para sus huespedes y asistentes.",
+    "requestDemo": "Solicitar demo en vivo",
+    "exploreExample": "Explorar experiencia de ejemplo",
+    "topicsTitle": "Lo Que Mostramos en la Demo",
+    "topicsSubtitle": "Una mirada completa a todo lo que la plataforma puede hacer por tu organizacion.",
+    "topics": [
+      "Recorrido completo del panel de socios y analiticas",
+      "Creacion y gestion de campanas de codigos QR",
+      "Opciones de personalizacion de marca blanca",
+      "Generacion de itinerarios con IA en accion",
+      "Funciones de planificacion colaborativa en tiempo real",
+      "Gestion de equipos y permisos basados en roles",
+      "Opciones de integracion y capacidades API",
+      "Facturacion, planes y escalamiento de tu cuenta"
+    ],
+    "audienceTitle": "Quien Deberia Unirse a la Demo",
+    "audienceSubtitle": "Nuestras demos estan disenadas para tomadores de decisiones y compradores serios sobre transformar experiencias.",
+    "audiences": {
+      "tourism": {
+        "title": "Lideres de Turismo y Hoteleria",
+        "description": "Directores de DMO, gerentes generales de hoteles y gerentes de resorts que buscan mejorar las experiencias de huespedes."
+      },
+      "events": {
+        "title": "Organizadores de Eventos y Conferencias",
+        "description": "Planificadores que buscan optimizar las experiencias de los asistentes y aumentar el engagement."
+      },
+      "marketing": {
+        "title": "Equipos de Marketing y Alianzas",
+        "description": "Equipos evaluando plataformas para marketing de destinos y programas de socios."
+      },
+      "operations": {
+        "title": "Tomadores de Decisiones de Operaciones y TI",
+        "description": "Lideres evaluando requisitos de integracion, seguridad y escalabilidad."
+      }
+    },
+    "scheduleDemo": "Agenda tu Demo"
+  },
+  "aiFeatures": {
+    "badge": "Impulsado por OpenAI",
+    "headline": "IA que Construye Experiencias Contigo",
+    "subheadline": "Acelera el diseno de experiencias sin perder el control. Nuestra IA maneja el trabajo pesado mientras tu tomas las decisiones creativas que importan.",
+    "tryAi": "Probar Constructor de Itinerarios con IA",
+    "capabilitiesTitle": "Lo Que la IA Hace por Ti",
+    "capabilitiesSubtitle": "Desde la generacion de itinerarios hasta la traduccion de contenido, la IA acelera cada paso de la creacion de experiencias.",
+    "capabilities": {
+      "itineraries": {
+        "title": "Genera Itinerarios Completos",
+        "description": "La IA crea planes de viaje personalizados de varios dias basados en destino, intereses, estilo de viaje y tamano del grupo. Desde escapadas de fin de semana hasta aventuras extendidas."
+      },
+      "descriptions": {
+        "title": "Escribe Descripciones Atractivas",
+        "description": "Genera automaticamente descripciones atractivas para atracciones, actividades y experiencias que capturan la atencion e impulsan la accion."
+      },
+      "categories": {
+        "title": "Sugiere Categorias y Etiquetas",
+        "description": "La IA analiza el contenido y recomienda categorias, etiquetas y clasificaciones relevantes para mejorar la descubribilidad y organizacion."
+      },
+      "translate": {
+        "title": "Traduce Contenido Instantaneamente",
+        "description": "Convierte itinerarios, descripciones y elementos de interfaz entre ingles y espanol con traducciones contextuales."
+      }
+    },
+    "humanLoopTitle": "La IA Asiste. Tu Decides.",
+    "humanLoopSubtitle": "Creemos en IA con humano en el ciclo. Cada sugerencia, cada generacion, cada pieza de contenido pasa por ti antes de llegar a tu audiencia.",
+    "humanLoopSteps": {
+      "generate": {
+        "title": "La IA Genera",
+        "description": "La IA crea un borrador basado en tus entradas y preferencias."
+      },
+      "review": {
+        "title": "Tu Revisas",
+        "description": "Cada sugerencia de la IA se presenta para tu revision antes de publicar."
+      },
+      "refine": {
+        "title": "Tu Refinas",
+        "description": "Edita, ajusta o reescribe completamente cualquier contenido generado por IA."
+      },
+      "approve": {
+        "title": "Tu Apruebas",
+        "description": "Nada se publica sin tu aprobacion explicita. Siempre tienes el control."
+      }
+    },
+    "brandVoiceTitle": "Tu Marca, Tu Voz, Tus Reglas",
+    "brandVoiceText": "La IA es una herramienta en tu caja de herramientas, no un reemplazo de tu experiencia. Usala para moverte mas rapido, pero siempre manten la ultima palabra sobre lo que representa a tu organizacion.",
+    "seeDemo": "Ver IA en Accion"
+  },
+  "verticals": {
+    "notFound": {
+      "title": "Sector No Encontrado",
+      "description": "La pagina del sector solicitado no existe.",
+      "returnHome": "Volver al Inicio"
+    },
+    "startFreeTrial": "Iniciar Prueba Gratis",
+    "bookACall": "Agendar Llamada",
+    "airports": {
+      "name": "Aeropuertos",
+      "hero": {
+        "headline": "Convierte Escalas en Experiencias",
+        "subheadline": "Ayuda a los viajeros a explorar atracciones cercanas, restaurantes y actividades durante escalas o retrasos. Transforma tu aeropuerto en la puerta de entrada al destino."
+      },
+      "problems": {
+        "title": "Problemas que Resolvemos para Aeropuertos",
+        "items": [
+          "Los viajeros con escalas no tienen forma facil de descubrir que hay cerca",
+          "Oportunidad perdida de mostrar atracciones del destino",
+          "Los kioscos estaticos no atraen a viajeros modernos",
+          "Sin datos sobre lo que los viajeros quieren explorar",
+          "Dificil asociarse con oficinas de turismo y negocios locales"
+        ]
+      },
+      "whatYouCanBuild": {
+        "title": "Lo Que Puedes Construir",
+        "items": [
+          "Guias de destino con codigos QR en mostradores de informacion y puertas",
+          "Itinerarios de escala personalizados basados en tiempo de conexion",
+          "Recomendaciones curadas de restaurantes y tiendas locales",
+          "Destacados de atracciones de temporada y calendarios de eventos",
+          "Experiencias con marca de socios para oficinas de turismo"
+        ]
+      },
+      "ecosystem": {
+        "title": "Como Funciona con tu Ecosistema",
+        "description": "Integra sin problemas con tu infraestructura aeroportuaria existente y redes de socios.",
+        "touchpoints": [
+          "Codigos QR en kioscos de informacion, puertas y salas VIP",
+          "Links en paginas de portal cautivo de Wi-Fi del aeropuerto",
+          "Widgets integrados en tu app movil del aeropuerto",
+          "Paneles de socios para oficinas de turismo y hoteles"
+        ]
+      },
+      "cta": {
+        "headline": "Listo para Transformar la Experiencia de tu Aeropuerto?",
+        "description": "Unete a los aeropuertos lideres que usan Plan The Next Trip para atraer viajeros y mostrar destinos."
+      }
+    },
+    "hotels": {
+      "name": "Hoteles",
+      "hero": {
+        "headline": "Cura Experiencias Inolvidables para Huespedes",
+        "subheadline": "Brinda a tus huespedes itinerarios personalizados que extienden estancias, aumentan la satisfaccion y convierten tu propiedad en el experto local definitivo."
+      },
+      "problems": {
+        "title": "Problemas que Resolvemos para Hoteles",
+        "items": [
+          "Los equipos de conserje no pueden escalar recomendaciones personalizadas",
+          "Los folletos impresos estan desactualizados antes de distribuirse",
+          "Sin visibilidad de lo que realmente les interesa a los huespedes",
+          "Oportunidades de venta adicional perdidas para tours y actividades",
+          "Dificultad para mostrar alianzas locales y experiencias"
+        ]
+      },
+      "whatYouCanBuild": {
+        "title": "Lo Que Puedes Construir",
+        "items": [
+          "Codigos QR en habitaciones vinculados a guias locales curadas",
+          "Tablet de check-in con recomendaciones de actividades personalizadas",
+          "Constructor de itinerarios con marca para planificacion pre-llegada",
+          "Paquetes de experiencias de temporada y ofertas especiales",
+          "Seguimiento de referencias de socios para negocios locales"
+        ]
+      },
+      "ecosystem": {
+        "title": "Como Funciona con tu Ecosistema",
+        "description": "Integra con tus sistemas de gestion de propiedades y engagement de huespedes.",
+        "touchpoints": [
+          "Codigos QR en habitaciones, lobbies y areas comunes",
+          "Links en emails de pre-llegada y bienvenida",
+          "Widget integrado en tu app o sitio web del hotel",
+          "Panel de conserje para recomendaciones personalizadas"
+        ]
+      },
+      "cta": {
+        "headline": "Listo para Elevar la Experiencia de tus Huespedes?",
+        "description": "Unete a los hoteles y resorts lideres que usan Plan The Next Trip para deleitar a huespedes."
+      }
+    },
+    "events": {
+      "name": "Eventos",
+      "hero": {
+        "headline": "Orquesta Experiencias Memorables para Asistentes",
+        "subheadline": "Impulsa conferencias, festivales y reuniones corporativas con agendas personalizadas, recomendaciones locales y colaboracion en tiempo real."
+      },
+      "problems": {
+        "title": "Problemas que Resolvemos para Eventos",
+        "items": [
+          "Los asistentes luchan por navegar agendas de varios dias",
+          "Sin forma facil de compartir recomendaciones de restaurantes y actividades locales",
+          "Las apps de eventos genericas no personalizan la experiencia",
+          "Dificil medir el engagement de asistentes mas alla de las sesiones",
+          "Los patrocinadores carecen de visibilidad sobre los intereses de los asistentes"
+        ]
+      },
+      "whatYouCanBuild": {
+        "title": "Lo Que Puedes Construir",
+        "items": [
+          "Codigos QR en credenciales vinculados a itinerarios de eventos personalizados",
+          "Guias locales curadas para asistentes de fuera de la ciudad",
+          "Tracks de experiencias y actividades con marca de patrocinadores",
+          "Actualizaciones de agenda en tiempo real y encuentros de networking",
+          "Recoleccion de feedback post-evento y analiticas"
+        ]
+      },
+      "ecosystem": {
+        "title": "Como Funciona con tu Ecosistema",
+        "description": "Complementa tus plataformas de registro y engagement de eventos.",
+        "touchpoints": [
+          "Codigos QR en credenciales, senalizacion y materiales impresos",
+          "Links en emails de confirmacion y apps de eventos",
+          "Widgets integrados en tu sitio web del evento",
+          "Paneles de patrocinadores para contenido con marca y analiticas"
+        ]
+      },
+      "cta": {
+        "headline": "Listo para Transformar la Experiencia de tu Evento?",
+        "description": "Unete a los organizadores de eventos lideres que usan Plan The Next Trip para atraer asistentes."
+      }
+    },
+    "schools": {
+      "name": "Escuelas",
+      "hero": {
+        "headline": "Planifica Aventuras Educativas que Inspiran",
+        "subheadline": "Simplifica la planificacion de excursiones, comparte itinerarios con padres y crea experiencias de aprendizaje memorables fuera del aula."
+      },
+      "problems": {
+        "title": "Problemas que Resolvemos para Escuelas",
+        "items": [
+          "La planificacion de excursiones consume tiempo y esta fragmentada",
+          "Los padres carecen de visibilidad sobre detalles y horarios del viaje",
+          "Dificil coordinar logistica entre multiples acompanantes",
+          "Sin forma facil de capturar y compartir objetivos educativos",
+          "Herramientas limitadas para recopilar permisos y rastrear asistencia"
+        ]
+      },
+      "whatYouCanBuild": {
+        "title": "Lo Que Puedes Construir",
+        "items": [
+          "Itinerarios compartibles para padres y administradores",
+          "Guias de actividades educativas alineadas con el curriculo",
+          "Actualizaciones del viaje en tiempo real y compartir fotos",
+          "Herramientas de coordinacion de acompanantes y gestion de grupos",
+          "Documentacion de reflexion y aprendizaje post-viaje"
+        ]
+      },
+      "ecosystem": {
+        "title": "Como Funciona con tu Ecosistema",
+        "description": "Integra con los sistemas de comunicacion y planificacion de tu escuela.",
+        "touchpoints": [
+          "Links en boletines de padres y formularios de permiso",
+          "Codigos QR en documentacion de excursiones",
+          "Herramientas de planificacion integradas para maestros y coordinadores",
+          "Paneles administrativos para supervision de viajes del distrito"
+        ]
+      },
+      "cta": {
+        "headline": "Listo para Simplificar la Planificacion de Excursiones?",
+        "description": "Unete a las escuelas que usan Plan The Next Trip para crear aventuras educativas."
+      }
+    },
+    "cities": {
+      "name": "Ciudades",
+      "hero": {
+        "headline": "Muestra tu Ciudad al Mundo",
+        "subheadline": "Ayuda a visitantes y residentes a descubrir atracciones locales, eventos y joyas ocultas con itinerarios impulsados por IA que celebran tu comunidad."
+      },
+      "problems": {
+        "title": "Problemas que Resolvemos para Ciudades",
+        "items": [
+          "Los sitios web de turismo son estaticos y no personalizan recomendaciones",
+          "Los visitantes se pierden joyas ocultas y favoritos locales",
+          "Dificil promover eventos de temporada y nuevas atracciones",
+          "Sin plataforma centralizada para que participen negocios socios",
+          "Datos limitados sobre intereses y comportamiento de visitantes"
+        ]
+      },
+      "whatYouCanBuild": {
+        "title": "Lo Que Puedes Construir",
+        "items": [
+          "Portales de descubrimiento de destinos con marca de la ciudad",
+          "Guias de vecindarios e itinerarios de tours a pie",
+          "Calendarios de eventos de temporada y experiencias de festivales",
+          "Programas de alianzas y promocion de negocios locales",
+          "Analiticas de visitantes y paneles de impacto economico"
+        ]
+      },
+      "ecosystem": {
+        "title": "Como Funciona con tu Ecosistema",
+        "description": "Conecta con tu oficina de turismo, negocios locales y socios de la comunidad.",
+        "touchpoints": [
+          "Codigos QR en centros de visitantes, centros de transito y monumentos",
+          "Links en sitios web de turismo de la ciudad y redes sociales",
+          "Widgets integrados para hoteles y atracciones socias",
+          "Paneles de socios para negocios locales y oficinas de turismo"
+        ]
+      },
+      "cta": {
+        "headline": "Listo para Mostrar tu Destino?",
+        "description": "Unete a las ciudades que usan Plan The Next Trip para atraer y deleitar visitantes."
+      }
+    }
+  },
+  "footer": {
+    "partner": "Asociate con Nosotros",
+    "terms": "Terminos de Uso",
+    "licensedTo": "Licenciado a",
+    "poweredBy": "Impulsado por",
+    "licensedUse": "Uso Licenciado",
+    "allRights": "Todos los Derechos Reservados"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Ocurrio un error",
+    "retry": "Intentar de Nuevo",
+    "close": "Cerrar",
+    "back": "Atras",
+    "next": "Siguiente",
+    "viewAll": "Ver Todo",
+    "learnMore": "Saber Mas"
+  }
+}

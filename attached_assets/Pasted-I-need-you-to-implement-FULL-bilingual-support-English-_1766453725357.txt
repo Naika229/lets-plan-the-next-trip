@@ -1,0 +1,100 @@
+I need you to implement FULL bilingual support (English + Spanish) across my entire SaaS platform. 
+This includes ALL existing pages and ALL new pages I am adding:
+
+- Homepage
+- For Partners page
+- Pricing page
+- Demo page
+- Platform Overview page
+- AI Features page
+- Vertical pages (Airports, Hotels, Events, Schools, Cities)
+- Navigation
+- Footer
+- Buttons, CTAs, headings, paragraphs, lists, labels, empty states, tooltips
+
+DO NOT change the design or layout. Only replace text with translation keys.
+
+-----------------------------------------
+REQUIREMENTS
+-----------------------------------------
+
+1. Create a global translation system:
+   /translations/en.json
+   /translations/es.json
+
+2. Move ALL text content from every page into these JSON files.
+   Use the exact English text already on the pages.
+   Generate accurate, natural Spanish translations.
+
+3. Create a translation utility:
+   /utils/i18n.js
+   This must:
+   - Load the correct JSON file based on selected language
+   - Export a function t(key) that returns the translated string
+   - Support nested keys (e.g., homepage.hero.title)
+
+4. Create a TranslationProvider:
+   /context/TranslationContext.jsx
+   Requirements:
+   - Provide currentLanguage
+   - Provide setLanguage()
+   - Provide translation function t()
+   - Load language preference from localStorage
+   - Update UI instantly when language changes
+
+5. Create a global LanguageToggle component:
+   /components/LanguageToggle.jsx
+   Requirements:
+   - Toggle between EN and ES
+   - Save preference in localStorage
+   - Update the TranslationContext
+   - Display the active language visually
+
+6. Wrap the entire app in TranslationProvider so every page can use t().
+
+7. Replace ALL hardcoded text on ALL pages with translation keys.
+   Example:
+      <h1>AI-powered experience infrastructure</h1>
+   becomes:
+      <h1>{t("homepage.hero.title")}</h1>
+
+8. Add fallback behavior:
+   - If a Spanish key is missing, default to English.
+
+9. Ensure translations work for:
+   - Headings
+   - Paragraphs
+   - Buttons
+   - Lists
+   - Navigation menu
+   - Footer
+   - Vertical pages
+   - Pricing cards
+   - Demo page
+   - AI features page
+   - Platform overview
+   - Any future pages
+
+10. After implementing, show me:
+   - The final folder structure
+   - Example entries from en.json and es.json
+   - The TranslationProvider code
+   - The LanguageToggle component
+   - The i18n.js utility
+   - One example of a page updated to use t()
+
+-----------------------------------------
+ADDITIONAL REQUIREMENTS
+-----------------------------------------
+
+11. Make sure the translation system is scalable for future languages.
+
+12. Use clean, semantic code and avoid duplication.
+
+13. Do NOT modify styling or layout. Only replace text with translation keys.
+
+14. Ensure the system works with both server-rendered and client-rendered components.
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------

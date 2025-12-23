@@ -1,0 +1,77 @@
+I need you to add full bilingual support (English + Spanish) across my entire SaaS website. 
+Create a simple, scalable translation system that works for ALL pages, including:
+
+- Homepage
+- For Partners page
+- Pricing page
+- Demo page
+- Platform Overview page
+- AI Features page
+- Vertical pages (Airports, Hotels, Events, Schools, Cities)
+- Any future pages
+
+REQUIREMENTS:
+
+1. Create a global translation folder:
+   /translations/en.json
+   /translations/es.json
+
+2. Move ALL text content into these JSON files. 
+   Use the exact English text already on the pages.
+   For Spanish, generate accurate, natural translations.
+
+3. Create a translation utility:
+   /utils/i18n.js
+   This should:
+   - load the correct JSON file based on selected language
+   - export a function t(key) that returns the translated string
+
+4. Add a global language toggle component:
+   /components/LanguageToggle.jsx
+   Requirements:
+   - Toggle between EN and ES
+   - Save preference in localStorage
+   - Update the UI instantly without page reload
+
+5. Wrap the entire app in a TranslationProvider:
+   /context/TranslationContext.jsx
+   Requirements:
+   - Provide current language
+   - Provide setLanguage function
+   - Provide translation function t()
+
+6. Update every page to use the translation function:
+   Example:
+   Replace hardcoded text like:
+      <h1>AI-powered experience infrastructure</h1>
+   With:
+      <h1>{t("homepage.hero.title")}</h1>
+
+7. Ensure the system supports nested keys:
+   Example:
+   homepage.hero.title
+   homepage.hero.subtitle
+   partners.section1.title
+   pricing.plan1.name
+   etc.
+
+8. Add fallback behavior:
+   - If a key is missing in Spanish, default to English.
+
+9. Make sure the translation system works with:
+   - Buttons
+   - Headings
+   - Paragraphs
+   - Lists
+   - CTAs
+   - Navigation menu
+   - Footer
+
+10. Do NOT change the design or layout. 
+    Only replace text with translation keys.
+
+After implementing:
+- Show me the folder structure
+- Show me example JSON entries for EN and ES
+- Show me how to call t() inside a page
+- Show me the LanguageToggle component
