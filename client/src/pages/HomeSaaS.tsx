@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useState, useEffect } from "react";
 import {
   Plane,
   Calendar,
@@ -26,6 +27,14 @@ import {
 import { useLanguage } from "@/contexts/LanguageContext";
 import { partners } from "@shared/partners";
 
+interface PartnerData {
+  id: string;
+  name: string;
+  description: { en: string; es: string };
+  tag: { en: string; es: string };
+  branding: { primaryColor: string; accentColor: string };
+}
+
 const verticalIcons = [Plane, Calendar, Building2, Tent, Ship];
 const verticalKeys = [
   "destinationMarketing",
@@ -43,6 +52,27 @@ const valuePropKeys = ["launchFast", "builtForTeams", "enterpriseReliability"];
 
 export function HomeSaaS() {
   const { t, language, setLanguage } = useLanguage();
+  const [partnerData, setPartnerData] = useState<PartnerData[]>([]);
+
+  useEffect(() => {
+    async function loadPartners() {
+      try {
+        const listRes = await fetch("/partners/partners.json");
+        const partnerList = await listRes.json();
+
+        const loadedPartners: PartnerData[] = [];
+        for (const partner of partnerList) {
+          const dataRes = await fetch(partner.path);
+          const data = await dataRes.json();
+          loadedPartners.push(data);
+        }
+        setPartnerData(loadedPartners);
+      } catch (err) {
+        console.error("Error loading partners:", err);
+      }
+    }
+    loadPartners();
+  }, []);
 
   const capabilities = [
     t("homeSaas.capabilities.0"),
@@ -211,37 +241,23 @@ export function HomeSaaS() {
         </p>
 
         <div className="partner-grid" id="partnerGrid">
-          <Link href="/partner/airbnb">
-            <div className="partner-card" data-testid="partner-card-airbnb">
-              <h3>Casa del Sol Airbnb</h3>
-              <p>{t("homeSaas.partnersShowcase.airbnb.description")}</p>
-              <span className="partner-tag">{t("homeSaas.partnersShowcase.airbnb.tag")}</span>
-            </div>
-          </Link>
-
-          <Link href="/partner/tweed">
-            <div className="partner-card" data-testid="partner-card-airport">
-              <h3>New Haven Regional Airport</h3>
-              <p>{t("homeSaas.partnersShowcase.airport.description")}</p>
-              <span className="partner-tag">{t("homeSaas.partnersShowcase.airport.tag")}</span>
-            </div>
-          </Link>
-
-          <Link href="/partner/santaisabel">
-            <div className="partner-card" data-testid="partner-card-santaisabel">
-              <h3>Santa Isabel Tourism Board</h3>
-              <p>{t("homeSaas.partnersShowcase.santaisabel.description")}</p>
-              <span className="partner-tag">{t("homeSaas.partnersShowcase.santaisabel.tag")}</span>
-            </div>
-          </Link>
+          {partnerData.map((partner) => (
+            <Link key={partner.id} href={`/partner/${partner.id}`}>
+              <div className="partner-card" data-testid={`partner-card-${partner.id}`}>
+                <h3>{partner.name}</h3>
+                <p>{language === "es" ? partner.description.es : partner.description.en}</p>
+                <span className="partner-tag">{language === "es" ? partner.tag.es : partner.tag.en}</span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
       <div className="partner-carousel">
         <div className="carousel-track">
-          <div className="carousel-item">Casa del Sol Airbnb</div>
-          <div className="carousel-item">New Haven Regional Airport</div>
-          <div className="carousel-item">Santa Isabel Tourism Board</div>
+          {partnerData.map((partner) => (
+            <div key={partner.id} className="carousel-item">{partner.name}</div>
+          ))}
         </div>
       </div>
 
