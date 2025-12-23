@@ -115,11 +115,6 @@
         "description": "JWT authentication, role-based access, and encrypted data at rest."
       }
     },
-    "exampleExperience": {
-      "title": "See It in Action",
-      "subtitle": "Experience what your visitors will see with our interactive demo featuring real Puerto Rico destinations.",
-      "cta": "Try the Example Experience"
-    },
     "valuePropsTitle": "Why Organizations Choose Plan The Next Trip",
     "valueProps": {
       "launchFast": {
@@ -586,6 +581,13 @@
         "headline": "Ready to Showcase Your Destination?",
         "description": "Join cities using Plan The Next Trip to attract and delight visitors."
       }
+    }
+  },
+  "homepage": {
+    "example": {
+      "title": "Experience a Live Example",
+      "subtitle": "See how organizations use Plan The Next Trip to create engaging visitor experiences.",
+      "cta": "Try the Example Experience"
     }
   },
   "footer": {

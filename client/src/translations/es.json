@@ -115,11 +115,6 @@
         "description": "Autenticacion JWT, acceso basado en roles y datos encriptados en reposo."
       }
     },
-    "exampleExperience": {
-      "title": "Velo en Accion",
-      "subtitle": "Experimenta lo que veran tus visitantes con nuestra demo interactiva con destinos reales de Puerto Rico.",
-      "cta": "Prueba la Experiencia de Ejemplo"
-    },
     "valuePropsTitle": "Por Que las Organizaciones Eligen Plan The Next Trip",
     "valueProps": {
       "launchFast": {
@@ -586,6 +581,13 @@
         "headline": "Listo para Mostrar tu Destino?",
         "description": "Unete a las ciudades que usan Plan The Next Trip para atraer y deleitar visitantes."
       }
+    }
+  },
+  "homepage": {
+    "example": {
+      "title": "Experimenta un Ejemplo en Vivo",
+      "subtitle": "Mira como las organizaciones usan Plan The Next Trip para crear experiencias atractivas para visitantes.",
+      "cta": "Prueba la Experiencia de Ejemplo"
     }
   },
   "footer": {

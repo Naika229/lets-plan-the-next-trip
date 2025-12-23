@@ -177,15 +177,15 @@ export function HomeSaaS() {
       <section className="py-20 px-6 bg-muted/30">
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-example-title">
-            {t("homeSaas.exampleExperience.title")}
+            {t("homepage.example.title")}
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            {t("homeSaas.exampleExperience.subtitle")}
+            {t("homepage.example.subtitle")}
           </p>
           <div className="mt-8">
             <Link href="/example-experience">
               <Button size="lg" data-testid="button-example-experience">
-                {t("homeSaas.exampleExperience.cta")}
+                {t("homepage.example.cta")}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
