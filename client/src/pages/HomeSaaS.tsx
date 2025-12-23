@@ -317,7 +317,38 @@ export function HomeSaaS() {
         </div>
       </section>
 
-      <section id="section-partner-showcase" className="py-20 px-6" data-testid="section-partner-showcase">
+      <section className="py-20 px-6" data-testid="section-shared-journeys">
+        <div className="mx-auto max-w-4xl">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-2 mb-6">
+              <Users className="h-4 w-4 text-primary" />
+              <span className="text-sm font-medium">{language === "es" ? "Colaboración" : "Collaboration"}</span>
+            </div>
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-4">
+              {t("homepage.group.title")}
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              {t("homepage.group.subtitle")}
+            </p>
+          </div>
+          
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3, 4, 5].map((num) => (
+              <div 
+                key={num} 
+                className={`flex items-start gap-3 p-4 rounded-lg bg-muted/50 ${num === 5 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
+              >
+                <Check className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                <p className="text-sm text-muted-foreground">
+                  {t(`homepage.group.point${num}`)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="section-partner-showcase" className="py-20 px-6 bg-muted/30" data-testid="section-partner-showcase">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl">
