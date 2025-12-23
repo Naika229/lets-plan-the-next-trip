@@ -188,18 +188,21 @@ export function HomeSaaS() {
             {t("homeSaas.partnersShowcase.subtitle")}
           </p>
         </div>
-        
-        <div className="mt-12 overflow-hidden">
-          <div className="flex animate-marquee whitespace-nowrap">
-            <span className="mx-8 text-lg font-medium opacity-80">Casa del Sol Airbnb</span>
-            <span className="mx-8 text-lg font-medium opacity-80">New Haven Regional Airport</span>
-            <span className="mx-8 text-lg font-medium opacity-80">Santa Isabel Tourism Board</span>
-            <span className="mx-8 text-lg font-medium opacity-80">Casa del Sol Airbnb</span>
-            <span className="mx-8 text-lg font-medium opacity-80">New Haven Regional Airport</span>
-            <span className="mx-8 text-lg font-medium opacity-80">Santa Isabel Tourism Board</span>
+      </section>
+      
+      <div className="overflow-x-auto whitespace-nowrap p-5 bg-muted/50">
+        <div className="inline-flex gap-5">
+          <div className="bg-card p-5 px-8 rounded-xl shadow-md font-semibold min-w-[250px] text-foreground">
+            Casa del Sol Airbnb
+          </div>
+          <div className="bg-card p-5 px-8 rounded-xl shadow-md font-semibold min-w-[250px] text-foreground">
+            New Haven Regional Airport
+          </div>
+          <div className="bg-card p-5 px-8 rounded-xl shadow-md font-semibold min-w-[250px] text-foreground">
+            Santa Isabel Tourism Board
           </div>
         </div>
-      </section>
+      </div>
       
       <section className="py-16 px-5 text-center">
         <div className="mx-auto max-w-[1100px]">
