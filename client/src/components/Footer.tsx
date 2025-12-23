@@ -50,7 +50,7 @@ export function Footer() {
 
   return (
     <footer className="mt-10 border-t border-border pb-20 sm:pb-0" role="contentinfo">
-      <div className="bg-gradient-to-r from-[hsl(355,92%,49%)] via-white to-[hsl(220,100%,47%)] h-1" />
+      <div className="bg-gradient-to-r from-primary via-background to-secondary h-1" />
       <div className="bg-muted/50 py-12">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">

@@ -1392,5 +1392,88 @@
     "networkError": "Network error. Please check your connection and try again.",
     "startNewTrip": "Start a New Trip",
     "goToHomepage": "Go to Homepage"
+  },
+  "ui": {
+    "button": {
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "save": "Save",
+      "delete": "Delete",
+      "edit": "Edit",
+      "close": "Close",
+      "confirm": "Confirm",
+      "next": "Next",
+      "previous": "Previous",
+      "back": "Back",
+      "continue": "Continue",
+      "loading": "Loading...",
+      "learnMore": "Learn More",
+      "getStarted": "Get Started",
+      "viewDetails": "View Details",
+      "tryNow": "Try Now",
+      "signUp": "Sign Up",
+      "signIn": "Sign In",
+      "signOut": "Sign Out"
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "phone": "Phone",
+      "message": "Message",
+      "subject": "Subject",
+      "company": "Company",
+      "website": "Website",
+      "required": "Required",
+      "optional": "Optional",
+      "placeholder": {
+        "name": "Enter your name",
+        "email": "Enter your email",
+        "password": "Enter your password",
+        "phone": "Enter your phone number",
+        "message": "Enter your message",
+        "search": "Search..."
+      },
+      "validation": {
+        "required": "This field is required",
+        "email": "Please enter a valid email",
+        "minLength": "Must be at least {min} characters",
+        "maxLength": "Must be at most {max} characters"
+      }
+    },
+    "nav": {
+      "menu": "Menu",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "home": "Home",
+      "back": "Back"
+    },
+    "status": {
+      "loading": "Loading...",
+      "error": "An error occurred",
+      "success": "Success",
+      "noResults": "No results found",
+      "empty": "Nothing here yet"
+    },
+    "actions": {
+      "copy": "Copy",
+      "copied": "Copied!",
+      "share": "Share",
+      "download": "Download",
+      "upload": "Upload",
+      "print": "Print",
+      "refresh": "Refresh",
+      "filter": "Filter",
+      "sort": "Sort",
+      "search": "Search",
+      "clear": "Clear"
+    },
+    "accessibility": {
+      "skipToContent": "Skip to content",
+      "toggleTheme": "Toggle theme",
+      "toggleLanguage": "Toggle language",
+      "expandMenu": "Expand menu",
+      "collapseMenu": "Collapse menu"
+    }
   }
 }

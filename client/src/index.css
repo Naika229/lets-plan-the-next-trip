@@ -56,6 +56,10 @@
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
   
+  /* Warning */
+  --warning: 45 93% 47%;
+  --warning-foreground: 26 83% 14%;
+  
   /* Input & Ring */
   --input: 214 32% 91%;
   --ring: 217 91% 60%;
@@ -186,6 +190,10 @@
   /* Destructive */
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
+  
+  /* Warning */
+  --warning: 45 93% 47%;
+  --warning-foreground: 0 0% 100%;
   
   /* Input & Ring */
   --input: 217 33% 17%;

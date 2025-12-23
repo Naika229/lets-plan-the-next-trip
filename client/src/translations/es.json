@@ -1392,5 +1392,88 @@
     "networkError": "Error de red. Por favor verifica tu conexion e intenta de nuevo.",
     "startNewTrip": "Comenzar un Nuevo Viaje",
     "goToHomepage": "Ir a la Pagina Principal"
+  },
+  "ui": {
+    "button": {
+      "submit": "Enviar",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "delete": "Eliminar",
+      "edit": "Editar",
+      "close": "Cerrar",
+      "confirm": "Confirmar",
+      "next": "Siguiente",
+      "previous": "Anterior",
+      "back": "Atras",
+      "continue": "Continuar",
+      "loading": "Cargando...",
+      "learnMore": "Saber Mas",
+      "getStarted": "Comenzar",
+      "viewDetails": "Ver Detalles",
+      "tryNow": "Probar Ahora",
+      "signUp": "Registrarse",
+      "signIn": "Iniciar Sesion",
+      "signOut": "Cerrar Sesion"
+    },
+    "form": {
+      "name": "Nombre",
+      "email": "Correo",
+      "password": "Contrasena",
+      "phone": "Telefono",
+      "message": "Mensaje",
+      "subject": "Asunto",
+      "company": "Empresa",
+      "website": "Sitio Web",
+      "required": "Requerido",
+      "optional": "Opcional",
+      "placeholder": {
+        "name": "Ingresa tu nombre",
+        "email": "Ingresa tu correo",
+        "password": "Ingresa tu contrasena",
+        "phone": "Ingresa tu telefono",
+        "message": "Ingresa tu mensaje",
+        "search": "Buscar..."
+      },
+      "validation": {
+        "required": "Este campo es requerido",
+        "email": "Por favor ingresa un correo valido",
+        "minLength": "Debe tener al menos {min} caracteres",
+        "maxLength": "Debe tener como maximo {max} caracteres"
+      }
+    },
+    "nav": {
+      "menu": "Menu",
+      "openMenu": "Abrir menu",
+      "closeMenu": "Cerrar menu",
+      "home": "Inicio",
+      "back": "Atras"
+    },
+    "status": {
+      "loading": "Cargando...",
+      "error": "Ocurrio un error",
+      "success": "Exito",
+      "noResults": "No se encontraron resultados",
+      "empty": "Nada aqui todavia"
+    },
+    "actions": {
+      "copy": "Copiar",
+      "copied": "Copiado!",
+      "share": "Compartir",
+      "download": "Descargar",
+      "upload": "Subir",
+      "print": "Imprimir",
+      "refresh": "Actualizar",
+      "filter": "Filtrar",
+      "sort": "Ordenar",
+      "search": "Buscar",
+      "clear": "Limpiar"
+    },
+    "accessibility": {
+      "skipToContent": "Saltar al contenido",
+      "toggleTheme": "Cambiar tema",
+      "toggleLanguage": "Cambiar idioma",
+      "expandMenu": "Expandir menu",
+      "collapseMenu": "Colapsar menu"
+    }
   }
 }
