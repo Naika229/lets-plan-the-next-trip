@@ -216,15 +216,31 @@ async function loadActivationFunnel() {
     funnel.forEach(stage => {
       const bar = document.createElement('div');
       bar.className = 'funnel-bar';
-      bar.innerHTML = `
-        <span class="funnel-label">${stage.stage}</span>
-        <div class="funnel-progress">
-          <div class="funnel-fill" style="width: ${stage.percentage}%">
-            <span class="funnel-count">${stage.count}</span>
-          </div>
-        </div>
-        <span class="funnel-percentage">${stage.percentage}%</span>
-      `;
+
+      const label = document.createElement('span');
+      label.className = 'funnel-label';
+      label.textContent = stage.stage;
+
+      const progress = document.createElement('div');
+      progress.className = 'funnel-progress';
+
+      const fill = document.createElement('div');
+      fill.className = 'funnel-fill';
+      fill.style.width = `${parseFloat(stage.percentage) || 0}%`;
+
+      const count = document.createElement('span');
+      count.className = 'funnel-count';
+      count.textContent = stage.count;
+
+      const percentage = document.createElement('span');
+      percentage.className = 'funnel-percentage';
+      percentage.textContent = `${stage.percentage}%`;
+
+      fill.appendChild(count);
+      progress.appendChild(fill);
+      bar.appendChild(label);
+      bar.appendChild(progress);
+      bar.appendChild(percentage);
       container.appendChild(bar);
     });
   } catch (error) {
