@@ -452,6 +452,53 @@
       "button": "Open Example Experience"
     }
   },
+  "docs": {
+    "hero": {
+      "title": "Documentation for partners",
+      "subtitle": "Learn how to build, publish, and manage interactive, bilingual experiences using our multi-tenant, white-label platform."
+    },
+    "start": {
+      "title": "Getting started",
+      "point1": "Create your partner account",
+      "point2": "Set up your first branded experience",
+      "point3": "Add participants and test shared journeys",
+      "point4": "Publish and share via QR code"
+    },
+    "core": {
+      "title": "Core concepts",
+      "point1": "Experiences",
+      "point2": "Routes & itineraries",
+      "point3": "Participants",
+      "point4": "Real-time sync",
+      "point5": "Multi-language content"
+    },
+    "build": {
+      "title": "Building experiences",
+      "description": "Learn how to create curated routes, add recommendations, and publish interactive journeys for your organization."
+    },
+    "multi": {
+      "title": "Multi-tenant management",
+      "point1": "Manage multiple brands or locations",
+      "point2": "Role-based access",
+      "point3": "Organization-level settings",
+      "point4": "Scalable infrastructure"
+    },
+    "white": {
+      "title": "White-label customization",
+      "point1": "Custom branding",
+      "point2": "Logos, colors, and themes",
+      "point3": "Branded URLs",
+      "point4": "Partner-specific configurations"
+    },
+    "api": {
+      "title": "API & integrations",
+      "description": "API documentation coming soon."
+    },
+    "cta": {
+      "title": "Ready to explore the platform?",
+      "button": "Open Example Experience"
+    }
+  },
   "trial": {
     "hero": {
       "title": "Start your free partner trial",

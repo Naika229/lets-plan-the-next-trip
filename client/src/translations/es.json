@@ -452,6 +452,53 @@
       "button": "Abrir experiencia de ejemplo"
     }
   },
+  "docs": {
+    "hero": {
+      "title": "Documentación para socios",
+      "subtitle": "Aprende a crear, publicar y gestionar experiencias interactivas y bilingües usando nuestra plataforma multiinquilino y de marca blanca."
+    },
+    "start": {
+      "title": "Primeros pasos",
+      "point1": "Crea tu cuenta de socio",
+      "point2": "Configura tu primera experiencia con marca",
+      "point3": "Agrega participantes y prueba los viajes compartidos",
+      "point4": "Publica y comparte mediante código QR"
+    },
+    "core": {
+      "title": "Conceptos clave",
+      "point1": "Experiencias",
+      "point2": "Rutas e itinerarios",
+      "point3": "Participantes",
+      "point4": "Sincronización en tiempo real",
+      "point5": "Contenido multilingüe"
+    },
+    "build": {
+      "title": "Creación de experiencias",
+      "description": "Aprende a crear rutas curadas, agregar recomendaciones y publicar viajes interactivos para tu organización."
+    },
+    "multi": {
+      "title": "Gestión multiinquilino",
+      "point1": "Gestiona múltiples marcas o ubicaciones",
+      "point2": "Acceso basado en roles",
+      "point3": "Configuraciones a nivel organizacional",
+      "point4": "Infraestructura escalable"
+    },
+    "white": {
+      "title": "Personalización de marca blanca",
+      "point1": "Marca personalizada",
+      "point2": "Logos, colores y temas",
+      "point3": "URLs con marca",
+      "point4": "Configuraciones específicas para socios"
+    },
+    "api": {
+      "title": "API e integraciones",
+      "description": "La documentación de la API estará disponible pronto."
+    },
+    "cta": {
+      "title": "Listo para explorar la plataforma?",
+      "button": "Abrir experiencia de ejemplo"
+    }
+  },
   "trial": {
     "hero": {
       "title": "Comienza tu prueba gratuita para socios",

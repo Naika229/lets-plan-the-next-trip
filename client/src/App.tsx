@@ -41,6 +41,7 @@ import TeamManagement from "@/pages/TeamManagement";
 import { SavedTrips } from "@/pages/SavedTrips";
 import { ExampleExperience } from "@/pages/ExampleExperience";
 import { StartTrial } from "@/pages/StartTrial";
+import { Docs } from "@/pages/Docs";
 import RetrieveTrip from "@/pages/RetrieveTrip";
 import OteroFlyer from "@/pages/OteroFlyer";
 import TweedFlyer from "@/pages/TweedFlyer";
@@ -117,7 +118,7 @@ function Router() {
       <Route path="/for-partners" component={ForPartners} />
       <Route path="/partners" component={ForPartners} />
       <Route path="/start-trial" component={StartTrial} />
-      <Route path="/docs" component={FAQs} />
+      <Route path="/docs" component={Docs} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/demo" component={Demo} />
       <Route path="/platform/:feature" component={PlatformFeature} />
