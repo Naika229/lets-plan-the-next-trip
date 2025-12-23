@@ -274,6 +274,10 @@ export function HomeSaaS() {
               </div>
             </Link>
           </div>
+          
+          <div className="mt-10 text-center text-muted-foreground" data-testid="powered-by">
+            <p>{t("homeSaas.partnersShowcase.poweredBy")} <strong className="text-foreground">Plan The Next Trip</strong></p>
+          </div>
         </div>
       </section>
 
