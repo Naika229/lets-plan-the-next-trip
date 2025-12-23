@@ -648,14 +648,14 @@
       "cta": "Prueba la Experiencia de Ejemplo"
     },
     "group": {
-      "title": "Creado para viajes compartidos",
-      "subtitle": "Invita a huespedes, viajeros, asistentes o participantes a una experiencia compartida que pueden seguir juntos — antes, durante y despues del viaje.",
-      "point1": "Agrega participantes al instante: incluye huespedes, viajeros o asistentes con un solo enlace.",
+      "title": "Diseñado para viajes compartidos",
+      "subtitle": "Invita a huéspedes, viajeros, asistentes o participantes a una experiencia compartida que pueden seguir juntos — antes, durante y después del viaje.",
+      "point1": "Agrega participantes al instante: incluye invitados, viajeros o asistentes con un solo enlace.",
       "point2": "Itinerarios compartidos: todos ven la misma ruta curada, actualizaciones y recomendaciones.",
-      "point3": "Sincronizacion en tiempo real: los cambios se actualizan instantaneamente para todos los participantes.",
-      "point4": "Compatible con multiples dispositivos: funciona en cualquier telefono, tableta o computadora — sin necesidad de app.",
+      "point3": "Sincronización en tiempo real: los cambios se actualizan al instante para todos.",
+      "point4": "Compatible con múltiples dispositivos: funciona en cualquier teléfono, tableta o computadora — sin necesidad de app.",
       "point5": "Perfecto para grupos: familias, equipos, cohortes, retiros, conferencias y programas comunitarios.",
-      "cta": "Ve como funcionan los viajes compartidos"
+      "cta": "Ver cómo funcionan los viajes compartidos"
     }
   },
   "platformFeatures": {
