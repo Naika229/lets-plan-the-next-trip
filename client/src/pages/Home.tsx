@@ -152,7 +152,7 @@ export function Home() {
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <Link href="/plan?new=true">
+              <Link href={getPartnerLink("/plan?new=true")}>
                 <Button size="sm" data-testid="button-banner-start-planning">
                   {t("hero.startPlanning")}
                 </Button>
@@ -225,7 +225,7 @@ export function Home() {
               size="lg" 
               className="h-14 rounded-full px-10 text-lg" 
               data-testid="button-start-planning"
-              onClick={() => navigate(`/plan?destination=${encodeURIComponent(isPartnerSite && partner?.defaultDestination ? partner.defaultDestination : "Puerto Rico")}&new=true`)}
+              onClick={() => navigate(getPartnerLink(`/plan?destination=${encodeURIComponent(isPartnerSite && partner?.defaultDestination ? partner.defaultDestination : "Puerto Rico")}&new=true`))}
             >
               {t("hero.startPlanning")}
               <ArrowRight className="ml-2 h-5 w-5" />
@@ -235,7 +235,7 @@ export function Home() {
               <p className="mb-3 text-sm text-white/60">{t("home.exploreMunicipality")}</p>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {["Vieques", "Culebra", "Ponce", "Rincon", "Fajardo", "Cabo Rojo"].map((dest) => (
-                  <Link key={dest} href={`/plan?destination=${encodeURIComponent(dest)}`}>
+                  <Link key={dest} href={getPartnerLink(`/plan?destination=${encodeURIComponent(dest)}`)}>
                     <Badge 
                       variant="outline"
                       className="cursor-pointer border-white/30 text-white hover:bg-white/10"
@@ -271,7 +271,7 @@ export function Home() {
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/plan?destination=Santa%20Isabel">
+              <Link href={getPartnerLink("/plan?destination=Santa%20Isabel")}>
                 <Button size="lg" className="bg-white text-[#DC143C] hover:bg-white/90" data-testid="button-explore-santa-isabel">
                   <Compass className="mr-2 h-5 w-5" />
                   {t("home.planYourVisit")}
@@ -308,7 +308,7 @@ export function Home() {
                   if (feature.external) {
                     window.open(feature.link, "_blank", "noopener,noreferrer");
                   } else {
-                    navigate(feature.link);
+                    navigate(getPartnerLink(feature.link));
                   }
                 }}
                 data-testid={`feature-card-${feature.title.toLowerCase().replace(/\s+/g, "-")}`}
@@ -455,7 +455,7 @@ export function Home() {
             ))}
           </div>
           <div className="mt-8">
-            <Link href="/plan">
+            <Link href={getPartnerLink("/plan")}>
               <Button size="lg" data-testid="button-get-started">
                 {language === "es" ? "Comenzar Gratis" : "Get Started Free"}
                 <ArrowRight className="ml-2 h-5 w-5" />
