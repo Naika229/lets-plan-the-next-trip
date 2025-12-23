@@ -31,6 +31,7 @@ interface PartnerData {
   id: string;
   name: string;
   type: string;
+  type_es?: string;
   location: string;
   description: string;
   description_es: string;
@@ -250,7 +251,7 @@ export function HomeSaaS() {
               <div className="partner-card" data-testid={`partner-card-${partner.id}`}>
                 <h3>{partner.name}</h3>
                 <p>{language === "es" ? partner.description_es : partner.description}</p>
-                <span className="partner-tag">{partner.type}</span>
+                <span className="partner-tag">{language === "es" ? (partner.type_es || partner.type) : partner.type}</span>
               </div>
             </Link>
           ))}

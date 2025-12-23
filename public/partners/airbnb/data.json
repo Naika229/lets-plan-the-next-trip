@@ -2,6 +2,7 @@
   "id": "airbnb",
   "name": "Casa del Sol Airbnb",
   "type": "Airbnb Host",
+  "type_es": "Anfitrión de Airbnb",
   "location": "San Juan, Puerto Rico",
   "description": "A cozy Airbnb experience with local recommendations and bilingual support.",
   "description_es": "Una experiencia acogedora de Airbnb con recomendaciones locales y apoyo bilingüe.",

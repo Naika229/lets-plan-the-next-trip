@@ -2,6 +2,7 @@
   "id": "airport",
   "name": "New Haven Regional Airport",
   "type": "Regional Airport",
+  "type_es": "Aeropuerto Regional",
   "location": "New Haven, Connecticut",
   "description": "Regional airport offering flights, updates, and community programs.",
   "description_es": "Aeropuerto regional que ofrece vuelos, actualizaciones y programas comunitarios.",
