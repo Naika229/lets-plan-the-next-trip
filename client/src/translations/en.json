@@ -1518,5 +1518,93 @@
     "changesSaved": "Your brand changes have been saved.",
     "featured": "Featured",
     "popular": "Popular"
+  },
+  "wizard": {
+    "title": "Tenant Onboarding",
+    "subtitle": "Set up your branded experience in a few simple steps",
+    "progress": "Step {current} of {total}",
+    "next": "Continue",
+    "back": "Back",
+    "finish": "Publish Tenant",
+    "saveProgress": "Save Progress",
+    "progressSaved": "Your progress has been saved",
+    "step1": {
+      "title": "Organization Info",
+      "description": "Tell us about your organization",
+      "orgName": "Organization Name",
+      "orgNamePlaceholder": "Enter your organization name",
+      "industry": "Industry",
+      "industryPlaceholder": "Select your industry",
+      "industries": {
+        "airport": "Airport",
+        "hotel": "Hotel & Rentals",
+        "event": "Events & Conferences",
+        "school": "Schools & Universities",
+        "city": "Cities & DMOs"
+      },
+      "contactEmail": "Primary Contact Email",
+      "contactEmailPlaceholder": "contact@yourorg.com"
+    },
+    "step2": {
+      "title": "Branding",
+      "description": "Customize your visual identity",
+      "uploadLogo": "Upload Logo",
+      "logoUrl": "Or enter logo URL",
+      "logoUrlPlaceholder": "https://example.com/logo.png",
+      "primaryColor": "Primary Color",
+      "accentColor": "Accent Color",
+      "previewTheme": "Preview Theme",
+      "dragDrop": "Drag and drop your logo here",
+      "supportedFormats": "PNG, JPG, SVG up to 2MB"
+    },
+    "step3": {
+      "title": "Experience Setup",
+      "description": "Configure your first experience",
+      "experienceName": "Experience Name",
+      "experienceNamePlaceholder": "Welcome Experience",
+      "experienceDescription": "Description",
+      "experienceDescPlaceholder": "Describe what visitors will experience",
+      "defaultLanguage": "Default Language",
+      "languages": {
+        "en": "English",
+        "es": "Spanish"
+      },
+      "importSamples": "Import Sample Routes",
+      "importSamplesDesc": "Start with pre-built routes you can customize"
+    },
+    "step4": {
+      "title": "Tenant Configuration",
+      "description": "Set up your tenant settings",
+      "subdomain": "Subdomain",
+      "subdomainPlaceholder": "yourorg",
+      "subdomainSuffix": ".planthenexttrip.com",
+      "customDomain": "Custom Domain (optional)",
+      "customDomainPlaceholder": "travel.yourorg.com",
+      "roleAccess": "Role-Based Access",
+      "roleAccessDesc": "Enable team roles (Owner, Editor, Viewer)",
+      "multiLocation": "Multi-Location Support",
+      "multiLocationDesc": "Manage multiple locations under one tenant"
+    },
+    "step5": {
+      "title": "Review & Publish",
+      "description": "Review your settings and go live",
+      "reviewTitle": "Review Your Configuration",
+      "organization": "Organization",
+      "branding": "Branding",
+      "experience": "Experience",
+      "configuration": "Configuration",
+      "edit": "Edit",
+      "readyToPublish": "Ready to Publish",
+      "publishDesc": "Your tenant will be live and accessible at the configured subdomain.",
+      "publishing": "Publishing...",
+      "published": "Tenant Published Successfully",
+      "publishedDesc": "Your branded experience is now live!"
+    },
+    "validation": {
+      "required": "This field is required",
+      "invalidEmail": "Please enter a valid email address",
+      "subdomainTaken": "This subdomain is already taken",
+      "subdomainInvalid": "Subdomain can only contain letters, numbers, and hyphens"
+    }
   }
 }

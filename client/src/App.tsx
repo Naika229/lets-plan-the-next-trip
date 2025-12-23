@@ -46,6 +46,7 @@ import { UseCase } from "@/pages/UseCase";
 import RetrieveTrip from "@/pages/RetrieveTrip";
 import OteroFlyer from "@/pages/OteroFlyer";
 import TweedFlyer from "@/pages/TweedFlyer";
+import TenantOnboarding from "@/pages/TenantOnboarding";
 import NotFound from "@/pages/not-found";
 import { partners } from "@/lib/partners";
 
@@ -186,6 +187,7 @@ function Router() {
           </RouteGuard>
         )}
       </Route>
+      <Route path="/tenant-onboarding" component={TenantOnboarding} />
       
       {/* Enterprise route aliases with guards */}
       <Route path="/dashboard">

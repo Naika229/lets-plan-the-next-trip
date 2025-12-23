@@ -1518,5 +1518,93 @@
     "changesSaved": "Tus cambios de marca han sido guardados.",
     "featured": "Destacado",
     "popular": "Popular"
+  },
+  "wizard": {
+    "title": "Configuracion de Inquilino",
+    "subtitle": "Configura tu experiencia de marca en unos simples pasos",
+    "progress": "Paso {current} de {total}",
+    "next": "Continuar",
+    "back": "Atras",
+    "finish": "Publicar Inquilino",
+    "saveProgress": "Guardar Progreso",
+    "progressSaved": "Tu progreso ha sido guardado",
+    "step1": {
+      "title": "Informacion de la Organizacion",
+      "description": "Cuentanos sobre tu organizacion",
+      "orgName": "Nombre de la Organizacion",
+      "orgNamePlaceholder": "Ingresa el nombre de tu organizacion",
+      "industry": "Industria",
+      "industryPlaceholder": "Selecciona tu industria",
+      "industries": {
+        "airport": "Aeropuerto",
+        "hotel": "Hoteles y Alquileres",
+        "event": "Eventos y Conferencias",
+        "school": "Escuelas y Universidades",
+        "city": "Ciudades y DMOs"
+      },
+      "contactEmail": "Correo de Contacto Principal",
+      "contactEmailPlaceholder": "contacto@tuorg.com"
+    },
+    "step2": {
+      "title": "Marca",
+      "description": "Personaliza tu identidad visual",
+      "uploadLogo": "Subir Logo",
+      "logoUrl": "O ingresa URL del logo",
+      "logoUrlPlaceholder": "https://ejemplo.com/logo.png",
+      "primaryColor": "Color Primario",
+      "accentColor": "Color de Acento",
+      "previewTheme": "Vista Previa del Tema",
+      "dragDrop": "Arrastra y suelta tu logo aqui",
+      "supportedFormats": "PNG, JPG, SVG hasta 2MB"
+    },
+    "step3": {
+      "title": "Configuracion de Experiencia",
+      "description": "Configura tu primera experiencia",
+      "experienceName": "Nombre de la Experiencia",
+      "experienceNamePlaceholder": "Experiencia de Bienvenida",
+      "experienceDescription": "Descripcion",
+      "experienceDescPlaceholder": "Describe lo que experimentaran los visitantes",
+      "defaultLanguage": "Idioma Predeterminado",
+      "languages": {
+        "en": "Ingles",
+        "es": "Espanol"
+      },
+      "importSamples": "Importar Rutas de Ejemplo",
+      "importSamplesDesc": "Comienza con rutas predefinidas que puedes personalizar"
+    },
+    "step4": {
+      "title": "Configuracion del Inquilino",
+      "description": "Configura los ajustes de tu inquilino",
+      "subdomain": "Subdominio",
+      "subdomainPlaceholder": "tuorg",
+      "subdomainSuffix": ".planthenexttrip.com",
+      "customDomain": "Dominio Personalizado (opcional)",
+      "customDomainPlaceholder": "viajes.tuorg.com",
+      "roleAccess": "Acceso Basado en Roles",
+      "roleAccessDesc": "Habilitar roles de equipo (Propietario, Editor, Visualizador)",
+      "multiLocation": "Soporte Multi-Ubicacion",
+      "multiLocationDesc": "Gestiona multiples ubicaciones bajo un inquilino"
+    },
+    "step5": {
+      "title": "Revisar y Publicar",
+      "description": "Revisa tu configuracion y publica",
+      "reviewTitle": "Revisa Tu Configuracion",
+      "organization": "Organizacion",
+      "branding": "Marca",
+      "experience": "Experiencia",
+      "configuration": "Configuracion",
+      "edit": "Editar",
+      "readyToPublish": "Listo para Publicar",
+      "publishDesc": "Tu inquilino estara activo y accesible en el subdominio configurado.",
+      "publishing": "Publicando...",
+      "published": "Inquilino Publicado Exitosamente",
+      "publishedDesc": "Tu experiencia de marca ya esta activa!"
+    },
+    "validation": {
+      "required": "Este campo es requerido",
+      "invalidEmail": "Por favor ingresa un correo valido",
+      "subdomainTaken": "Este subdominio ya esta en uso",
+      "subdomainInvalid": "El subdominio solo puede contener letras, numeros y guiones"
+    }
   }
 }

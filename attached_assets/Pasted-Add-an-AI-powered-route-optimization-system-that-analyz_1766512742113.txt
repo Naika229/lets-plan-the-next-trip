@@ -1,0 +1,75 @@
+Add an AI-powered route optimization system that analyzes stops, distances, categories, and user intent to automatically generate the most efficient and meaningful route for an experience. Integrate this into the existing experience builder and multi-tenant system.
+
+-----------------------------------------
+GOALS
+-----------------------------------------
+
+1. Automatically optimize the order of stops.
+2. Suggest additional stops based on context.
+3. Estimate total duration.
+4. Provide alternative route variations.
+5. Support bilingual output (EN/ES).
+6. Respect tenant branding in UI.
+
+-----------------------------------------
+FEATURE REQUIREMENTS
+-----------------------------------------
+
+1. Add “Optimize Route with AI” button to:
+   - Experience editor
+   - Route editor
+
+2. AI must consider:
+   - Distance between stops
+   - Categories (food, culture, nature, etc.)
+   - Duration constraints
+   - Accessibility (if provided)
+   - User intent from description
+   - Tenant industry (airport, hotel, event, school, city)
+
+3. AI OUTPUT FORMAT:
+   {
+     optimizedStops: [...],
+     estimatedDuration: "2h 15m",
+     suggestedAdditions: [...],
+     alternativeRoutes: [...]
+   }
+
+4. BILINGUAL SUPPORT:
+   - Generate EN first
+   - Auto-generate ES version
+   - Store both in experience object
+
+5. UI REQUIREMENTS:
+   - Use updated Button, Card, Modal components
+   - Use theme tokens for spacing, colors, typography
+   - Show before/after comparison
+   - Allow user to accept or regenerate
+
+-----------------------------------------
+TRANSLATION KEYS TO ADD
+-----------------------------------------
+
+EN:
+"ai.optimize.title": "Optimize Route with AI",
+"ai.optimize.subtitle": "AI analyzes your stops and creates the most efficient route.",
+"ai.optimize.run": "Optimize Route",
+"ai.optimize.regenerate": "Regenerate",
+"ai.optimize.accept": "Apply Optimized Route",
+"ai.optimize.loading": "Optimizing your route...",
+"ai.optimize.suggestions": "Suggested Additions",
+"ai.optimize.alternatives": "Alternative Routes"
+
+ES:
+"ai.optimize.title": "Optimizar ruta con IA",
+"ai.optimize.subtitle": "La IA analiza tus paradas y crea la ruta más eficiente.",
+"ai.optimize.run": "Optimizar ruta",
+"ai.optimize.regenerate": "Regenerar",
+"ai.optimize.accept": "Aplicar ruta optimizada",
+"ai.optimize.loading": "Optimizando tu ruta...",
+"ai.optimize.suggestions": "Sugerencias adicionales",
+"ai.optimize.alternatives": "Rutas alternativas"
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------
