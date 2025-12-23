@@ -294,64 +294,45 @@
     "getStarted": "Get Started Now"
   },
   "pricing": {
-    "headline": "Simple Pricing for Serious Experiences",
-    "subheadline": "Start with a 14-day free trial. No credit card required. Upgrade, downgrade, or cancel anytime.",
+    "title": "Simple, scalable pricing for organizations",
+    "subtitle": "Choose the plan that fits your organization's needs. All plans include AI-powered experience creation and bilingual support.",
     "mostPopular": "Most Popular",
-    "tiers": {
-      "starter": {
-        "name": "Starter",
-        "price": "$29",
-        "period": "/month",
-        "bestFor": "Best for small businesses and individual properties getting started with digital experiences.",
-        "features": [
-          "1 branded partner portal",
-          "Up to 5 QR code campaigns",
-          "Basic analytics dashboard",
-          "Email support",
-          "2 team member seats",
-          "Standard itinerary templates"
-        ],
-        "cta": "Start Free Trial"
-      },
-      "growth": {
-        "name": "Growth",
-        "price": "$99",
-        "period": "/month",
-        "bestFor": "Best for growing organizations that need advanced features and deeper insights.",
-        "features": [
-          "3 branded partner portals",
-          "Unlimited QR code campaigns",
-          "Advanced analytics with exports",
-          "Priority email & chat support",
-          "10 team member seats",
-          "Custom itinerary templates",
-          "API access",
-          "Embeddable widgets"
-        ],
-        "cta": "Start Free Trial"
-      },
-      "enterprise": {
-        "name": "Enterprise",
-        "price": "Custom",
-        "period": "",
-        "bestFor": "Best for large organizations with complex needs, multiple properties, and high-volume traffic.",
-        "features": [
-          "Unlimited branded portals",
-          "Unlimited QR campaigns",
-          "Real-time analytics & dashboards",
-          "Dedicated success manager",
-          "Unlimited team seats",
-          "Custom integrations",
-          "SSO & advanced security",
-          "SLA & uptime guarantee",
-          "White-glove onboarding"
-        ],
-        "cta": "Contact Sales"
-      }
+    "starter": {
+      "title": "Starter",
+      "description": "Perfect for small organizations launching their first branded experience.",
+      "feature1": "1 branded experience",
+      "feature2": "Up to 500 monthly participants",
+      "feature3": "AI-powered trip builder",
+      "feature4": "Bilingual support (EN/ES)",
+      "feature5": "Basic analytics",
+      "cta": "Start Free Trial"
     },
-    "closingTitle": "You're Not Just Buying Software. You're Buying an Engine.",
-    "closingText": "Plan The Next Trip isn't just a tool—it's the infrastructure that powers memorable experiences for your guests, attendees, and visitors. Every feature is designed to help you convert curiosity into action, and action into loyalty. Invest in experiences that scale.",
-    "contactUs": "Contact Us"
+    "growth": {
+      "title": "Growth",
+      "description": "Ideal for organizations managing multiple experiences or locations.",
+      "feature1": "Up to 5 branded experiences",
+      "feature2": "Up to 5,000 monthly participants",
+      "feature3": "Multi-tenant management",
+      "feature4": "White-label customization",
+      "feature5": "QR-based experiences",
+      "feature6": "Advanced analytics",
+      "cta": "Contact Sales"
+    },
+    "enterprise": {
+      "title": "Enterprise",
+      "description": "For large organizations needing full customization and unlimited scale.",
+      "feature1": "Unlimited branded experiences",
+      "feature2": "Unlimited participants",
+      "feature3": "Full white-label platform",
+      "feature4": "Multi-location support",
+      "feature5": "API access",
+      "feature6": "Dedicated onboarding",
+      "feature7": "Priority support",
+      "cta": "Request Enterprise Demo"
+    },
+    "closingTitle": "Ready to transform your organization's experiences?",
+    "closingText": "Join leading organizations using our platform to create memorable, scalable experiences for their guests and participants.",
+    "contactUs": "Get in Touch"
   },
   "demo": {
     "headline": "See the Platform in Action",

@@ -1,0 +1,132 @@
+Update the entire Pricing page so it reflects a SaaS platform pricing model designed for organizations, partners, and enterprise buyers. Remove all consumer-facing language and ensure the page positions the product as multi-tenant, white-label, and scalable.
+
+-----------------------------------------
+REQUIREMENTS
+-----------------------------------------
+
+1. Replace any existing pricing content with a SaaS-style tiered structure:
+
+TIER 1 — Starter
+- 1 branded experience
+- Up to 500 monthly participants
+- AI-powered trip builder
+- Bilingual support (EN/ES)
+- Basic analytics
+CTA: Start Free Trial
+
+TIER 2 — Growth
+- Up to 5 branded experiences
+- Up to 5,000 monthly participants
+- Multi-tenant management
+- White-label customization
+- QR-based experiences
+- Advanced analytics
+CTA: Contact Sales
+
+TIER 3 — Enterprise
+- Unlimited branded experiences
+- Unlimited participants
+- Full white-label platform
+- Multi-location support
+- API access
+- Dedicated onboarding
+- Priority support
+CTA: Request Enterprise Demo
+
+2. Remove any references to:
+   - Travelers
+   - Personal trip planning
+   - Consumer pricing
+   - “Free trip planner”
+   - Destination-based pricing
+
+3. Ensure all text uses translation keys, not hardcoded text.
+
+-----------------------------------------
+TRANSLATION KEYS TO ADD
+-----------------------------------------
+
+EN:
+"pricing.title": "Simple, scalable pricing for organizations",
+"pricing.subtitle": "Choose the plan that fits your organization’s needs. All plans include AI-powered experience creation and bilingual support.",
+
+"pricing.starter.title": "Starter",
+"pricing.starter.description": "Perfect for small organizations launching their first branded experience.",
+"pricing.starter.feature1": "1 branded experience",
+"pricing.starter.feature2": "Up to 500 monthly participants",
+"pricing.starter.feature3": "AI-powered trip builder",
+"pricing.starter.feature4": "Bilingual support (EN/ES)",
+"pricing.starter.feature5": "Basic analytics",
+"pricing.starter.cta": "Start Free Trial",
+
+"pricing.growth.title": "Growth",
+"pricing.growth.description": "Ideal for organizations managing multiple experiences or locations.",
+"pricing.growth.feature1": "Up to 5 branded experiences",
+"pricing.growth.feature2": "Up to 5,000 monthly participants",
+"pricing.growth.feature3": "Multi-tenant management",
+"pricing.growth.feature4": "White-label customization",
+"pricing.growth.feature5": "QR-based experiences",
+"pricing.growth.feature6": "Advanced analytics",
+"pricing.growth.cta": "Contact Sales",
+
+"pricing.enterprise.title": "Enterprise",
+"pricing.enterprise.description": "For large organizations needing full customization and unlimited scale.",
+"pricing.enterprise.feature1": "Unlimited branded experiences",
+"pricing.enterprise.feature2": "Unlimited participants",
+"pricing.enterprise.feature3": "Full white-label platform",
+"pricing.enterprise.feature4": "Multi-location support",
+"pricing.enterprise.feature5": "API access",
+"pricing.enterprise.feature6": "Dedicated onboarding",
+"pricing.enterprise.feature7": "Priority support",
+"pricing.enterprise.cta": "Request Enterprise Demo",
+
+ES:
+"pricing.title": "Precios simples y escalables para organizaciones",
+"pricing.subtitle": "Elige el plan que mejor se adapte a las necesidades de tu organización. Todos los planes incluyen creación de experiencias con IA y soporte bilingüe.",
+
+"pricing.starter.title": "Inicial",
+"pricing.starter.description": "Perfecto para organizaciones pequeñas que lanzan su primera experiencia con marca.",
+"pricing.starter.feature1": "1 experiencia con marca",
+"pricing.starter.feature2": "Hasta 500 participantes mensuales",
+"pricing.starter.feature3": "Constructor de viajes con IA",
+"pricing.starter.feature4": "Soporte bilingüe (EN/ES)",
+"pricing.starter.feature5": "Analítica básica",
+"pricing.starter.cta": "Comenzar prueba gratuita",
+
+"pricing.growth.title": "Crecimiento",
+"pricing.growth.description": "Ideal para organizaciones que gestionan múltiples experiencias o ubicaciones.",
+"pricing.growth.feature1": "Hasta 5 experiencias con marca",
+"pricing.growth.feature2": "Hasta 5,000 participantes mensuales",
+"pricing.growth.feature3": "Gestión multiinquilino",
+"pricing.growth.feature4": "Personalización de marca",
+"pricing.growth.feature5": "Experiencias con códigos QR",
+"pricing.growth.feature6": "Analítica avanzada",
+"pricing.growth.cta": "Contactar ventas",
+
+"pricing.enterprise.title": "Empresarial",
+"pricing.enterprise.description": "Para organizaciones grandes que necesitan personalización total y escala ilimitada.",
+"pricing.enterprise.feature1": "Experiencias ilimitadas con marca",
+"pricing.enterprise.feature2": "Participantes ilimitados",
+"pricing.enterprise.feature3": "Plataforma completamente de marca blanca",
+"pricing.enterprise.feature4": "Soporte para múltiples ubicaciones",
+"pricing.enterprise.feature5": "Acceso a API",
+"pricing.enterprise.feature6": "Onboarding dedicado",
+"pricing.enterprise.feature7": "Soporte prioritario",
+"pricing.enterprise.cta": "Solicitar demostración empresarial"
+
+-----------------------------------------
+IMPLEMENTATION INSTRUCTIONS
+-----------------------------------------
+
+1. Replace all existing pricing content with the new SaaS tier structure.
+2. Use the translation keys exactly as provided.
+3. Ensure the language toggle switches the entire pricing page.
+4. Keep all existing layout and styling classes.
+5. Ensure CTAs link to:
+   - Starter → /start-trial
+   - Growth → /contact
+   - Enterprise → /demo
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------

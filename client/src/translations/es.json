@@ -294,63 +294,44 @@
     "getStarted": "Comenzar Ahora"
   },
   "pricing": {
-    "headline": "Precios Simples para Experiencias Serias",
-    "subheadline": "Comienza con una prueba gratis de 14 dias. No se requiere tarjeta de credito. Mejora, reduce o cancela en cualquier momento.",
+    "title": "Precios simples y escalables para organizaciones",
+    "subtitle": "Elige el plan que mejor se adapte a las necesidades de tu organizacion. Todos los planes incluyen creacion de experiencias con IA y soporte bilingue.",
     "mostPopular": "Mas Popular",
-    "tiers": {
-      "starter": {
-        "name": "Starter",
-        "price": "$29",
-        "period": "/mes",
-        "bestFor": "Ideal para pequenos negocios y propiedades individuales que comienzan con experiencias digitales.",
-        "features": [
-          "1 portal de socio con marca",
-          "Hasta 5 campanas de codigos QR",
-          "Panel de analiticas basico",
-          "Soporte por email",
-          "2 asientos para miembros del equipo",
-          "Plantillas de itinerarios estandar"
-        ],
-        "cta": "Iniciar Prueba Gratis"
-      },
-      "growth": {
-        "name": "Growth",
-        "price": "$99",
-        "period": "/mes",
-        "bestFor": "Ideal para organizaciones en crecimiento que necesitan funciones avanzadas e insights mas profundos.",
-        "features": [
-          "3 portales de socio con marca",
-          "Campanas de codigos QR ilimitadas",
-          "Analiticas avanzadas con exportacion",
-          "Soporte prioritario por email y chat",
-          "10 asientos para miembros del equipo",
-          "Plantillas de itinerarios personalizadas",
-          "Acceso API",
-          "Widgets integrables"
-        ],
-        "cta": "Iniciar Prueba Gratis"
-      },
-      "enterprise": {
-        "name": "Enterprise",
-        "price": "Personalizado",
-        "period": "",
-        "bestFor": "Ideal para grandes organizaciones con necesidades complejas, multiples propiedades y alto trafico.",
-        "features": [
-          "Portales con marca ilimitados",
-          "Campanas QR ilimitadas",
-          "Analiticas y paneles en tiempo real",
-          "Gerente de exito dedicado",
-          "Asientos de equipo ilimitados",
-          "Integraciones personalizadas",
-          "SSO y seguridad avanzada",
-          "Garantia de SLA y uptime",
-          "Onboarding premium"
-        ],
-        "cta": "Contactar Ventas"
-      }
+    "starter": {
+      "title": "Inicial",
+      "description": "Perfecto para organizaciones pequenas que lanzan su primera experiencia con marca.",
+      "feature1": "1 experiencia con marca",
+      "feature2": "Hasta 500 participantes mensuales",
+      "feature3": "Constructor de viajes con IA",
+      "feature4": "Soporte bilingue (EN/ES)",
+      "feature5": "Analitica basica",
+      "cta": "Comenzar prueba gratuita"
     },
-    "closingTitle": "No Solo Compras Software. Compras un Motor.",
-    "closingText": "Plan The Next Trip no es solo una herramienta, es la infraestructura que impulsa experiencias memorables para tus huespedes, asistentes y visitantes. Cada funcion esta disenada para convertir la curiosidad en accion, y la accion en lealtad. Invierte en experiencias que escalan.",
+    "growth": {
+      "title": "Crecimiento",
+      "description": "Ideal para organizaciones que gestionan multiples experiencias o ubicaciones.",
+      "feature1": "Hasta 5 experiencias con marca",
+      "feature2": "Hasta 5,000 participantes mensuales",
+      "feature3": "Gestion multiinquilino",
+      "feature4": "Personalizacion de marca",
+      "feature5": "Experiencias con codigos QR",
+      "feature6": "Analitica avanzada",
+      "cta": "Contactar ventas"
+    },
+    "enterprise": {
+      "title": "Empresarial",
+      "description": "Para organizaciones grandes que necesitan personalizacion total y escala ilimitada.",
+      "feature1": "Experiencias ilimitadas con marca",
+      "feature2": "Participantes ilimitados",
+      "feature3": "Plataforma completamente de marca blanca",
+      "feature4": "Soporte para multiples ubicaciones",
+      "feature5": "Acceso a API",
+      "feature6": "Onboarding dedicado",
+      "feature7": "Soporte prioritario",
+      "cta": "Solicitar demostracion empresarial"
+    },
+    "closingTitle": "Listo para transformar las experiencias de tu organizacion?",
+    "closingText": "Unete a las organizaciones lideres que usan nuestra plataforma para crear experiencias memorables y escalables para sus huespedes y participantes.",
     "contactUs": "Contactanos"
   },
   "demo": {

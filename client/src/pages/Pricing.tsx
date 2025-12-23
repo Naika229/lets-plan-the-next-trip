@@ -5,9 +5,19 @@ import { Badge } from "@/components/ui/badge";
 import { Check, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const tierKeys = ["starter", "growth", "enterprise"];
-const tierVariants: ("outline" | "default")[] = ["outline", "default", "outline"];
-const tierPopular = [false, true, false];
+interface TierConfig {
+  key: string;
+  variant: "outline" | "default";
+  popular: boolean;
+  featureCount: number;
+  ctaLink: string;
+}
+
+const tiers: TierConfig[] = [
+  { key: "starter", variant: "outline", popular: false, featureCount: 5, ctaLink: "/for-partners" },
+  { key: "growth", variant: "default", popular: true, featureCount: 6, ctaLink: "/contact" },
+  { key: "enterprise", variant: "outline", popular: false, featureCount: 7, ctaLink: "/demo" },
+];
 
 export function Pricing() {
   const { t } = useLanguage();
@@ -16,12 +26,12 @@ export function Pricing() {
     <div className="flex min-h-screen flex-col">
       <section className="py-24 px-6 bg-gradient-to-br from-background via-background to-muted">
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl" data-testid="hero-headline">
-            {t("pricing.headline")}
+          <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl" data-testid="pricing-title">
+            {t("pricing.title")}
           </h1>
           
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl" data-testid="hero-subheadline">
-            {t("pricing.subheadline")}
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl" data-testid="pricing-subtitle">
+            {t("pricing.subtitle")}
           </p>
         </div>
       </section>
@@ -29,34 +39,30 @@ export function Pricing() {
       <section className="py-20 px-6">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-3">
-            {tierKeys.map((key, index) => {
+            {tiers.map((tier) => {
               const features: string[] = [];
-              for (let i = 0; i < 10; i++) {
-                const feature = t(`pricing.tiers.${key}.features.${i}`);
-                if (feature !== `pricing.tiers.${key}.features.${i}`) {
+              for (let i = 1; i <= tier.featureCount; i++) {
+                const feature = t(`pricing.${tier.key}.feature${i}`);
+                if (feature !== `pricing.${tier.key}.feature${i}`) {
                   features.push(feature);
                 }
               }
               
               return (
                 <Card 
-                  key={key} 
-                  className={`relative flex flex-col ${tierPopular[index] ? 'border-primary shadow-lg' : ''}`}
-                  data-testid={`pricing-tier-${key}`}
+                  key={tier.key} 
+                  className={`relative flex flex-col ${tier.popular ? 'border-primary shadow-lg' : ''}`}
+                  data-testid={`pricing-tier-${tier.key}`}
                 >
-                  {tierPopular[index] && (
+                  {tier.popular && (
                     <Badge className="absolute -top-3 left-1/2 -translate-x-1/2">
                       {t("pricing.mostPopular")}
                     </Badge>
                   )}
                   <CardHeader className="text-center">
-                    <CardTitle className="text-2xl">{t(`pricing.tiers.${key}.name`)}</CardTitle>
-                    <div className="mt-4">
-                      <span className="text-4xl font-bold">{t(`pricing.tiers.${key}.price`)}</span>
-                      <span className="text-muted-foreground">{t(`pricing.tiers.${key}.period`)}</span>
-                    </div>
+                    <CardTitle className="text-2xl">{t(`pricing.${tier.key}.title`)}</CardTitle>
                     <CardDescription className="mt-4">
-                      {t(`pricing.tiers.${key}.bestFor`)}
+                      {t(`pricing.${tier.key}.description`)}
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex-1">
@@ -72,17 +78,18 @@ export function Pricing() {
                     </ul>
                   </CardContent>
                   <CardFooter>
-                    <Link href={key === "enterprise" ? "/contact" : "/partner-login"} className="w-full">
-                      <Button 
-                        variant={tierVariants[index]} 
-                        className="w-full" 
-                        size="lg"
-                        data-testid={`button-${key}-cta`}
-                      >
-                        {t(`pricing.tiers.${key}.cta`)}
+                    <Button 
+                      asChild
+                      variant={tier.variant} 
+                      className="w-full" 
+                      size="lg"
+                      data-testid={`button-${tier.key}-cta`}
+                    >
+                      <Link href={tier.ctaLink}>
+                        {t(`pricing.${tier.key}.cta`)}
                         <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </CardFooter>
                 </Card>
               );
@@ -93,7 +100,7 @@ export function Pricing() {
 
       <section className="py-24 px-6 bg-muted/30">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="closing-headline">
+          <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="pricing-closing-title">
             {t("pricing.closingTitle")}
           </h2>
           
@@ -102,12 +109,12 @@ export function Pricing() {
           </p>
           
           <div className="mt-10">
-            <Link href="/contact">
-              <Button size="lg" data-testid="button-final-cta">
+            <Button asChild size="lg" data-testid="button-pricing-contact">
+              <Link href="/contact">
                 {t("pricing.contactUs")}
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
