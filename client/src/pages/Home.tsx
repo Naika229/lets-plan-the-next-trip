@@ -29,7 +29,6 @@ import {
 import { useState } from "react";
 import { popularDestinations, type YouTubeVideo } from "@shared/schema";
 import { WorldAttractionsMap } from "@/components/WorldAttractionsMap";
-import { PuertoRicoFlag } from "@/components/PuertoRicoFlag";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PartnerBanner } from "@/components/PartnerBanner";
 import { usePartner } from "@/contexts/PartnerContext";
@@ -252,38 +251,38 @@ export function Home() {
         </div>
       </section>
 
-      {/* Featured Municipality: Santa Isabel */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-[#DC143C] to-[#0039A6] py-8">
+      {/* Featured Location Section */}
+      <section className="relative overflow-hidden bg-gradient-to-r from-primary to-primary/80 py-8">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
-                <PuertoRicoFlag size="lg" className="rounded shadow-md" />
+                <MapPin className="h-8 w-8 text-white" />
               </div>
               <div className="text-white">
                 <Badge className="mb-2 bg-white/20 text-white border-white/30">
                   <Sparkles className="mr-1 h-3 w-3" />
                   {t("home.featuredMunicipality")}
                 </Badge>
-                <h2 className="font-serif text-2xl font-bold sm:text-3xl">Santa Isabel</h2>
+                <h2 className="font-serif text-2xl font-bold sm:text-3xl">{t("home.mainTitle")}</h2>
                 <p className="text-white/80 text-sm sm:text-base max-w-md">
                   {t("home.santaIsabelDesc")}
                 </p>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button asChild size="lg" className="bg-white text-[#DC143C] hover:bg-white/90" data-testid="button-explore-santa-isabel">
-                <Link href="/example-experience?destination=Santa%20Isabel">
+              <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90" data-testid="button-explore-featured">
+                <Link href="/example-experience">
                   <Compass className="mr-2 h-5 w-5" />
                   {t("partners.cta.planTrip")}
                 </Link>
               </Button>
-              <a href="https://www.youtube.com/results?search_query=Santa+Isabel+Puerto+Rico+travel" target="_blank" rel="noopener noreferrer" onClick={() => setVideoRedirectContext("/")}>
-                <Button size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/10" data-testid="button-watch-videos">
+              <Button asChild size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/10" data-testid="button-watch-videos">
+                <Link href="/inspiration">
                   {t("home.watchVideos")}
                   <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </a>
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
