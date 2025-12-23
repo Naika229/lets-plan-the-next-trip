@@ -55,60 +55,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { type TripPreferences, type TripPlan, type ItineraryDay, type Activity as SchemaActivity, type WeatherDay } from "@shared/schema";
-import { puertoRicoTowns } from "@/data/puertoRicoTowns";
 import { formatTime12Hour } from "@/lib/formatTime";
-
-// Haversine formula to calculate distance in miles between two coordinates
-function getDistanceMiles(lat1: number, lon1: number, lat2: number, lon2: number): number {
-  const R = 3959; // Earth's radius in miles
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-    Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c;
-}
-
-// Build flat list of all attractions with coordinates for distance filtering
-const allAttractions = [
-  ...puertoRicoTowns.flatMap(town => 
-    town.attractions.map(attr => ({
-      name: attr.name,
-      town: town.name,
-      type: attr.type,
-      description: attr.description,
-      coordinates: town.coordinates,
-      category: "attraction" as const,
-    }))
-  ),
-  ...puertoRicoTowns.flatMap(town => 
-    (town.restaurants || []).map(rest => ({
-      name: rest.name,
-      town: town.name,
-      type: "food" as const,
-      description: `${rest.cuisine} - ${rest.priceRange} - ${rest.description}`,
-      coordinates: town.coordinates,
-      category: "restaurant" as const,
-    }))
-  ),
-  ...puertoRicoTowns.flatMap(town => 
-    (town.businesses || []).map(biz => ({
-      name: biz.name,
-      town: town.name,
-      type: biz.category as any,
-      description: biz.description,
-      coordinates: town.coordinates,
-      category: "business" as const,
-    }))
-  ),
-];
-
-// Get coordinates for a town name
-function getTownCoordinates(townName: string): [number, number] | null {
-  const town = puertoRicoTowns.find(t => t.name.toLowerCase() === townName.toLowerCase());
-  return town ? town.coordinates : null;
-}
 
 type PlanningStep = "preferences" | "results";
 
@@ -208,7 +155,7 @@ function createEmptyTripPlan(preferences: TripPreferences): TripPlan {
       travelAdvisories: [],
       emergencyNumbers: { police: "911", ambulance: "911", fire: "911" },
       localCustoms: [],
-      visaRequirements: "Puerto Rico is a U.S. territory - no visa required for U.S. citizens.",
+      visaRequirements: "Please check visa requirements for your destination based on your nationality.",
     },
     totalEstimatedCost: 0,
     createdAt: new Date().toISOString(),
