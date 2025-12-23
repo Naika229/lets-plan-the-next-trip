@@ -82,10 +82,12 @@
   },
   "homeSaas": {
     "badge": "AI-Powered Experience Infrastructure",
-    "headline": "Plan The Next Trip",
-    "subheadline": "AI-powered experience infrastructure for travel, events, and beyond. Build engaging, personalized journeys that convert browsers into bookers.",
+    "headline": "The multi-industry platform powering travel, tourism, events, and community experiences — in any language.",
+    "subheadline": "From Airbnb hosts to airports and municipalities, partners use our platform to create, manage, and share experiences that bring people together.",
     "startTrial": "Start a free partner trial",
     "watchDemo": "Watch platform demo",
+    "explorePartners": "Explore Partners",
+    "seeHowItWorks": "See How It Works",
     "verticalsTitle": "One Platform, Many Verticals",
     "verticalsSubtitle": "From destination marketing to corporate events, our infrastructure powers experiences across industries.",
     "verticals": {

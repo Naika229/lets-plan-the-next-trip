@@ -82,10 +82,12 @@
   },
   "homeSaas": {
     "badge": "Infraestructura de Experiencias con IA",
-    "headline": "Plan The Next Trip",
-    "subheadline": "Infraestructura de experiencias impulsada por IA para viajes, eventos y mas. Crea experiencias personalizadas y atractivas que convierten visitantes en reservas.",
+    "headline": "La plataforma multiindustria que impulsa viajes, turismo, eventos y experiencias comunitarias — en cualquier idioma.",
+    "subheadline": "Desde anfitriones de Airbnb hasta aeropuertos y municipios, los socios usan nuestra plataforma para crear, gestionar y compartir experiencias que unen a las personas.",
     "startTrial": "Inicia una prueba gratis",
     "watchDemo": "Ver demo de la plataforma",
+    "explorePartners": "Explorar Socios",
+    "seeHowItWorks": "Ver Como Funciona",
     "verticalsTitle": "Una Plataforma, Muchos Sectores",
     "verticalsSubtitle": "Desde marketing de destinos hasta eventos corporativos, nuestra infraestructura impulsa experiencias en todas las industrias.",
     "verticals": {

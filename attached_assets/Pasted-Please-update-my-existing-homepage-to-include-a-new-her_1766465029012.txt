@@ -1,0 +1,98 @@
+Please update my existing homepage to include a new hero section with bilingual support (English/Spanish) and a language toggle, using clean HTML, CSS, and JavaScript.
+
+Requirements:
+
+1. HERO SECTION CONTENT (EN + ES)
+
+Use this as the main hero headline in English:
+"The multi-industry platform powering travel, tourism, events, and community experiences — in any language."
+
+Use this as the sub-headline in English:
+"From Airbnb hosts to airports and municipalities, partners use our platform to create, manage, and share experiences that bring people together."
+
+Spanish versions:
+Headline (ES):
+"La plataforma multiindustria que impulsa viajes, turismo, eventos y experiencias comunitarias — en cualquier idioma."
+
+Sub-headline (ES):
+"Desde anfitriones de Airbnb hasta aeropuertos y municipios, los socios usan nuestra plataforma para crear, gestionar y compartir experiencias que unen a las personas."
+
+2. STRUCTURE
+
+Create a hero section like this:
+
+- A container with:
+  - Headline (<h1>)
+  - Sub-headline (<p>)
+  - Two call-to-action buttons:
+    - Primary: "Explore Partners" (EN) / "Explorar socios" (ES)
+    - Secondary: "See How It Works" (EN) / "Ver cómo funciona" (ES)
+
+3. INTEGRATION WITH EXISTING LANGUAGE SYSTEM
+
+I already use localStorage with key "language" and functions similar to setLanguage('en') / setLanguage('es').
+
+Please:
+- Reuse that pattern.
+- Use the stored language to decide whether to show English or Spanish.
+- Do NOT break the existing partner grid or other sections; just add/replace the hero part.
+
+4. IMPLEMENTATION DETAILS
+
+HTML:
+- Create a <section class="hero"> wrapper.
+- Inside it, include:
+  - <div class="hero-content">
+     - <h1 id="heroTitle"></h1>
+     - <p id="heroSubtitle"></p>
+     - <div class="hero-actions">
+         <a href="#partners" class="btn btn-primary" id="heroPrimaryCta"></a>
+         <a href="#how-it-works" class="btn btn-secondary" id="heroSecondaryCta"></a>
+       </div>
+    </div>
+
+CSS:
+- Make the hero full-width with a soft gradient background.
+- Center the text.
+- Make it responsive.
+- Style .btn, .btn-primary, .btn-secondary with modern, clean buttons.
+- Add a subtle fade-in animation to the hero text.
+
+JavaScript:
+- Create a JS object with EN/ES strings:
+  const heroCopy = {
+    en: {
+      title: "...",
+      subtitle: "...",
+      primaryCta: "Explore Partners",
+      secondaryCta: "See How It Works"
+    },
+    es: {
+      title: "...",
+      subtitle: "...",
+      primaryCta: "Explorar socios",
+      secondaryCta: "Ver cómo funciona"
+    }
+  };
+
+- On page load:
+  - Read language from localStorage (default to "en" if not set).
+  - Populate #heroTitle, #heroSubtitle, #heroPrimaryCta, #heroSecondaryCta texts based on language.
+
+- Ensure the existing language toggle (setLanguage) still works:
+  - When language changes and page reloads, the hero section should show the correct language.
+
+5. OUTPUT FORMAT
+
+Please output three clearly separated sections:
+
+1) HTML (only the hero section + any needed wrapper or IDs, assuming the rest of the page already exists)
+2) CSS (only the styles needed for the hero and buttons)
+3) JavaScript (only the heroCopy object and the code that populates the hero section, assuming the language system already exists)
+
+The code should be ready to paste directly into:
+- index.html
+- style.css
+- script.js
+
+Do not remove or rewrite my partner grid, search, or other existing sections. Just add or enhance the hero section.

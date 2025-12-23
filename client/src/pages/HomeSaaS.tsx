@@ -133,18 +133,18 @@ export function HomeSaaS() {
           </p>
           
           <div className="mt-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-            <Link href="/partner-login">
-              <Button size="lg" data-testid="button-start-trial">
-                {t("homeSaas.startTrial")}
+            <a href="#section-partner-showcase">
+              <Button size="lg" data-testid="button-explore-partners">
+                {t("homeSaas.explorePartners")}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-            </Link>
-            <Link href="/demo">
-              <Button size="lg" variant="outline" data-testid="button-watch-demo">
+            </a>
+            <a href="#section-how-it-works">
+              <Button size="lg" variant="outline" data-testid="button-see-how-it-works">
                 <Play className="mr-2 h-5 w-5" />
-                {t("homeSaas.watchDemo")}
+                {t("homeSaas.seeHowItWorks")}
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -235,7 +235,7 @@ export function HomeSaaS() {
         </div>
       </section>
 
-      <section className="py-20 px-6" data-testid="section-how-it-works">
+      <section id="section-how-it-works" className="py-20 px-6" data-testid="section-how-it-works">
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl">
@@ -317,7 +317,7 @@ export function HomeSaaS() {
         </div>
       </section>
 
-      <section className="py-20 px-6" data-testid="section-partner-showcase">
+      <section id="section-partner-showcase" className="py-20 px-6" data-testid="section-partner-showcase">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl">
