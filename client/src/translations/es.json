@@ -16,29 +16,35 @@
     "myTrips": "Mis Viajes",
     "contact": "Contacto",
     "forPartners": "Para Socios",
-    "pricing": "Precios",
-    "demo": "Demo",
     "aiFeatures": "Funciones de IA",
     "platform": "Plataforma",
-    "platformOverview": "Vista General",
-    "platformAiFeatures": "Funciones de IA",
-    "platformMultiTenant": "Motor Multi-Tenant",
-    "platformWhiteLabel": "Marca Blanca",
-    "platformBilingual": "Soporte Bilingue",
-    "platformQr": "Experiencias QR",
-    "platformAnalytics": "Analitica",
     "solutions": "Soluciones",
-    "solutionsAirports": "Aeropuertos",
-    "solutionsHotels": "Hoteles y Alquileres",
-    "solutionsEvents": "Eventos y Conferencias",
-    "solutionsSchools": "Escuelas y Universidades",
-    "solutionsCities": "Ciudades y Programas de Turismo",
     "partners": "Socios",
-    "partnersForPartners": "Para Socios",
-    "partnersHowItWorks": "Como Funciona",
-    "partnersUseCases": "Casos de Uso",
-    "partnersStartTrial": "Iniciar Prueba Gratis",
-    "startFreeTrial": "Iniciar Prueba Gratis"
+    "pricing": "Precios",
+    "demo": "Demo",
+    "startTrial": "Iniciar Prueba Gratis",
+    "platformMenu": {
+      "overview": "Vista General",
+      "ai": "Funciones de IA",
+      "multiTenant": "Motor Multi-Tenant",
+      "whiteLabel": "Marca Blanca",
+      "bilingual": "Soporte Bilingue",
+      "qr": "Experiencias QR",
+      "analytics": "Analitica"
+    },
+    "solutionsMenu": {
+      "airports": "Aeropuertos",
+      "hotels": "Hoteles y Alquileres",
+      "events": "Eventos y Conferencias",
+      "schools": "Escuelas y Universidades",
+      "cities": "Ciudades y Programas de Turismo"
+    },
+    "partnersMenu": {
+      "forPartners": "Para Socios",
+      "howItWorks": "Como Funciona",
+      "useCases": "Casos de Uso",
+      "startTrial": "Iniciar Prueba Gratis"
+    }
   },
   "hero": {
     "startPlanning": "Comenzar a Planificar"

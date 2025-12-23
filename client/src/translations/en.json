@@ -16,29 +16,35 @@
     "myTrips": "My Trips",
     "contact": "Contact",
     "forPartners": "For Partners",
-    "pricing": "Pricing",
-    "demo": "Demo",
     "aiFeatures": "AI Features",
     "platform": "Platform",
-    "platformOverview": "Overview",
-    "platformAiFeatures": "AI Features",
-    "platformMultiTenant": "Multi-Tenant Engine",
-    "platformWhiteLabel": "White-Labeling",
-    "platformBilingual": "Bilingual Support",
-    "platformQr": "QR Experiences",
-    "platformAnalytics": "Analytics",
     "solutions": "Solutions",
-    "solutionsAirports": "Airports",
-    "solutionsHotels": "Hotels & Rentals",
-    "solutionsEvents": "Events & Conferences",
-    "solutionsSchools": "Schools & Universities",
-    "solutionsCities": "Cities & Tourism Programs",
     "partners": "Partners",
-    "partnersForPartners": "For Partners",
-    "partnersHowItWorks": "How It Works",
-    "partnersUseCases": "Example Use Cases",
-    "partnersStartTrial": "Start Free Trial",
-    "startFreeTrial": "Start Free Trial"
+    "pricing": "Pricing",
+    "demo": "Demo",
+    "startTrial": "Start Free Trial",
+    "platformMenu": {
+      "overview": "Overview",
+      "ai": "AI Features",
+      "multiTenant": "Multi-Tenant Engine",
+      "whiteLabel": "White-Labeling",
+      "bilingual": "Bilingual Support",
+      "qr": "QR Experiences",
+      "analytics": "Analytics"
+    },
+    "solutionsMenu": {
+      "airports": "Airports",
+      "hotels": "Hotels & Rentals",
+      "events": "Events & Conferences",
+      "schools": "Schools & Universities",
+      "cities": "Cities & Tourism Programs"
+    },
+    "partnersMenu": {
+      "forPartners": "For Partners",
+      "howItWorks": "How It Works",
+      "useCases": "Example Use Cases",
+      "startTrial": "Start Free Trial"
+    }
   },
   "hero": {
     "startPlanning": "Start Planning"

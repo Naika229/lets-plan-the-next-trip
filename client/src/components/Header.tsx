@@ -21,28 +21,28 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const platformItems = [
-    { href: "/platform", label: t("nav.platformOverview"), icon: Layers },
-    { href: "/ai-features", label: t("nav.platformAiFeatures"), icon: Bot },
-    { href: "/platform/multi-tenant", label: t("nav.platformMultiTenant"), icon: Globe },
-    { href: "/platform/white-label", label: t("nav.platformWhiteLabel"), icon: Layers },
-    { href: "/platform/bilingual", label: t("nav.platformBilingual"), icon: Languages },
-    { href: "/platform/qr", label: t("nav.platformQr"), icon: QrCode },
-    { href: "/platform/analytics", label: t("nav.platformAnalytics"), icon: BarChart3 },
+    { href: "/platform", label: t("nav.platformMenu.overview"), icon: Layers },
+    { href: "/ai-features", label: t("nav.platformMenu.ai"), icon: Bot },
+    { href: "/platform/multi-tenant", label: t("nav.platformMenu.multiTenant"), icon: Globe },
+    { href: "/platform/white-label", label: t("nav.platformMenu.whiteLabel"), icon: Layers },
+    { href: "/platform/bilingual", label: t("nav.platformMenu.bilingual"), icon: Languages },
+    { href: "/platform/qr", label: t("nav.platformMenu.qr"), icon: QrCode },
+    { href: "/platform/analytics", label: t("nav.platformMenu.analytics"), icon: BarChart3 },
   ];
 
   const solutionItems = [
-    { href: "/solutions/airports", label: t("nav.solutionsAirports"), icon: Plane },
-    { href: "/solutions/hotels", label: t("nav.solutionsHotels"), icon: Building },
-    { href: "/solutions/events", label: t("nav.solutionsEvents"), icon: Calendar },
-    { href: "/solutions/schools", label: t("nav.solutionsSchools"), icon: GraduationCap },
-    { href: "/solutions/cities", label: t("nav.solutionsCities"), icon: MapPin },
+    { href: "/solutions/airports", label: t("nav.solutionsMenu.airports"), icon: Plane },
+    { href: "/solutions/hotels", label: t("nav.solutionsMenu.hotels"), icon: Building },
+    { href: "/solutions/events", label: t("nav.solutionsMenu.events"), icon: Calendar },
+    { href: "/solutions/schools", label: t("nav.solutionsMenu.schools"), icon: GraduationCap },
+    { href: "/solutions/cities", label: t("nav.solutionsMenu.cities"), icon: MapPin },
   ];
 
   const partnerItems = [
-    { href: "/for-partners", label: t("nav.partnersForPartners") },
-    { href: "/for-partners#how-it-works", label: t("nav.partnersHowItWorks") },
-    { href: "/for-partners#use-cases", label: t("nav.partnersUseCases") },
-    { href: "/partner-login", label: t("nav.partnersStartTrial") },
+    { href: "/for-partners", label: t("nav.partnersMenu.forPartners") },
+    { href: "/for-partners#how-it-works", label: t("nav.partnersMenu.howItWorks") },
+    { href: "/for-partners#use-cases", label: t("nav.partnersMenu.useCases") },
+    { href: "/partner-login", label: t("nav.partnersMenu.startTrial") },
   ];
 
   return (
@@ -225,7 +225,7 @@ export function Header() {
 
             <Link href="/partner-login" className="hidden lg:block">
               <Button data-testid="button-start-trial">
-                {t("nav.startFreeTrial")}
+                {t("nav.startTrial")}
               </Button>
             </Link>
           </div>
@@ -309,7 +309,7 @@ export function Header() {
               <div className="px-4 pt-3 border-t border-border">
                 <Link href="/partner-login" onClick={() => setMobileMenuOpen(false)}>
                   <Button className="w-full" data-testid="mobile-button-start-trial">
-                    {t("nav.startFreeTrial")}
+                    {t("nav.startTrial")}
                   </Button>
                 </Link>
               </div>
