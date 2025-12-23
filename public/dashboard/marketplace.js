@@ -254,28 +254,70 @@ function renderItems() {
   
   emptyState.style.display = 'none';
   
-  grid.innerHTML = filteredItems.map(item => `
-    <div class="item-card" data-item-id="${item.id}" data-testid="card-item-${item.id}">
-      <div class="item-image">
-        ${TYPE_ICONS[item.type] || ''}
-        <span class="item-badge badge-${item.type}">${formatType(item.type)}</span>
-        <span class="price-badge ${item.priceTier === 'free' ? 'price-free' : 'price-premium'}">
-          ${item.priceTier === 'free' ? 'Free' : '$' + item.price}
-        </span>
-        ${item.featured ? '<span class="featured-star">&#9733;</span>' : ''}
-      </div>
-      <div class="item-content">
-        <h3 class="item-title">${item.title}</h3>
-        <p class="item-description">${item.description}</p>
-        <div class="item-footer">
-          <span class="item-price ${item.priceTier === 'free' ? 'free' : ''}">
-            ${item.priceTier === 'free' ? 'Free' : '$' + item.price}
-          </span>
-          <button class="btn btn-primary" data-testid="button-preview-${item.id}">Preview</button>
-        </div>
-      </div>
-    </div>
-  `).join('');
+  grid.innerHTML = '';
+  
+  filteredItems.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    card.dataset.itemId = item.id;
+    card.dataset.testid = `card-item-${item.id}`;
+    
+    const imageDiv = document.createElement('div');
+    imageDiv.className = 'item-image';
+    imageDiv.innerHTML = TYPE_ICONS[item.type] || '';
+    
+    const typeBadge = document.createElement('span');
+    typeBadge.className = `item-badge badge-${item.type}`;
+    typeBadge.textContent = formatType(item.type);
+    imageDiv.appendChild(typeBadge);
+    
+    const priceBadge = document.createElement('span');
+    priceBadge.className = `price-badge ${item.priceTier === 'free' ? 'price-free' : 'price-premium'}`;
+    priceBadge.textContent = item.priceTier === 'free' ? 'Free' : '$' + item.price;
+    imageDiv.appendChild(priceBadge);
+    
+    if (item.featured) {
+      const star = document.createElement('span');
+      star.className = 'featured-star';
+      star.innerHTML = '&#9733;';
+      imageDiv.appendChild(star);
+    }
+    
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'item-content';
+    
+    const title = document.createElement('h3');
+    title.className = 'item-title';
+    title.textContent = item.title;
+    
+    const description = document.createElement('p');
+    description.className = 'item-description';
+    description.textContent = item.description;
+    
+    const footer = document.createElement('div');
+    footer.className = 'item-footer';
+    
+    const priceSpan = document.createElement('span');
+    priceSpan.className = `item-price ${item.priceTier === 'free' ? 'free' : ''}`;
+    priceSpan.textContent = item.priceTier === 'free' ? 'Free' : '$' + item.price;
+    
+    const previewBtn = document.createElement('button');
+    previewBtn.className = 'btn btn-primary';
+    previewBtn.dataset.testid = `button-preview-${item.id}`;
+    previewBtn.textContent = 'Preview';
+    
+    footer.appendChild(priceSpan);
+    footer.appendChild(previewBtn);
+    
+    contentDiv.appendChild(title);
+    contentDiv.appendChild(description);
+    contentDiv.appendChild(footer);
+    
+    card.appendChild(imageDiv);
+    card.appendChild(contentDiv);
+    
+    grid.appendChild(card);
+  });
   
   // Add click handlers
   grid.querySelectorAll('.item-card').forEach(card => {
