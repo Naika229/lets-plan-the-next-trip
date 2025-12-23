@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import {
   Plane,
   Calendar,
@@ -19,6 +20,8 @@ import {
   Lock,
   Layers,
   Bot,
+  Home,
+  MapPin,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -175,19 +178,66 @@ export function HomeSaaS() {
       </section>
 
       <section className="py-20 px-6 bg-muted/30">
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-example-title">
-            {t("homepage.example.title")}
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            {t("homepage.example.subtitle")}
-          </p>
-          <div className="mt-8">
-            <Link href="/example-experience">
-              <Button size="lg" data-testid="button-example-experience">
-                {t("homepage.example.cta")}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-partners-title">
+              {t("homeSaas.partnersShowcase.title")}
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+              {t("homeSaas.partnersShowcase.subtitle")}
+            </p>
+          </div>
+          
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <Link href="/partner/airbnb">
+              <Card className="h-full hover-elevate cursor-pointer" data-testid="partner-card-airbnb">
+                <CardContent className="pt-6">
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                    <Home className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="font-semibold text-lg mb-2">Casa del Sol Airbnb</h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {t("homeSaas.partnersShowcase.airbnb.description")}
+                  </p>
+                  <Badge variant="secondary">
+                    {t("homeSaas.partnersShowcase.airbnb.tag")}
+                  </Badge>
+                </CardContent>
+              </Card>
+            </Link>
+            
+            <Link href="/partner/tweed">
+              <Card className="h-full hover-elevate cursor-pointer" data-testid="partner-card-airport">
+                <CardContent className="pt-6">
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                    <Plane className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="font-semibold text-lg mb-2">Tweed New Haven Airport</h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {t("homeSaas.partnersShowcase.airport.description")}
+                  </p>
+                  <Badge variant="secondary">
+                    {t("homeSaas.partnersShowcase.airport.tag")}
+                  </Badge>
+                </CardContent>
+              </Card>
+            </Link>
+            
+            <Link href="/partner/santaisabel">
+              <Card className="h-full hover-elevate cursor-pointer" data-testid="partner-card-santaisabel">
+                <CardContent className="pt-6">
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                    <MapPin className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="font-semibold text-lg mb-2">Santa Isabel Tourism Board</h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {t("homeSaas.partnersShowcase.santaisabel.description")}
+                  </p>
+                  <Badge variant="secondary">
+                    {t("homeSaas.partnersShowcase.santaisabel.tag")}
+                  </Badge>
+                </CardContent>
+              </Card>
             </Link>
           </div>
         </div>

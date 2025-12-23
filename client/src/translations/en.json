@@ -164,7 +164,23 @@
     "ctaTitle": "Ready to Transform Your Experience Platform?",
     "ctaSubtitle": "Join leading organizations using Plan The Next Trip to power memorable journeys.",
     "ctaTrialButton": "Start Your Free Trial",
-    "ctaContactButton": "Talk to Sales"
+    "ctaContactButton": "Talk to Sales",
+    "partnersShowcase": {
+      "title": "Featured Partners",
+      "subtitle": "Explore how different industries use our platform to power travel, tourism, and community experiences.",
+      "airbnb": {
+        "description": "Personalized guest experiences, local recommendations, and bilingual support.",
+        "tag": "Hospitality"
+      },
+      "airport": {
+        "description": "Flight updates, community programs, and traveler information.",
+        "tag": "Transportation"
+      },
+      "santaisabel": {
+        "description": "Discover culture, beaches, agriculture, and authentic Puerto Rican life.",
+        "tag": "Tourism"
+      }
+    }
   },
   "forPartners": {
     "headline": "Partner With Plan The Next Trip",
