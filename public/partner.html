@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Details</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff;
+      color: #222;
+    }
+    .partner-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .partner-hero-img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .partner-header {
+      margin-bottom: 30px;
+    }
+    .partner-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .partner-header .partner-type {
+      color: #666;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+    .partner-header .partner-location {
+      color: #888;
+      font-size: 1rem;
+    }
+    .partner-description {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      color: #333;
+    }
+    .partner-features {
+      background: #f9f9f9;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+    .partner-features h3 {
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+    .partner-features ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .partner-features li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .partner-features li:last-child {
+      border-bottom: none;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #0052cc;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="partner-container" id="partnerContainer">
+    <div id="partnerHeroImage"></div>
+    <div id="partnerContent"></div>
+  </div>
+  <script src="/partner.js"></script>
+</body>
+</html>
