@@ -133,13 +133,17 @@ async function loadRecommendations(partnerId) {
   } catch (error) {
     console.error('Failed to load recommendations:', error);
     showLoading(false);
-    document.getElementById('recommendations-list').innerHTML = `
-      <div class="empty-state">
-        <div class="empty-icon">&#x26A0;</div>
-        <h2 class="empty-title">Unable to Load Recommendations</h2>
-        <p class="empty-text">${error.message || 'Please try again later.'}</p>
-      </div>
+    const container = document.getElementById('recommendations-list');
+    container.innerHTML = '';
+    const emptyState = document.createElement('div');
+    emptyState.className = 'empty-state';
+    emptyState.innerHTML = `
+      <div class="empty-icon">&#x26A0;</div>
+      <h2 class="empty-title">Unable to Load Recommendations</h2>
+      <p class="empty-text"></p>
     `;
+    emptyState.querySelector('.empty-text').textContent = error.message || 'Please try again later.';
+    container.appendChild(emptyState);
     document.getElementById('content').style.display = 'block';
   }
 }
