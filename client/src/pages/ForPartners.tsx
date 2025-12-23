@@ -54,7 +54,41 @@ export function ForPartners() {
         </div>
       </section>
 
-      <section className="py-20 px-6 bg-muted/30">
+      <section id="how-it-works" className="py-20 px-6 bg-muted/30">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-how-it-works-title">
+              {t("forPartners.howItWorksTitle")}
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              {t("forPartners.howItWorksSubtitle")}
+            </p>
+          </div>
+          
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {stepKeys.map((key, index) => (
+              <div key={key} className="text-center" data-testid={`step-${index}`}>
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground text-xl font-bold">
+                  {t(`forPartners.steps.${key}.number`)}
+                </div>
+                <h3 className="font-semibold text-lg mb-2">{t(`forPartners.steps.${key}.title`)}</h3>
+                <p className="text-sm text-muted-foreground">{t(`forPartners.steps.${key}.description`)}</p>
+              </div>
+            ))}
+          </div>
+          
+          <div className="mt-12 text-center">
+            <Link href="/partner-login">
+              <Button size="lg" data-testid="button-get-started">
+                {t("forPartners.getStarted")}
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 px-6">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-verticals-title">
@@ -132,40 +166,6 @@ export function ForPartners() {
                 </CardContent>
               </Card>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="how-it-works" className="py-20 px-6">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-how-it-works-title">
-              {t("forPartners.howItWorksTitle")}
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              {t("forPartners.howItWorksSubtitle")}
-            </p>
-          </div>
-          
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {stepKeys.map((key, index) => (
-              <div key={key} className="text-center" data-testid={`step-${index}`}>
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground text-xl font-bold">
-                  {t(`forPartners.steps.${key}.number`)}
-                </div>
-                <h3 className="font-semibold text-lg mb-2">{t(`forPartners.steps.${key}.title`)}</h3>
-                <p className="text-sm text-muted-foreground">{t(`forPartners.steps.${key}.description`)}</p>
-              </div>
-            ))}
-          </div>
-          
-          <div className="mt-12 text-center">
-            <Link href="/partner-login">
-              <Button size="lg" data-testid="button-get-started">
-                {t("forPartners.getStarted")}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
