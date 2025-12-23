@@ -57,6 +57,12 @@
       "planTrip": "Abrir experiencia de ejemplo"
     }
   },
+  "partners": {
+    "cta": {
+      "planTrip": "Abrir experiencia de ejemplo",
+      "startPlanning": "Abrir experiencia de ejemplo"
+    }
+  },
   "home": {
     "mainTitle": "Descubre Puerto Rico",
     "exploreMunicipality": "Explora por municipio",
