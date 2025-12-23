@@ -115,6 +115,11 @@
         "description": "Autenticacion JWT, acceso basado en roles y datos encriptados en reposo."
       }
     },
+    "exampleExperience": {
+      "title": "Velo en Accion",
+      "subtitle": "Experimenta lo que veran tus visitantes con nuestra demo interactiva con destinos reales de Puerto Rico.",
+      "cta": "Prueba la Experiencia de Ejemplo"
+    },
     "valuePropsTitle": "Por Que las Organizaciones Eligen Plan The Next Trip",
     "valueProps": {
       "launchFast": {
