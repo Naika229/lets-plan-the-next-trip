@@ -28,13 +28,14 @@ import {
   ExternalLink
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { type ItineraryDay, type Activity } from "@shared/schema";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { puertoRicoTowns } from "@/data/puertoRicoTowns";
 import { formatTime12Hour } from "@/lib/formatTime";
+import { RouteOptimizer } from "./RouteOptimizer";
 
 // Flatten attractions for search
 const getSearchableAttractions = () => {
@@ -229,6 +230,76 @@ export function ItineraryBuilder({ itinerary, externalPlaces = [], onAddPlace }:
   const [placeSearchDialog, setPlaceSearchDialog] = useState<{ dayNumber: number } | null>(null);
   const [placeSearchQuery, setPlaceSearchQuery] = useState("");
   const [selectedPlaceTime, setSelectedPlaceTime] = useState("10:00");
+
+  const getAllStopsForOptimization = useCallback(() => {
+    const allStops: Array<{
+      id: string;
+      title: string;
+      location: string;
+      description?: string;
+      duration: string;
+      type: string;
+      time?: string;
+    }> = [];
+
+    itinerary.forEach(day => {
+      const dayCustomStops = customStops[day.day] || [];
+      day.activities.forEach(activity => {
+        allStops.push({
+          id: activity.id,
+          title: activity.title,
+          location: activity.location,
+          description: activity.description,
+          duration: activity.duration,
+          type: activity.type,
+          time: activity.time,
+        });
+      });
+      dayCustomStops.forEach(stop => {
+        allStops.push({
+          id: stop.id,
+          title: stop.title,
+          location: stop.location,
+          description: stop.description,
+          duration: stop.duration,
+          type: stop.type,
+          time: stop.time,
+        });
+      });
+    });
+
+    return allStops;
+  }, [itinerary, customStops]);
+
+  const handleApplyOptimization = useCallback((optimizedStops: Array<{
+    id: string;
+    title: string;
+    location: string;
+    description?: string;
+    duration: string;
+    type: string;
+    order: number;
+    estimatedArrival: string;
+    travelTimeFromPrevious?: string;
+  }>) => {
+    const updatedEdits: Record<string, Partial<Activity>> = { ...editedActivities };
+    
+    optimizedStops.forEach(stop => {
+      if (!stop.id.startsWith('custom-')) {
+        updatedEdits[stop.id] = {
+          ...updatedEdits[stop.id],
+          time: stop.estimatedArrival,
+        };
+      }
+    });
+    
+    setEditedActivities(updatedEdits);
+    
+    toast({
+      title: "Route optimized!",
+      description: "Your stops have been reordered for the most efficient route.",
+    });
+  }, [editedActivities, toast]);
 
   // Filter attractions based on search
   const filteredPlaces = useMemo(() => {
@@ -443,9 +514,15 @@ export function ItineraryBuilder({ itinerary, externalPlaces = [], onAddPlace }:
               <Calendar className="h-5 w-5 text-primary" />
               Must-See Attractions & Itinerary
             </CardTitle>
-            <Badge variant="outline">
-              {itinerary.length} days
-            </Badge>
+            <div className="flex items-center gap-2">
+              <RouteOptimizer
+                stops={getAllStopsForOptimization()}
+                onApplyOptimization={handleApplyOptimization}
+              />
+              <Badge variant="outline">
+                {itinerary.length} days
+              </Badge>
+            </div>
           </div>
         </CardHeader>
         <CardContent>

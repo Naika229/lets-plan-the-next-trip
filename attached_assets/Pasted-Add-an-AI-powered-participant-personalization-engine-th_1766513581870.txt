@@ -1,0 +1,79 @@
+Add an AI-powered participant personalization engine that tailors experiences based on participant preferences, group type, and context. Integrate this into the shared journey system.
+
+-----------------------------------------
+GOALS
+-----------------------------------------
+
+1. Personalize routes for:
+   - Families
+   - Business travelers
+   - Students
+   - Event attendees
+   - Tourists
+   - Tenant-specific audiences
+
+2. Adjust:
+   - Stop order
+   - Stop selection
+   - Recommendations
+   - Duration
+   - Accessibility options
+
+3. Support bilingual output (EN/ES).
+
+-----------------------------------------
+FEATURE REQUIREMENTS
+-----------------------------------------
+
+1. Add “Personalize with AI” button to:
+   - Participant view
+   - Group view
+   - Experience preview
+
+2. AI INPUT:
+   - Participant preferences (food, culture, nature, etc.)
+   - Group type
+   - Time available
+   - Accessibility needs
+   - Tenant industry
+
+3. AI OUTPUT:
+   {
+     personalizedStops: [...],
+     recommendedAdditions: [...],
+     estimatedDuration: string,
+     notes: string
+   }
+
+4. UI REQUIREMENTS:
+   - Use updated Button, Card, Modal components
+   - Show before/after comparison
+   - Allow user to accept or regenerate
+   - Respect tenant theme
+
+5. BILINGUAL SUPPORT:
+   - Auto-generate EN + ES versions
+
+-----------------------------------------
+TRANSLATION KEYS TO ADD
+-----------------------------------------
+
+EN:
+"ai.personalize.title": "Personalize with AI",
+"ai.personalize.subtitle": "Tailor this experience to your group or participants.",
+"ai.personalize.run": "Personalize",
+"ai.personalize.regenerate": "Regenerate",
+"ai.personalize.accept": "Apply Personalization",
+"ai.personalize.loading": "Personalizing your experience..."
+
+ES:
+"ai.personalize.title": "Personalizar con IA",
+"ai.personalize.subtitle": "Adapta esta experiencia a tu grupo o participantes.",
+"ai.personalize.run": "Personalizar",
+"ai.personalize.regenerate": "Regenerar",
+"ai.personalize.accept": "Aplicar personalización",
+"ai.personalize.loading": "Personalizando tu experiencia..."
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------
