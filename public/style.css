@@ -15,30 +15,16 @@ body {
 /* Language Toggle */
 .language-toggle {
   text-align: center;
-  padding: 20px;
-  background: #f9fafb;
-  border-bottom: 1px solid #eee;
+  margin: 20px 0;
 }
-
 .language-toggle button {
-  margin: 0 8px;
-  padding: 10px 20px;
-  font-weight: 600;
+  margin: 0 10px;
+  padding: 8px 16px;
+  font-weight: bold;
   border: none;
   background: #eee;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 0.95rem;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.language-toggle button:hover {
-  background: #ddd;
-}
-
-.language-toggle button.active {
-  background: #0052cc;
-  color: white;
 }
 
 /* Hero Section */
@@ -47,14 +33,12 @@ body {
   color: white;
   padding: 100px 20px;
   text-align: center;
-  animation: fadeIn 0.8s ease-out;
 }
 
 .hero h1 {
   font-family: 'Playfair Display', serif;
   font-size: 3rem;
   margin-bottom: 20px;
-  animation: fadeInUp 0.8s ease-out 0.2s both;
 }
 
 .hero p {
@@ -62,7 +46,6 @@ body {
   max-width: 700px;
   margin: 0 auto;
   opacity: 0.95;
-  animation: fadeInUp 0.8s ease-out 0.4s both;
 }
 
 /* Partner Intro Section */
@@ -86,46 +69,32 @@ body {
   margin: 0 auto;
 }
 
-/* Partner Search */
+/* Search Bar */
 .partner-search {
   text-align: center;
-  margin: 40px auto;
-  max-width: 500px;
-  padding: 0 20px;
+  margin: 30px 0;
 }
-
-.partner-search input {
-  width: 100%;
-  padding: 16px 24px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
+#searchInput {
+  padding: 10px 20px;
+  width: 80%;
+  max-width: 400px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
   font-size: 1rem;
-  font-family: inherit;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.partner-search input:focus {
-  outline: none;
-  border-color: #0052cc;
-  box-shadow: 0 0 0 4px rgba(0, 82, 204, 0.1);
 }
 
 /* Partner Showcase */
 .partner-showcase {
   padding: 60px 20px;
   max-width: 1100px;
-  margin: 0 auto;
+  margin: auto;
   text-align: center;
 }
-
 .partner-title {
-  font-family: 'Playfair Display', serif;
   font-size: 2.2rem;
   font-weight: 700;
   margin-bottom: 10px;
-  color: #222;
 }
-
 .partner-subtitle {
   font-size: 1.1rem;
   color: #555;
@@ -135,115 +104,54 @@ body {
 /* Partner Grid */
 .partner-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 25px;
 }
-
-/* Partner Card */
 .partner-card {
   background: #ffffff;
   border-radius: 14px;
-  padding: 28px;
+  padding: 25px;
   text-decoration: none;
   color: #222;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   border: 1px solid #eee;
-  display: block;
 }
-
 .partner-card:hover {
-  transform: translateY(-6px) scale(1.02);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  transform: scale(1.03);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
-
 .partner-card h3 {
   font-size: 1.4rem;
-  margin-bottom: 12px;
-  color: #222;
+  margin-bottom: 10px;
 }
-
 .partner-card p {
   font-size: 1rem;
-  color: #555;
-  margin-bottom: 16px;
-  line-height: 1.5;
+  color: #444;
+  margin-bottom: 15px;
 }
-
 .partner-tag {
   display: inline-block;
   background: #f0f0f0;
-  padding: 8px 16px;
+  padding: 6px 12px;
   border-radius: 20px;
   font-size: 0.85rem;
   color: #333;
   font-weight: 600;
 }
 
-/* Become a Partner */
-.become-partner {
-  text-align: center;
-  padding: 80px 20px;
-  background: #f4f8ff;
-  border-radius: 16px;
-  margin: 60px auto;
-  max-width: 900px;
-}
-
-.become-partner h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 2rem;
-  margin-bottom: 15px;
-  color: #222;
-}
-
-.become-partner p {
-  font-size: 1.1rem;
-  max-width: 600px;
-  margin: 0 auto 25px auto;
-  color: #555;
-}
-
-.partner-btn {
-  display: inline-block;
-  padding: 14px 32px;
-  background: #0052cc;
-  color: white;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1rem;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.partner-btn:hover {
-  background: #003f99;
-  transform: translateY(-2px);
-}
-
-/* Powered By */
+/* Powered By Badge */
 .powered-by {
   text-align: center;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: #666;
-  padding: 40px 20px;
-  border-top: 1px solid #eee;
-}
-
-.powered-by strong {
-  color: #222;
+  margin-top: 40px;
 }
 
 /* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.hero h1, .partner-intro h2 {
+  animation: fadeInUp 1s ease;
 }
-
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -271,11 +179,6 @@ body {
 
   .partner-grid {
     grid-template-columns: 1fr;
-  }
-
-  .become-partner {
-    margin: 40px 20px;
-    padding: 50px 20px;
   }
 }
 
