@@ -796,7 +796,7 @@
     "solutions": "Soluciones",
     "partners": "Socios",
     "pricing": "Precios",
-    "demo": "Demostracion",
+    "demo": "Demostración",
     "example": "Experiencia de ejemplo",
     "sol": {
       "airports": "Aeropuertos",
@@ -805,14 +805,16 @@
       "schools": "Escuelas y Universidades",
       "cities": "Ciudades y Programas de Turismo"
     },
-    "resources": "Recursos",
-    "trial": "Comenzar prueba gratuita",
-    "docs": "Documentacion",
-    "sales": "Contactar ventas",
+    "resources": {
+      "title": "Recursos",
+      "trial": "Comenzar prueba gratuita",
+      "docs": "Documentación",
+      "sales": "Contactar ventas"
+    },
     "legal": "Legal",
-    "privacy": "Politica de privacidad",
-    "terms": "Terminos de servicio",
-    "copyright": "2025 Plan The Next Trip. Todos los derechos reservados.",
+    "privacy": "Política de privacidad",
+    "terms": "Términos de servicio",
+    "copyright": "© 2025 Plan The Next Trip. Todos los derechos reservados.",
     "licensedTo": "Licenciado a",
     "poweredBy": "Impulsado por",
     "licensedUse": "Uso Licenciado"

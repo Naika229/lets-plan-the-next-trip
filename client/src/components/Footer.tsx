@@ -23,7 +23,7 @@ export function Footer() {
   const platformLinks = [
     { label: t("footer.platform"), href: "/platform" },
     { label: t("footer.solutions"), href: "/solutions" },
-    { label: t("footer.partners"), href: "/for-partners" },
+    { label: t("footer.partners"), href: "/partners" },
     { label: t("footer.pricing"), href: "/pricing" },
     { label: t("footer.demo"), href: "/demo" },
     { label: t("footer.example"), href: "/example-experience" },
@@ -38,9 +38,9 @@ export function Footer() {
   ];
 
   const resourcesLinks = [
-    { label: t("footer.trial"), href: "/for-partners" },
-    { label: t("footer.docs"), href: "/faqs" },
-    { label: t("footer.sales"), href: "/contact" },
+    { label: t("footer.resources.trial"), href: "/start-trial" },
+    { label: t("footer.resources.docs"), href: "/docs" },
+    { label: t("footer.resources.sales"), href: "/contact" },
   ];
 
   const legalLinks = [
@@ -122,7 +122,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-sm mb-4">{t("footer.resources")}</h3>
+              <h3 className="font-semibold text-sm mb-4">{t("footer.resources.title")}</h3>
               <ul className="space-y-2">
                 {resourcesLinks.map((link, index) => (
                   <li key={index}>

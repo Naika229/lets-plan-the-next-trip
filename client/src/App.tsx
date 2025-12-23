@@ -113,6 +113,9 @@ function Router() {
       <Route path="/cookies" component={Cookies} />
       <Route path="/contact" component={Contact} />
       <Route path="/for-partners" component={ForPartners} />
+      <Route path="/partners" component={ForPartners} />
+      <Route path="/start-trial" component={ForPartners} />
+      <Route path="/docs" component={FAQs} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/demo" component={Demo} />
       <Route path="/platform/:feature" component={PlatformFeature} />

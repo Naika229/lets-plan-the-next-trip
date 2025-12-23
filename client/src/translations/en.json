@@ -805,14 +805,16 @@
       "schools": "Schools & Universities",
       "cities": "Cities & Tourism Programs"
     },
-    "resources": "Resources",
-    "trial": "Start Free Partner Trial",
-    "docs": "Documentation",
-    "sales": "Contact Sales",
+    "resources": {
+      "title": "Resources",
+      "trial": "Start Free Partner Trial",
+      "docs": "Documentation",
+      "sales": "Contact Sales"
+    },
     "legal": "Legal",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "copyright": "2025 Plan The Next Trip. All rights reserved.",
+    "copyright": "© 2025 Plan The Next Trip. All rights reserved.",
     "licensedTo": "Licensed to",
     "poweredBy": "Powered by",
     "licensedUse": "Licensed Use"

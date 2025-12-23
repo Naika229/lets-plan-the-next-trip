@@ -1,0 +1,140 @@
+Update the entire Footer so it reflects a professional SaaS platform structure. Remove all consumer-facing travel language and replace it with enterprise-ready navigation, platform links, and partner-focused CTAs.
+
+-----------------------------------------
+FOOTER STRUCTURE
+-----------------------------------------
+
+Replace the existing footer with the following sections:
+
+1. Company / Platform Links
+2. Solutions Links
+3. Partners & Resources
+4. Legal
+5. Language Toggle (keep existing)
+6. Copyright
+
+-----------------------------------------
+TEXT CONTENT TO USE
+-----------------------------------------
+
+SECTION 1 — Platform
+- Platform
+- Solutions
+- Partners
+- Pricing
+- Demo
+- Example Experience
+
+SECTION 2 — Solutions
+- Airports
+- Hotels & Rentals
+- Events & Conferences
+- Schools & Universities
+- Cities & Tourism Programs
+
+SECTION 3 — Partners & Resources
+- Start Free Partner Trial
+- Documentation
+- Contact Sales
+
+SECTION 4 — Legal
+- Privacy Policy
+- Terms of Service
+
+-----------------------------------------
+ROUTING REQUIREMENTS
+-----------------------------------------
+
+Ensure all footer links route to:
+
+Platform → /platform  
+Solutions → /solutions  
+Partners → /partners  
+Pricing → /pricing  
+Demo → /demo  
+Example Experience → /example-experience  
+
+Airports → /solutions/airports  
+Hotels & Rentals → /solutions/hotels  
+Events & Conferences → /solutions/events  
+Schools & Universities → /solutions/schools  
+Cities & Tourism Programs → /solutions/cities  
+
+Start Free Partner Trial → /start-trial  
+Documentation → /docs  
+Contact Sales → /contact  
+
+Privacy Policy → /privacy  
+Terms of Service → /terms  
+
+-----------------------------------------
+TRANSLATION KEYS TO ADD
+-----------------------------------------
+
+EN:
+"footer.platform": "Platform",
+"footer.solutions": "Solutions",
+"footer.partners": "Partners",
+"footer.pricing": "Pricing",
+"footer.demo": "Demo",
+"footer.example": "Example Experience",
+
+"footer.sol.airports": "Airports",
+"footer.sol.hotels": "Hotels & Rentals",
+"footer.sol.events": "Events & Conferences",
+"footer.sol.schools": "Schools & Universities",
+"footer.sol.cities": "Cities & Tourism Programs",
+
+"footer.resources": "Resources",
+"footer.resources.trial": "Start Free Partner Trial",
+"footer.resources.docs": "Documentation",
+"footer.resources.sales": "Contact Sales",
+
+"footer.legal": "Legal",
+"footer.privacy": "Privacy Policy",
+"footer.terms": "Terms of Service",
+
+"footer.copyright": "© 2025 Plan The Next Trip. All rights reserved."
+
+ES:
+"footer.platform": "Plataforma",
+"footer.solutions": "Soluciones",
+"footer.partners": "Socios",
+"footer.pricing": "Precios",
+"footer.demo": "Demostración",
+"footer.example": "Experiencia de ejemplo",
+
+"footer.sol.airports": "Aeropuertos",
+"footer.sol.hotels": "Hoteles y Rentas",
+"footer.sol.events": "Eventos y Conferencias",
+"footer.sol.schools": "Escuelas y Universidades",
+"footer.sol.cities": "Ciudades y Programas de Turismo",
+
+"footer.resources": "Recursos",
+"footer.resources.trial": "Comenzar prueba gratuita",
+"footer.resources.docs": "Documentación",
+"footer.resources.sales": "Contactar ventas",
+
+"footer.legal": "Legal",
+"footer.privacy": "Política de privacidad",
+"footer.terms": "Términos de servicio",
+
+"footer.copyright": "© 2025 Plan The Next Trip. Todos los derechos reservados."
+
+-----------------------------------------
+IMPLEMENTATION REQUIREMENTS
+-----------------------------------------
+
+1. Replace all existing footer content with the new structure.
+2. Use the translation keys exactly as provided.
+3. Ensure the language toggle switches the entire footer.
+4. Keep all existing layout and styling classes.
+5. Remove any references to:
+   - Destinations
+   - Trip planning
+   - Puerto Rico-specific content
+   - Consumer travel features
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------
