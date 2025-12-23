@@ -83,6 +83,13 @@ export function Home() {
   const { t, language } = useLanguage();
   const { partner, isPartnerSite } = usePartner();
 
+  const getPartnerLink = (path: string) => {
+    if (isPartnerSite && partner) {
+      return `/partner/${partner.subdomain}${path}`;
+    }
+    return path;
+  };
+
   const features = [
     {
       icon: Camera,
