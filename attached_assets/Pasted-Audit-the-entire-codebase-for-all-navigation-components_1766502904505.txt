@@ -1,0 +1,89 @@
+Audit the entire codebase for all navigation components (desktop, mobile, header, footer, partner pages, and any shared NavBar components). Update the navigation to match the SaaS platform structure and ensure all links route correctly.
+
+-----------------------------------------
+NAVIGATION REQUIREMENTS
+-----------------------------------------
+
+1. Replace any consumer-facing or travel-blog style items such as:
+   - “Destinations”
+   - “Trip Planner”
+   - “Plan Trip”
+   - “Start Planning”
+   - “Explore Puerto Rico”
+   - “Itineraries”
+   - Any traveler-facing labels
+
+   These must be removed or replaced.
+
+2. The correct top-level navigation should be:
+
+   - Platform
+   - Solutions
+   - Partners
+   - Pricing
+   - Demo
+   - Language Toggle (EN/ES)
+   - Start Free Trial (button)
+
+3. Ensure the “Plan Trip” or “Start Planning” tab is replaced with:
+   “Example Experience”
+
+4. Route “Example Experience” to:
+   /example-experience
+
+5. Ensure ALL navigation labels use translation keys, not hardcoded text.
+
+-----------------------------------------
+TRANSLATION KEYS TO USE
+-----------------------------------------
+
+EN:
+"nav.platform": "Platform",
+"nav.solutions": "Solutions",
+"nav.partners": "Partners",
+"nav.pricing": "Pricing",
+"nav.demo": "Demo",
+"nav.exampleExperience": "Example Experience",
+"nav.startTrial": "Start Free Trial"
+
+ES:
+"nav.platform": "Plataforma",
+"nav.solutions": "Soluciones",
+"nav.partners": "Socios",
+"nav.pricing": "Precios",
+"nav.demo": "Demostración",
+"nav.exampleExperience": "Experiencia de ejemplo",
+"nav.startTrial": "Comenzar prueba gratuita"
+
+-----------------------------------------
+IMPLEMENTATION REQUIREMENTS
+-----------------------------------------
+
+1. Replace all navigation labels with:
+   {t("nav.platform")}
+   {t("nav.solutions")}
+   {t("nav.partners")}
+   {t("nav.pricing")}
+   {t("nav.demo")}
+   {t("nav.exampleExperience")}
+   {t("nav.startTrial")}
+
+2. Ensure the mobile menu uses the same translation keys and routing.
+
+3. Ensure the footer navigation (if present) uses the same structure and keys.
+
+4. Remove any leftover references to:
+   - /plan-trip
+   - /trip-planner
+   - /destinations
+   - /start-planning
+   - Any consumer-facing routes
+
+5. Confirm that:
+   - The language toggle switches ALL nav items correctly.
+   - The “Example Experience” link always routes to /example-experience.
+   - No partner or public page contains outdated navigation labels.
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------
