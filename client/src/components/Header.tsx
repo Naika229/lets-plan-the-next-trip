@@ -301,7 +301,7 @@ export function Header() {
           </NavigationMenu>
 
           <div className="flex items-center gap-1 sm:gap-2">
-            <Link href="/example-experience">
+            <Link href="/example-experience" asChild>
               <Button 
                 size="sm" 
                 variant="default"

@@ -70,13 +70,13 @@ export function ForPartners() {
           </div>
           
           <div className="mt-12 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-            <Link href="/partner-login">
+            <Link href="/partner-login" asChild>
               <Button size="lg" data-testid="button-get-started">
                 {t("forPartners.getStarted")}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
-            <Link href="/example-experience">
+            <Link href="/example-experience" asChild>
               <Button size="lg" variant="outline" data-testid="button-example-experience">
                 {t("partners.cta.startPlanning")}
               </Button>

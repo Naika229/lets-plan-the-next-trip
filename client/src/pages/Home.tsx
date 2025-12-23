@@ -152,7 +152,7 @@ export function Home() {
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <Link href="/example-experience">
+              <Link href="/example-experience" asChild>
                 <Button size="sm" data-testid="button-banner-start-planning">
                   {t("partners.cta.startPlanning")}
                 </Button>
@@ -272,7 +272,7 @@ export function Home() {
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/example-experience?destination=Santa%20Isabel">
+              <Link href="/example-experience?destination=Santa%20Isabel" asChild>
                 <Button size="lg" className="bg-white text-[#DC143C] hover:bg-white/90" data-testid="button-explore-santa-isabel">
                   <Compass className="mr-2 h-5 w-5" />
                   {t("partners.cta.planTrip")}
@@ -456,7 +456,7 @@ export function Home() {
             ))}
           </div>
           <div className="mt-8">
-            <Link href="/example-experience">
+            <Link href="/example-experience" asChild>
               <Button size="lg" data-testid="button-get-started">
                 {t("partners.cta.startPlanning")}
                 <ArrowRight className="ml-2 h-5 w-5" />

@@ -162,7 +162,7 @@ export function VerticalLanding() {
           </p>
           
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-            <Link href="/for-partners">
+            <Link href="/for-partners" asChild>
               <Button 
                 size="lg" 
                 variant="secondary" 
@@ -172,7 +172,7 @@ export function VerticalLanding() {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
-            <Link href="/example-experience">
+            <Link href="/example-experience" asChild>
               <Button 
                 size="lg" 
                 variant="outline" 

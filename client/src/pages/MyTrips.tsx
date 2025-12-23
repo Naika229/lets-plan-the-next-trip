@@ -197,7 +197,7 @@ export function MyTrips() {
             <p className="text-muted-foreground mb-6">
               {t.myTrips.startPlanning}
             </p>
-            <Link href="/example-experience">
+            <Link href="/example-experience" asChild>
               <Button data-testid="button-start-first-trip">
                 <Plane className="mr-2 h-4 w-4" />
                 {t("partners.cta.planTrip")}

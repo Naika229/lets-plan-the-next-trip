@@ -254,7 +254,7 @@ export function FAQs() {
         <p className="text-muted-foreground mb-6">
           {t.faqs?.startPlanningDesc}
         </p>
-        <Link href="/example-experience">
+        <Link href="/example-experience" asChild>
           <Button data-testid="button-faq-start-planning">
             {t("partners.cta.startPlanning")}
             <ArrowRight className="ml-2 h-4 w-4" />
