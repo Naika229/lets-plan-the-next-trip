@@ -1,3 +1,4 @@
+/* Language System */
 const language = localStorage.getItem("language") || "en";
 
 function setLanguage(lang) {
@@ -5,6 +6,7 @@ function setLanguage(lang) {
   location.reload();
 }
 
+/* Bilingual Homepage Content */
 const homepageContent = {
   en: `
     <section class="hero">
@@ -30,6 +32,7 @@ const homepageContent = {
 
 document.getElementById("homepageContent").innerHTML = homepageContent[language];
 
+/* Search Bar */
 document.getElementById("searchInput").addEventListener("input", function(e) {
   const query = e.target.value.toLowerCase();
   const cards = document.querySelectorAll(".partner-card");
@@ -41,6 +44,7 @@ document.getElementById("searchInput").addEventListener("input", function(e) {
   });
 });
 
+/* Dynamic Partner Loading */
 async function loadPartners() {
   const listRes = await fetch("/partners/partners.json");
   const partnerList = await listRes.json();
