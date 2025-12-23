@@ -356,15 +356,30 @@ async function loadSystemHealth() {
      */
     
     const servicesGrid = document.getElementById('services-status');
-    servicesGrid.innerHTML = system.services.map(service => `
-      <div class="service-card">
-        <span class="service-name">${service.name}</span>
-        <div class="service-status">
-          <span class="status-dot ${service.status}"></span>
-          <span>${service.latency}</span>
-        </div>
-      </div>
-    `).join('');
+    servicesGrid.replaceChildren();
+    system.services.forEach(service => {
+      const card = document.createElement('div');
+      card.className = 'service-card';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'service-name';
+      nameSpan.textContent = service.name;
+
+      const statusDiv = document.createElement('div');
+      statusDiv.className = 'service-status';
+
+      const statusDot = document.createElement('span');
+      statusDot.className = `status-dot ${service.status}`;
+
+      const latencySpan = document.createElement('span');
+      latencySpan.textContent = service.latency;
+
+      statusDiv.appendChild(statusDot);
+      statusDiv.appendChild(latencySpan);
+      card.appendChild(nameSpan);
+      card.appendChild(statusDiv);
+      servicesGrid.appendChild(card);
+    });
   } catch (error) {
     console.error('Failed to load system health:', error);
   }
