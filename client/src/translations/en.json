@@ -1612,5 +1612,27 @@
       "title": "Error",
       "publishFailed": "Could not publish tenant"
     }
+  },
+  "ai": {
+    "optimize": {
+      "title": "Optimize Route with AI",
+      "subtitle": "AI analyzes your stops and creates the most efficient route.",
+      "run": "Optimize Route",
+      "regenerate": "Regenerate",
+      "accept": "Apply Optimized Route",
+      "loading": "Optimizing your route...",
+      "suggestions": "Suggested Additions",
+      "alternatives": "Alternative Routes",
+      "before": "Current Order",
+      "after": "Optimized Order",
+      "estimatedDuration": "Estimated Duration",
+      "noStops": "Add at least 2 stops to optimize the route.",
+      "error": "Could not optimize route",
+      "success": "Route optimized successfully",
+      "alternativeLabel": "Alternative",
+      "addSuggestion": "Add to Route",
+      "selectAlternative": "Use This Route",
+      "stopNumber": "Stop"
+    }
   }
 }

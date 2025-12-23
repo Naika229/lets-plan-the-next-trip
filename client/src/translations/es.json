@@ -1612,5 +1612,27 @@
       "title": "Error",
       "publishFailed": "No se pudo publicar el inquilino"
     }
+  },
+  "ai": {
+    "optimize": {
+      "title": "Optimizar ruta con IA",
+      "subtitle": "La IA analiza tus paradas y crea la ruta mas eficiente.",
+      "run": "Optimizar ruta",
+      "regenerate": "Regenerar",
+      "accept": "Aplicar ruta optimizada",
+      "loading": "Optimizando tu ruta...",
+      "suggestions": "Sugerencias adicionales",
+      "alternatives": "Rutas alternativas",
+      "before": "Orden actual",
+      "after": "Orden optimizado",
+      "estimatedDuration": "Duracion estimada",
+      "noStops": "Agrega al menos 2 paradas para optimizar la ruta.",
+      "error": "No se pudo optimizar la ruta",
+      "success": "Ruta optimizada exitosamente",
+      "alternativeLabel": "Alternativa",
+      "addSuggestion": "Agregar a la ruta",
+      "selectAlternative": "Usar esta ruta",
+      "stopNumber": "Parada"
+    }
   }
 }
