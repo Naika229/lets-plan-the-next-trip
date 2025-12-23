@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, MapPin, Users, Wallet, Compass, Sparkles, ChevronRight, ChevronLeft, X, Info, Search } from "lucide-react";
+import { Calendar as CalendarIcon, MapPin, Users, Wallet, Compass, Sparkles, ChevronRight, ChevronLeft, X, Info, Search, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

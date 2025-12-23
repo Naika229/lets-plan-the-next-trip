@@ -1,11 +1,11 @@
-import { Link } from "wouter";
+import { useLocation } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Building2, Plane, MapPin, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const demoPartners = [
   {
-    id: "otero",
+    id: "oterovillage",
     name: "Otero Village",
     type: "Hospitality",
     typeEs: "Hospitalidad",
@@ -41,6 +41,7 @@ const demoPartners = [
 
 export function Demo() {
   const { language } = useLanguage();
+  const [, setLocation] = useLocation();
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -65,7 +66,7 @@ export function Demo() {
                   key={partner.id}
                   className={`h-full hover-elevate cursor-pointer border-t-4 ${partner.borderColor}`}
                   data-testid={`demo-partner-${partner.id}`}
-                  onClick={() => window.location.href = `/partner/${partner.id}`}
+                  onClick={() => setLocation(`/partner/${partner.id}`)}
                 >
                   <CardContent className="p-6">
                     <div className={`inline-flex items-center justify-center h-12 w-12 rounded-lg ${partner.color} text-white mb-4`}>
@@ -78,13 +79,10 @@ export function Demo() {
                     <p className="text-sm text-muted-foreground">
                       {language === "es" ? partner.descriptionEs : partner.description}
                     </p>
-                    <Link 
-                      href={`/partner/${partner.id}`}
-                      className="mt-4 flex items-center text-sm text-primary font-medium"
-                    >
+                    <div className="mt-4 flex items-center text-sm text-primary font-medium">
                       {language === "es" ? "Explorar Portal" : "Explore Portal"}
                       <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
+                    </div>
                   </CardContent>
                 </Card>
               );
