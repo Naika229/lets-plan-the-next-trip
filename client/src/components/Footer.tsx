@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { X, ExternalLink } from "lucide-react";
-import { PuertoRicoFlag } from "./PuertoRicoFlag";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
@@ -31,16 +30,13 @@ export function Footer() {
       <div className="bg-gradient-to-r from-[hsl(355,92%,49%)] via-white to-[hsl(220,100%,47%)] h-1" />
       <div className="bg-muted/50 py-8">
         <div className="mx-auto max-w-4xl px-6">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <PuertoRicoFlag size="md" className="rounded shadow-sm" />
-            <div className="flex items-center gap-2">
-              <img 
-                src="/logo.png" 
-                alt="Plan The Next Trip" 
-                className="h-8 w-8"
-              />
-              <span className="font-serif text-lg font-semibold">Plan The Next Trip</span>
-            </div>
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <img 
+              src="/logo.png" 
+              alt="Plan The Next Trip" 
+              className="h-8 w-8"
+            />
+            <span className="font-serif text-lg font-semibold">Plan The Next Trip</span>
           </div>
           
           <div className="flex flex-wrap justify-center gap-4 mb-4 text-sm">

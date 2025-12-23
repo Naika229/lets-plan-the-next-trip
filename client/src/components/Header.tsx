@@ -11,7 +11,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { PuertoRicoFlag } from "./PuertoRicoFlag";
 import { usePartner } from "@/contexts/PartnerContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Badge } from "@/components/ui/badge";
@@ -99,15 +98,9 @@ export function Header() {
                 alt="Plan The Next Trip" 
                 className="h-8 w-8 sm:h-9 sm:w-9 shrink-0"
               />
-              <div className="flex flex-col min-w-0">
-                <span className="font-serif text-sm sm:text-lg font-semibold tracking-tight leading-tight truncate">
+              <span className="font-serif text-sm sm:text-lg font-semibold tracking-tight leading-tight truncate">
                   Plan The Next Trip
                 </span>
-                <span className="hidden sm:flex items-center gap-1.5 text-xs text-muted-foreground leading-none">
-                  <PuertoRicoFlag size="sm" className="rounded-sm shadow-sm" />
-                  Puerto Rico
-                </span>
-              </div>
             </Link>
             
             {isPartnerSite && partner && (

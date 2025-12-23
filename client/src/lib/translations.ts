@@ -9,7 +9,7 @@ export const translations = {
       contact: "Contact",
     },
     hero: {
-      title: "Discover Puerto Rico",
+      title: "Featured Destination",
       subtitle: "Plan your perfect adventure with our comprehensive trip planner. Explore beaches, mountains, culture, and cuisine across all 78 municipalities.",
       startPlanning: "Start Planning",
       exploreDestinations: "Explore Destinations",
@@ -569,7 +569,7 @@ export const translations = {
       contact: "Contacto",
     },
     hero: {
-      title: "Descubre Puerto Rico",
+      title: "Destino Destacado",
       subtitle: "Planifica tu aventura perfecta con nuestro planificador de viajes completo. Explora playas, montanas, cultura y gastronomia en los 78 municipios.",
       startPlanning: "Comenzar a Planificar",
       exploreDestinations: "Explorar Destinos",
