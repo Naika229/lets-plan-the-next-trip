@@ -1,0 +1,135 @@
+
+Let’s walk through the likely culprits, in order of probability, and I’ll tell you exactly what to check next.
+
+---
+
+🔍 Top 5 Reasons the Partners Page Tabs Still Aren’t Fixing
+
+1. The Partners page is using a different layout or wrapper
+
+Even if the homepage tabs work, the Partners pages might be wrapped in:
+
+• A different layout component
+• A different container with padding/margin
+• A parent div with overflow: hidden or display: flex misalignment
+
+
+👉 Check:
+Open the Partners page file and look for a wrapper like:
+
+<main className="...">
+
+
+or
+
+<Layout>
+
+
+or
+
+<div className="container ...">
+
+
+If the wrapper has:
+
+• display: flex
+• justify-between
+• gap
+• overflow-hidden
+• min-h-screen
+
+
+…it can break tab alignment.
+
+---
+
+2. The tab component is being overridden by page‑level CSS
+
+If the Partners page has any of these:
+
+• A custom stylesheet
+• Inline styles
+• Tailwind overrides
+• A global style imported only on that page
+
+
+…it can override your tab component’s spacing.
+
+👉 Check:
+Search the Partners page for:
+
+.tab
+.tabs
+.nav
+
+
+or any custom CSS.
+
+---
+
+3. The Partners page is rendering a different version of the tab component
+
+This happens more often than people realize.
+
+Maybe:
+
+• The homepage uses <Tabs />
+• The Partners page uses <PartnerTabs /> or an older copy
+• Or the props differ (e.g., missing className)
+
+
+👉 Check:
+Search your repo for all instances of the tab component name.
+
+---
+
+4. The data being passed into the tabs is causing overflow
+
+If the tab labels on the Partners page are longer (e.g., “Partner Onboarding Requirements”), they can break the layout.
+
+👉 Check:
+Compare the tab labels on both pages.
+
+---
+
+5. The Partners page is missing a required parent class
+
+Some tab components require a parent container with:
+
+• w-full
+• max-w-...
+• mx-auto
+• flex flex-col
+
+
+If the Partners page doesn’t include that wrapper, the tabs won’t align.
+
+👉 Check:
+Look for a missing wrapper like:
+
+<div className="w-full max-w-4xl mx-auto">
+
+
+---
+
+⚡ What I recommend you do next (fastest path to a fix)
+
+Option A — Paste the Partners page code here
+
+I’ll spot the issue in seconds.
+
+Option B — Paste the tab component code
+
+I’ll confirm whether the Partners page is using it correctly.
+
+Option C — Tell me what “still don’t fix” means
+
+Does the tab:
+
+• Misalign?
+• Overflow?
+• Not switch?
+• Not render at all?
+
+
+---
