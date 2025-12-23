@@ -1,0 +1,202 @@
+Update the entire Partners page so it positions the platform as a multi-tenant, white-label SaaS solution for organizations. Remove all consumer-facing language and replace it with enterprise-ready partner messaging.
+
+-----------------------------------------
+PAGE STRUCTURE
+-----------------------------------------
+
+Replace the existing Partners page content with the following structure:
+
+1. Hero Section
+2. Why Partners Choose Us
+3. What Partners Can Build
+4. Group-Centric Shared Journeys
+5. Multi-Tenant & White-Label Capabilities
+6. CTA Section
+
+-----------------------------------------
+TEXT CONTENT TO USE
+-----------------------------------------
+
+-----------------------------------------
+HERO SECTION
+-----------------------------------------
+
+Headline:
+Partner with a platform built for scale
+
+Subheadline:
+Deliver interactive, bilingual experiences to your guests, travelers, attendees, students, or visitors — all powered by our multi-tenant, white-label infrastructure.
+
+CTA:
+Open Example Experience
+
+-----------------------------------------
+WHY PARTNERS CHOOSE US
+-----------------------------------------
+
+Section Title:
+Why organizations partner with us
+
+Bullet Points:
+- Multi-tenant platform for managing multiple brands or locations
+- White-label customization for full brand control
+- AI-powered experience creation
+- Bilingual support (EN/ES)
+- QR-based access with no app required
+- Real-time updates across all participants
+
+-----------------------------------------
+WHAT PARTNERS CAN BUILD
+-----------------------------------------
+
+Section Title:
+What you can build
+
+Description:
+Partners use the platform to create interactive, guided experiences for any audience — from travelers to event attendees to students.
+
+Bullet Points:
+- Curated routes and itineraries
+- Digital concierge experiences
+- Event and conference guides
+- Campus and cohort journeys
+- City and tourism programs
+- Local business discovery routes
+
+-----------------------------------------
+GROUP-CENTRIC SHARED JOURNEYS
+-----------------------------------------
+
+Section Title:
+Built for shared journeys
+
+Description:
+Invite guests, travelers, attendees, or participants into a shared experience they can follow together — before, during, and after the trip.
+
+Bullet Points:
+- Add participants instantly
+- Shared itineraries across all devices
+- Real-time sync for updates
+- Multi-device access with no app required
+
+-----------------------------------------
+MULTI-TENANT & WHITE-LABEL CAPABILITIES
+-----------------------------------------
+
+Section Title:
+Multi-tenant and white-label ready
+
+Description:
+Manage multiple brands, locations, or partner organizations from a single dashboard — each with its own fully branded experience.
+
+Bullet Points:
+- Manage multiple tenants
+- Custom branding per organization
+- Role-based access
+- Scalable infrastructure
+
+-----------------------------------------
+CTA SECTION
+-----------------------------------------
+
+Headline:
+See the platform in action
+
+CTA Button:
+Open Example Experience
+
+-----------------------------------------
+TRANSLATION KEYS TO ADD
+-----------------------------------------
+
+EN:
+"partners.hero.title": "Partner with a platform built for scale",
+"partners.hero.subtitle": "Deliver interactive, bilingual experiences to your guests, travelers, attendees, students, or visitors — all powered by our multi-tenant, white-label infrastructure.",
+"partners.hero.cta": "Open Example Experience",
+
+"partners.why.title": "Why organizations partner with us",
+"partners.why.point1": "Multi-tenant platform for managing multiple brands or locations",
+"partners.why.point2": "White-label customization for full brand control",
+"partners.why.point3": "AI-powered experience creation",
+"partners.why.point4": "Bilingual support (EN/ES)",
+"partners.why.point5": "QR-based access with no app required",
+"partners.why.point6": "Real-time updates across all participants",
+
+"partners.build.title": "What you can build",
+"partners.build.description": "Partners use the platform to create interactive, guided experiences for any audience — from travelers to event attendees to students.",
+"partners.build.point1": "Curated routes and itineraries",
+"partners.build.point2": "Digital concierge experiences",
+"partners.build.point3": "Event and conference guides",
+"partners.build.point4": "Campus and cohort journeys",
+"partners.build.point5": "City and tourism programs",
+"partners.build.point6": "Local business discovery routes",
+
+"partners.group.title": "Built for shared journeys",
+"partners.group.description": "Invite guests, travelers, attendees, or participants into a shared experience they can follow together — before, during, and after the trip.",
+"partners.group.point1": "Add participants instantly",
+"partners.group.point2": "Shared itineraries across all devices",
+"partners.group.point3": "Real-time sync for updates",
+"partners.group.point4": "Multi-device access with no app required",
+
+"partners.multi.title": "Multi-tenant and white-label ready",
+"partners.multi.description": "Manage multiple brands, locations, or partner organizations from a single dashboard — each with its own fully branded experience.",
+"partners.multi.point1": "Manage multiple tenants",
+"partners.multi.point2": "Custom branding per organization",
+"partners.multi.point3": "Role-based access",
+"partners.multi.point4": "Scalable infrastructure",
+
+"partners.cta.title": "See the platform in action",
+"partners.cta.button": "Open Example Experience"
+
+ES:
+"partners.hero.title": "Asóciate con una plataforma diseñada para escalar",
+"partners.hero.subtitle": "Ofrece experiencias interactivas y bilingües a tus huéspedes, viajeros, asistentes, estudiantes o visitantes — todo impulsado por nuestra infraestructura multiinquilino y de marca blanca.",
+"partners.hero.cta": "Abrir experiencia de ejemplo",
+
+"partners.why.title": "Por qué las organizaciones se asocian con nosotros",
+"partners.why.point1": "Plataforma multiinquilino para gestionar múltiples marcas o ubicaciones",
+"partners.why.point2": "Personalización de marca blanca para control total",
+"partners.why.point3": "Creación de experiencias con IA",
+"partners.why.point4": "Soporte bilingüe (EN/ES)",
+"partners.why.point5": "Acceso mediante QR sin necesidad de app",
+"partners.why.point6": "Actualizaciones en tiempo real para todos los participantes",
+
+"partners.build.title": "Lo que puedes crear",
+"partners.build.description": "Los socios usan la plataforma para crear experiencias guiadas e interactivas para cualquier audiencia — desde viajeros hasta asistentes a eventos y estudiantes.",
+"partners.build.point1": "Rutas e itinerarios curados",
+"partners.build.point2": "Experiencias de concierge digital",
+"partners.build.point3": "Guías para eventos y conferencias",
+"partners.build.point4": "Viajes para campus y cohortes",
+"partners.build.point5": "Programas de turismo y ciudades",
+"partners.build.point6": "Rutas de descubrimiento de negocios locales",
+
+"partners.group.title": "Diseñado para viajes compartidos",
+"partners.group.description": "Invita a huéspedes, viajeros, asistentes o participantes a una experiencia compartida que pueden seguir juntos — antes, durante y después del viaje.",
+"partners.group.point1": "Agrega participantes al instante",
+"partners.group.point2": "Itinerarios compartidos en todos los dispositivos",
+"partners.group.point3": "Actualizaciones en tiempo real",
+"partners.group.point4": "Acceso multidispositivo sin app",
+
+"partners.multi.title": "Listo para multiinquilino y marca blanca",
+"partners.multi.description": "Gestiona múltiples marcas, ubicaciones u organizaciones desde un solo panel — cada una con su propia experiencia totalmente personalizada.",
+"partners.multi.point1": "Gestiona múltiples inquilinos",
+"partners.multi.point2": "Marca personalizada por organización",
+"partners.multi.point3": "Acceso basado en roles",
+"partners.multi.point4": "Infraestructura escalable",
+
+"partners.cta.title": "Mira la plataforma en acción",
+"partners.cta.button": "Abrir experiencia de ejemplo"
+
+-----------------------------------------
+IMPLEMENTATION INSTRUCTIONS
+-----------------------------------------
+
+1. Replace all existing Partners page content with the new structure.
+2. Use the translation keys exactly as provided.
+3. Ensure the language toggle switches the entire page.
+4. Keep all existing layout and styling classes.
+5. Ensure all CTAs link to: /example-experience
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------

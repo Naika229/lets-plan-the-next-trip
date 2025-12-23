@@ -60,7 +60,49 @@
     }
   },
   "partners": {
+    "hero": {
+      "title": "Asociate con una plataforma disenada para escalar",
+      "subtitle": "Ofrece experiencias interactivas y bilingues a tus huespedes, viajeros, asistentes, estudiantes o visitantes — todo impulsado por nuestra infraestructura multiinquilino y de marca blanca.",
+      "cta": "Abrir experiencia de ejemplo"
+    },
+    "why": {
+      "title": "Por que las organizaciones se asocian con nosotros",
+      "point1": "Plataforma multiinquilino para gestionar multiples marcas o ubicaciones",
+      "point2": "Personalizacion de marca blanca para control total",
+      "point3": "Creacion de experiencias con IA",
+      "point4": "Soporte bilingue (EN/ES)",
+      "point5": "Acceso mediante QR sin necesidad de app",
+      "point6": "Actualizaciones en tiempo real para todos los participantes"
+    },
+    "build": {
+      "title": "Lo que puedes crear",
+      "description": "Los socios usan la plataforma para crear experiencias guiadas e interactivas para cualquier audiencia — desde viajeros hasta asistentes a eventos y estudiantes.",
+      "point1": "Rutas e itinerarios curados",
+      "point2": "Experiencias de concierge digital",
+      "point3": "Guias para eventos y conferencias",
+      "point4": "Viajes para campus y cohortes",
+      "point5": "Programas de turismo y ciudades",
+      "point6": "Rutas de descubrimiento de negocios locales"
+    },
+    "group": {
+      "title": "Disenado para viajes compartidos",
+      "description": "Invita a huespedes, viajeros, asistentes o participantes a una experiencia compartida que pueden seguir juntos — antes, durante y despues del viaje.",
+      "point1": "Agrega participantes al instante",
+      "point2": "Itinerarios compartidos en todos los dispositivos",
+      "point3": "Actualizaciones en tiempo real",
+      "point4": "Acceso multidispositivo sin app"
+    },
+    "multi": {
+      "title": "Listo para multiinquilino y marca blanca",
+      "description": "Gestiona multiples marcas, ubicaciones u organizaciones desde un solo panel — cada una con su propia experiencia totalmente personalizada.",
+      "point1": "Gestiona multiples inquilinos",
+      "point2": "Marca personalizada por organizacion",
+      "point3": "Acceso basado en roles",
+      "point4": "Infraestructura escalable"
+    },
     "cta": {
+      "title": "Mira la plataforma en accion",
+      "button": "Abrir experiencia de ejemplo",
       "planTrip": "Abrir experiencia de ejemplo",
       "startPlanning": "Abrir experiencia de ejemplo"
     }

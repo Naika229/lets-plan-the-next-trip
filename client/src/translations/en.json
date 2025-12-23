@@ -60,7 +60,49 @@
     }
   },
   "partners": {
+    "hero": {
+      "title": "Partner with a platform built for scale",
+      "subtitle": "Deliver interactive, bilingual experiences to your guests, travelers, attendees, students, or visitors — all powered by our multi-tenant, white-label infrastructure.",
+      "cta": "Open Example Experience"
+    },
+    "why": {
+      "title": "Why organizations partner with us",
+      "point1": "Multi-tenant platform for managing multiple brands or locations",
+      "point2": "White-label customization for full brand control",
+      "point3": "AI-powered experience creation",
+      "point4": "Bilingual support (EN/ES)",
+      "point5": "QR-based access with no app required",
+      "point6": "Real-time updates across all participants"
+    },
+    "build": {
+      "title": "What you can build",
+      "description": "Partners use the platform to create interactive, guided experiences for any audience — from travelers to event attendees to students.",
+      "point1": "Curated routes and itineraries",
+      "point2": "Digital concierge experiences",
+      "point3": "Event and conference guides",
+      "point4": "Campus and cohort journeys",
+      "point5": "City and tourism programs",
+      "point6": "Local business discovery routes"
+    },
+    "group": {
+      "title": "Built for shared journeys",
+      "description": "Invite guests, travelers, attendees, or participants into a shared experience they can follow together — before, during, and after the trip.",
+      "point1": "Add participants instantly",
+      "point2": "Shared itineraries across all devices",
+      "point3": "Real-time sync for updates",
+      "point4": "Multi-device access with no app required"
+    },
+    "multi": {
+      "title": "Multi-tenant and white-label ready",
+      "description": "Manage multiple brands, locations, or partner organizations from a single dashboard — each with its own fully branded experience.",
+      "point1": "Manage multiple tenants",
+      "point2": "Custom branding per organization",
+      "point3": "Role-based access",
+      "point4": "Scalable infrastructure"
+    },
     "cta": {
+      "title": "See the platform in action",
+      "button": "Open Example Experience",
       "planTrip": "Open Example Experience",
       "startPlanning": "Open Example Experience"
     }
