@@ -168,6 +168,8 @@
     "partnersShowcase": {
       "title": "Our Partners",
       "subtitle": "From local hosts to regional airports and tourism boards — explore how diverse partners use our platform to power travel, hospitality, and community experiences.",
+      "featuredTitle": "Featured Partners",
+      "featuredSubtitle": "Real-world examples of how our platform adapts across industries.",
       "airbnb": {
         "description": "Personalized guest experiences, local recommendations, and bilingual support.",
         "tag": "Hospitality"

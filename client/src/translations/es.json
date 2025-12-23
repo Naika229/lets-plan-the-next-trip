@@ -168,6 +168,8 @@
     "partnersShowcase": {
       "title": "Nuestros Socios",
       "subtitle": "Desde anfitriones locales hasta aeropuertos regionales y juntas de turismo — explora como diversos socios usan nuestra plataforma para impulsar viajes, hospitalidad y experiencias comunitarias.",
+      "featuredTitle": "Socios Destacados",
+      "featuredSubtitle": "Ejemplos reales de como nuestra plataforma se adapta a diferentes industrias.",
       "airbnb": {
         "description": "Experiencias personalizadas para huespedes, recomendaciones locales y soporte bilingue.",
         "tag": "Hospitalidad"
