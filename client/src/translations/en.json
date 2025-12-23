@@ -723,5 +723,27 @@
     "next": "Next",
     "viewAll": "View All",
     "learnMore": "Learn More"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Get in touch with our team to learn more about partnership opportunities.",
+    "partnershipOpportunities": "Partnership Opportunities",
+    "partnershipDesc": "Interested in becoming a partner? Fill out the form below and we'll get back to you.",
+    "name": "Name",
+    "namePlaceholder": "Your full name",
+    "email": "Email",
+    "emailPlaceholder": "your@email.com",
+    "advertisingType": "Advertising Type",
+    "advertisingTypeOptional": "Advertising Type (Optional)",
+    "advertisingPlaceholder": "Select advertising type",
+    "proposal": "Proposal",
+    "proposalPlaceholder": "Tell us about your partnership proposal...",
+    "submit": "Submit Request",
+    "requestSubmitted": "Request Submitted",
+    "thankYouPartner": "Thank you for your interest. We'll be in touch soon.",
+    "errorSubmitting": "There was an error submitting your request. Please try again.",
+    "successTitle": "Thank You!",
+    "successMessage": "Your partnership request has been received. Our team will review it and get back to you shortly.",
+    "submitAnother": "Submit Another Request"
   }
 }

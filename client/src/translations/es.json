@@ -723,5 +723,27 @@
     "next": "Siguiente",
     "viewAll": "Ver Todo",
     "learnMore": "Saber Mas"
+  },
+  "contact": {
+    "title": "Contactanos",
+    "subtitle": "Ponte en contacto con nuestro equipo para conocer mas sobre oportunidades de asociacion.",
+    "partnershipOpportunities": "Oportunidades de Asociacion",
+    "partnershipDesc": "Interesado en ser socio? Completa el formulario a continuacion y te contactaremos.",
+    "name": "Nombre",
+    "namePlaceholder": "Tu nombre completo",
+    "email": "Correo",
+    "emailPlaceholder": "tu@correo.com",
+    "advertisingType": "Tipo de Publicidad",
+    "advertisingTypeOptional": "Tipo de Publicidad (Opcional)",
+    "advertisingPlaceholder": "Selecciona tipo de publicidad",
+    "proposal": "Propuesta",
+    "proposalPlaceholder": "Cuentanos sobre tu propuesta de asociacion...",
+    "submit": "Enviar Solicitud",
+    "requestSubmitted": "Solicitud Enviada",
+    "thankYouPartner": "Gracias por tu interes. Te contactaremos pronto.",
+    "errorSubmitting": "Hubo un error al enviar tu solicitud. Por favor intenta de nuevo.",
+    "successTitle": "Gracias!",
+    "successMessage": "Tu solicitud de asociacion ha sido recibida. Nuestro equipo la revisara y te contactara pronto.",
+    "submitAnother": "Enviar Otra Solicitud"
   }
 }
