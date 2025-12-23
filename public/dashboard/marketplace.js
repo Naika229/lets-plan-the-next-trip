@@ -76,6 +76,17 @@ function getTypeIconSafe(type) {
   return '';
 }
 
+// Create SVG element safely from trusted static content
+function createTypeIconElement(type) {
+  const container = document.createElement('span');
+  if (VALID_ICON_TYPES.includes(type)) {
+    const template = document.createElement('template');
+    template.innerHTML = TYPE_ICONS[type];
+    container.appendChild(template.content.cloneNode(true));
+  }
+  return container;
+}
+
 // Get partner data
 function getPartnerData() {
   const data = localStorage.getItem(PARTNER_DATA_KEY);
@@ -356,8 +367,10 @@ function openPreviewModal(item) {
   document.getElementById('modal-title').textContent = item.title;
   document.getElementById('modal-description').textContent = item.description;
   
-  // Set image placeholder
-  document.getElementById('modal-image').innerHTML = getTypeIconSafe(item.type);
+  // Set image placeholder using safe DOM methods
+  const modalImage = document.getElementById('modal-image');
+  modalImage.textContent = '';
+  modalImage.appendChild(createTypeIconElement(item.type));
   
   // Set price
   const priceEl = document.getElementById('modal-price');
