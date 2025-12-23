@@ -470,3 +470,24 @@
 .partner-btn:hover {
   background: #003f99;
 }
+
+/* Partner Search */
+.partner-search {
+  text-align: center;
+  margin: 30px auto;
+  max-width: 500px;
+  padding: 0 20px;
+}
+.partner-search input {
+  width: 100%;
+  padding: 14px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.partner-search input:focus {
+  outline: none;
+  border-color: #0052cc;
+  box-shadow: 0 0 0 3px rgba(0,82,204,0.1);
+}

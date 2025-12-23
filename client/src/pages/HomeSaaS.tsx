@@ -58,6 +58,7 @@ const valuePropKeys = ["launchFast", "builtForTeams", "enterpriseReliability"];
 export function HomeSaaS() {
   const { t, language, setLanguage } = useLanguage();
   const [partnerData, setPartnerData] = useState<PartnerData[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     async function loadPartners() {
@@ -237,6 +238,17 @@ export function HomeSaaS() {
         </button>
       </div>
 
+      <div className="partner-search">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder={language === "es" ? "Buscar socios..." : "Search partners..."}
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          data-testid="input-partner-search"
+        />
+      </div>
+
       <section className="partner-showcase">
         <h2 className="partner-title" data-testid="featured-partners-title">
           {t("homeSaas.partnersShowcase.featuredTitle")}
@@ -246,15 +258,28 @@ export function HomeSaaS() {
         </p>
 
         <div className="partner-grid" id="partnerGrid">
-          {partnerData.map((partner) => (
-            <Link key={partner.id} href={`/partner/${partner.id}`}>
-              <div className="partner-card" data-testid={`partner-card-${partner.id}`}>
-                <h3>{partner.name}</h3>
-                <p>{language === "es" ? partner.description_es : partner.description}</p>
-                <span className="partner-tag">{language === "es" ? (partner.type_es || partner.type) : partner.type}</span>
-              </div>
-            </Link>
-          ))}
+          {partnerData
+            .filter((partner) => {
+              if (!searchQuery) return true;
+              const query = searchQuery.toLowerCase();
+              const desc = language === "es" ? partner.description_es : partner.description;
+              const type = language === "es" ? (partner.type_es || partner.type) : partner.type;
+              return (
+                partner.name.toLowerCase().includes(query) ||
+                desc.toLowerCase().includes(query) ||
+                type.toLowerCase().includes(query) ||
+                partner.location.toLowerCase().includes(query)
+              );
+            })
+            .map((partner) => (
+              <Link key={partner.id} href={`/partner/${partner.id}`}>
+                <div className="partner-card" data-testid={`partner-card-${partner.id}`}>
+                  <h3>{partner.name}</h3>
+                  <p>{language === "es" ? partner.description_es : partner.description}</p>
+                  <span className="partner-tag">{language === "es" ? (partner.type_es || partner.type) : partner.type}</span>
+                </div>
+              </Link>
+            ))}
         </div>
       </section>
 
