@@ -251,13 +251,10 @@ export function Plan() {
   const [editingDate, setEditingDate] = useState("");
   const [selectedDay, setSelectedDay] = useState<number>(1);
   const [expandedDays, setExpandedDays] = useState<Set<number>>(new Set([1]));
-  const [showSuggestions, setShowSuggestions] = useState(false);
   const [showTravelersDialog, setShowTravelersDialog] = useState(false);
   const [newTravelerName, setNewTravelerName] = useState("");
   const [shareableLink, setShareableLink] = useState("");
   const [isGeneratingLink, setIsGeneratingLink] = useState(false);
-  const [daySearchQuery, setDaySearchQuery] = useState<{ [key: number]: string }>({});
-  const [daySearchFilter, setDaySearchFilter] = useState<{ [key: number]: string }>({});
   const [dayNotes, setDayNotes] = useState<{ [key: number]: string }>(() => {
     try {
       const saved = localStorage.getItem(TRIP_STORAGE_KEY);
@@ -272,8 +269,6 @@ export function Plan() {
   const [editingActivityDay, setEditingActivityDay] = useState<number>(1);
   const [showEditActivityDialog, setShowEditActivityDialog] = useState(false);
 
-  // Get all unique regions from towns
-  const allRegions = Array.from(new Set(puertoRicoTowns.map(t => t.region))).sort();
   const [tripNotes, setTripNotes] = useState(() => {
     try {
       const saved = localStorage.getItem(TRIP_STORAGE_KEY);
@@ -1562,104 +1557,6 @@ export function Plan() {
                     </DropdownMenu>
                   </div>
 
-                  {/* Must-See Attractions Search */}
-                  <div className="pt-3 space-y-2">
-                    <div className="flex gap-2 flex-wrap">
-                      <div className="relative flex-1 min-w-[200px]">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input
-                          placeholder={t.plan.searchAllPR + "..."}
-                          className="pl-9"
-                          value={daySearchQuery[day.day] || ""}
-                          onChange={(e) => setDaySearchQuery({ ...daySearchQuery, [day.day]: e.target.value })}
-                          data-testid={`search-attractions-day-${day.day}`}
-                        />
-                      </div>
-                      <Select
-                        value={daySearchFilter[day.day] || "all"}
-                        onValueChange={(val) => setDaySearchFilter({ ...daySearchFilter, [day.day]: val })}
-                      >
-                        <SelectTrigger className="w-[140px]" data-testid={`filter-region-day-${day.day}`}>
-                          <SelectValue placeholder={t.plan.filter} />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">{t.plan.allRegions}</SelectItem>
-                          {allRegions.map(region => (
-                            <SelectItem key={region} value={region}>{region}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    {(daySearchQuery[day.day]?.length > 0 || (daySearchFilter[day.day] && daySearchFilter[day.day] !== "all")) && (
-                      <div className="border rounded-md max-h-48 overflow-y-auto">
-                        {(() => {
-                          const query = (daySearchQuery[day.day] || "").toLowerCase();
-                          const regionFilter = daySearchFilter[day.day] || "all";
-                          
-                          const filtered = allAttractions
-                            .filter(attr => {
-                              const matchesQuery = !query || 
-                                attr.name.toLowerCase().includes(query) ||
-                                attr.town.toLowerCase().includes(query) ||
-                                attr.type.toLowerCase().includes(query);
-                              const town = puertoRicoTowns.find(t => t.name === attr.town);
-                              const matchesRegion = regionFilter === "all" || town?.region === regionFilter;
-                              return matchesQuery && matchesRegion;
-                            })
-                            .slice(0, 8);
-                          
-                          return filtered.length > 0 ? filtered.map((attr, idx) => (
-                            <div
-                              key={`${attr.name}-${day.day}-${idx}`}
-                              className="flex items-center justify-between p-2 hover-elevate cursor-pointer border-b last:border-b-0"
-                              onClick={() => {
-                                const newActivity: SchemaActivity = {
-                                  id: `attraction-${Date.now()}`,
-                                  time: "10:00",
-                                  title: attr.name,
-                                  description: attr.description,
-                                  location: attr.town,
-                                  duration: "1-2 hours",
-                                  type: attr.type === "food" ? "food" : attr.type === "historic" ? "sightseeing" : "activity",
-                                };
-                                const updatedItinerary = tripPlan.itinerary.map(d => {
-                                  if (d.day === day.day) {
-                                    return { ...d, activities: [...d.activities, newActivity].sort((a, b) => a.time.localeCompare(b.time)) };
-                                  }
-                                  return d;
-                                });
-                                setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
-                                setDaySearchQuery({ ...daySearchQuery, [day.day]: "" });
-                                toast({ title: t.plan.added, description: `${attr.name} ${t.plan.activityAddedDesc} ${day.day}` });
-                              }}
-                              data-testid={`attraction-result-${idx}`}
-                            >
-                              <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-2">
-                                  <p className="text-sm font-medium truncate">{attr.name}</p>
-                                  {attr.category === "restaurant" && (
-                                    <Badge variant="secondary" className="text-xs shrink-0">Restaurant</Badge>
-                                  )}
-                                  {attr.category === "business" && (
-                                    <Badge variant="outline" className="text-xs shrink-0">Business</Badge>
-                                  )}
-                                </div>
-                                <p className="text-xs text-muted-foreground truncate">{attr.town} - {attr.type}</p>
-                              </div>
-                              <Button size="sm" variant="ghost">
-                                <Plus className="h-4 w-4" />
-                              </Button>
-                            </div>
-                          )) : (
-                            <div className="p-3 text-sm text-muted-foreground text-center">
-                              No attractions found
-                            </div>
-                          );
-                        })()}
-                      </div>
-                    )}
-                  </div>
-
                   {/* Daily Notes */}
                   <div className="pt-3">
                     <Label className="text-xs text-muted-foreground mb-1 block">{t.plan.dayNotes}</Label>
@@ -1672,69 +1569,6 @@ export function Plan() {
                     />
                   </div>
 
-                  {/* Things to Do Snippet - based on towns in this day's activities */}
-                  {(() => {
-                    const townsInDay = Array.from(new Set(day.activities.map(a => a.location)));
-                    if (townsInDay.length === 0) return null;
-                    
-                    const suggestions = townsInDay.flatMap(locationStr => {
-                      // Extract town name - handle formats like "Guaynabo, Puerto Rico" or just "Guaynabo"
-                      const townName = locationStr.split(",")[0].trim().toLowerCase();
-                      const town = puertoRicoTowns.find(t => 
-                        t.name.toLowerCase() === townName || 
-                        locationStr.toLowerCase().includes(t.name.toLowerCase())
-                      );
-                      if (!town) return [];
-                      const existingNames = day.activities.map(a => a.title.toLowerCase());
-                      return town.attractions
-                        .filter(attr => !existingNames.includes(attr.name.toLowerCase()))
-                        .slice(0, 3)
-                        .map(attr => ({ ...attr, town: town.name }));
-                    });
-                    
-                    if (suggestions.length === 0) return null;
-                    
-                    return (
-                      <div className="pt-4 border-t mt-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Sparkles className="h-4 w-4 text-amber-500" />
-                          <Label className="text-xs font-medium">More things to do nearby</Label>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {suggestions.slice(0, 6).map((sugg, idx) => (
-                            <Badge
-                              key={`${sugg.name}-${idx}`}
-                              variant="outline"
-                              className="cursor-pointer hover-elevate text-xs"
-                              onClick={() => {
-                                const newActivity: SchemaActivity = {
-                                  id: `suggestion-${Date.now()}-${idx}`,
-                                  time: "12:00",
-                                  title: sugg.name,
-                                  description: sugg.description,
-                                  location: sugg.town,
-                                  duration: "1-2 hours",
-                                  type: sugg.type === "food" ? "food" : sugg.type === "historic" ? "sightseeing" : "activity",
-                                };
-                                const updatedItinerary = tripPlan.itinerary.map(d => {
-                                  if (d.day === day.day) {
-                                    return { ...d, activities: [...d.activities, newActivity].sort((a, b) => a.time.localeCompare(b.time)) };
-                                  }
-                                  return d;
-                                });
-                                setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
-                                toast({ title: t.plan.added, description: `${sugg.name} ${t.plan.activityAddedDesc} ${day.day}` });
-                              }}
-                              data-testid={`suggestion-${sugg.name.replace(/\s+/g, '-').toLowerCase()}`}
-                            >
-                              <Plus className="h-3 w-3 mr-1" />
-                              {sugg.name}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })()}
                 </CardContent>
               )}
             </Card>
@@ -1796,58 +1630,15 @@ export function Plan() {
               <DialogTitle>{t.plan.addActivityToDay} {selectedDay}</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
-              <div className="space-y-2 relative">
+              <div className="space-y-2">
                 <Label htmlFor="title">{t.plan.activityNameLabel} *</Label>
                 <Input
                   id="title"
                   placeholder={t.plan.activityPlaceholder}
                   value={customActivity.title}
-                  onChange={(e) => {
-                    setCustomActivity({ ...customActivity, title: e.target.value });
-                    setShowSuggestions(e.target.value.length > 0);
-                  }}
-                  onFocus={() => setShowSuggestions(customActivity.title.length > 0)}
-                  onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
-                  autoComplete="off"
+                  onChange={(e) => setCustomActivity({ ...customActivity, title: e.target.value })}
                   data-testid="input-activity-title"
                 />
-                {showSuggestions && customActivity.title.length > 0 && (
-                  <div className="absolute z-50 w-full mt-1 bg-popover border rounded-md shadow-lg max-h-48 overflow-y-auto">
-                    {allAttractions
-                      .filter(attr => 
-                        attr.name.toLowerCase().includes(customActivity.title.toLowerCase()) ||
-                        attr.town.toLowerCase().includes(customActivity.title.toLowerCase())
-                      )
-                      .slice(0, 8)
-                      .map((attr, idx) => (
-                        <div
-                          key={`${attr.name}-${idx}`}
-                          className="px-3 py-2 cursor-pointer hover-elevate"
-                          onMouseDown={() => {
-                            setCustomActivity({
-                              ...customActivity,
-                              title: attr.name,
-                              location: attr.town,
-                              description: attr.description,
-                            });
-                            setShowSuggestions(false);
-                          }}
-                          data-testid={`suggestion-${idx}`}
-                        >
-                          <p className="font-medium text-sm">{attr.name}</p>
-                          <p className="text-xs text-muted-foreground">{attr.town} - {attr.type}</p>
-                        </div>
-                      ))}
-                    {allAttractions.filter(attr => 
-                      attr.name.toLowerCase().includes(customActivity.title.toLowerCase()) ||
-                      attr.town.toLowerCase().includes(customActivity.title.toLowerCase())
-                    ).length === 0 && (
-                      <div className="px-3 py-2 text-sm text-muted-foreground">
-                        No matches found - you can still add custom activity
-                      </div>
-                    )}
-                  </div>
-                )}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="location">Location</Label>
