@@ -60,8 +60,6 @@ export const partners: PartnerConfig[] = [
       accentColor: "220 90% 38%",
       logoUrl: "/partners/oterovillage/logo.png",
       tagline: "Visitor Trip Planner",
-      tagline_en: "Your Southern Puerto Rico Gateway",
-      tagline_es: "Tu Puerta al Sur de Puerto Rico",
     },
     defaultDestination: "Salinas",
     featuredTowns: ["Ponce", "Santa Isabel", "Coamo", "Salinas"],
