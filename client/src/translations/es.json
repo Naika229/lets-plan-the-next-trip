@@ -1329,17 +1329,13 @@
     "threeHours": "3 horas",
     "friend": "amigo",
     "emailGreeting": "Hola {names}!",
-    "emailBody": "Estoy planificando un viaje y queria compartirlo contigo! Puedes ver y editar el itinerario aqui:\n\n{link}\n\nEspero que podamos planificarlo juntos!"
-  },
-  "plan": {
+    "emailBody": "Estoy planificando un viaje y queria compartirlo contigo! Puedes ver y editar el itinerario aqui:\n\n{link}\n\nEspero que podamos planificarlo juntos!",
     "categoryLabel": "Categoria",
     "sightseeing": "Turismo",
     "foodDining": "Comida y Restaurantes",
     "transport": "Transporte",
     "accommodationType": "Alojamiento",
-    "shoppingType": "Compras",
-    "shopping": "Compras",
-    "accommodation": "Alojamiento"
+    "shoppingType": "Compras"
   },
   "partnerLogin": {
     "partnerDashboard": "Panel de Socios",
