@@ -78,7 +78,7 @@ export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
     <Card data-testid="weather-widget">
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center justify-between gap-2 text-lg">
-          <span>{t.plan.weatherIn} {destination}</span>
+          <span>{t("plan.weatherIn")} {destination}</span>
           <div className="flex items-center gap-2">
             <div className="flex rounded-md border border-border overflow-hidden">
               <button
@@ -121,15 +121,15 @@ export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2 text-muted-foreground">
               <Droplets className="h-4 w-4 text-blue-500" />
-              <span>{today.humidity}% {t.plan.humidity}</span>
+              <span>{today.humidity}% {t("plan.humidity")}</span>
             </div>
             <div className="flex items-center gap-2 text-muted-foreground">
               <Wind className="h-4 w-4" />
-              <span>{today.windSpeed} km/h {t.plan.wind}</span>
+              <span>{today.windSpeed} km/h {t("plan.wind")}</span>
             </div>
             <div className="flex items-center gap-2 text-muted-foreground">
               <CloudRain className="h-4 w-4 text-blue-400" />
-              <span>{today.precipitation}% {t.plan.rain}</span>
+              <span>{today.precipitation}% {t("plan.rain")}</span>
             </div>
           </div>
         </div>
@@ -148,7 +148,7 @@ export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
                   data-testid={`weather-day-${index}`}
                 >
                   <p className="text-xs font-medium">
-                    {index === 0 ? t.plan.today : day.dayName}
+                    {index === 0 ? t("plan.today") : day.dayName}
                   </p>
                   <DayIcon className={cn("h-6 w-6", getWeatherColor(day.condition))} />
                   <div className="flex items-center gap-1 text-sm">
@@ -172,7 +172,7 @@ export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
           >
             <Button variant="outline" size="sm" className="w-full gap-1">
               <ExternalLink className="h-3 w-3" />
-              {t.plan.viewFullForecast}
+              {t("plan.viewFullForecast")}
             </Button>
           </a>
         </div>
