@@ -16,6 +16,7 @@ import { usePageTracking } from "@/hooks/usePageTracking";
 import { Home } from "@/pages/Home";
 import { HomeSaaS } from "@/pages/HomeSaaS";
 import { ForPartners } from "@/pages/ForPartners";
+import { Pricing } from "@/pages/Pricing";
 import { Plan } from "@/pages/Plan";
 import { Destinations } from "@/pages/Destinations";
 import { Inspiration } from "@/pages/Inspiration";
@@ -98,6 +99,7 @@ function Router() {
       <Route path="/cookies" component={Cookies} />
       <Route path="/contact" component={Contact} />
       <Route path="/for-partners" component={ForPartners} />
+      <Route path="/pricing" component={Pricing} />
       <Route path="/admin" component={Admin} />
       <Route path="/analytics" component={Analytics} />
       <Route path="/qr-codes" component={QRCodes} />
