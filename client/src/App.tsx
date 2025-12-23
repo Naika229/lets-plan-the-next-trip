@@ -42,6 +42,7 @@ import { SavedTrips } from "@/pages/SavedTrips";
 import { ExampleExperience } from "@/pages/ExampleExperience";
 import { StartTrial } from "@/pages/StartTrial";
 import { Docs } from "@/pages/Docs";
+import { UseCase } from "@/pages/UseCase";
 import RetrieveTrip from "@/pages/RetrieveTrip";
 import OteroFlyer from "@/pages/OteroFlyer";
 import TweedFlyer from "@/pages/TweedFlyer";
@@ -126,6 +127,7 @@ function Router() {
       <Route path="/ai-features" component={AIFeatures} />
       <Route path="/solutions" component={Solutions} />
       <Route path="/solutions/:vertical" component={VerticalLanding} />
+      <Route path="/use-cases/:vertical" component={UseCase} />
       <Route path="/admin" component={Admin} />
       <Route path="/analytics" component={Analytics} />
       <Route path="/qr-codes" component={QRCodes} />

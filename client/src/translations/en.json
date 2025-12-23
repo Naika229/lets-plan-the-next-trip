@@ -452,6 +452,118 @@
       "button": "Open Example Experience"
     }
   },
+  "usecases": {
+    "airports": {
+      "title": "Interactive airport experiences powered by AI",
+      "subtitle": "Guide travelers through terminals, layovers, and local attractions with bilingual, QR-based experiences.",
+      "outcomes": {
+        "title": "Key outcomes for your organization",
+        "point1": "Reduce traveler confusion",
+        "point2": "Improve wayfinding",
+        "point3": "Promote airport services",
+        "point4": "Offer curated layover routes"
+      },
+      "build": {
+        "title": "What you can build",
+        "point1": "Terminal guides",
+        "point2": "Layover itineraries",
+        "point3": "Local recommendations",
+        "point4": "Service discovery routes"
+      }
+    },
+    "hotels": {
+      "title": "Digital concierge experiences for guests",
+      "subtitle": "Offer branded, bilingual experiences that showcase local routes, dining, attractions, and recommendations.",
+      "outcomes": {
+        "title": "Key outcomes for your organization",
+        "point1": "Improve guest satisfaction",
+        "point2": "Promote on-site amenities",
+        "point3": "Provide curated local routes",
+        "point4": "Reduce front desk load"
+      },
+      "build": {
+        "title": "What you can build",
+        "point1": "Local dining guides",
+        "point2": "Neighborhood routes",
+        "point3": "Attraction highlights",
+        "point4": "Guest onboarding journeys"
+      }
+    },
+    "events": {
+      "title": "Shared journeys for attendees",
+      "subtitle": "Create synchronized schedules, maps, and routes that attendees can follow together across all devices.",
+      "outcomes": {
+        "title": "Key outcomes for your organization",
+        "point1": "Improve attendee navigation",
+        "point2": "Reduce schedule confusion",
+        "point3": "Enable real-time updates",
+        "point4": "Support group coordination"
+      },
+      "build": {
+        "title": "What you can build",
+        "point1": "Event schedules",
+        "point2": "Venue maps",
+        "point3": "Session routes",
+        "point4": "Group coordination tools"
+      }
+    },
+    "schools": {
+      "title": "Interactive journeys for students and cohorts",
+      "subtitle": "Support field trips, campus programs, and group experiences with bilingual, guided routes.",
+      "outcomes": {
+        "title": "Key outcomes for your organization",
+        "point1": "Improve student coordination",
+        "point2": "Support staff-led programs",
+        "point3": "Provide curated educational routes",
+        "point4": "Enable shared journeys"
+      },
+      "build": {
+        "title": "What you can build",
+        "point1": "Campus tours",
+        "point2": "Field trip routes",
+        "point3": "Orientation journeys",
+        "point4": "Cohort experiences"
+      }
+    },
+    "cities": {
+      "title": "City exploration powered by AI",
+      "subtitle": "Promote local businesses, cultural highlights, and curated routes through bilingual, QR-based experiences.",
+      "outcomes": {
+        "title": "Key outcomes for your organization",
+        "point1": "Promote local businesses",
+        "point2": "Improve visitor engagement",
+        "point3": "Highlight cultural routes",
+        "point4": "Support tourism programs"
+      },
+      "build": {
+        "title": "What you can build",
+        "point1": "City routes",
+        "point2": "Cultural itineraries",
+        "point3": "Local business discovery",
+        "point4": "Neighborhood highlights"
+      }
+    },
+    "shared": {
+      "group": {
+        "title": "Group-centric shared journeys",
+        "point1": "Add participants instantly",
+        "point2": "Shared itineraries across devices",
+        "point3": "Real-time sync",
+        "point4": "No app required"
+      },
+      "multitenant": {
+        "title": "Multi-tenant & white-label",
+        "point1": "Manage multiple brands or locations",
+        "point2": "Custom branding",
+        "point3": "Role-based access",
+        "point4": "Scalable infrastructure"
+      }
+    },
+    "cta": {
+      "title": "See the platform in action",
+      "button": "Open Example Experience"
+    }
+  },
   "contact": {
     "hero": {
       "title": "Talk to our sales team",

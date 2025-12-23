@@ -1,0 +1,150 @@
+Update the entire Platform page so it clearly presents the product as a multi-tenant, white-label, AI-powered SaaS infrastructure. Remove all consumer-facing language and replace it with the following structure, content, and translation keys.
+
+-----------------------------------------
+PAGE STRUCTURE
+-----------------------------------------
+
+1. Hero Section
+2. Core Capabilities
+3. AI-Powered Experience Engine
+4. Multi-Tenant Management
+5. White-Label Customization
+6. Bilingual Content System
+7. QR-Based Access
+8. Analytics & Insights
+9. CTA Section → /example-experience
+
+-----------------------------------------
+TEXT CONTENT TO USE
+-----------------------------------------
+
+HERO SECTION
+Headline:
+A multi-tenant, AI-powered experience platform
+
+Subheadline:
+Create, manage, and publish interactive, bilingual experiences for any audience — all from one scalable platform.
+
+-----------------------------------------
+CORE CAPABILITIES
+-----------------------------------------
+Title:
+Everything you need to build interactive experiences
+
+Bullets:
+- AI-powered experience creation
+- Multi-tenant management
+- White-label customization
+- Bilingual content system
+- QR-based access
+- Real-time sync
+- Analytics & insights
+
+-----------------------------------------
+AI-POWERED EXPERIENCE ENGINE
+-----------------------------------------
+Title:
+AI-powered experience engine
+
+Description:
+Generate curated routes, recommendations, and journeys using AI. Partners can publish experiences instantly and update them in real time.
+
+-----------------------------------------
+MULTI-TENANT MANAGEMENT
+-----------------------------------------
+Title:
+Multi-tenant management
+
+Bullets:
+- Manage multiple brands or locations
+- Role-based access
+- Organization-level settings
+- Scalable infrastructure
+
+-----------------------------------------
+WHITE-LABEL CUSTOMIZATION
+-----------------------------------------
+Title:
+White-label customization
+
+Bullets:
+- Custom branding
+- Logos, colors, and themes
+- Branded URLs
+- Partner-specific configurations
+
+-----------------------------------------
+BILINGUAL CONTENT SYSTEM
+-----------------------------------------
+Title:
+Bilingual content system
+
+Bullets:
+- EN/ES support
+- Translation keys
+- Multi-language experiences
+- Seamless language switching
+
+-----------------------------------------
+QR-BASED ACCESS
+-----------------------------------------
+Title:
+QR-based access
+
+Bullets:
+- No app required
+- Instant access
+- Works on any device
+- Perfect for signage, rooms, events, and campuses
+
+-----------------------------------------
+ANALYTICS & INSIGHTS
+-----------------------------------------
+Title:
+Analytics & insights
+
+Bullets:
+- Participant engagement
+- Route performance
+- Experience usage
+- Organization-level reporting
+
+-----------------------------------------
+CTA SECTION
+-----------------------------------------
+
+Headline:
+See the platform in action
+
+CTA Button:
+Open Example Experience → /example-experience
+
+-----------------------------------------
+TRANSLATION KEYS
+-----------------------------------------
+
+Add translation keys for all titles, subtitles, bullets, and CTAs in both EN and ES using the naming pattern:
+
+"platform.hero.title"
+"platform.core.title"
+"platform.ai.title"
+"platform.multi.title"
+"platform.white.title"
+"platform.bilingual.title"
+"platform.qr.title"
+"platform.analytics.title"
+"platform.cta.*"
+
+-----------------------------------------
+IMPLEMENTATION REQUIREMENTS
+-----------------------------------------
+
+1. Replace all existing Platform page content with the new structure.
+2. Use translation keys for all text.
+3. Ensure the language toggle switches the entire page.
+4. Keep all existing layout and styling classes.
+5. Ensure all CTAs link to /example-experience.
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------

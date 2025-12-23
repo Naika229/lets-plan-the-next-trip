@@ -1,0 +1,181 @@
+Audit and update all Use Case pages so they reflect enterprise SaaS positioning and remove all consumer-facing travel language. Replace each page with the correct structure, content, and translation keys for its vertical.
+
+-----------------------------------------
+PAGES TO UPDATE
+-----------------------------------------
+
+/use-cases/airports
+/use-cases/hotels
+/use-cases/events
+/use-cases/schools
+/use-cases/cities
+
+-----------------------------------------
+UNIVERSAL PAGE STRUCTURE
+-----------------------------------------
+
+Each Use Case page must include:
+
+1. Hero Section
+2. Key Outcomes for the Organization
+3. What They Can Build
+4. Group-Centric Shared Journeys
+5. Multi-Tenant & White-Label Capabilities
+6. CTA Section → /example-experience
+
+-----------------------------------------
+CONTENT FOR EACH PAGE
+-----------------------------------------
+
+-----------------------------------------
+AIRPORTS
+-----------------------------------------
+Hero Title:
+Interactive airport experiences powered by AI
+
+Hero Subtitle:
+Guide travelers through terminals, layovers, and local attractions with bilingual, QR-based experiences.
+
+Key Outcomes:
+- Reduce traveler confusion
+- Improve wayfinding
+- Promote airport services
+- Offer curated layover routes
+
+What They Can Build:
+- Terminal guides
+- Layover itineraries
+- Local recommendations
+- Service discovery routes
+
+-----------------------------------------
+HOTELS & RENTALS
+-----------------------------------------
+Hero Title:
+Digital concierge experiences for guests
+
+Hero Subtitle:
+Offer branded, bilingual experiences that showcase local routes, dining, attractions, and recommendations.
+
+Key Outcomes:
+- Improve guest satisfaction
+- Promote on-site amenities
+- Provide curated local routes
+- Reduce front desk load
+
+What They Can Build:
+- Local dining guides
+- Neighborhood routes
+- Attraction highlights
+- Guest onboarding journeys
+
+-----------------------------------------
+EVENTS & CONFERENCES
+-----------------------------------------
+Hero Title:
+Shared journeys for attendees
+
+Hero Subtitle:
+Create synchronized schedules, maps, and routes that attendees can follow together across all devices.
+
+Key Outcomes:
+- Improve attendee navigation
+- Reduce schedule confusion
+- Enable real-time updates
+- Support group coordination
+
+What They Can Build:
+- Event schedules
+- Venue maps
+- Session routes
+- Group coordination tools
+
+-----------------------------------------
+SCHOOLS & UNIVERSITIES
+-----------------------------------------
+Hero Title:
+Interactive journeys for students and cohorts
+
+Hero Subtitle:
+Support field trips, campus programs, and group experiences with bilingual, guided routes.
+
+Key Outcomes:
+- Improve student coordination
+- Support staff-led programs
+- Provide curated educational routes
+- Enable shared journeys
+
+What They Can Build:
+- Campus tours
+- Field trip routes
+- Orientation journeys
+- Cohort experiences
+
+-----------------------------------------
+CITIES & TOURISM PROGRAMS
+-----------------------------------------
+Hero Title:
+City exploration powered by AI
+
+Hero Subtitle:
+Promote local businesses, cultural highlights, and curated routes through bilingual, QR-based experiences.
+
+Key Outcomes:
+- Promote local businesses
+- Improve visitor engagement
+- Highlight cultural routes
+- Support tourism programs
+
+What They Can Build:
+- City routes
+- Cultural itineraries
+- Local business discovery
+- Neighborhood highlights
+
+-----------------------------------------
+SHARED SECTIONS FOR ALL PAGES
+-----------------------------------------
+
+Group-Centric Shared Journeys:
+- Add participants instantly
+- Shared itineraries across devices
+- Real-time sync
+- No app required
+
+Multi-Tenant & White-Label:
+- Manage multiple brands or locations
+- Custom branding
+- Role-based access
+- Scalable infrastructure
+
+CTA Section:
+Headline: "See the platform in action"
+Button: "Open Example Experience" → /example-experience
+
+-----------------------------------------
+TRANSLATION KEYS
+-----------------------------------------
+
+Add translation keys for all titles, subtitles, bullets, and CTAs in both EN and ES. Use the same naming pattern:
+
+"usecases.airports.title"
+"usecases.hotels.title"
+"usecases.events.title"
+"usecases.schools.title"
+"usecases.cities.title"
+"usecases.shared.*"
+"usecases.cta.*"
+
+-----------------------------------------
+IMPLEMENTATION REQUIREMENTS
+-----------------------------------------
+
+1. Replace all existing Use Case page content with the new structure.
+2. Use translation keys for all text.
+3. Ensure language toggle switches the entire page.
+4. Keep all existing layout and styling classes.
+5. Ensure all CTAs link to /example-experience.
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------

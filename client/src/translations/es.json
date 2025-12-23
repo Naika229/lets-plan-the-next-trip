@@ -452,6 +452,118 @@
       "button": "Abrir experiencia de ejemplo"
     }
   },
+  "usecases": {
+    "airports": {
+      "title": "Experiencias interactivas de aeropuerto impulsadas por IA",
+      "subtitle": "Guía a los viajeros a través de terminales, escalas y atracciones locales con experiencias bilingües basadas en QR.",
+      "outcomes": {
+        "title": "Resultados clave para tu organización",
+        "point1": "Reducir la confusión del viajero",
+        "point2": "Mejorar la orientación",
+        "point3": "Promover servicios del aeropuerto",
+        "point4": "Ofrecer rutas curadas para escalas"
+      },
+      "build": {
+        "title": "Lo que puedes construir",
+        "point1": "Guías de terminal",
+        "point2": "Itinerarios de escala",
+        "point3": "Recomendaciones locales",
+        "point4": "Rutas de descubrimiento de servicios"
+      }
+    },
+    "hotels": {
+      "title": "Experiencias de conserjería digital para huéspedes",
+      "subtitle": "Ofrece experiencias con marca y bilingües que muestren rutas locales, restaurantes, atracciones y recomendaciones.",
+      "outcomes": {
+        "title": "Resultados clave para tu organización",
+        "point1": "Mejorar la satisfacción del huésped",
+        "point2": "Promover amenidades en el sitio",
+        "point3": "Proporcionar rutas locales curadas",
+        "point4": "Reducir la carga de recepción"
+      },
+      "build": {
+        "title": "Lo que puedes construir",
+        "point1": "Guías de restaurantes locales",
+        "point2": "Rutas del vecindario",
+        "point3": "Destacados de atracciones",
+        "point4": "Viajes de bienvenida para huéspedes"
+      }
+    },
+    "events": {
+      "title": "Viajes compartidos para asistentes",
+      "subtitle": "Crea horarios, mapas y rutas sincronizadas que los asistentes puedan seguir juntos en todos los dispositivos.",
+      "outcomes": {
+        "title": "Resultados clave para tu organización",
+        "point1": "Mejorar la navegación de asistentes",
+        "point2": "Reducir confusión de horarios",
+        "point3": "Habilitar actualizaciones en tiempo real",
+        "point4": "Apoyar la coordinación grupal"
+      },
+      "build": {
+        "title": "Lo que puedes construir",
+        "point1": "Horarios de eventos",
+        "point2": "Mapas de lugares",
+        "point3": "Rutas de sesiones",
+        "point4": "Herramientas de coordinación grupal"
+      }
+    },
+    "schools": {
+      "title": "Viajes interactivos para estudiantes y cohortes",
+      "subtitle": "Apoya excursiones, programas de campus y experiencias grupales con rutas guiadas bilingües.",
+      "outcomes": {
+        "title": "Resultados clave para tu organización",
+        "point1": "Mejorar la coordinación estudiantil",
+        "point2": "Apoyar programas dirigidos por personal",
+        "point3": "Proporcionar rutas educativas curadas",
+        "point4": "Habilitar viajes compartidos"
+      },
+      "build": {
+        "title": "Lo que puedes construir",
+        "point1": "Tours de campus",
+        "point2": "Rutas de excursiones",
+        "point3": "Viajes de orientación",
+        "point4": "Experiencias de cohorte"
+      }
+    },
+    "cities": {
+      "title": "Exploración de ciudades impulsada por IA",
+      "subtitle": "Promueve negocios locales, destacados culturales y rutas curadas a través de experiencias bilingües basadas en QR.",
+      "outcomes": {
+        "title": "Resultados clave para tu organización",
+        "point1": "Promover negocios locales",
+        "point2": "Mejorar el engagement de visitantes",
+        "point3": "Destacar rutas culturales",
+        "point4": "Apoyar programas de turismo"
+      },
+      "build": {
+        "title": "Lo que puedes construir",
+        "point1": "Rutas de ciudad",
+        "point2": "Itinerarios culturales",
+        "point3": "Descubrimiento de negocios locales",
+        "point4": "Destacados del vecindario"
+      }
+    },
+    "shared": {
+      "group": {
+        "title": "Viajes compartidos centrados en grupos",
+        "point1": "Agrega participantes al instante",
+        "point2": "Itinerarios compartidos en todos los dispositivos",
+        "point3": "Sincronización en tiempo real",
+        "point4": "No requiere aplicación"
+      },
+      "multitenant": {
+        "title": "Multiinquilino y marca blanca",
+        "point1": "Gestiona múltiples marcas o ubicaciones",
+        "point2": "Marca personalizada",
+        "point3": "Acceso basado en roles",
+        "point4": "Infraestructura escalable"
+      }
+    },
+    "cta": {
+      "title": "Ve la plataforma en acción",
+      "button": "Abrir experiencia de ejemplo"
+    }
+  },
   "contact": {
     "hero": {
       "title": "Habla con nuestro equipo de ventas",
