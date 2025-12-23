@@ -1,0 +1,21 @@
+{
+  "id": "airbnb",
+  "name": "Casa del Sol Airbnb",
+  "description": {
+    "en": "Local host with bilingual support.",
+    "es": "Anfitrion local con soporte bilingue."
+  },
+  "tag": {
+    "en": "Hospitality",
+    "es": "Hospitalidad"
+  },
+  "branding": {
+    "primaryColor": "#FF5A5F",
+    "accentColor": "#FF385C"
+  },
+  "contact": {
+    "email": "host@casadelsol.com",
+    "website": "https://www.airbnb.com"
+  },
+  "featuredTowns": ["San Juan", "Rincon", "Vieques", "Fajardo"]
+}

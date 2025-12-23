@@ -1,0 +1,20 @@
+[
+  {
+    "id": "airbnb",
+    "name": "Casa del Sol Airbnb",
+    "description": "Local host with bilingual support.",
+    "tag": "Hospitality"
+  },
+  {
+    "id": "airport",
+    "name": "New Haven Regional Airport",
+    "description": "Flight updates and community programs.",
+    "tag": "Transportation"
+  },
+  {
+    "id": "santaisabel",
+    "name": "Santa Isabel Tourism Board",
+    "description": "Culture, beaches, and agriculture.",
+    "tag": "Tourism"
+  }
+]

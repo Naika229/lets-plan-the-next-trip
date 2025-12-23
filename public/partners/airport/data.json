@@ -1,0 +1,21 @@
+{
+  "id": "airport",
+  "name": "New Haven Regional Airport",
+  "description": {
+    "en": "Flight updates and community programs.",
+    "es": "Actualizaciones de vuelos y programas comunitarios."
+  },
+  "tag": {
+    "en": "Transportation",
+    "es": "Transporte"
+  },
+  "branding": {
+    "primaryColor": "#0052cc",
+    "accentColor": "#007fff"
+  },
+  "contact": {
+    "email": "info@flytweed.com",
+    "website": "https://flytweed.com"
+  },
+  "featuredTowns": ["San Juan", "Carolina", "Condado", "Old San Juan"]
+}
