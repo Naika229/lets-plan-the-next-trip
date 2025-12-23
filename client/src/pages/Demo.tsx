@@ -61,29 +61,32 @@ export function Demo() {
             {demoPartners.map((partner) => {
               const Icon = partner.icon;
               return (
-                <Link key={partner.id} href={`/partner/${partner.id}`}>
-                  <Card 
-                    className={`h-full hover-elevate cursor-pointer border-t-4 ${partner.borderColor}`}
-                    data-testid={`demo-partner-${partner.id}`}
-                  >
-                    <CardContent className="p-6">
-                      <div className={`inline-flex items-center justify-center h-12 w-12 rounded-lg ${partner.color} text-white mb-4`}>
-                        <Icon className="h-6 w-6" />
-                      </div>
-                      <h3 className="font-semibold text-lg mb-1">{partner.name}</h3>
-                      <p className="text-sm text-primary font-medium mb-2">
-                        {language === "es" ? partner.typeEs : partner.type}
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        {language === "es" ? partner.descriptionEs : partner.description}
-                      </p>
-                      <div className="mt-4 flex items-center text-sm text-primary font-medium">
-                        {language === "es" ? "Explorar Portal" : "Explore Portal"}
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
+                <Card 
+                  key={partner.id}
+                  className={`h-full hover-elevate cursor-pointer border-t-4 ${partner.borderColor}`}
+                  data-testid={`demo-partner-${partner.id}`}
+                  onClick={() => window.location.href = `/partner/${partner.id}`}
+                >
+                  <CardContent className="p-6">
+                    <div className={`inline-flex items-center justify-center h-12 w-12 rounded-lg ${partner.color} text-white mb-4`}>
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="font-semibold text-lg mb-1">{partner.name}</h3>
+                    <p className="text-sm text-primary font-medium mb-2">
+                      {language === "es" ? partner.typeEs : partner.type}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {language === "es" ? partner.descriptionEs : partner.description}
+                    </p>
+                    <Link 
+                      href={`/partner/${partner.id}`}
+                      className="mt-4 flex items-center text-sm text-primary font-medium"
+                    >
+                      {language === "es" ? "Explorar Portal" : "Explore Portal"}
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </CardContent>
+                </Card>
               );
             })}
           </div>

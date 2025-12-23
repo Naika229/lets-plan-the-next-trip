@@ -242,6 +242,18 @@ export function Header() {
           <nav className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-50 max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg" role="navigation" aria-label="Mobile navigation">
             <div className="flex flex-col gap-2">
               <div className="px-4 py-2">
+                <Link 
+                  href="/plan" 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 py-3 px-4 bg-primary text-primary-foreground rounded-md font-medium"
+                  data-testid="mobile-nav-plan-trip"
+                >
+                  <Plane className="h-4 w-4" />
+                  {language === "es" ? "Planificar un Viaje" : "Plan a Trip"}
+                </Link>
+              </div>
+              
+              <div className="px-4 py-2 border-t border-border">
                 <p className="text-sm font-semibold text-muted-foreground mb-2">{t("nav.platform")}</p>
                 <div className="flex flex-col gap-1 pl-2">
                   {platformItems.map((item) => (
