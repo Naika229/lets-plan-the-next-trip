@@ -14,6 +14,7 @@ import { LanguageSelectionModal } from "@/components/LanguageSelectionModal";
 import { AppSEO } from "@/components/AppSEO";
 import { usePageTracking } from "@/hooks/usePageTracking";
 import { Home } from "@/pages/Home";
+import { HomeSaaS } from "@/pages/HomeSaaS";
 import { Plan } from "@/pages/Plan";
 import { Destinations } from "@/pages/Destinations";
 import { Inspiration } from "@/pages/Inspiration";
@@ -84,7 +85,7 @@ function PartnerPage() {
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={HomeSaaS} />
       <Route path="/plan" component={Plan} />
       <Route path="/my-trips" component={SavedTrips} />
       <Route path="/retrieve" component={RetrieveTrip} />
