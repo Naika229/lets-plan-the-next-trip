@@ -15,6 +15,7 @@ import { AppSEO } from "@/components/AppSEO";
 import { usePageTracking } from "@/hooks/usePageTracking";
 import { Home } from "@/pages/Home";
 import { HomeSaaS } from "@/pages/HomeSaaS";
+import { ForPartners } from "@/pages/ForPartners";
 import { Plan } from "@/pages/Plan";
 import { Destinations } from "@/pages/Destinations";
 import { Inspiration } from "@/pages/Inspiration";
@@ -96,6 +97,7 @@ function Router() {
       <Route path="/terms" component={Terms} />
       <Route path="/cookies" component={Cookies} />
       <Route path="/contact" component={Contact} />
+      <Route path="/for-partners" component={ForPartners} />
       <Route path="/admin" component={Admin} />
       <Route path="/analytics" component={Analytics} />
       <Route path="/qr-codes" component={QRCodes} />
