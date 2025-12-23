@@ -150,14 +150,14 @@ function renderNotifications() {
                          notif.channel === 'sms' ? 'badge-sms' : 'badge-push';
 
     return `
-      <li class="notification-item" data-testid="notification-item-${notif.id}">
+      <li class="notification-item" data-testid="notification-item-${escapeHtml(String(notif.id))}">
         <div class="notification-icon ${iconData.class}">${iconData.icon}</div>
         <div class="notification-content">
           <div class="notification-subject">${escapeHtml(notif.subject || formatNotificationType(notif.type))}</div>
           <div class="notification-message">${escapeHtml(stripHtml(notif.message || ''))}</div>
           <div class="notification-time">${time}</div>
         </div>
-        <span class="notification-badge ${channelBadge}">${notif.channel.toUpperCase()}</span>
+        <span class="notification-badge ${channelBadge}">${escapeHtml(notif.channel.toUpperCase())}</span>
       </li>
     `;
   }).join('');
