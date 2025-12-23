@@ -452,6 +452,43 @@
       "button": "Abrir experiencia de ejemplo"
     }
   },
+  "trial": {
+    "hero": {
+      "title": "Comienza tu prueba gratuita para socios",
+      "subtitle": "Explora toda la plataforma, crea experiencias con marca y prueba funciones multiinquilino — sin necesidad de tarjeta de crédito.",
+      "cta": "Comenzar prueba gratuita"
+    },
+    "included": {
+      "title": "Qué incluye tu prueba",
+      "point1": "1 experiencia con marca",
+      "point2": "Hasta 500 participantes",
+      "point3": "Creación de experiencias con IA",
+      "point4": "Soporte bilingüe (EN/ES)",
+      "point5": "Acceso mediante códigos QR",
+      "point6": "Analítica básica"
+    },
+    "how": {
+      "title": "Cómo funciona la prueba",
+      "description": "Tu prueba te da acceso completo a las funciones principales de la plataforma para que puedas crear, publicar y probar experiencias interactivas para tu organización.",
+      "point1": "Crea y publica una experiencia con marca",
+      "point2": "Agrega participantes al instante",
+      "point3": "Prueba la sincronización en tiempo real y los viajes compartidos",
+      "point4": "Explora las herramientas de gestión multiinquilino",
+      "point5": "Actualiza en cualquier momento"
+    },
+    "who": {
+      "title": "Diseñado para organizaciones",
+      "point1": "Aeropuertos",
+      "point2": "Hoteles y rentas",
+      "point3": "Eventos y conferencias",
+      "point4": "Escuelas y universidades",
+      "point5": "Ciudades y programas de turismo"
+    },
+    "cta": {
+      "title": "Listo para comenzar?",
+      "button": "Comenzar prueba gratuita"
+    }
+  },
   "example": {
     "hero": {
       "title": "Explora una experiencia de ejemplo en vivo",

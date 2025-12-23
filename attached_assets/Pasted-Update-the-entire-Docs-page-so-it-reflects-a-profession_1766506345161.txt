@@ -1,0 +1,181 @@
+Update the entire Docs page so it reflects a professional SaaS documentation hub for partners and organizations. Remove all consumer-facing content and replace it with the following structure, text, and translation keys.
+
+-----------------------------------------
+PAGE STRUCTURE
+-----------------------------------------
+
+1. Hero Section
+2. Getting Started
+3. Core Concepts
+4. Building Experiences
+5. Multi-Tenant Management
+6. White-Label Customization
+7. API & Integrations (placeholder)
+8. CTA Section
+
+-----------------------------------------
+TEXT CONTENT TO USE
+-----------------------------------------
+
+HERO SECTION
+Headline:
+Documentation for partners
+
+Subheadline:
+Learn how to build, publish, and manage interactive, bilingual experiences using our multi-tenant, white-label platform.
+
+GETTING STARTED
+Title:
+Getting started
+
+Bullet Points:
+- Create your partner account
+- Set up your first branded experience
+- Add participants and test shared journeys
+- Publish and share via QR code
+
+CORE CONCEPTS
+Title:
+Core concepts
+
+Bullet Points:
+- Experiences
+- Routes & itineraries
+- Participants
+- Real-time sync
+- Multi-language content
+
+BUILDING EXPERIENCES
+Title:
+Building experiences
+
+Description:
+Learn how to create curated routes, add recommendations, and publish interactive journeys for your organization.
+
+MULTI-TENANT MANAGEMENT
+Title:
+Multi-tenant management
+
+Bullet Points:
+- Manage multiple brands or locations
+- Role-based access
+- Organization-level settings
+- Scalable infrastructure
+
+WHITE-LABEL CUSTOMIZATION
+Title:
+White-label customization
+
+Bullet Points:
+- Custom branding
+- Logos, colors, and themes
+- Branded URLs
+- Partner-specific configurations
+
+API & INTEGRATIONS
+Title:
+API & integrations
+
+Description:
+API documentation coming soon.
+
+CTA SECTION
+Headline:
+Ready to explore the platform?
+
+CTA Button:
+Open Example Experience → /example-experience
+
+-----------------------------------------
+TRANSLATION KEYS TO ADD
+-----------------------------------------
+
+EN:
+"docs.hero.title": "Documentation for partners",
+"docs.hero.subtitle": "Learn how to build, publish, and manage interactive, bilingual experiences using our multi-tenant, white-label platform.",
+
+"docs.start.title": "Getting started",
+"docs.start.point1": "Create your partner account",
+"docs.start.point2": "Set up your first branded experience",
+"docs.start.point3": "Add participants and test shared journeys",
+"docs.start.point4": "Publish and share via QR code",
+
+"docs.core.title": "Core concepts",
+"docs.core.point1": "Experiences",
+"docs.core.point2": "Routes & itineraries",
+"docs.core.point3": "Participants",
+"docs.core.point4": "Real-time sync",
+"docs.core.point5": "Multi-language content",
+
+"docs.build.title": "Building experiences",
+"docs.build.description": "Learn how to create curated routes, add recommendations, and publish interactive journeys for your organization.",
+
+"docs.multi.title": "Multi-tenant management",
+"docs.multi.point1": "Manage multiple brands or locations",
+"docs.multi.point2": "Role-based access",
+"docs.multi.point3": "Organization-level settings",
+"docs.multi.point4": "Scalable infrastructure",
+
+"docs.white.title": "White-label customization",
+"docs.white.point1": "Custom branding",
+"docs.white.point2": "Logos, colors, and themes",
+"docs.white.point3": "Branded URLs",
+"docs.white.point4": "Partner-specific configurations",
+
+"docs.api.title": "API & integrations",
+"docs.api.description": "API documentation coming soon.",
+
+"docs.cta.title": "Ready to explore the platform?",
+"docs.cta.button": "Open Example Experience"
+
+ES:
+"docs.hero.title": "Documentación para socios",
+"docs.hero.subtitle": "Aprende a crear, publicar y gestionar experiencias interactivas y bilingües usando nuestra plataforma multiinquilino y de marca blanca.",
+
+"docs.start.title": "Primeros pasos",
+"docs.start.point1": "Crea tu cuenta de socio",
+"docs.start.point2": "Configura tu primera experiencia con marca",
+"docs.start.point3": "Agrega participantes y prueba los viajes compartidos",
+"docs.start.point4": "Publica y comparte mediante código QR",
+
+"docs.core.title": "Conceptos clave",
+"docs.core.point1": "Experiencias",
+"docs.core.point2": "Rutas e itinerarios",
+"docs.core.point3": "Participantes",
+"docs.core.point4": "Sincronización en tiempo real",
+"docs.core.point5": "Contenido multilingüe",
+
+"docs.build.title": "Creación de experiencias",
+"docs.build.description": "Aprende a crear rutas curadas, agregar recomendaciones y publicar viajes interactivos para tu organización.",
+
+"docs.multi.title": "Gestión multiinquilino",
+"docs.multi.point1": "Gestiona múltiples marcas o ubicaciones",
+"docs.multi.point2": "Acceso basado en roles",
+"docs.multi.point3": "Configuraciones a nivel organizacional",
+"docs.multi.point4": "Infraestructura escalable",
+
+"docs.white.title": "Personalización de marca blanca",
+"docs.white.point1": "Marca personalizada",
+"docs.white.point2": "Logos, colores y temas",
+"docs.white.point3": "URLs con marca",
+"docs.white.point4": "Configuraciones específicas para socios",
+
+"docs.api.title": "API e integraciones",
+"docs.api.description": "La documentación de la API estará disponible pronto.",
+
+"docs.cta.title": "Listo para explorar la plataforma?",
+"docs.cta.button": "Abrir experiencia de ejemplo"
+
+-----------------------------------------
+IMPLEMENTATION REQUIREMENTS
+-----------------------------------------
+
+1. Replace all existing Docs page content with the new structure.
+2. Use the translation keys exactly as provided.
+3. Ensure the language toggle switches the entire page.
+4. Keep all existing layout and styling classes.
+5. Ensure all CTAs link to: /example-experience
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------

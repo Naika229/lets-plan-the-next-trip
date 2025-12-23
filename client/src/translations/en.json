@@ -452,6 +452,43 @@
       "button": "Open Example Experience"
     }
   },
+  "trial": {
+    "hero": {
+      "title": "Start your free partner trial",
+      "subtitle": "Explore the full platform, create branded experiences, and test multi-tenant features — all with no credit card required.",
+      "cta": "Begin Free Trial"
+    },
+    "included": {
+      "title": "What's included in your trial",
+      "point1": "1 branded experience",
+      "point2": "Up to 500 participants",
+      "point3": "AI-powered experience creation",
+      "point4": "Bilingual support (EN/ES)",
+      "point5": "QR-based access",
+      "point6": "Basic analytics"
+    },
+    "how": {
+      "title": "How the trial works",
+      "description": "Your trial gives you full access to the platform's core features so you can build, publish, and test interactive experiences for your organization.",
+      "point1": "Create and publish a branded experience",
+      "point2": "Add participants instantly",
+      "point3": "Test real-time sync and shared journeys",
+      "point4": "Explore multi-tenant management tools",
+      "point5": "Upgrade anytime"
+    },
+    "who": {
+      "title": "Designed for organizations",
+      "point1": "Airports",
+      "point2": "Hotels & rentals",
+      "point3": "Events & conferences",
+      "point4": "Schools & universities",
+      "point5": "Cities & tourism programs"
+    },
+    "cta": {
+      "title": "Ready to get started?",
+      "button": "Begin Free Trial"
+    }
+  },
   "example": {
     "hero": {
       "title": "Explore a live example experience",

@@ -40,6 +40,7 @@ import PartnerLogin from "@/pages/PartnerLogin";
 import TeamManagement from "@/pages/TeamManagement";
 import { SavedTrips } from "@/pages/SavedTrips";
 import { ExampleExperience } from "@/pages/ExampleExperience";
+import { StartTrial } from "@/pages/StartTrial";
 import RetrieveTrip from "@/pages/RetrieveTrip";
 import OteroFlyer from "@/pages/OteroFlyer";
 import TweedFlyer from "@/pages/TweedFlyer";
@@ -115,7 +116,7 @@ function Router() {
       <Route path="/contact" component={Contact} />
       <Route path="/for-partners" component={ForPartners} />
       <Route path="/partners" component={ForPartners} />
-      <Route path="/start-trial" component={ForPartners} />
+      <Route path="/start-trial" component={StartTrial} />
       <Route path="/docs" component={FAQs} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/demo" component={Demo} />

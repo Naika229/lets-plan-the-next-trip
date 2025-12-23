@@ -1,0 +1,166 @@
+Update the entire Start Trial page so it reflects an enterprise SaaS onboarding experience for partners. Remove all consumer-facing language and replace it with the following structure, content, and translation keys.
+
+-----------------------------------------
+PAGE STRUCTURE
+-----------------------------------------
+
+Replace the existing Start Trial page with:
+
+1. Hero Section
+2. What’s Included in the Trial
+3. How the Trial Works
+4. Who the Trial Is For
+5. CTA Section
+
+-----------------------------------------
+TEXT CONTENT TO USE
+-----------------------------------------
+
+-----------------------------------------
+HERO SECTION
+-----------------------------------------
+
+Headline:
+Start your free partner trial
+
+Subheadline:
+Explore the full platform, create branded experiences, and test multi-tenant features — all with no credit card required.
+
+CTA:
+Begin Free Trial
+
+-----------------------------------------
+WHAT’S INCLUDED
+-----------------------------------------
+
+Section Title:
+What’s included in your trial
+
+Bullet Points:
+- 1 branded experience
+- Up to 500 participants
+- AI-powered experience creation
+- Bilingual support (EN/ES)
+- QR-based access
+- Basic analytics
+
+-----------------------------------------
+HOW THE TRIAL WORKS
+-----------------------------------------
+
+Section Title:
+How the trial works
+
+Description:
+Your trial gives you full access to the platform’s core features so you can build, publish, and test interactive experiences for your organization.
+
+Bullet Points:
+- Create and publish a branded experience
+- Add participants instantly
+- Test real-time sync and shared journeys
+- Explore multi-tenant management tools
+- Upgrade anytime
+
+-----------------------------------------
+WHO THE TRIAL IS FOR
+-----------------------------------------
+
+Section Title:
+Designed for organizations
+
+Bullet Points:
+- Airports
+- Hotels & rentals
+- Events & conferences
+- Schools & universities
+- Cities & tourism programs
+
+-----------------------------------------
+CTA SECTION
+-----------------------------------------
+
+Headline:
+Ready to get started?
+
+CTA Button:
+Begin Free Trial
+
+-----------------------------------------
+TRANSLATION KEYS TO ADD
+-----------------------------------------
+
+EN:
+"trial.hero.title": "Start your free partner trial",
+"trial.hero.subtitle": "Explore the full platform, create branded experiences, and test multi-tenant features — all with no credit card required.",
+"trial.hero.cta": "Begin Free Trial",
+
+"trial.included.title": "What’s included in your trial",
+"trial.included.point1": "1 branded experience",
+"trial.included.point2": "Up to 500 participants",
+"trial.included.point3": "AI-powered experience creation",
+"trial.included.point4": "Bilingual support (EN/ES)",
+"trial.included.point5": "QR-based access",
+"trial.included.point6": "Basic analytics",
+
+"trial.how.title": "How the trial works",
+"trial.how.description": "Your trial gives you full access to the platform’s core features so you can build, publish, and test interactive experiences for your organization.",
+"trial.how.point1": "Create and publish a branded experience",
+"trial.how.point2": "Add participants instantly",
+"trial.how.point3": "Test real-time sync and shared journeys",
+"trial.how.point4": "Explore multi-tenant management tools",
+"trial.how.point5": "Upgrade anytime",
+
+"trial.who.title": "Designed for organizations",
+"trial.who.point1": "Airports",
+"trial.who.point2": "Hotels & rentals",
+"trial.who.point3": "Events & conferences",
+"trial.who.point4": "Schools & universities",
+"trial.who.point5": "Cities & tourism programs",
+
+"trial.cta.title": "Ready to get started?",
+"trial.cta.button": "Begin Free Trial"
+
+ES:
+"trial.hero.title": "Comienza tu prueba gratuita para socios",
+"trial.hero.subtitle": "Explora toda la plataforma, crea experiencias con marca y prueba funciones multiinquilino — sin necesidad de tarjeta de crédito.",
+"trial.hero.cta": "Comenzar prueba gratuita",
+
+"trial.included.title": "Qué incluye tu prueba",
+"trial.included.point1": "1 experiencia con marca",
+"trial.included.point2": "Hasta 500 participantes",
+"trial.included.point3": "Creación de experiencias con IA",
+"trial.included.point4": "Soporte bilingüe (EN/ES)",
+"trial.included.point5": "Acceso mediante códigos QR",
+"trial.included.point6": "Analítica básica",
+
+"trial.how.title": "Cómo funciona la prueba",
+"trial.how.description": "Tu prueba te da acceso completo a las funciones principales de la plataforma para que puedas crear, publicar y probar experiencias interactivas para tu organización.",
+"trial.how.point1": "Crea y publica una experiencia con marca",
+"trial.how.point2": "Agrega participantes al instante",
+"trial.how.point3": "Prueba la sincronización en tiempo real y los viajes compartidos",
+"trial.how.point4": "Explora las herramientas de gestión multiinquilino",
+"trial.how.point5": "Actualiza en cualquier momento",
+
+"trial.who.title": "Diseñado para organizaciones",
+"trial.who.point1": "Aeropuertos",
+"trial.who.point2": "Hoteles y rentas",
+"trial.who.point3": "Eventos y conferencias",
+"trial.who.point4": "Escuelas y universidades",
+"trial.who.point5": "Ciudades y programas de turismo",
+
+"trial.cta.title": "Listo para comenzar?",
+"trial.cta.button": "Comenzar prueba gratuita"
+
+-----------------------------------------
+IMPLEMENTATION REQUIREMENTS
+-----------------------------------------
+
+1. Replace all existing Start Trial page content with the new structure.
+2. Use the translation keys exactly as provided.
+3. Ensure the language toggle switches the entire page.
+4. Keep all existing layout and styling classes.
+5. Ensure all CTAs link to: /start-trial
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------
