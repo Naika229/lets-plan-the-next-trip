@@ -1,0 +1,44 @@
+I currently have code where the trip planner is hard-coded for Puerto Rico as the destination (and/or a fixed departure location). I want you to refactor this so that:
+
+1. The user can enter ANY departure city in the world.
+2. The user can enter ANY destination city in the world.
+3. These values should:
+   - Be captured from input fields in the UI (e.g., text inputs or dropdowns).
+   - Be stored in variables like `departureCity` and `destinationCity`.
+   - Be used everywhere the old hard-coded Puerto Rico values were used (APIs, text, URLs, filters, etc.).
+
+Please do the following:
+
+- Find any place in the code where:
+  - Puerto Rico,
+  - San Juan,
+  - a fixed airport code,
+  - or any hard-coded destination is used.
+- Replace those with dynamic values based on user input.
+- Create or update the UI so there are two clear inputs:
+  - "Departure city" (text field or dropdown)
+  - "Destination city" (text field or dropdown)
+- Make sure the form submission:
+  - Reads the values from those inputs
+  - Validates that both are filled in
+  - Updates the search, itinerary generation, or results logic using those values.
+
+In JavaScript, I want something like:
+
+- HTML:
+  <input id="departureCity" placeholder="Enter departure city">
+  <input id="destinationCity" placeholder="Enter destination city">
+
+- JS:
+  const departureCity = document.getElementById('departureCity').value;
+  const destinationCity = document.getElementById('destinationCity').value;
+
+Then use `departureCity` and `destinationCity` instead of any hard-coded Puerto Rico-related strings.
+
+Also:
+- If you're calling any external travel or mapping APIs, update the query parameters to use `departureCity` and `destinationCity`.
+- Make sure all displayed text (titles, descriptions, headings) reflects the chosen cities dynamically, not a fixed Puerto Rico destination.
+
+Finally:
+- Show me the updated HTML, JS (and any backend code if applicable).
+- Briefly explain where you replaced the hard-coded Puerto Rico logic with dynamic city selection logic.

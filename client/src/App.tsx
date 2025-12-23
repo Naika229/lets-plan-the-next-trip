@@ -106,8 +106,8 @@ function Router() {
       <Route path="/for-partners" component={ForPartners} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/demo" component={Demo} />
-      <Route path="/platform" component={PlatformOverview} />
       <Route path="/platform/:feature" component={PlatformFeature} />
+      <Route path="/platform" component={PlatformOverview} />
       <Route path="/ai-features" component={AIFeatures} />
       <Route path="/solutions/:vertical" component={VerticalLanding} />
       <Route path="/admin" component={Admin} />
