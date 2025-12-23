@@ -643,14 +643,14 @@
   },
   "homepage": {
     "example": {
-      "title": "Experience a live example",
-      "subtitle": "See how organizations use our platform to build interactive, bilingual trips and invite guests into shared journeys.",
-      "cta": "Open Example Experience",
-      "description": "This is a sample experience built with our multi-tenant engine. Partners can create their own branded versions, add participants, and publish curated routes in minutes."
+      "title": "The first-ever live interactive group planner",
+      "subtitle": "Experience the world's first platform where groups can plan, collaborate, and explore together in real-time — all from one shared, bilingual experience.",
+      "cta": "Try the Live Demo",
+      "description": "This isn't just a demo — it's a fully functional group planning experience. See how organizations create branded portals, invite participants, and build shared journeys that everyone can access instantly."
     },
     "group": {
       "title": "Built for shared journeys",
-      "subtitle": "Invite guests, travelers, attendees, or participants into a shared experience they can follow together — before, during, and after the trip.",
+      "subtitle": "The first platform designed from the ground up for collaborative trip planning. Invite guests, travelers, or attendees into a live experience they can follow together — before, during, and after.",
       "point1": "Add participants instantly: include guests, travelers, or attendees with one link.",
       "point2": "Shared itineraries: everyone sees the same curated route, updates, and recommendations.",
       "point3": "Real-time sync: changes update instantly across all participants.",

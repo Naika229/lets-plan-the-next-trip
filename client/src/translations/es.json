@@ -643,14 +643,14 @@
   },
   "homepage": {
     "example": {
-      "title": "Explora un ejemplo en vivo",
-      "subtitle": "Descubre cómo las organizaciones usan nuestra plataforma para crear viajes interactivos y bilingües e invitar a los participantes a experiencias compartidas.",
-      "cta": "Abrir experiencia de ejemplo",
-      "description": "Esta es una experiencia de muestra creada con nuestro motor multiinquilino. Los socios pueden crear sus propias versiones con marca, agregar participantes y publicar rutas curadas en minutos."
+      "title": "El primer planificador grupal interactivo en vivo",
+      "subtitle": "Experimenta la primera plataforma del mundo donde los grupos pueden planificar, colaborar y explorar juntos en tiempo real — todo desde una experiencia compartida y bilingüe.",
+      "cta": "Probar el Demo en Vivo",
+      "description": "Esto no es solo un demo — es una experiencia de planificación grupal completamente funcional. Descubre cómo las organizaciones crean portales con su marca, invitan participantes y construyen viajes compartidos accesibles al instante."
     },
     "group": {
       "title": "Diseñado para viajes compartidos",
-      "subtitle": "Invita a huéspedes, viajeros, asistentes o participantes a una experiencia compartida que pueden seguir juntos — antes, durante y después del viaje.",
+      "subtitle": "La primera plataforma diseñada desde cero para la planificación colaborativa de viajes. Invita a huéspedes, viajeros o asistentes a una experiencia en vivo que pueden seguir juntos — antes, durante y después.",
       "point1": "Agrega participantes al instante: incluye invitados, viajeros o asistentes con un solo enlace.",
       "point2": "Itinerarios compartidos: todos ven la misma ruta curada, actualizaciones y recomendaciones.",
       "point3": "Sincronización en tiempo real: los cambios se actualizan al instante para todos.",
