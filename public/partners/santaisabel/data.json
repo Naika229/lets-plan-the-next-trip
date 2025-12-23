@@ -20,6 +20,8 @@
     "Información bilingüe para visitantes",
     "Programas comunitarios e iniciativas turísticas"
   ],
+  "lat": 17.9661,
+  "lng": -66.4050,
   "branding": {
     "primaryColor": "#10B981",
     "accentColor": "#059669"
@@ -28,7 +30,6 @@
     "email": "turismo@santaisabel.pr.gov",
     "website": ""
   },
-  "featuredTowns": ["Santa Isabel", "Coamo", "Juana Diaz", "Salinas"],
   "tagline": {
     "en": "Land of Champions",
     "es": "Tierra de Campeones"

@@ -18,6 +18,8 @@
     "Eventos comunitarios",
     "Soporte bilingüe para viajeros"
   ],
+  "lat": 41.2638,
+  "lng": -72.8868,
   "branding": {
     "primaryColor": "#0052cc",
     "accentColor": "#007fff"
@@ -25,6 +27,5 @@
   "contact": {
     "email": "info@flytweed.com",
     "website": "https://flytweed.com"
-  },
-  "featuredTowns": ["San Juan", "Carolina", "Condado", "Old San Juan"]
+  }
 }

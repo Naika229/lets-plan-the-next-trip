@@ -18,6 +18,8 @@
     "Contenido bilingüe",
     "Atracciones cercanas"
   ],
+  "lat": 18.4655,
+  "lng": -66.1057,
   "branding": {
     "primaryColor": "#FF5A5F",
     "accentColor": "#FF385C"
@@ -25,6 +27,5 @@
   "contact": {
     "email": "host@casadelsol.com",
     "website": "https://www.airbnb.com"
-  },
-  "featuredTowns": ["San Juan", "Rincon", "Vieques", "Fajardo"]
+  }
 }

@@ -3,91 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Partner Details</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #fff;
-      color: #222;
-    }
-    .partner-container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 40px 20px;
-    }
-    .partner-hero-img {
-      width: 100%;
-      max-height: 380px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 20px;
-    }
-    .partner-header {
-      margin-bottom: 30px;
-    }
-    .partner-header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-    }
-    .partner-header .partner-type {
-      color: #666;
-      font-size: 1.1rem;
-      margin-bottom: 5px;
-    }
-    .partner-header .partner-location {
-      color: #888;
-      font-size: 1rem;
-    }
-    .partner-description {
-      font-size: 1.2rem;
-      line-height: 1.6;
-      margin-bottom: 30px;
-      color: #333;
-    }
-    .partner-features {
-      background: #f9f9f9;
-      padding: 25px;
-      border-radius: 12px;
-      margin-bottom: 30px;
-    }
-    .partner-features h3 {
-      margin-bottom: 15px;
-      font-size: 1.3rem;
-    }
-    .partner-features ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .partner-features li {
-      padding: 8px 0;
-      border-bottom: 1px solid #eee;
-    }
-    .partner-features li:last-child {
-      border-bottom: none;
-    }
-    .back-link {
-      display: inline-block;
-      margin-top: 20px;
-      color: #0052cc;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .back-link:hover {
-      text-decoration: underline;
-    }
-  </style>
+  <title>Partner | YourPlatformName</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="partner-container" id="partnerContainer">
-    <div id="partnerHeroImage"></div>
-    <div id="partnerContent"></div>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <a href="/index-static.html" class="logo">YourPlatformName</a>
+    </div>
+    <div class="header-right">
+      <div class="language-toggle">
+        <button onclick="setLanguage('en')" id="btn-en" data-testid="button-lang-en">EN</button>
+        <button onclick="setLanguage('es')" id="btn-es" data-testid="button-lang-es">ES</button>
+      </div>
+      <button class="dark-mode-toggle" onclick="toggleDarkMode()" id="darkModeBtn" data-testid="button-dark-mode">
+        <span id="darkModeIcon"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Partner Hero -->
+  <section class="partner-hero" id="partnerHero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 id="partnerName"></h1>
+      <p id="partnerType"></p>
+    </div>
+  </section>
+
+  <!-- Partner Details -->
+  <section class="partner-details">
+    <div class="partner-info">
+      <h2 id="aboutTitle">About</h2>
+      <p id="partnerDescription"></p>
+    </div>
+
+    <div class="partner-features">
+      <h3 id="featuresTitle">Features</h3>
+      <ul id="partnerFeatures"></ul>
+    </div>
+
+    <div class="partner-location-section">
+      <h3 id="locationTitle">Location</h3>
+      <p id="partnerLocation"></p>
+      <div id="partnerLocationMap" class="partner-location-map"></div>
+    </div>
+  </section>
+
+  <!-- Back Link -->
+  <div class="back-link-container">
+    <a href="/index-static.html" class="back-link" id="backLink" data-testid="link-back">Back to Partners</a>
   </div>
-  <script src="/partner.js"></script>
+
+  <!-- Powered By Badge -->
+  <footer class="powered-by">
+    <p id="poweredByText">Powered by <strong>YourPlatformName</strong></p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/script.js"></script>
+  <script>
+    loadPartnerPage();
+  </script>
 </body>
 </html>

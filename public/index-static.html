@@ -5,35 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Plan The Next Trip | Partner Platform</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Language Toggle -->
-  <div class="language-toggle">
-    <button onclick="setLanguage('en')">English</button>
-    <button onclick="setLanguage('es')">Español</button>
-  </div>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <span class="logo">YourPlatformName</span>
+    </div>
+    <div class="header-right">
+      <div class="language-toggle">
+        <button onclick="setLanguage('en')" id="btn-en" data-testid="button-lang-en">EN</button>
+        <button onclick="setLanguage('es')" id="btn-es" data-testid="button-lang-es">ES</button>
+      </div>
+      <button class="dark-mode-toggle" onclick="toggleDarkMode()" id="darkModeBtn" data-testid="button-dark-mode">
+        <span id="darkModeIcon"></span>
+      </button>
+    </div>
+  </header>
 
   <!-- Homepage Content (Bilingual) -->
   <div id="homepageContent"></div>
 
-  <!-- Partner Search -->
-  <div class="partner-search">
-    <input type="text" id="searchInput" placeholder="Search partners...">
+  <!-- Partner Search & Category Filter -->
+  <div class="partner-controls">
+    <div class="partner-search">
+      <input type="text" id="searchInput" placeholder="Search partners..." data-testid="input-search">
+    </div>
+    <div class="category-filter">
+      <select id="categoryFilter" data-testid="select-category">
+        <option value="all">All Categories</option>
+        <option value="Tourism">Tourism</option>
+        <option value="Hospitality">Hospitality</option>
+        <option value="Transportation">Transportation</option>
+      </select>
+    </div>
   </div>
 
   <!-- Partner Grid -->
   <section class="partner-showcase">
-    <h2 class="partner-title">Featured Partners</h2>
-    <p class="partner-subtitle">Real-world examples of how our platform adapts across industries.</p>
+    <h2 class="partner-title" id="partnerTitle">Featured Partners</h2>
+    <p class="partner-subtitle" id="partnerSubtitle">Real-world examples of how our platform adapts across industries.</p>
     <div class="partner-grid" id="partnerGrid"></div>
   </section>
 
-  <!-- Powered By Badge -->
-  <div class="powered-by">
-    <p>Powered by <strong>YourPlatformName</strong></p>
-  </div>
+  <!-- Partner Map -->
+  <section class="partner-map-section">
+    <h2 class="map-title" id="mapTitle">Partner Locations</h2>
+    <div id="partnerMap" class="partner-map"></div>
+  </section>
 
+  <!-- Powered By Badge -->
+  <footer class="powered-by">
+    <p id="poweredByText">Powered by <strong>YourPlatformName</strong></p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="/script.js"></script>
 </body>
 </html>
