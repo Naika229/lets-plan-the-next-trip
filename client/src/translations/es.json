@@ -452,6 +452,50 @@
       "button": "Abrir experiencia de ejemplo"
     }
   },
+  "example": {
+    "hero": {
+      "title": "Explora una experiencia de ejemplo en vivo",
+      "subtitle": "Descubre cómo las organizaciones usan nuestro motor de experiencias sincronizadas y bilingües para guiar a huéspedes, viajeros, asistentes, estudiantes y visitantes.",
+      "cta": "Abrir demostración en vivo"
+    },
+    "what": {
+      "title": "Lo que incluye esta demostración",
+      "point1": "Viajes compartidos con sincronización en tiempo real",
+      "point2": "Agrega participantes al instante",
+      "point3": "Rutas e itinerarios curados",
+      "point4": "Acceso multidispositivo sin necesidad de app",
+      "point5": "Soporte bilingüe (EN/ES)",
+      "point6": "Capacidades de marca blanca y multiinquilino"
+    },
+    "how": {
+      "title": "Cómo funciona",
+      "description": "Esta experiencia de ejemplo demuestra cómo los socios pueden crear viajes guiados e interactivos usando nuestra plataforma impulsada por IA. Cada ruta, recomendación y actualización se sincroniza entre todos los participantes.",
+      "point1": "Creación de experiencias con IA",
+      "point2": "Acceso mediante códigos QR",
+      "point3": "Actualizaciones en tiempo real",
+      "point4": "Funciona en cualquier dispositivo"
+    },
+    "group": {
+      "title": "Diseñado para viajes compartidos",
+      "description": "Invita a huéspedes, viajeros, asistentes o participantes a una experiencia compartida que pueden seguir juntos — antes, durante y después del viaje.",
+      "point1": "Agrega participantes al instante",
+      "point2": "Itinerarios compartidos en todos los dispositivos",
+      "point3": "Actualizaciones en tiempo real",
+      "point4": "Acceso multidispositivo sin app"
+    },
+    "multi": {
+      "title": "Listo para multiinquilino y marca blanca",
+      "description": "Gestiona múltiples marcas, ubicaciones u organizaciones desde un solo panel — cada una con su propia experiencia totalmente personalizada.",
+      "point1": "Gestiona múltiples inquilinos",
+      "point2": "Marca personalizada por organización",
+      "point3": "Acceso basado en roles",
+      "point4": "Infraestructura escalable"
+    },
+    "cta": {
+      "title": "Abrir la experiencia en vivo",
+      "button": "Abrir demostración en vivo"
+    }
+  },
   "aiFeatures": {
     "badge": "Impulsado por OpenAI",
     "headline": "IA que Construye Experiencias Contigo",

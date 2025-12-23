@@ -39,6 +39,7 @@ import PartnerDashboard from "@/pages/PartnerDashboard";
 import PartnerLogin from "@/pages/PartnerLogin";
 import TeamManagement from "@/pages/TeamManagement";
 import { SavedTrips } from "@/pages/SavedTrips";
+import { ExampleExperience } from "@/pages/ExampleExperience";
 import RetrieveTrip from "@/pages/RetrieveTrip";
 import OteroFlyer from "@/pages/OteroFlyer";
 import TweedFlyer from "@/pages/TweedFlyer";
@@ -101,7 +102,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={HomeSaaS} />
-      <Route path="/example-experience" component={Plan} />
+      <Route path="/example-experience" component={ExampleExperience} />
       <Route path="/plan" component={Plan} />
       <Route path="/my-trips" component={SavedTrips} />
       <Route path="/retrieve" component={RetrieveTrip} />

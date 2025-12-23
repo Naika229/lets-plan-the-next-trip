@@ -452,6 +452,50 @@
       "button": "Open Example Experience"
     }
   },
+  "example": {
+    "hero": {
+      "title": "Explore a live example experience",
+      "subtitle": "See how organizations use our synchronized, bilingual experience engine to guide guests, travelers, attendees, students, and visitors.",
+      "cta": "Open Live Demo"
+    },
+    "what": {
+      "title": "What this demo includes",
+      "point1": "Shared journeys with real-time sync",
+      "point2": "Add participants instantly",
+      "point3": "Curated routes and itineraries",
+      "point4": "Multi-device access with no app required",
+      "point5": "Bilingual support (EN/ES)",
+      "point6": "White-label and multi-tenant capabilities"
+    },
+    "how": {
+      "title": "How it works",
+      "description": "This example experience demonstrates how partners can build interactive, guided journeys using our AI-powered platform. Every route, recommendation, and update is synced across all participants.",
+      "point1": "AI-powered experience creation",
+      "point2": "QR-based access",
+      "point3": "Real-time updates",
+      "point4": "Works on any device"
+    },
+    "group": {
+      "title": "Built for shared journeys",
+      "description": "Invite guests, travelers, attendees, or participants into a shared experience they can follow together — before, during, and after the trip.",
+      "point1": "Add participants instantly",
+      "point2": "Shared itineraries across all devices",
+      "point3": "Real-time sync for updates",
+      "point4": "Multi-device access with no app required"
+    },
+    "multi": {
+      "title": "Multi-tenant and white-label ready",
+      "description": "Manage multiple brands, locations, or partner organizations from a single dashboard — each with its own fully branded experience.",
+      "point1": "Manage multiple tenants",
+      "point2": "Custom branding per organization",
+      "point3": "Role-based access",
+      "point4": "Scalable infrastructure"
+    },
+    "cta": {
+      "title": "Open the live example",
+      "button": "Open Live Demo"
+    }
+  },
   "aiFeatures": {
     "badge": "Powered by OpenAI",
     "headline": "AI That Builds Experiences With You",

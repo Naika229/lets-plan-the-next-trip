@@ -1,0 +1,196 @@
+Update the entire Example Experience page so it clearly demonstrates the synchronized, bilingual, multi-tenant experience engine. Remove any consumer-facing travel language and position the page as a live demo for organizations.
+
+-----------------------------------------
+PAGE STRUCTURE
+-----------------------------------------
+
+Replace the existing Example Experience page content with the following structure:
+
+1. Hero Section
+2. What This Demo Shows
+3. How It Works
+4. Group-Centric Shared Journeys
+5. Multi-Tenant & White-Label Capabilities
+6. CTA Section
+
+-----------------------------------------
+TEXT CONTENT TO USE
+-----------------------------------------
+
+-----------------------------------------
+HERO SECTION
+-----------------------------------------
+
+Headline:
+Explore a live example experience
+
+Subheadline:
+See how organizations use our synchronized, bilingual experience engine to guide guests, travelers, attendees, students, and visitors.
+
+CTA:
+Open Live Demo
+
+-----------------------------------------
+WHAT THIS DEMO SHOWS
+-----------------------------------------
+
+Section Title:
+What this demo includes
+
+Bullet Points:
+- Shared journeys with real-time sync
+- Add participants instantly
+- Curated routes and itineraries
+- Multi-device access with no app required
+- Bilingual support (EN/ES)
+- White-label and multi-tenant capabilities
+
+-----------------------------------------
+HOW IT WORKS
+-----------------------------------------
+
+Section Title:
+How it works
+
+Description:
+This example experience demonstrates how partners can build interactive, guided journeys using our AI-powered platform. Every route, recommendation, and update is synced across all participants.
+
+Bullet Points:
+- AI-powered experience creation
+- QR-based access
+- Real-time updates
+- Works on any device
+
+-----------------------------------------
+GROUP-CENTRIC SHARED JOURNEYS
+-----------------------------------------
+
+Section Title:
+Built for shared journeys
+
+Description:
+Invite guests, travelers, attendees, or participants into a shared experience they can follow together — before, during, and after the trip.
+
+Bullet Points:
+- Add participants instantly
+- Shared itineraries across all devices
+- Real-time sync for updates
+- Multi-device access with no app required
+
+-----------------------------------------
+MULTI-TENANT & WHITE-LABEL CAPABILITIES
+-----------------------------------------
+
+Section Title:
+Multi-tenant and white-label ready
+
+Description:
+Manage multiple brands, locations, or partner organizations from a single dashboard — each with its own fully branded experience.
+
+Bullet Points:
+- Manage multiple tenants
+- Custom branding per organization
+- Role-based access
+- Scalable infrastructure
+
+-----------------------------------------
+CTA SECTION
+-----------------------------------------
+
+Headline:
+Open the live example
+
+CTA Button:
+Open Live Demo → /example-experience
+
+-----------------------------------------
+TRANSLATION KEYS TO ADD
+-----------------------------------------
+
+EN:
+"example.hero.title": "Explore a live example experience",
+"example.hero.subtitle": "See how organizations use our synchronized, bilingual experience engine to guide guests, travelers, attendees, students, and visitors.",
+"example.hero.cta": "Open Live Demo",
+
+"example.what.title": "What this demo includes",
+"example.what.point1": "Shared journeys with real-time sync",
+"example.what.point2": "Add participants instantly",
+"example.what.point3": "Curated routes and itineraries",
+"example.what.point4": "Multi-device access with no app required",
+"example.what.point5": "Bilingual support (EN/ES)",
+"example.what.point6": "White-label and multi-tenant capabilities",
+
+"example.how.title": "How it works",
+"example.how.description": "This example experience demonstrates how partners can build interactive, guided journeys using our AI-powered platform. Every route, recommendation, and update is synced across all participants.",
+"example.how.point1": "AI-powered experience creation",
+"example.how.point2": "QR-based access",
+"example.how.point3": "Real-time updates",
+"example.how.point4": "Works on any device",
+
+"example.group.title": "Built for shared journeys",
+"example.group.description": "Invite guests, travelers, attendees, or participants into a shared experience they can follow together — before, during, and after the trip.",
+"example.group.point1": "Add participants instantly",
+"example.group.point2": "Shared itineraries across all devices",
+"example.group.point3": "Real-time sync for updates",
+"example.group.point4": "Multi-device access with no app required",
+
+"example.multi.title": "Multi-tenant and white-label ready",
+"example.multi.description": "Manage multiple brands, locations, or partner organizations from a single dashboard — each with its own fully branded experience.",
+"example.multi.point1": "Manage multiple tenants",
+"example.multi.point2": "Custom branding per organization",
+"example.multi.point3": "Role-based access",
+"example.multi.point4": "Scalable infrastructure",
+
+"example.cta.title": "Open the live example",
+"example.cta.button": "Open Live Demo"
+
+ES:
+"example.hero.title": "Explora una experiencia de ejemplo en vivo",
+"example.hero.subtitle": "Descubre cómo las organizaciones usan nuestro motor de experiencias sincronizadas y bilingües para guiar a huéspedes, viajeros, asistentes, estudiantes y visitantes.",
+"example.hero.cta": "Abrir demostración en vivo",
+
+"example.what.title": "Lo que incluye esta demostración",
+"example.what.point1": "Viajes compartidos con sincronización en tiempo real",
+"example.what.point2": "Agrega participantes al instante",
+"example.what.point3": "Rutas e itinerarios curados",
+"example.what.point4": "Acceso multidispositivo sin necesidad de app",
+"example.what.point5": "Soporte bilingüe (EN/ES)",
+"example.what.point6": "Capacidades de marca blanca y multiinquilino",
+
+"example.how.title": "Cómo funciona",
+"example.how.description": "Esta experiencia de ejemplo demuestra cómo los socios pueden crear viajes guiados e interactivos usando nuestra plataforma impulsada por IA. Cada ruta, recomendación y actualización se sincroniza entre todos los participantes.",
+"example.how.point1": "Creación de experiencias con IA",
+"example.how.point2": "Acceso mediante códigos QR",
+"example.how.point3": "Actualizaciones en tiempo real",
+"example.how.point4": "Funciona en cualquier dispositivo",
+
+"example.group.title": "Diseñado para viajes compartidos",
+"example.group.description": "Invita a huéspedes, viajeros, asistentes o participantes a una experiencia compartida que pueden seguir juntos — antes, durante y después del viaje.",
+"example.group.point1": "Agrega participantes al instante",
+"example.group.point2": "Itinerarios compartidos en todos los dispositivos",
+"example.group.point3": "Actualizaciones en tiempo real",
+"example.group.point4": "Acceso multidispositivo sin app",
+
+"example.multi.title": "Listo para multiinquilino y marca blanca",
+"example.multi.description": "Gestiona múltiples marcas, ubicaciones u organizaciones desde un solo panel — cada una con su propia experiencia totalmente personalizada.",
+"example.multi.point1": "Gestiona múltiples inquilinos",
+"example.multi.point2": "Marca personalizada por organización",
+"example.multi.point3": "Acceso basado en roles",
+"example.multi.point4": "Infraestructura escalable",
+
+"example.cta.title": "Abrir la experiencia en vivo",
+"example.cta.button": "Abrir demostración en vivo"
+
+-----------------------------------------
+IMPLEMENTATION REQUIREMENTS
+-----------------------------------------
+
+1. Replace all existing Example Experience page content with the new structure.
+2. Use the translation keys exactly as provided.
+3. Ensure the language toggle switches the entire page.
+4. Keep all existing layout and styling classes.
+5. Ensure all CTAs link to: /example-experience
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------
