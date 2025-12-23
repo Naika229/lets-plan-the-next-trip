@@ -152,7 +152,7 @@ export function Home() {
             </div>
             <div className="flex items-center gap-2">
               <Button asChild size="sm" data-testid="button-banner-start-planning">
-                <Link href="/example-experience">
+                <Link href={getPartnerLink("/example-experience")}>
                   {t("partners.cta.startPlanning")}
                 </Link>
               </Button>
@@ -220,7 +220,7 @@ export function Home() {
           </div>
 
           <div className="mx-auto mt-10 max-w-lg text-center">
-            <Link href={`/plan?destination=${encodeURIComponent(isPartnerSite && partner?.defaultDestination ? partner.defaultDestination : "Puerto Rico")}`}>
+            <Link href={getPartnerLink(`/plan?destination=${encodeURIComponent(isPartnerSite && partner?.defaultDestination ? partner.defaultDestination : "Puerto Rico")}`)}>
               <Button 
                 size="lg" 
                 className="h-14 rounded-full px-10 text-lg" 
@@ -235,7 +235,7 @@ export function Home() {
               <p className="mb-3 text-sm text-white/60">{t("home.exploreMunicipality")}</p>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {["Vieques", "Culebra", "Ponce", "Rincon", "Fajardo", "Cabo Rojo"].map((dest) => (
-                  <Link key={dest} href={`/plan?destination=${encodeURIComponent(dest)}`}>
+                  <Link key={dest} href={getPartnerLink(`/plan?destination=${encodeURIComponent(dest)}`)}>
                     <Badge 
                       variant="outline"
                       className="cursor-pointer border-white/30 text-white hover:bg-white/10"
@@ -272,13 +272,13 @@ export function Home() {
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
               <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90" data-testid="button-explore-featured">
-                <Link href="/example-experience">
+                <Link href={getPartnerLink("/example-experience")}>
                   <Compass className="mr-2 h-5 w-5" />
                   {t("partners.cta.planTrip")}
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/10" data-testid="button-watch-videos">
-                <Link href="/inspiration">
+                <Link href={getPartnerLink("/inspiration")}>
                   {t("home.watchVideos")}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
@@ -373,7 +373,7 @@ export function Home() {
           </div>
 
           <div className="mt-8 text-center">
-            <Link href="/inspiration">
+            <Link href={getPartnerLink("/inspiration")}>
               <Button variant="outline" size="lg" data-testid="button-view-more-videos">
                 {t("home.viewMoreVideos")}
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -456,7 +456,7 @@ export function Home() {
           </div>
           <div className="mt-8">
             <Button asChild size="lg" data-testid="button-get-started">
-              <Link href="/example-experience">
+              <Link href={getPartnerLink("/example-experience")}>
                 {t("partners.cta.startPlanning")}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>

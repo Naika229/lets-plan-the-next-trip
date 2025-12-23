@@ -49,7 +49,7 @@ export function Header() {
   ];
 
   const partnerHomeUrl = partner ? `/partner/${partner.subdomain}` : "/";
-  const partnerPlanUrl = "/example-experience";
+  const partnerPlanUrl = partner ? `/partner/${partner.subdomain}/example-experience` : "/example-experience";
 
   if (isPartnerSite && partner) {
     return (
