@@ -177,67 +177,59 @@ export function HomeSaaS() {
         </div>
       </section>
 
-      <section className="py-20 px-6 bg-muted/30">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-partners-title">
-              {t("homeSaas.partnersShowcase.title")}
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t("homeSaas.partnersShowcase.subtitle")}
-            </p>
-          </div>
+      <section className="py-16 px-5 text-center">
+        <div className="mx-auto max-w-[1100px]">
+          <h2 className="font-serif text-4xl font-bold mb-3" data-testid="section-partners-title">
+            {t("homeSaas.partnersShowcase.title")}
+          </h2>
+          <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto">
+            {t("homeSaas.partnersShowcase.subtitle")}
+          </p>
           
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             <Link href="/partner/airbnb">
-              <Card className="h-full hover-elevate cursor-pointer" data-testid="partner-card-airbnb">
-                <CardContent className="pt-6">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                    <Home className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="font-semibold text-lg mb-2">Casa del Sol Airbnb</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    {t("homeSaas.partnersShowcase.airbnb.description")}
-                  </p>
-                  <Badge variant="secondary">
-                    {t("homeSaas.partnersShowcase.airbnb.tag")}
-                  </Badge>
-                </CardContent>
-              </Card>
+              <div 
+                className="bg-card rounded-xl p-6 text-left border border-border shadow-md transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg cursor-pointer h-full"
+                data-testid="partner-card-airbnb"
+              >
+                <h3 className="text-xl font-semibold mb-2">Casa del Sol Airbnb</h3>
+                <p className="text-base text-muted-foreground mb-4">
+                  {t("homeSaas.partnersShowcase.airbnb.description")}
+                </p>
+                <span className="inline-block bg-muted px-3 py-1.5 rounded-full text-sm font-semibold text-foreground">
+                  {t("homeSaas.partnersShowcase.airbnb.tag")}
+                </span>
+              </div>
             </Link>
             
             <Link href="/partner/tweed">
-              <Card className="h-full hover-elevate cursor-pointer" data-testid="partner-card-airport">
-                <CardContent className="pt-6">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                    <Plane className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="font-semibold text-lg mb-2">Tweed New Haven Airport</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    {t("homeSaas.partnersShowcase.airport.description")}
-                  </p>
-                  <Badge variant="secondary">
-                    {t("homeSaas.partnersShowcase.airport.tag")}
-                  </Badge>
-                </CardContent>
-              </Card>
+              <div 
+                className="bg-card rounded-xl p-6 text-left border border-border shadow-md transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg cursor-pointer h-full"
+                data-testid="partner-card-airport"
+              >
+                <h3 className="text-xl font-semibold mb-2">Tweed New Haven Airport</h3>
+                <p className="text-base text-muted-foreground mb-4">
+                  {t("homeSaas.partnersShowcase.airport.description")}
+                </p>
+                <span className="inline-block bg-muted px-3 py-1.5 rounded-full text-sm font-semibold text-foreground">
+                  {t("homeSaas.partnersShowcase.airport.tag")}
+                </span>
+              </div>
             </Link>
             
             <Link href="/partner/santaisabel">
-              <Card className="h-full hover-elevate cursor-pointer" data-testid="partner-card-santaisabel">
-                <CardContent className="pt-6">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                    <MapPin className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="font-semibold text-lg mb-2">Santa Isabel Tourism Board</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    {t("homeSaas.partnersShowcase.santaisabel.description")}
-                  </p>
-                  <Badge variant="secondary">
-                    {t("homeSaas.partnersShowcase.santaisabel.tag")}
-                  </Badge>
-                </CardContent>
-              </Card>
+              <div 
+                className="bg-card rounded-xl p-6 text-left border border-border shadow-md transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg cursor-pointer h-full"
+                data-testid="partner-card-santaisabel"
+              >
+                <h3 className="text-xl font-semibold mb-2">Santa Isabel Tourism Board</h3>
+                <p className="text-base text-muted-foreground mb-4">
+                  {t("homeSaas.partnersShowcase.santaisabel.description")}
+                </p>
+                <span className="inline-block bg-muted px-3 py-1.5 rounded-full text-sm font-semibold text-foreground">
+                  {t("homeSaas.partnersShowcase.santaisabel.tag")}
+                </span>
+              </div>
             </Link>
           </div>
         </div>
