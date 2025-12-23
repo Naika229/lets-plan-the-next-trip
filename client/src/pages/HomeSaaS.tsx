@@ -180,13 +180,24 @@ export function HomeSaaS() {
       </section>
 
       <section className="py-20 px-5 text-center bg-gradient-to-r from-[#0052cc] to-[#007fff] text-white">
-        <div className="mx-auto max-w-[700px] mb-12">
+        <div className="mx-auto max-w-[700px]">
           <h2 className="font-serif text-5xl font-bold mb-5" data-testid="section-partners-title">
             {t("homeSaas.partnersShowcase.title")}
           </h2>
           <p className="text-xl opacity-90">
             {t("homeSaas.partnersShowcase.subtitle")}
           </p>
+        </div>
+        
+        <div className="mt-12 overflow-hidden">
+          <div className="flex animate-marquee whitespace-nowrap">
+            <span className="mx-8 text-lg font-medium opacity-80">Casa del Sol Airbnb</span>
+            <span className="mx-8 text-lg font-medium opacity-80">New Haven Regional Airport</span>
+            <span className="mx-8 text-lg font-medium opacity-80">Santa Isabel Tourism Board</span>
+            <span className="mx-8 text-lg font-medium opacity-80">Casa del Sol Airbnb</span>
+            <span className="mx-8 text-lg font-medium opacity-80">New Haven Regional Airport</span>
+            <span className="mx-8 text-lg font-medium opacity-80">Santa Isabel Tourism Board</span>
+          </div>
         </div>
       </section>
       
