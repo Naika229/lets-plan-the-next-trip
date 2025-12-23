@@ -340,7 +340,7 @@ export function Header() {
         </div>
 
         {mobileMenuOpen && (
-          <nav className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-50 max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg" role="navigation" aria-label="Mobile navigation">
+          <nav className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-50 max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg pb-safe" role="navigation" aria-label="Mobile navigation">
             <div className="flex flex-col gap-2">
               <div className="px-4 py-2 flex flex-col gap-2">
                 <Button asChild variant="default" className="w-full">
@@ -362,6 +362,10 @@ export function Header() {
                     {t("nav.exampleExperience")}
                   </Link>
                 </Button>
+              </div>
+
+              <div className="px-4 py-3 border-t border-border bg-muted/50">
+                <ThemeSwitcherMobile />
               </div>
               
               <div className="px-4 py-2 border-t border-border">
@@ -436,10 +440,7 @@ export function Header() {
                 </Link>
               </div>
 
-              <div className="px-4 py-3 border-t border-border">
-                <ThemeSwitcherMobile />
-              </div>
-
+              <div className="h-16"></div>
             </div>
           </nav>
         )}

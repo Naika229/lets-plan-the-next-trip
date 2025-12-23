@@ -57,6 +57,7 @@ import {
 import { type TripPreferences, type TripPlan, type ItineraryDay, type Activity as SchemaActivity, type WeatherDay } from "@shared/schema";
 import { formatTime12Hour } from "@/lib/formatTime";
 import { RouteOptimizer } from "@/components/RouteOptimizer";
+import { PersonalizationEngine } from "@/components/PersonalizationEngine";
 
 type PlanningStep = "preferences" | "results";
 
@@ -1431,12 +1432,59 @@ export function Plan() {
           ) : null}
         </div>
 
-        {/* Route Optimizer */}
-        {getAllStopsForOptimization().length >= 2 && (
-          <div className="mb-6">
-            <RouteOptimizer
+        {/* AI Tools: Route Optimizer & Personalization */}
+        {getAllStopsForOptimization().length >= 1 && (
+          <div className="mb-6 flex flex-wrap gap-2">
+            {getAllStopsForOptimization().length >= 2 && (
+              <RouteOptimizer
+                stops={getAllStopsForOptimization()}
+                onApplyOptimization={handleApplyOptimization}
+              />
+            )}
+            <PersonalizationEngine
               stops={getAllStopsForOptimization()}
-              onApplyOptimization={handleApplyOptimization}
+              onApplyPersonalization={(personalizedStops) => {
+                const updatedItinerary = tripPlan.itinerary.map((day, dayIndex) => {
+                  const dayStops = personalizedStops.filter((_, i) => 
+                    Math.floor(i / Math.max(1, Math.ceil(personalizedStops.length / tripPlan.itinerary.length))) === dayIndex
+                  );
+                  if (dayStops.length === 0) return day;
+                  return {
+                    ...day,
+                    activities: dayStops.map((stop) => ({
+                      id: stop.id,
+                      title: stop.title,
+                      description: stop.description || "",
+                      type: stop.type as SchemaActivity["type"],
+                      time: stop.estimatedArrival || stop.time || "09:00",
+                      duration: stop.duration,
+                      location: stop.location,
+                    })),
+                  };
+                });
+                setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+              }}
+              onAddRecommendation={(rec) => {
+                const firstDay = tripPlan.itinerary[0];
+                if (!firstDay) return;
+                const newActivity: SchemaActivity = {
+                  id: `rec-${Date.now()}`,
+                  title: language === "es" ? rec.titleEs : rec.title,
+                  description: language === "es" ? rec.descriptionEs : rec.description,
+                  type: rec.type as SchemaActivity["type"],
+                  time: "12:00",
+                  duration: rec.duration,
+                  location: rec.location,
+                };
+                const updatedDay = {
+                  ...firstDay,
+                  activities: [...firstDay.activities, newActivity],
+                };
+                setTripPlan({
+                  ...tripPlan,
+                  itinerary: tripPlan.itinerary.map((d) => (d.day === 1 ? updatedDay : d)),
+                });
+              }}
             />
           </div>
         )}
