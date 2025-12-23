@@ -134,14 +134,8 @@ export function PlatformFeature() {
             {t("platformFeatures.cta.subtitle")}
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-            <Link href="/partner-login">
-              <Button size="lg" variant="secondary" data-testid="button-start-trial">
-                {t("nav.startTrial")}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
             <Link href="/platform">
-              <Button size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground" data-testid="button-view-platform">
+              <Button size="lg" variant="secondary" data-testid="button-view-platform">
                 {t("platformFeatures.cta.viewPlatform")}
               </Button>
             </Link>

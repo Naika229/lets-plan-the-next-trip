@@ -63,9 +63,9 @@ export function VerticalLanding() {
           </p>
           
           <div className="mt-10">
-            <Link href="/partner-login">
+            <Link href="/for-partners">
               <Button size="lg" data-testid="button-hero-cta">
-                {t("verticals.startFreeTrial")}
+                {t("verticals.learnMore")}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
@@ -162,13 +162,13 @@ export function VerticalLanding() {
           </p>
           
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-            <Link href="/partner-login">
+            <Link href="/for-partners">
               <Button 
                 size="lg" 
                 variant="secondary" 
-                data-testid="button-cta-trial"
+                data-testid="button-cta-learn"
               >
-                {t("verticals.startFreeTrial")}
+                {t("verticals.learnMore")}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>

@@ -43,7 +43,7 @@
       "forPartners": "Para Socios",
       "howItWorks": "Como Funciona",
       "useCases": "Casos de Uso",
-      "startTrial": "Iniciar Prueba Gratis"
+      "partnerLogin": "Iniciar Sesion"
     }
   },
   "hero": {
@@ -337,7 +337,7 @@
     },
     "closingTitle": "No Solo Compras Software. Compras un Motor.",
     "closingText": "Plan The Next Trip no es solo una herramienta, es la infraestructura que impulsa experiencias memorables para tus huespedes, asistentes y visitantes. Cada funcion esta disenada para convertir la curiosidad en accion, y la accion en lealtad. Invierte en experiencias que escalan.",
-    "startTrial": "Inicia tu Prueba Gratis"
+    "contactUs": "Contactanos"
   },
   "demo": {
     "headline": "Mira la Plataforma en Accion",
@@ -433,7 +433,7 @@
       "description": "La pagina del sector solicitado no existe.",
       "returnHome": "Volver al Inicio"
     },
-    "startFreeTrial": "Iniciar Prueba Gratis",
+    "learnMore": "Saber Mas",
     "bookACall": "Agendar Llamada",
     "airports": {
       "name": "Aeropuertos",

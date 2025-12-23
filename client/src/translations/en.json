@@ -43,7 +43,7 @@
       "forPartners": "For Partners",
       "howItWorks": "How It Works",
       "useCases": "Example Use Cases",
-      "startTrial": "Start Free Trial"
+      "partnerLogin": "Partner Login"
     }
   },
   "hero": {
@@ -337,7 +337,7 @@
     },
     "closingTitle": "You're Not Just Buying Software. You're Buying an Engine.",
     "closingText": "Plan The Next Trip isn't just a tool—it's the infrastructure that powers memorable experiences for your guests, attendees, and visitors. Every feature is designed to help you convert curiosity into action, and action into loyalty. Invest in experiences that scale.",
-    "startTrial": "Start Your Free Trial"
+    "contactUs": "Contact Us"
   },
   "demo": {
     "headline": "See the Platform in Action",
@@ -433,7 +433,7 @@
       "description": "The requested vertical page does not exist.",
       "returnHome": "Return Home"
     },
-    "startFreeTrial": "Start Free Trial",
+    "learnMore": "Learn More",
     "bookACall": "Book a Call",
     "airports": {
       "name": "Airports",

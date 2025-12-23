@@ -43,14 +43,6 @@ export function ForPartners() {
             {t("forPartners.subheadline")}
           </p>
           
-          <div className="mt-10">
-            <Link href="/partner-login">
-              <Button size="lg" data-testid="button-start-trial">
-                {t("forPartners.startTrial")}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-          </div>
         </div>
       </section>
 

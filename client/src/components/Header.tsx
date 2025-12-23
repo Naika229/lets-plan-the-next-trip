@@ -42,7 +42,7 @@ export function Header() {
     { href: "/for-partners", label: t("nav.partnersMenu.forPartners") },
     { href: "/for-partners#how-it-works", label: t("nav.partnersMenu.howItWorks") },
     { href: "/for-partners#use-cases", label: t("nav.partnersMenu.useCases") },
-    { href: "/partner-login", label: t("nav.partnersMenu.startTrial") },
+    { href: "/partner-login", label: t("nav.partnersMenu.partnerLogin") },
   ];
 
   return (
@@ -223,11 +223,6 @@ export function Header() {
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
 
-            <Link href="/partner-login" className="hidden lg:block">
-              <Button data-testid="button-start-trial">
-                {t("nav.startTrial")}
-              </Button>
-            </Link>
           </div>
         </div>
 
@@ -306,13 +301,6 @@ export function Header() {
                 </Link>
               </div>
 
-              <div className="px-4 pt-3 border-t border-border">
-                <Link href="/partner-login" onClick={() => setMobileMenuOpen(false)}>
-                  <Button className="w-full" data-testid="mobile-button-start-trial">
-                    {t("nav.startTrial")}
-                  </Button>
-                </Link>
-              </div>
             </div>
           </nav>
         )}

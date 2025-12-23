@@ -102,9 +102,9 @@ export function Pricing() {
           </p>
           
           <div className="mt-10">
-            <Link href="/partner-login">
+            <Link href="/contact">
               <Button size="lg" data-testid="button-final-cta">
-                {t("pricing.startTrial")}
+                {t("pricing.contactUs")}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
