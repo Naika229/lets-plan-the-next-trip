@@ -48,6 +48,7 @@ import {
   generateContentSchema,
   rewriteContentSchema,
 } from "../services/aiContentService";
+import { optimizeRoute, routeOptimizationSchema } from "../services/routeOptimizationService";
 import { z } from "zod";
 
 const router = Router();
@@ -286,6 +287,42 @@ router.get("/templates", (req: Request, res: Response) => {
     //   { id: 'claude-3-sonnet', label: 'Claude 3 Sonnet', provider: 'Anthropic' },
     // ],
   });
+});
+
+/**
+ * POST /api/ai/optimize-route
+ * Optimize the order of stops using AI analysis
+ * 
+ * Request body:
+ * - stops: array of stop objects with title, location, duration, type
+ * - constraints: object with duration limit, accessibility needs
+ * - tenantIndustry: string (airport, hotel, event, school, city)
+ * - intent: string describing user's goal
+ * - language: string (en, es) for output
+ */
+router.post("/optimize-route", async (req: Request, res: Response) => {
+  try {
+    const parseResult = routeOptimizationSchema.safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({
+        error: "Validation failed",
+        details: parseResult.error.flatten(),
+      });
+    }
+    
+    const result = await optimizeRoute(parseResult.data);
+    
+    res.json({
+      success: true,
+      ...result,
+      optimizedAt: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error("AI route optimization error:", error);
+    res.status(500).json({ 
+      error: "Failed to optimize route",
+    });
+  }
 });
 
 /**
