@@ -180,128 +180,74 @@ export function HomeSaaS() {
         </div>
       </section>
 
-      <section className="py-20 px-5 text-center bg-gradient-to-r from-[#0052cc] to-[#007fff] text-white">
-        <div className="mx-auto max-w-[700px]">
-          <h2 className="font-serif text-5xl font-bold mb-5" data-testid="section-partners-title">
-            {t("homeSaas.partnersShowcase.title")}
-          </h2>
-          <p className="text-xl opacity-90 mb-8">
-            {t("homeSaas.partnersShowcase.subtitle")}
-          </p>
-          
-          <div className="inline-flex gap-2 bg-white/10 rounded-full p-1" data-testid="language-toggle">
-            <button
-              onClick={() => setLanguage("en")}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                language === "en" ? "bg-white text-[#0052cc]" : "text-white/80 hover:text-white"
-              }`}
-              data-testid="button-lang-en"
-            >
-              English
-            </button>
-            <button
-              onClick={() => setLanguage("es")}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                language === "es" ? "bg-white text-[#0052cc]" : "text-white/80 hover:text-white"
-              }`}
-              data-testid="button-lang-es"
-            >
-              Español
-            </button>
-          </div>
+      <section className="partner-hero" data-testid="section-partners-hero">
+        <h1>{t("homeSaas.partnersShowcase.title")}</h1>
+        <p>{t("homeSaas.partnersShowcase.subtitle")}</p>
+      </section>
+
+      <div className="language-toggle" data-testid="language-toggle">
+        <button
+          onClick={() => setLanguage("en")}
+          style={{ background: language === "en" ? "#0052cc" : "#eee", color: language === "en" ? "#fff" : "#222" }}
+          data-testid="button-lang-en"
+        >
+          English
+        </button>
+        <button
+          onClick={() => setLanguage("es")}
+          style={{ background: language === "es" ? "#0052cc" : "#eee", color: language === "es" ? "#fff" : "#222" }}
+          data-testid="button-lang-es"
+        >
+          Español
+        </button>
+      </div>
+
+      <section className="partner-showcase">
+        <h2 className="partner-title" data-testid="featured-partners-title">
+          {t("homeSaas.partnersShowcase.featuredTitle")}
+        </h2>
+        <p className="partner-subtitle">
+          {t("homeSaas.partnersShowcase.featuredSubtitle")}
+        </p>
+
+        <div className="partner-grid" id="partnerGrid">
+          <Link href="/partner/airbnb">
+            <div className="partner-card" data-testid="partner-card-airbnb">
+              <h3>Casa del Sol Airbnb</h3>
+              <p>{t("homeSaas.partnersShowcase.airbnb.description")}</p>
+              <span className="partner-tag">{t("homeSaas.partnersShowcase.airbnb.tag")}</span>
+            </div>
+          </Link>
+
+          <Link href="/partner/tweed">
+            <div className="partner-card" data-testid="partner-card-airport">
+              <h3>New Haven Regional Airport</h3>
+              <p>{t("homeSaas.partnersShowcase.airport.description")}</p>
+              <span className="partner-tag">{t("homeSaas.partnersShowcase.airport.tag")}</span>
+            </div>
+          </Link>
+
+          <Link href="/partner/santaisabel">
+            <div className="partner-card" data-testid="partner-card-santaisabel">
+              <h3>Santa Isabel Tourism Board</h3>
+              <p>{t("homeSaas.partnersShowcase.santaisabel.description")}</p>
+              <span className="partner-tag">{t("homeSaas.partnersShowcase.santaisabel.tag")}</span>
+            </div>
+          </Link>
         </div>
       </section>
-      
-      <div className="overflow-x-auto whitespace-nowrap p-5 bg-muted/50">
-        <div className="inline-flex gap-5">
-          <div className="bg-card p-5 px-8 rounded-xl shadow-md font-semibold min-w-[250px] text-foreground">
-            Casa del Sol Airbnb
-          </div>
-          <div className="bg-card p-5 px-8 rounded-xl shadow-md font-semibold min-w-[250px] text-foreground">
-            New Haven Regional Airport
-          </div>
-          <div className="bg-card p-5 px-8 rounded-xl shadow-md font-semibold min-w-[250px] text-foreground">
-            Santa Isabel Tourism Board
-          </div>
+
+      <div className="partner-carousel">
+        <div className="carousel-track">
+          <div className="carousel-item">Casa del Sol Airbnb</div>
+          <div className="carousel-item">New Haven Regional Airport</div>
+          <div className="carousel-item">Santa Isabel Tourism Board</div>
         </div>
       </div>
-      
-      <section className="py-16 px-5 text-center">
-        <div className="mx-auto max-w-[1100px]">
-          <h2 className="font-serif text-3xl font-bold mb-3" data-testid="featured-partners-title">
-            {t("homeSaas.partnersShowcase.featuredTitle")}
-          </h2>
-          <p className="text-lg text-muted-foreground mb-10">
-            {t("homeSaas.partnersShowcase.featuredSubtitle")}
-          </p>
-          
-          <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            <Link href="/partner/airbnb">
-              <div 
-                className="bg-card rounded-xl overflow-hidden text-left border border-border shadow-md transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg cursor-pointer h-full"
-                data-testid="partner-card-airbnb"
-              >
-                <div className="h-40 bg-gradient-to-br from-[#FF5A5F] to-[#FF385C] flex items-center justify-center">
-                  <Home className="h-16 w-16 text-white opacity-80" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold mb-2">Casa del Sol Airbnb</h3>
-                  <p className="text-base text-muted-foreground mb-4">
-                    {t("homeSaas.partnersShowcase.airbnb.description")}
-                  </p>
-                  <span className="inline-block bg-muted px-3 py-1.5 rounded-full text-sm font-semibold text-foreground">
-                    {t("homeSaas.partnersShowcase.airbnb.tag")}
-                  </span>
-                </div>
-              </div>
-            </Link>
-            
-            <Link href="/partner/tweed">
-              <div 
-                className="bg-card rounded-xl overflow-hidden text-left border border-border shadow-md transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg cursor-pointer h-full"
-                data-testid="partner-card-airport"
-              >
-                <div className="h-40 bg-gradient-to-br from-[#0052cc] to-[#007fff] flex items-center justify-center">
-                  <Plane className="h-16 w-16 text-white opacity-80" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold mb-2">Tweed New Haven Airport</h3>
-                  <p className="text-base text-muted-foreground mb-4">
-                    {t("homeSaas.partnersShowcase.airport.description")}
-                  </p>
-                  <span className="inline-block bg-muted px-3 py-1.5 rounded-full text-sm font-semibold text-foreground">
-                    {t("homeSaas.partnersShowcase.airport.tag")}
-                  </span>
-                </div>
-              </div>
-            </Link>
-            
-            <Link href="/partner/santaisabel">
-              <div 
-                className="bg-card rounded-xl overflow-hidden text-left border border-border shadow-md transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg cursor-pointer h-full"
-                data-testid="partner-card-santaisabel"
-              >
-                <div className="h-40 bg-gradient-to-br from-[#10B981] to-[#059669] flex items-center justify-center">
-                  <MapPin className="h-16 w-16 text-white opacity-80" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold mb-2">Santa Isabel Tourism Board</h3>
-                  <p className="text-base text-muted-foreground mb-4">
-                    {t("homeSaas.partnersShowcase.santaisabel.description")}
-                  </p>
-                  <span className="inline-block bg-muted px-3 py-1.5 rounded-full text-sm font-semibold text-foreground">
-                    {t("homeSaas.partnersShowcase.santaisabel.tag")}
-                  </span>
-                </div>
-              </div>
-            </Link>
-          </div>
-          
-          <div className="mt-10 text-center text-muted-foreground" data-testid="powered-by">
-            <p>{t("homeSaas.partnersShowcase.poweredBy")} <strong className="text-foreground">Plan The Next Trip</strong></p>
-          </div>
-        </div>
-      </section>
+
+      <div className="powered-by" data-testid="powered-by">
+        <p>{t("homeSaas.partnersShowcase.poweredBy")} <strong>Plan The Next Trip</strong></p>
+      </div>
 
       <section className="py-16 px-5 bg-muted/30">
         <div className="mx-auto max-w-[1100px]">
