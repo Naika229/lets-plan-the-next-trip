@@ -21,7 +21,6 @@ export function Footer() {
   };
 
   const platformLinks = [
-    { label: t("footer.platform"), href: "/platform" },
     { label: t("footer.solutions"), href: "/solutions" },
     { label: t("footer.partners"), href: "/partners" },
     { label: t("footer.pricing"), href: "/pricing" },
