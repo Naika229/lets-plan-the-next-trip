@@ -49,6 +49,7 @@ import {
   rewriteContentSchema,
 } from "../services/aiContentService";
 import { optimizeRoute, routeOptimizationSchema } from "../services/routeOptimizationService";
+import { personalizeExperience, personalizationSchema } from "../services/personalizationService";
 import { z } from "zod";
 
 const router = Router();
@@ -321,6 +322,45 @@ router.post("/optimize-route", async (req: Request, res: Response) => {
     console.error("AI route optimization error:", error);
     res.status(500).json({ 
       error: "Failed to optimize route",
+    });
+  }
+});
+
+/**
+ * POST /api/ai/personalize
+ * Personalize an experience based on group type, preferences, and accessibility needs
+ * 
+ * Request body:
+ * - stops: array of stop objects with title, location, duration, type
+ * - groupType: string (family, business, students, eventAttendees, tourists, custom)
+ * - preferences: array of strings (food, culture, nature, adventure, relaxation, shopping, nightlife, family)
+ * - timeAvailable: string (optional)
+ * - accessibility: string (none, wheelchair, limitedMobility, visualImpairment, hearingImpairment)
+ * - tenantIndustry: string (airport, hotel, event, school, city)
+ * - language: string (en, es) for output
+ * - customNotes: string (optional)
+ */
+router.post("/personalize", async (req: Request, res: Response) => {
+  try {
+    const parseResult = personalizationSchema.safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({
+        error: "Validation failed",
+        details: parseResult.error.flatten(),
+      });
+    }
+    
+    const result = await personalizeExperience(parseResult.data);
+    
+    res.json({
+      success: true,
+      ...result,
+      personalizedAt: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error("AI personalization error:", error);
+    res.status(500).json({ 
+      error: "Failed to personalize experience",
     });
   }
 });
