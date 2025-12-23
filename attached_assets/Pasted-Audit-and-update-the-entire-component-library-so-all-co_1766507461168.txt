@@ -1,0 +1,191 @@
+Audit and update the entire component library so all components use the new theme system, design tokens, and multi-tenant branding structure. Remove all hardcoded styles, inline CSS, and inconsistent patterns. Ensure every component is enterprise-ready, scalable, and translation-safe.
+
+-----------------------------------------
+GOALS
+-----------------------------------------
+
+1. Convert all components to use theme tokens (colors, spacing, typography, radius, shadows).
+2. Remove all hardcoded values (#hex, px, rgb, inline styles).
+3. Add multi-tenant branding support to all components.
+4. Ensure bilingual (EN/ES) text is handled via translation keys.
+5. Standardize component API patterns (props, variants, sizes).
+6. Ensure accessibility (ARIA, focus states, contrast).
+7. Maintain existing layout and structure.
+
+-----------------------------------------
+COMPONENTS TO UPDATE
+-----------------------------------------
+
+Update the following components to use theme tokens and consistent patterns:
+
+- Button
+- Card
+- Input
+- TextArea
+- Select
+- Modal
+- Drawer
+- Tabs
+- Accordion
+- Badge
+- Alert
+- Navigation (desktop + mobile)
+- Footer
+- Hero sections
+- CTA blocks
+- Section headers
+- Feature lists
+- Partner cards
+- Pricing cards
+- Use case cards
+- Experience preview components
+
+-----------------------------------------
+BUTTON COMPONENT REQUIREMENTS
+-----------------------------------------
+
+Create a unified <Button /> component with:
+
+Variants:
+- primary
+- secondary
+- outline
+- subtle
+- destructive
+
+Sizes:
+- sm
+- md
+- lg
+
+Use theme tokens:
+- colors.primary
+- colors.secondary
+- spacing.md
+- radius.md
+- shadows.sm
+
+Remove all inline styles and replace with token-based classes.
+
+-----------------------------------------
+CARD COMPONENT REQUIREMENTS
+-----------------------------------------
+
+Standardize <Card /> with:
+
+- surface background from theme
+- radius.md
+- shadows.sm or shadows.md
+- spacing.lg padding
+- optional header + footer slots
+
+-----------------------------------------
+FORM COMPONENT REQUIREMENTS
+-----------------------------------------
+
+Inputs, selects, and textareas must:
+
+- Use theme colors for borders, focus states, and backgrounds
+- Use spacing.md for padding
+- Use radius.md
+- Support error + success states
+- Support bilingual labels via translation keys
+
+-----------------------------------------
+MODAL & DRAWER REQUIREMENTS
+-----------------------------------------
+
+- Use surface + surfaceDark tokens
+- Use shadows.lg
+- Use spacing.xl for padding
+- Add ARIA roles and focus trapping
+- Support tenant-specific branding (logo, colors)
+
+-----------------------------------------
+TABS & ACCORDION REQUIREMENTS
+-----------------------------------------
+
+- Use theme colors for active/inactive states
+- Use spacing.md for padding
+- Use border tokens
+- Remove any hardcoded px values
+
+-----------------------------------------
+TYPOGRAPHY COMPONENTS
+-----------------------------------------
+
+Create reusable components:
+
+- <H1 />
+- <H2 />
+- <H3 />
+- <Body />
+- <Small />
+
+Each must map to theme.typography tokens.
+
+-----------------------------------------
+LAYOUT PRIMITIVES
+-----------------------------------------
+
+Create or update:
+
+- <Container />
+- <Section />
+- <Grid />
+- <Flex />
+
+All spacing must use theme.spacing tokens.
+
+-----------------------------------------
+MULTI-TENANT BRANDING SUPPORT
+-----------------------------------------
+
+All components must accept tenant overrides:
+
+Example:
+<Button tenant={tenant} />
+
+Tenant theme merges:
+- colors
+- logos
+- accents
+- shadows
+- typography overrides (optional)
+
+-----------------------------------------
+TRANSLATION-SAFE UI TEXT
+-----------------------------------------
+
+Remove all hardcoded UI text from components.
+
+Replace with translation keys such as:
+
+"ui.button.submit"
+"ui.form.name"
+"ui.nav.menu"
+"ui.footer.contact"
+
+-----------------------------------------
+ACCESSIBILITY REQUIREMENTS
+-----------------------------------------
+
+- Add ARIA labels where needed
+- Ensure focus states use theme tokens
+- Ensure color contrast meets WCAG AA
+
+-----------------------------------------
+IMPLEMENTATION REQUIREMENTS
+-----------------------------------------
+
+1. Update all components to use theme tokens.
+2. Remove all hardcoded styles.
+3. Add multi-tenant override support.
+4. Ensure all UI text uses translation keys.
+5. Ensure accessibility across all components.
+6. Keep layout and structure intact.
+7. Ensure components are consistent across all pages.
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------

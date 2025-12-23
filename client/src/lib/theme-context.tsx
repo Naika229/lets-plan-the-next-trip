@@ -1,24 +1,53 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import {
+  type Theme as ThemeTokens,
+  type TenantId,
+  getMergedTheme,
+  applyThemeToDocument,
+  detectTenantFromUrl,
+} from "@/lib/theme";
 
-type Theme = "light" | "dark";
+type ThemeMode = "light" | "dark";
 
 interface ThemeContextType {
-  theme: Theme;
+  theme: ThemeMode;
+  themeTokens: ThemeTokens;
+  tenantId: TenantId;
   toggleTheme: () => void;
-  setTheme: (theme: Theme) => void;
+  setTheme: (theme: ThemeMode) => void;
+  setTenantId: (id: TenantId) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
+interface ThemeProviderProps {
+  children: ReactNode;
+  defaultTenantId?: TenantId;
+}
+
+export function ThemeProvider({ children, defaultTenantId }: ThemeProviderProps) {
+  const [theme, setThemeState] = useState<ThemeMode>(() => {
     if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("theme") as Theme;
+      const stored = localStorage.getItem("theme") as ThemeMode;
       if (stored) return stored;
       return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
     return "light";
   });
+
+  const [tenantId, setTenantId] = useState<TenantId>(
+    defaultTenantId || detectTenantFromUrl()
+  );
+
+  const [themeTokens, setThemeTokens] = useState<ThemeTokens>(() =>
+    getMergedTheme(tenantId)
+  );
+
+  useEffect(() => {
+    const newTheme = getMergedTheme(tenantId);
+    setThemeTokens(newTheme);
+    applyThemeToDocument(newTheme);
+  }, [tenantId]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -34,12 +63,21 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setThemeState((prev) => (prev === "light" ? "dark" : "light"));
   };
 
-  const setTheme = (newTheme: Theme) => {
+  const setTheme = (newTheme: ThemeMode) => {
     setThemeState(newTheme);
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        themeTokens,
+        tenantId,
+        toggleTheme,
+        setTheme,
+        setTenantId,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );

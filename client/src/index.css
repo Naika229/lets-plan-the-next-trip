@@ -2,65 +2,108 @@
 @tailwind components;
 @tailwind utilities;
 
-/* LIGHT MODE - Puerto Rico Flag Colors */
-/* Puerto Rican Flag: Red (#ED0A3F), White (#FFFFFF), Blue (#0050F0) */
+/* LIGHT MODE - Enterprise SaaS Design Tokens */
+/* Primary: #3B82F6 (Blue), Secondary: #6366F1 (Indigo), Accent: #10B981 (Emerald) */
 :root {
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
   --opaque-button-border-intensity: -8;
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
+  
+  /* Core Background Colors */
   --background: 0 0% 100%;
-  --foreground: 220 100% 20%;
-  --border: 220 30% 92%;
-  --card: 0 0% 98%;
-  --card-foreground: 220 100% 20%;
-  --card-border: 220 30% 90%;
-  --sidebar: 220 100% 97%;
-  --sidebar-foreground: 220 100% 20%;
-  --sidebar-border: 220 30% 90%;
-  --sidebar-primary: 220 100% 47%;
+  --foreground: 222 47% 11%;
+  --border: 214 32% 91%;
+  
+  /* Card & Surface */
+  --card: 210 40% 98%;
+  --card-foreground: 222 47% 11%;
+  --card-border: 214 32% 91%;
+  
+  /* Sidebar */
+  --sidebar: 210 40% 98%;
+  --sidebar-foreground: 222 47% 11%;
+  --sidebar-border: 214 32% 91%;
+  --sidebar-primary: 217 91% 60%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 220 100% 94%;
-  --sidebar-accent-foreground: 220 100% 47%;
-  --sidebar-ring: 220 100% 47%;
+  --sidebar-accent: 217 91% 95%;
+  --sidebar-accent-foreground: 217 91% 50%;
+  --sidebar-ring: 217 91% 60%;
+  
+  /* Popover */
   --popover: 0 0% 100%;
-  --popover-foreground: 220 100% 20%;
-  --popover-border: 220 30% 92%;
-  --primary: 220 100% 47%;
+  --popover-foreground: 222 47% 11%;
+  --popover-border: 214 32% 91%;
+  
+  /* Primary: #3B82F6 */
+  --primary: 217 91% 60%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 355 92% 49%;
+  
+  /* Secondary: #6366F1 */
+  --secondary: 239 84% 67%;
   --secondary-foreground: 0 0% 100%;
-  --muted: 220 20% 96%;
-  --muted-foreground: 220 20% 45%;
-  --accent: 355 92% 95%;
-  --accent-foreground: 355 92% 40%;
-  --destructive: 355 92% 49%;
+  
+  /* Muted */
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  
+  /* Accent: #10B981 */
+  --accent: 160 84% 39%;
+  --accent-foreground: 0 0% 100%;
+  
+  /* Destructive */
+  --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  --input: 220 100% 20%;
-  --ring: 220 100% 47%;
-  --chart-1: 220 100% 47%;
-  --chart-2: 355 92% 49%;
-  --chart-3: 0 0% 100%;
-  --chart-4: 220 60% 70%;
-  --chart-5: 355 60% 70%;
-  --pr-red: 355 92% 49%;
-  --pr-blue: 220 100% 47%;
-  --pr-white: 0 0% 100%;
+  
+  /* Input & Ring */
+  --input: 214 32% 91%;
+  --ring: 217 91% 60%;
+  
+  /* Chart Colors */
+  --chart-1: 217 91% 60%;
+  --chart-2: 160 84% 39%;
+  --chart-3: 239 84% 67%;
+  --chart-4: 43 96% 56%;
+  --chart-5: 0 84% 60%;
+  
+  /* Typography */
   --font-sans: 'Inter', sans-serif;
   --font-serif: 'Playfair Display', serif;
   --font-mono: 'Geist Mono', monospace;
-  --radius: 0.375rem;
-  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --tracking-normal: 0em;
+  
+  /* Spacing Tokens */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
   --spacing: 0.25rem;
+  
+  /* Radius Tokens */
+  --radius: 0.5rem;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  
+  /* Shadow Tokens */
+  --shadow-2xs: 0 1px 2px rgba(0,0,0,0.03);
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.1);
+  --shadow-2xl: 0 25px 50px rgba(0,0,0,0.15);
+  
+  /* Theme Tokens (overridable by tenant) */
+  --theme-primary: 217 91% 60%;
+  --theme-primary-dark: 224 76% 48%;
+  --theme-secondary: 239 84% 67%;
+  --theme-accent: 160 84% 39%;
+  
+  --tracking-normal: 0em;
 
 /* Fallback for older browsers */
   --sidebar-primary-border: hsl(var(--sidebar-primary));
@@ -91,58 +134,85 @@
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
-/* DARK MODE - Puerto Rico Flag Colors */
+/* DARK MODE - Enterprise SaaS Design Tokens */
 .dark {
   --button-outline: rgba(255,255,255, .10);
   --badge-outline: rgba(255,255,255, .05);
   --opaque-button-border-intensity: 9;
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
-  --background: 220 30% 6%;
-  --foreground: 0 0% 95%;
-  --border: 220 30% 15%;
-  --card: 220 30% 10%;
-  --card-foreground: 0 0% 90%;
-  --card-border: 220 30% 18%;
-  --sidebar: 220 30% 8%;
-  --sidebar-foreground: 0 0% 90%;
-  --sidebar-border: 220 30% 18%;
-  --sidebar-primary: 220 100% 55%;
+  
+  /* Core Background Colors - #0F172A */
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+  --border: 217 33% 17%;
+  
+  /* Card & Surface - #1E293B */
+  --card: 217 33% 17%;
+  --card-foreground: 210 40% 98%;
+  --card-border: 215 25% 27%;
+  
+  /* Sidebar */
+  --sidebar: 222 47% 11%;
+  --sidebar-foreground: 210 40% 98%;
+  --sidebar-border: 217 33% 17%;
+  --sidebar-primary: 217 91% 60%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 220 50% 15%;
-  --sidebar-accent-foreground: 220 100% 65%;
-  --sidebar-ring: 220 100% 55%;
-  --popover: 220 30% 8%;
-  --popover-foreground: 0 0% 95%;
-  --popover-border: 220 30% 15%;
-  --primary: 220 100% 55%;
+  --sidebar-accent: 217 50% 20%;
+  --sidebar-accent-foreground: 217 91% 70%;
+  --sidebar-ring: 217 91% 60%;
+  
+  /* Popover */
+  --popover: 217 33% 17%;
+  --popover-foreground: 210 40% 98%;
+  --popover-border: 215 25% 27%;
+  
+  /* Primary: #3B82F6 */
+  --primary: 217 91% 60%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 355 80% 55%;
+  
+  /* Secondary: #6366F1 */
+  --secondary: 239 84% 67%;
   --secondary-foreground: 0 0% 100%;
-  --muted: 220 20% 15%;
-  --muted-foreground: 220 10% 60%;
-  --accent: 355 50% 20%;
-  --accent-foreground: 355 80% 70%;
-  --destructive: 355 80% 55%;
+  
+  /* Muted */
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+  
+  /* Accent: #10B981 */
+  --accent: 160 84% 39%;
+  --accent-foreground: 0 0% 100%;
+  
+  /* Destructive */
+  --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  --input: 220 30% 20%;
-  --ring: 220 100% 55%;
-  --chart-1: 220 100% 55%;
-  --chart-2: 355 80% 55%;
-  --chart-3: 0 0% 90%;
-  --chart-4: 220 60% 60%;
-  --chart-5: 355 60% 60%;
-  --pr-red: 355 80% 55%;
-  --pr-blue: 220 100% 55%;
-  --pr-white: 0 0% 95%;
-  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  
+  /* Input & Ring */
+  --input: 217 33% 17%;
+  --ring: 217 91% 60%;
+  
+  /* Chart Colors */
+  --chart-1: 217 91% 60%;
+  --chart-2: 160 84% 39%;
+  --chart-3: 239 84% 67%;
+  --chart-4: 43 96% 56%;
+  --chart-5: 0 84% 60%;
+  
+  /* Shadow Tokens - darker for dark mode */
+  --shadow-2xs: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.25);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow: 0 1px 3px rgba(0,0,0,0.35);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.4);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.4);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.45);
+  --shadow-2xl: 0 25px 50px rgba(0,0,0,0.5);
+  
+  /* Theme Tokens (overridable by tenant) */
+  --theme-primary: 217 91% 60%;
+  --theme-primary-dark: 224 76% 48%;
+  --theme-secondary: 239 84% 67%;
+  --theme-accent: 160 84% 39%;
 
 /* Fallback for older browsers */
   --sidebar-primary-border: hsl(var(--sidebar-primary));
@@ -171,11 +241,7 @@
   /* Fallback for older browsers */
   --destructive-border: hsl(var(--destructive));
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --radius: 1.3rem;
   --spacing: 0.25rem;
-  --font-mono: Menlo, monospace;
-  --font-sans: Open Sans, sans-serif;
-  --font-serif: Georgia, serif;
   --tracking-normal: 0em;
 }
 
