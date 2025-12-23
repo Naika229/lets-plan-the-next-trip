@@ -78,6 +78,7 @@ interface ItineraryBuilderProps {
   itinerary: ItineraryDay[];
   externalPlaces?: ExternalPlace[];
   onAddPlace?: (place: ExternalPlace) => void;
+  onUpdateExternalPlaceTime?: (place: ExternalPlace, newTime: string) => void;
 }
 
 interface CustomStop {
@@ -212,7 +213,7 @@ interface EditableActivity {
   type: string;
 }
 
-export function ItineraryBuilder({ itinerary, externalPlaces = [], onAddPlace }: ItineraryBuilderProps) {
+export function ItineraryBuilder({ itinerary, externalPlaces = [], onAddPlace, onUpdateExternalPlaceTime }: ItineraryBuilderProps) {
   const { toast } = useToast();
   const [selectedVideo, setSelectedVideo] = useState<{ id: string; title: string } | null>(null);
   const [customStops, setCustomStops] = useState<Record<number, CustomStop[]>>({});
@@ -244,17 +245,21 @@ export function ItineraryBuilder({ itinerary, externalPlaces = [], onAddPlace }:
 
     itinerary.forEach(day => {
       const dayCustomStops = customStops[day.day] || [];
+      const dayExternalStops = externalPlaces.filter(p => p.dayNumber === day.day);
+      
       day.activities.forEach(activity => {
+        const edits = editedActivities[activity.id] || {};
         allStops.push({
           id: activity.id,
-          title: activity.title,
-          location: activity.location,
-          description: activity.description,
-          duration: activity.duration,
-          type: activity.type,
-          time: activity.time,
+          title: edits.title ?? activity.title,
+          location: edits.location ?? activity.location,
+          description: edits.description ?? activity.description,
+          duration: edits.duration ?? activity.duration,
+          type: edits.type ?? activity.type,
+          time: edits.time ?? activity.time,
         });
       });
+      
       dayCustomStops.forEach(stop => {
         allStops.push({
           id: stop.id,
@@ -266,10 +271,23 @@ export function ItineraryBuilder({ itinerary, externalPlaces = [], onAddPlace }:
           time: stop.time,
         });
       });
+      
+      dayExternalStops.forEach(place => {
+        const stableId = `external-${place.title.replace(/\s+/g, '-').toLowerCase()}-${place.dayNumber}-${place.time.replace(/\s+/g, '')}`;
+        allStops.push({
+          id: stableId,
+          title: place.title,
+          location: place.location,
+          description: place.description,
+          duration: place.duration,
+          type: place.type,
+          time: place.time,
+        });
+      });
     });
 
     return allStops;
-  }, [itinerary, customStops]);
+  }, [itinerary, customStops, externalPlaces, editedActivities]);
 
   const handleApplyOptimization = useCallback((optimizedStops: Array<{
     id: string;
@@ -282,24 +300,53 @@ export function ItineraryBuilder({ itinerary, externalPlaces = [], onAddPlace }:
     estimatedArrival: string;
     travelTimeFromPrevious?: string;
   }>) => {
-    const updatedEdits: Record<string, Partial<Activity>> = { ...editedActivities };
-    
-    optimizedStops.forEach(stop => {
-      if (!stop.id.startsWith('custom-')) {
-        updatedEdits[stop.id] = {
-          ...updatedEdits[stop.id],
-          time: stop.estimatedArrival,
-        };
-      }
+    setEditedActivities(prev => {
+      const updatedEdits = { ...prev };
+      optimizedStops.forEach(stop => {
+        if (!stop.id.startsWith('custom-') && !stop.id.startsWith('external-')) {
+          updatedEdits[stop.id] = {
+            ...updatedEdits[stop.id],
+            time: stop.estimatedArrival,
+          };
+        }
+      });
+      return updatedEdits;
     });
     
-    setEditedActivities(updatedEdits);
+    setCustomStops(prev => {
+      const updated = { ...prev };
+      Object.keys(updated).forEach(dayKey => {
+        const dayNum = parseInt(dayKey);
+        updated[dayNum] = updated[dayNum].map(stop => {
+          const optimized = optimizedStops.find(o => o.id === stop.id);
+          if (optimized) {
+            return { ...stop, time: optimized.estimatedArrival };
+          }
+          return stop;
+        });
+      });
+      return updated;
+    });
+    
+    if (onUpdateExternalPlaceTime) {
+      optimizedStops.forEach(stop => {
+        if (stop.id.startsWith('external-')) {
+          const matchingPlace = externalPlaces.find(p => {
+            const stableId = `external-${p.title.replace(/\s+/g, '-').toLowerCase()}-${p.dayNumber}-${p.time.replace(/\s+/g, '')}`;
+            return stableId === stop.id;
+          });
+          if (matchingPlace) {
+            onUpdateExternalPlaceTime(matchingPlace, stop.estimatedArrival);
+          }
+        }
+      });
+    }
     
     toast({
       title: "Route optimized!",
       description: "Your stops have been reordered for the most efficient route.",
     });
-  }, [editedActivities, toast]);
+  }, [toast, onUpdateExternalPlaceTime, externalPlaces]);
 
   // Filter attractions based on search
   const filteredPlaces = useMemo(() => {
