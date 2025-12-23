@@ -30,8 +30,12 @@ import { partners } from "@shared/partners";
 interface PartnerData {
   id: string;
   name: string;
-  description: { en: string; es: string };
-  tag: { en: string; es: string };
+  type: string;
+  location: string;
+  description: string;
+  description_es: string;
+  features: string[];
+  features_es: string[];
   branding: { primaryColor: string; accentColor: string };
 }
 
@@ -245,8 +249,8 @@ export function HomeSaaS() {
             <Link key={partner.id} href={`/partner/${partner.id}`}>
               <div className="partner-card" data-testid={`partner-card-${partner.id}`}>
                 <h3>{partner.name}</h3>
-                <p>{language === "es" ? partner.description.es : partner.description.en}</p>
-                <span className="partner-tag">{language === "es" ? partner.tag.es : partner.tag.en}</span>
+                <p>{language === "es" ? partner.description_es : partner.description}</p>
+                <span className="partner-tag">{partner.type}</span>
               </div>
             </Link>
           ))}

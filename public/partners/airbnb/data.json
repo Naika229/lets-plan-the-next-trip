@@ -1,14 +1,22 @@
 {
   "id": "airbnb",
   "name": "Casa del Sol Airbnb",
-  "description": {
-    "en": "Local host with bilingual support.",
-    "es": "Anfitrion local con soporte bilingue."
-  },
-  "tag": {
-    "en": "Hospitality",
-    "es": "Hospitalidad"
-  },
+  "type": "Airbnb Host",
+  "location": "San Juan, Puerto Rico",
+  "description": "A cozy Airbnb experience with local recommendations and bilingual support.",
+  "description_es": "Una experiencia acogedora de Airbnb con recomendaciones locales y apoyo bilingüe.",
+  "features": [
+    "Local guidebook",
+    "QR check-in",
+    "Bilingual content",
+    "Nearby attractions"
+  ],
+  "features_es": [
+    "Guía local",
+    "Registro con QR",
+    "Contenido bilingüe",
+    "Atracciones cercanas"
+  ],
   "branding": {
     "primaryColor": "#FF5A5F",
     "accentColor": "#FF385C"

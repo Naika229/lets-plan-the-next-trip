@@ -1,14 +1,22 @@
 {
   "id": "santaisabel",
   "name": "Santa Isabel Tourism Board",
-  "description": {
-    "en": "Culture, beaches, and agriculture.",
-    "es": "Cultura, playas y agricultura."
-  },
-  "tag": {
-    "en": "Tourism",
-    "es": "Turismo"
-  },
+  "type": "Tourism Board",
+  "location": "Santa Isabel, Puerto Rico",
+  "description": "Culture, beaches, and agriculture in the Land of Champions.",
+  "description_es": "Cultura, playas y agricultura en la Tierra de Campeones.",
+  "features": [
+    "Local attractions",
+    "Cultural events",
+    "Beach guides",
+    "Agricultural tours"
+  ],
+  "features_es": [
+    "Atracciones locales",
+    "Eventos culturales",
+    "Guías de playas",
+    "Tours agrícolas"
+  ],
   "branding": {
     "primaryColor": "#10B981",
     "accentColor": "#059669"
