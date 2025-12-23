@@ -23,8 +23,8 @@
   "lat": 17.9661,
   "lng": -66.4050,
   "branding": {
-    "primaryColor": "#10B981",
-    "accentColor": "#059669"
+    "primaryColor": "50 100% 50%",
+    "accentColor": "40 100% 50%"
   },
   "contact": {
     "email": "turismo@santaisabel.pr.gov",
