@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react";
+import { useLocation } from "wouter";
 import { detectPartner, PartnerConfig } from "@/lib/partners";
 
 interface PartnerContextValue {
@@ -63,6 +64,7 @@ function updateBrowserUrlForPartner(partner: PartnerConfig) {
 export function PartnerProvider({ children }: { children: ReactNode }) {
   const [partner, setPartner] = useState<PartnerConfig | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [location] = useLocation();
 
   const updatePartner = useCallback(() => {
     const detected = detectPartner();
@@ -77,28 +79,23 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
     setIsLoading(false);
   }, []);
 
+  // Re-detect partner whenever the route changes
   useEffect(() => {
-    // Use requestAnimationFrame to ensure the DOM and router are stable
-    // This prevents race conditions where detection runs before routing is complete
-    const frameId = requestAnimationFrame(() => {
-      updatePartner();
-    });
+    updatePartner();
+  }, [location, updatePartner]);
 
+  useEffect(() => {
     // Listen for URL changes (popstate for back/forward)
     const handleLocationChange = () => {
-      // Delay to ensure the URL has fully updated
       requestAnimationFrame(() => {
         updatePartner();
       });
     };
 
     window.addEventListener("popstate", handleLocationChange);
-    
-    // Also check on focus in case user returns from external link
     window.addEventListener("focus", handleLocationChange);
 
     return () => {
-      cancelAnimationFrame(frameId);
       window.removeEventListener("popstate", handleLocationChange);
       window.removeEventListener("focus", handleLocationChange);
     };
