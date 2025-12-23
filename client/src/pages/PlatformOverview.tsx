@@ -153,14 +153,6 @@ export function PlatformOverview() {
             ))}
           </div>
           
-          <div className="mt-12 text-center">
-            <Link href="/contact">
-              <Button size="lg" data-testid="button-contact-team">
-                Talk to Our Team
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-          </div>
         </div>
       </section>
     </div>

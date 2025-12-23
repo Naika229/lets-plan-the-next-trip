@@ -172,16 +172,6 @@ export function VerticalLanding() {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
-            <Link href="/contact">
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="border-primary-foreground/30 text-primary-foreground"
-                data-testid="button-cta-contact"
-              >
-                {t("verticals.bookACall")}
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
