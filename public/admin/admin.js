@@ -551,26 +551,54 @@ async function loadRevenueMetrics() {
     document.getElementById('active-subscriptions').textContent = formatNumber(metrics.activeSubscriptions);
     document.getElementById('trial-count').textContent = formatNumber(metrics.trialCount);
 
-    // Render revenue by tier
+    // Render revenue by tier using safe DOM methods
     const tierContainer = document.getElementById('revenue-by-tier');
-    tierContainer.innerHTML = `
-      <h3>Revenue by Plan</h3>
-      <div class="tier-grid">
-        ${Object.entries(metrics.revenueByTier).map(([tier, data]) => `
-          <div class="tier-card" data-testid="card-tier-${tier}">
-            <div class="tier-header">
-              <span class="tier-name">${tier.charAt(0).toUpperCase() + tier.slice(1)}</span>
-              <span class="tier-count">${data.count} partners</span>
-            </div>
-            <div class="tier-mrr">${formatCurrency(data.mrr)}/mo</div>
-          </div>
-        `).join('')}
-      </div>
-    `;
+    tierContainer.textContent = '';
+    
+    const heading = document.createElement('h3');
+    heading.textContent = 'Revenue by Plan';
+    tierContainer.appendChild(heading);
+    
+    const tierGrid = document.createElement('div');
+    tierGrid.className = 'tier-grid';
+    
+    for (const [tier, tierData] of Object.entries(metrics.revenueByTier)) {
+      const tierCard = document.createElement('div');
+      tierCard.className = 'tier-card';
+      tierCard.dataset.testid = `card-tier-${tier}`;
+      
+      const tierHeader = document.createElement('div');
+      tierHeader.className = 'tier-header';
+      
+      const tierName = document.createElement('span');
+      tierName.className = 'tier-name';
+      tierName.textContent = tier.charAt(0).toUpperCase() + tier.slice(1);
+      
+      const tierCount = document.createElement('span');
+      tierCount.className = 'tier-count';
+      tierCount.textContent = `${tierData.count} partners`;
+      
+      tierHeader.appendChild(tierName);
+      tierHeader.appendChild(tierCount);
+      
+      const tierMrr = document.createElement('div');
+      tierMrr.className = 'tier-mrr';
+      tierMrr.textContent = `${formatCurrency(tierData.mrr)}/mo`;
+      
+      tierCard.appendChild(tierHeader);
+      tierCard.appendChild(tierMrr);
+      tierGrid.appendChild(tierCard);
+    }
+    
+    tierContainer.appendChild(tierGrid);
   } catch (error) {
     console.error('Failed to load revenue metrics:', error);
-    document.getElementById('revenue-by-tier').innerHTML = 
-      '<p class="loading-text">Failed to load revenue data</p>';
+    const tierContainer = document.getElementById('revenue-by-tier');
+    tierContainer.textContent = '';
+    const errorMsg = document.createElement('p');
+    errorMsg.className = 'loading-text';
+    errorMsg.textContent = 'Failed to load revenue data';
+    tierContainer.appendChild(errorMsg);
   }
 }
 
