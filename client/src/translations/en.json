@@ -1555,7 +1555,9 @@
       "accentColor": "Accent Color",
       "previewTheme": "Preview Theme",
       "dragDrop": "Drag and drop your logo here",
-      "supportedFormats": "PNG, JPG, SVG up to 2MB"
+      "supportedFormats": "PNG, JPG, SVG up to 2MB",
+      "primary": "Primary",
+      "accent": "Accent"
     },
     "step3": {
       "title": "Experience Setup",
@@ -1605,6 +1607,10 @@
       "invalidEmail": "Please enter a valid email address",
       "subdomainTaken": "This subdomain is already taken",
       "subdomainInvalid": "Subdomain can only contain letters, numbers, and hyphens"
+    },
+    "errors": {
+      "title": "Error",
+      "publishFailed": "Could not publish tenant"
     }
   }
 }

@@ -178,8 +178,8 @@ export default function TenantOnboardingWizard({
     },
     onError: () => {
       toast({ 
-        title: "Error", 
-        description: "Could not publish tenant", 
+        title: t("wizard.errors.title"), 
+        description: t("wizard.errors.publishFailed"), 
         variant: "destructive" 
       });
     },
@@ -292,7 +292,10 @@ export default function TenantOnboardingWizard({
     <div className="space-y-6">
       <div className="space-y-2">
         <Label>{t("wizard.step2.uploadLogo")}</Label>
-        <div className="border-2 border-dashed rounded-md p-8 text-center hover-elevate cursor-pointer">
+        <div 
+          className="border-2 border-dashed rounded-md p-8 text-center hover-elevate cursor-pointer"
+          data-testid="dropzone-logo"
+        >
           <Upload className="w-10 h-10 mx-auto text-muted-foreground mb-2" />
           <p className="text-sm text-muted-foreground">{t("wizard.step2.dragDrop")}</p>
           <p className="text-xs text-muted-foreground mt-1">{t("wizard.step2.supportedFormats")}</p>
@@ -326,6 +329,7 @@ export default function TenantOnboardingWizard({
               value={data.step2.primaryColor}
               onChange={(e) => updateStep2("primaryColor", e.target.value)}
               className="flex-1"
+              data-testid="input-primary-color-hex"
             />
           </div>
         </div>
@@ -345,6 +349,7 @@ export default function TenantOnboardingWizard({
               value={data.step2.accentColor}
               onChange={(e) => updateStep2("accentColor", e.target.value)}
               className="flex-1"
+              data-testid="input-accent-color-hex"
             />
           </div>
         </div>
@@ -357,21 +362,23 @@ export default function TenantOnboardingWizard({
         <CardContent>
           <div className="flex items-center gap-4">
             {data.step2.logoUrl && (
-              <img src={data.step2.logoUrl} alt="Logo" className="w-12 h-12 object-contain rounded" />
+              <img src={data.step2.logoUrl} alt="Logo" className="w-12 h-12 object-contain rounded" data-testid="img-preview-logo" />
             )}
             <div className="flex gap-2">
               <div 
                 className="w-8 h-8 rounded-full border" 
                 style={{ backgroundColor: data.step2.primaryColor }}
-                title="Primary"
+                title={t("wizard.step2.primary")}
+                data-testid="swatch-primary-color"
               />
               <div 
                 className="w-8 h-8 rounded-full border" 
                 style={{ backgroundColor: data.step2.accentColor }}
-                title="Accent"
+                title={t("wizard.step2.accent")}
+                data-testid="swatch-accent-color"
               />
             </div>
-            <Button size="sm" style={{ backgroundColor: data.step2.primaryColor }}>
+            <Button size="sm" style={{ backgroundColor: data.step2.primaryColor }} data-testid="button-theme-preview">
               {t("preview.primaryButton")}
             </Button>
           </div>
@@ -415,13 +422,13 @@ export default function TenantOnboardingWizard({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="en">
+            <SelectItem value="en" data-testid="option-language-en">
               <div className="flex items-center gap-2">
                 <Globe className="w-4 h-4" />
                 {t("wizard.step3.languages.en")}
               </div>
             </SelectItem>
-            <SelectItem value="es">
+            <SelectItem value="es" data-testid="option-language-es">
               <div className="flex items-center gap-2">
                 <Globe className="w-4 h-4" />
                 {t("wizard.step3.languages.es")}
@@ -535,16 +542,16 @@ export default function TenantOnboardingWizard({
             </Button>
           </CardHeader>
           <CardContent className="space-y-1">
-            <p><strong>{data.step1.orgName}</strong></p>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <p data-testid="text-review-org-name"><strong>{data.step1.orgName}</strong></p>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground" data-testid="text-review-industry">
               <IndustryIcon className="w-4 h-4" />
               {t(`wizard.step1.industries.${data.step1.industry}`)}
             </div>
-            <p className="text-sm text-muted-foreground">{data.step1.contactEmail}</p>
+            <p className="text-sm text-muted-foreground" data-testid="text-review-email">{data.step1.contactEmail}</p>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card data-testid="card-review-branding">
           <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
             <CardTitle className="text-base flex items-center gap-2">
               <Palette className="w-4 h-4" />
@@ -558,17 +565,17 @@ export default function TenantOnboardingWizard({
           <CardContent>
             <div className="flex items-center gap-4">
               {data.step2.logoUrl && (
-                <img src={data.step2.logoUrl} alt="Logo" className="w-10 h-10 object-contain rounded" />
+                <img src={data.step2.logoUrl} alt="Logo" className="w-10 h-10 object-contain rounded" data-testid="img-review-logo" />
               )}
               <div className="flex gap-2">
-                <div className="w-6 h-6 rounded-full border" style={{ backgroundColor: data.step2.primaryColor }} />
-                <div className="w-6 h-6 rounded-full border" style={{ backgroundColor: data.step2.accentColor }} />
+                <div className="w-6 h-6 rounded-full border" style={{ backgroundColor: data.step2.primaryColor }} data-testid="swatch-review-primary" />
+                <div className="w-6 h-6 rounded-full border" style={{ backgroundColor: data.step2.accentColor }} data-testid="swatch-review-accent" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card data-testid="card-review-experience">
           <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
             <CardTitle className="text-base flex items-center gap-2">
               <Sparkles className="w-4 h-4" />
@@ -580,17 +587,17 @@ export default function TenantOnboardingWizard({
             </Button>
           </CardHeader>
           <CardContent className="space-y-1">
-            <p><strong>{data.step3.experienceName}</strong></p>
-            <p className="text-sm text-muted-foreground">{data.step3.experienceDescription}</p>
-            <div className="flex items-center gap-2 text-sm">
+            <p data-testid="text-review-experience-name"><strong>{data.step3.experienceName}</strong></p>
+            <p className="text-sm text-muted-foreground" data-testid="text-review-experience-desc">{data.step3.experienceDescription}</p>
+            <div className="flex items-center gap-2 text-sm" data-testid="text-review-language">
               <Globe className="w-4 h-4" />
               {t(`wizard.step3.languages.${data.step3.defaultLanguage}`)}
-              {data.step3.importSamples && <Badge variant="secondary">{t("wizard.step3.importSamples")}</Badge>}
+              {data.step3.importSamples && <Badge variant="secondary" data-testid="badge-import-samples">{t("wizard.step3.importSamples")}</Badge>}
             </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card data-testid="card-review-config">
           <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
             <CardTitle className="text-base flex items-center gap-2">
               <Settings className="w-4 h-4" />
@@ -602,13 +609,13 @@ export default function TenantOnboardingWizard({
             </Button>
           </CardHeader>
           <CardContent className="space-y-1">
-            <p><strong>{data.step4.subdomain}{t("wizard.step4.subdomainSuffix")}</strong></p>
+            <p data-testid="text-review-subdomain"><strong>{data.step4.subdomain}{t("wizard.step4.subdomainSuffix")}</strong></p>
             {data.step4.customDomain && (
-              <p className="text-sm text-muted-foreground">{data.step4.customDomain}</p>
+              <p className="text-sm text-muted-foreground" data-testid="text-review-custom-domain">{data.step4.customDomain}</p>
             )}
             <div className="flex gap-2 mt-2">
-              {data.step4.roleAccess && <Badge variant="outline">{t("wizard.step4.roleAccess")}</Badge>}
-              {data.step4.multiLocation && <Badge variant="outline">{t("wizard.step4.multiLocation")}</Badge>}
+              {data.step4.roleAccess && <Badge variant="outline" data-testid="badge-role-access">{t("wizard.step4.roleAccess")}</Badge>}
+              {data.step4.multiLocation && <Badge variant="outline" data-testid="badge-multi-location">{t("wizard.step4.multiLocation")}</Badge>}
             </div>
           </CardContent>
         </Card>

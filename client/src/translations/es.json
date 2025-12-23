@@ -1555,7 +1555,9 @@
       "accentColor": "Color de Acento",
       "previewTheme": "Vista Previa del Tema",
       "dragDrop": "Arrastra y suelta tu logo aqui",
-      "supportedFormats": "PNG, JPG, SVG hasta 2MB"
+      "supportedFormats": "PNG, JPG, SVG hasta 2MB",
+      "primary": "Primario",
+      "accent": "Acento"
     },
     "step3": {
       "title": "Configuracion de Experiencia",
@@ -1605,6 +1607,10 @@
       "invalidEmail": "Por favor ingresa un correo valido",
       "subdomainTaken": "Este subdominio ya esta en uso",
       "subdomainInvalid": "El subdominio solo puede contener letras, numeros y guiones"
+    },
+    "errors": {
+      "title": "Error",
+      "publishFailed": "No se pudo publicar el inquilino"
     }
   }
 }
