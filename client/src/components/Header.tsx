@@ -177,6 +177,18 @@ export function Header() {
           </NavigationMenu>
 
           <div className="flex items-center gap-1 sm:gap-2">
+            <Link href="/plan">
+              <Button 
+                size="sm" 
+                variant="default"
+                className="hidden sm:flex"
+                data-testid="button-plan-trip"
+              >
+                <Plane className="h-4 w-4 mr-1" />
+                {language === "es" ? "Planificar" : "Plan a Trip"}
+              </Button>
+            </Link>
+            
             <div className="flex items-center border rounded-md overflow-hidden" data-testid="language-toggle">
               <Button
                 variant={language === "en" ? "default" : "ghost"}
