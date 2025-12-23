@@ -714,14 +714,14 @@ async function loadScalingMetrics() {
     if (statusData.scaling?.instances && statusData.scaling.instances.length > 0) {
       nodesList.innerHTML = statusData.scaling.instances.map(instance => `
         <div class="node-card">
-          <div class="node-status status-${instance.status}">${instance.status}</div>
+          <div class="node-status status-${escapeHtml(instance.status)}">${escapeHtml(instance.status)}</div>
           <div class="node-info">
-            <span class="node-id">${instance.id}</span>
-            <span class="node-region">${instance.region}</span>
+            <span class="node-id">${escapeHtml(instance.id)}</span>
+            <span class="node-region">${escapeHtml(instance.region)}</span>
           </div>
           <div class="node-health">
             <span class="health-label">Last Check:</span>
-            <span>${new Date(instance.lastHealthCheck).toLocaleTimeString()}</span>
+            <span>${escapeHtml(new Date(instance.lastHealthCheck).toLocaleTimeString())}</span>
           </div>
         </div>
       `).join('');
@@ -730,12 +730,12 @@ async function loadScalingMetrics() {
         <div class="node-card">
           <div class="node-status status-healthy">healthy</div>
           <div class="node-info">
-            <span class="node-id">${statusData.instance?.id || 'primary'}</span>
+            <span class="node-id">${escapeHtml(statusData.instance?.id || 'primary')}</span>
             <span class="node-region">Single Instance</span>
           </div>
           <div class="node-health">
             <span class="health-label">Uptime:</span>
-            <span>${statusData.instance?.uptimeFormatted || '--'}</span>
+            <span>${escapeHtml(statusData.instance?.uptimeFormatted || '--')}</span>
           </div>
         </div>
       `;
