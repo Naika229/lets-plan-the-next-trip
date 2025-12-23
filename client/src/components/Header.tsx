@@ -154,13 +154,16 @@ export function Header() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2" data-testid="link-home">
-              <img 
-                src="/logo.png" 
-                alt={t("brand.name")} 
-                className="h-8 w-8 sm:h-9 sm:w-9 shrink-0"
-              />
-              <span className="font-serif text-sm sm:text-lg font-semibold tracking-tight leading-tight truncate">
+            <Link href="/" className="flex items-center gap-3" data-testid="link-home">
+              <div className="relative">
+                <div className="absolute inset-0 bg-primary/20 rounded-full blur-sm" />
+                <img 
+                  src="/logo.png" 
+                  alt={t("brand.name")} 
+                  className="relative h-10 w-10 sm:h-12 sm:w-12 shrink-0 drop-shadow-md"
+                />
+              </div>
+              <span className="font-serif text-base sm:text-xl font-bold tracking-tight leading-tight truncate">
                 {t("brand.name")}
               </span>
             </Link>

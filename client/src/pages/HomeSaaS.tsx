@@ -119,6 +119,18 @@ export function HomeSaaS() {
         </div>
         
         <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
+          <div className="flex justify-center mb-8">
+            <div className="relative">
+              <div className="absolute inset-0 bg-primary/30 rounded-full blur-xl scale-150" />
+              <img 
+                src="/logo.png" 
+                alt="Plan The Next Trip" 
+                className="relative h-24 w-24 sm:h-32 sm:w-32 drop-shadow-lg"
+                data-testid="hero-logo"
+              />
+            </div>
+          </div>
+          
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-2 mb-8">
             <Sparkles className="h-4 w-4 text-primary" />
             <span className="text-sm font-medium">{t("homeSaas.badge")}</span>
