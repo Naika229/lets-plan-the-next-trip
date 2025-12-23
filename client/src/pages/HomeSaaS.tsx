@@ -24,6 +24,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { Languages } from "lucide-react";
 
 const verticalIcons = [Plane, Calendar, Building2, Tent, Ship];
 const verticalKeys = [
@@ -41,7 +42,7 @@ const valuePropIcons = [Zap, Users, Shield];
 const valuePropKeys = ["launchFast", "builtForTeams", "enterpriseReliability"];
 
 export function HomeSaaS() {
-  const { t } = useLanguage();
+  const { t, language, setLanguage } = useLanguage();
 
   const capabilities = [
     t("homeSaas.capabilities.0"),
@@ -184,9 +185,30 @@ export function HomeSaaS() {
           <h2 className="font-serif text-5xl font-bold mb-5" data-testid="section-partners-title">
             {t("homeSaas.partnersShowcase.title")}
           </h2>
-          <p className="text-xl opacity-90">
+          <p className="text-xl opacity-90 mb-8">
             {t("homeSaas.partnersShowcase.subtitle")}
           </p>
+          
+          <div className="inline-flex gap-2 bg-white/10 rounded-full p-1" data-testid="language-toggle">
+            <button
+              onClick={() => setLanguage("en")}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                language === "en" ? "bg-white text-[#0052cc]" : "text-white/80 hover:text-white"
+              }`}
+              data-testid="button-lang-en"
+            >
+              English
+            </button>
+            <button
+              onClick={() => setLanguage("es")}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                language === "es" ? "bg-white text-[#0052cc]" : "text-white/80 hover:text-white"
+              }`}
+              data-testid="button-lang-es"
+            >
+              Español
+            </button>
+          </div>
         </div>
       </section>
       
