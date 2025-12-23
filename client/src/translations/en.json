@@ -334,6 +334,54 @@
     "closingText": "Join leading organizations using our platform to create memorable, scalable experiences for their guests and participants.",
     "contactUs": "Get in Touch"
   },
+  "solutions": {
+    "title": "Solutions for every type of organization",
+    "subtitle": "Our multi-tenant, white-label platform helps organizations deliver interactive, bilingual experiences to guests, travelers, attendees, students, and visitors.",
+    "airports": {
+      "title": "Airports",
+      "description": "Help travelers navigate terminals, layovers, and local attractions with AI-powered, bilingual experiences accessible through QR codes or digital signage.",
+      "point1": "Guide travelers through terminals and services",
+      "point2": "Offer curated layover routes",
+      "point3": "Provide bilingual local recommendations",
+      "point4": "No app required"
+    },
+    "hotels": {
+      "title": "Hotels & Rentals",
+      "description": "Give guests a digital concierge that showcases local routes, dining, attractions, and personalized recommendations — all branded to your property.",
+      "point1": "Branded guest experiences",
+      "point2": "Local routes and recommendations",
+      "point3": "QR access in rooms",
+      "point4": "Multi-language support"
+    },
+    "events": {
+      "title": "Events & Conferences",
+      "description": "Create shared journeys for attendees with schedules, maps, routes, and group coordination — all synced across devices.",
+      "point1": "Shared attendee itineraries",
+      "point2": "Real-time updates",
+      "point3": "Group coordination tools",
+      "point4": "Multi-device access"
+    },
+    "schools": {
+      "title": "Schools & Universities",
+      "description": "Support student programs, field trips, and campus experiences with curated routes and shared journeys for groups and cohorts.",
+      "point1": "Group-based experiences",
+      "point2": "Campus and city routes",
+      "point3": "Bilingual support",
+      "point4": "Easy for staff to manage"
+    },
+    "cities": {
+      "title": "Cities & Tourism Programs",
+      "description": "Empower visitors to explore your city with curated routes, cultural highlights, and local business recommendations — all accessible via QR codes.",
+      "point1": "Curated city routes",
+      "point2": "Local business promotion",
+      "point3": "QR-based exploration",
+      "point4": "Multi-language support"
+    },
+    "cta": {
+      "title": "See how organizations use the platform",
+      "button": "Open Example Experience"
+    }
+  },
   "demo": {
     "headline": "See the Platform in Action",
     "subheadline": "Get a personalized walkthrough of Plan The Next Trip. See how leading organizations use our platform to create unforgettable experiences for their guests and attendees.",

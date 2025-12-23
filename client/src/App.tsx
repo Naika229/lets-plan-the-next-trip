@@ -23,6 +23,7 @@ import { PlatformOverview } from "@/pages/PlatformOverview";
 import { PlatformFeature } from "@/pages/PlatformFeature";
 import { AIFeatures } from "@/pages/AIFeatures";
 import { VerticalLanding } from "@/pages/VerticalLanding";
+import { Solutions } from "@/pages/Solutions";
 import { Plan } from "@/pages/Plan";
 import { Destinations } from "@/pages/Destinations";
 import { Inspiration } from "@/pages/Inspiration";
@@ -117,6 +118,7 @@ function Router() {
       <Route path="/platform/:feature" component={PlatformFeature} />
       <Route path="/platform" component={PlatformOverview} />
       <Route path="/ai-features" component={AIFeatures} />
+      <Route path="/solutions" component={Solutions} />
       <Route path="/solutions/:vertical" component={VerticalLanding} />
       <Route path="/admin" component={Admin} />
       <Route path="/analytics" component={Analytics} />

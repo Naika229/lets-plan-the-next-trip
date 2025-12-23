@@ -1,0 +1,208 @@
+Update the entire Solutions page so it clearly presents the platform as a multi-tenant, white-label SaaS infrastructure for organizations. Remove all consumer-facing travel language and replace it with enterprise-ready vertical solutions.
+
+-----------------------------------------
+PAGE STRUCTURE
+-----------------------------------------
+
+Replace the existing Solutions page content with the following structure:
+
+1. Page Title + Subtitle
+2. Vertical Cards (Airports, Hotels, Events, Schools, Cities)
+3. CTA Section
+
+-----------------------------------------
+TEXT CONTENT TO USE
+-----------------------------------------
+
+PAGE TITLE:
+Solutions for every type of organization
+
+SUBTITLE:
+Our multi-tenant, white-label platform helps organizations deliver interactive, bilingual experiences to guests, travelers, attendees, students, and visitors.
+
+-----------------------------------------
+VERTICAL 1 — Airports
+-----------------------------------------
+Title:
+Airports
+
+Description:
+Help travelers navigate terminals, layovers, and local attractions with AI-powered, bilingual experiences accessible through QR codes or digital signage.
+
+Bullet Points:
+- Guide travelers through terminals and services
+- Offer curated layover routes
+- Provide bilingual local recommendations
+- No app required
+
+-----------------------------------------
+VERTICAL 2 — Hotels & Rentals
+-----------------------------------------
+Title:
+Hotels & Rentals
+
+Description:
+Give guests a digital concierge that showcases local routes, dining, attractions, and personalized recommendations — all branded to your property.
+
+Bullet Points:
+- Branded guest experiences
+- Local routes and recommendations
+- QR access in rooms
+- Multi-language support
+
+-----------------------------------------
+VERTICAL 3 — Events & Conferences
+-----------------------------------------
+Title:
+Events & Conferences
+
+Description:
+Create shared journeys for attendees with schedules, maps, routes, and group coordination — all synced across devices.
+
+Bullet Points:
+- Shared attendee itineraries
+- Real-time updates
+- Group coordination tools
+- Multi-device access
+
+-----------------------------------------
+VERTICAL 4 — Schools & Universities
+-----------------------------------------
+Title:
+Schools & Universities
+
+Description:
+Support student programs, field trips, and campus experiences with curated routes and shared journeys for groups and cohorts.
+
+Bullet Points:
+- Group-based experiences
+- Campus and city routes
+- Bilingual support
+- Easy for staff to manage
+
+-----------------------------------------
+VERTICAL 5 — Cities & Tourism Programs
+-----------------------------------------
+Title:
+Cities & Tourism Programs
+
+Description:
+Empower visitors to explore your city with curated routes, cultural highlights, and local business recommendations — all accessible via QR codes.
+
+Bullet Points:
+- Curated city routes
+- Local business promotion
+- QR-based exploration
+- Multi-language support
+
+-----------------------------------------
+CTA SECTION
+-----------------------------------------
+
+Headline:
+See how organizations use the platform
+
+CTA Button:
+Open Example Experience
+
+-----------------------------------------
+TRANSLATION KEYS TO ADD
+-----------------------------------------
+
+EN:
+"solutions.title": "Solutions for every type of organization",
+"solutions.subtitle": "Our multi-tenant, white-label platform helps organizations deliver interactive, bilingual experiences to guests, travelers, attendees, students, and visitors.",
+
+"solutions.airports.title": "Airports",
+"solutions.airports.description": "Help travelers navigate terminals, layovers, and local attractions with AI-powered, bilingual experiences accessible through QR codes or digital signage.",
+"solutions.airports.point1": "Guide travelers through terminals and services",
+"solutions.airports.point2": "Offer curated layover routes",
+"solutions.airports.point3": "Provide bilingual local recommendations",
+"solutions.airports.point4": "No app required",
+
+"solutions.hotels.title": "Hotels & Rentals",
+"solutions.hotels.description": "Give guests a digital concierge that showcases local routes, dining, attractions, and personalized recommendations — all branded to your property.",
+"solutions.hotels.point1": "Branded guest experiences",
+"solutions.hotels.point2": "Local routes and recommendations",
+"solutions.hotels.point3": "QR access in rooms",
+"solutions.hotels.point4": "Multi-language support",
+
+"solutions.events.title": "Events & Conferences",
+"solutions.events.description": "Create shared journeys for attendees with schedules, maps, routes, and group coordination — all synced across devices.",
+"solutions.events.point1": "Shared attendee itineraries",
+"solutions.events.point2": "Real-time updates",
+"solutions.events.point3": "Group coordination tools",
+"solutions.events.point4": "Multi-device access",
+
+"solutions.schools.title": "Schools & Universities",
+"solutions.schools.description": "Support student programs, field trips, and campus experiences with curated routes and shared journeys for groups and cohorts.",
+"solutions.schools.point1": "Group-based experiences",
+"solutions.schools.point2": "Campus and city routes",
+"solutions.schools.point3": "Bilingual support",
+"solutions.schools.point4": "Easy for staff to manage",
+
+"solutions.cities.title": "Cities & Tourism Programs",
+"solutions.cities.description": "Empower visitors to explore your city with curated routes, cultural highlights, and local business recommendations — all accessible via QR codes.",
+"solutions.cities.point1": "Curated city routes",
+"solutions.cities.point2": "Local business promotion",
+"solutions.cities.point3": "QR-based exploration",
+"solutions.cities.point4": "Multi-language support",
+
+"solutions.cta.title": "See how organizations use the platform",
+"solutions.cta.button": "Open Example Experience"
+
+ES:
+"solutions.title": "Soluciones para todo tipo de organización",
+"solutions.subtitle": "Nuestra plataforma multiinquilino y de marca blanca ayuda a las organizaciones a ofrecer experiencias interactivas y bilingües a huéspedes, viajeros, asistentes, estudiantes y visitantes.",
+
+"solutions.airports.title": "Aeropuertos",
+"solutions.airports.description": "Ayuda a los viajeros a navegar terminales, escalas y atracciones locales con experiencias bilingües impulsadas por IA, accesibles mediante códigos QR o señalización digital.",
+"solutions.airports.point1": "Guía a los viajeros por terminales y servicios",
+"solutions.airports.point2": "Ofrece rutas curadas para escalas",
+"solutions.airports.point3": "Recomendaciones locales bilingües",
+"solutions.airports.point4": "No requiere aplicación",
+
+"solutions.hotels.title": "Hoteles y Rentas",
+"solutions.hotels.description": "Ofrece a los huéspedes un concierge digital con rutas locales, gastronomía, atracciones y recomendaciones personalizadas — todo con la marca de tu propiedad.",
+"solutions.hotels.point1": "Experiencias con marca",
+"solutions.hotels.point2": "Rutas y recomendaciones locales",
+"solutions.hotels.point3": "Acceso por QR en habitaciones",
+"solutions.hotels.point4": "Soporte multilingüe",
+
+"solutions.events.title": "Eventos y Conferencias",
+"solutions.events.description": "Crea viajes compartidos para asistentes con horarios, mapas, rutas y herramientas de coordinación grupal — todo sincronizado entre dispositivos.",
+"solutions.events.point1": "Itinerarios compartidos",
+"solutions.events.point2": "Actualizaciones en tiempo real",
+"solutions.events.point3": "Herramientas de coordinación grupal",
+"solutions.events.point4": "Acceso multidispositivo",
+
+"solutions.schools.title": "Escuelas y Universidades",
+"solutions.schools.description": "Apoya programas estudiantiles, excursiones y experiencias en campus con rutas curadas y viajes compartidos para grupos y cohortes.",
+"solutions.schools.point1": "Experiencias grupales",
+"solutions.schools.point2": "Rutas por campus y ciudad",
+"solutions.schools.point3": "Soporte bilingüe",
+"solutions.schools.point4": "Fácil de gestionar para el personal",
+
+"solutions.cities.title": "Ciudades y Programas de Turismo",
+"solutions.cities.description": "Permite que los visitantes exploren tu ciudad con rutas curadas, puntos culturales y recomendaciones de negocios locales — todo accesible mediante códigos QR.",
+"solutions.cities.point1": "Rutas curadas por la ciudad",
+"solutions.cities.point2": "Promoción de negocios locales",
+"solutions.cities.point3": "Exploración mediante QR",
+"solutions.cities.point4": "Soporte multilingüe",
+
+"solutions.cta.title": "Descubre cómo las organizaciones usan la plataforma",
+"solutions.cta.button": "Abrir experiencia de ejemplo"
+
+-----------------------------------------
+IMPLEMENTATION INSTRUCTIONS
+-----------------------------------------
+
+1. Replace all existing Solutions page content with the new structure.
+2. Use the translation keys exactly as provided.
+3. Ensure the language toggle switches the entire page.
+4. Keep all existing layout and styling classes.
+5. Ensure the CTA button links to: /example-experience
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------

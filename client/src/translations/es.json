@@ -334,6 +334,54 @@
     "closingText": "Unete a las organizaciones lideres que usan nuestra plataforma para crear experiencias memorables y escalables para sus huespedes y participantes.",
     "contactUs": "Contactanos"
   },
+  "solutions": {
+    "title": "Soluciones para todo tipo de organizacion",
+    "subtitle": "Nuestra plataforma multiinquilino y de marca blanca ayuda a las organizaciones a ofrecer experiencias interactivas y bilingues a huespedes, viajeros, asistentes, estudiantes y visitantes.",
+    "airports": {
+      "title": "Aeropuertos",
+      "description": "Ayuda a los viajeros a navegar terminales, escalas y atracciones locales con experiencias bilingues impulsadas por IA, accesibles mediante codigos QR o senalizacion digital.",
+      "point1": "Guia a los viajeros por terminales y servicios",
+      "point2": "Ofrece rutas curadas para escalas",
+      "point3": "Recomendaciones locales bilingues",
+      "point4": "No requiere aplicacion"
+    },
+    "hotels": {
+      "title": "Hoteles y Rentas",
+      "description": "Ofrece a los huespedes un concierge digital con rutas locales, gastronomia, atracciones y recomendaciones personalizadas — todo con la marca de tu propiedad.",
+      "point1": "Experiencias con marca",
+      "point2": "Rutas y recomendaciones locales",
+      "point3": "Acceso por QR en habitaciones",
+      "point4": "Soporte multilingue"
+    },
+    "events": {
+      "title": "Eventos y Conferencias",
+      "description": "Crea viajes compartidos para asistentes con horarios, mapas, rutas y herramientas de coordinacion grupal — todo sincronizado entre dispositivos.",
+      "point1": "Itinerarios compartidos",
+      "point2": "Actualizaciones en tiempo real",
+      "point3": "Herramientas de coordinacion grupal",
+      "point4": "Acceso multidispositivo"
+    },
+    "schools": {
+      "title": "Escuelas y Universidades",
+      "description": "Apoya programas estudiantiles, excursiones y experiencias en campus con rutas curadas y viajes compartidos para grupos y cohortes.",
+      "point1": "Experiencias grupales",
+      "point2": "Rutas por campus y ciudad",
+      "point3": "Soporte bilingue",
+      "point4": "Facil de gestionar para el personal"
+    },
+    "cities": {
+      "title": "Ciudades y Programas de Turismo",
+      "description": "Permite que los visitantes exploren tu ciudad con rutas curadas, puntos culturales y recomendaciones de negocios locales — todo accesible mediante codigos QR.",
+      "point1": "Rutas curadas por la ciudad",
+      "point2": "Promocion de negocios locales",
+      "point3": "Exploracion mediante QR",
+      "point4": "Soporte multilingue"
+    },
+    "cta": {
+      "title": "Descubre como las organizaciones usan la plataforma",
+      "button": "Abrir experiencia de ejemplo"
+    }
+  },
   "demo": {
     "headline": "Mira la Plataforma en Accion",
     "subheadline": "Obtén un recorrido personalizado de Plan The Next Trip. Descubre como las organizaciones lideres usan nuestra plataforma para crear experiencias inolvidables para sus huespedes y asistentes.",
