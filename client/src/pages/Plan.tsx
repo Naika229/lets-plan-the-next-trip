@@ -56,6 +56,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { type TripPreferences, type TripPlan, type ItineraryDay, type Activity as SchemaActivity, type WeatherDay } from "@shared/schema";
 import { formatTime12Hour } from "@/lib/formatTime";
+import { RouteOptimizer } from "@/components/RouteOptimizer";
 
 type PlanningStep = "preferences" | "results";
 
@@ -1081,6 +1082,68 @@ export function Plan() {
     toast({ title: t("plan.activityRemoved") });
   };
 
+  const getAllStopsForOptimization = useCallback(() => {
+    if (!tripPlan) return [];
+    
+    const allStops: Array<{
+      id: string;
+      title: string;
+      location: string;
+      description?: string;
+      duration: string;
+      type: string;
+      time?: string;
+    }> = [];
+
+    tripPlan.itinerary.forEach(day => {
+      day.activities.forEach(activity => {
+        allStops.push({
+          id: activity.id,
+          title: activity.title,
+          location: activity.location,
+          description: activity.description,
+          duration: activity.duration,
+          type: activity.type,
+          time: activity.time,
+        });
+      });
+    });
+
+    return allStops;
+  }, [tripPlan]);
+
+  const handleApplyOptimization = useCallback((optimizedStops: Array<{
+    id: string;
+    title: string;
+    location: string;
+    description?: string;
+    duration: string;
+    type: string;
+    order: number;
+    estimatedArrival: string;
+    travelTimeFromPrevious?: string;
+  }>) => {
+    if (!tripPlan) return;
+
+    const updatedItinerary = tripPlan.itinerary.map(day => {
+      const updatedActivities = day.activities.map(activity => {
+        const optimized = optimizedStops.find(s => s.id === activity.id);
+        if (optimized) {
+          return { ...activity, time: optimized.estimatedArrival };
+        }
+        return activity;
+      }).sort((a, b) => a.time.localeCompare(b.time));
+      
+      return { ...day, activities: updatedActivities };
+    });
+
+    setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
+    toast({ 
+      title: t("ai.optimize.routeOptimized") || "Route optimized!",
+      description: t("ai.optimize.stopsReordered") || "Your stops have been reordered for the most efficient route."
+    });
+  }, [tripPlan, toast, t]);
+
   const handleDownload = () => {
     if (!tripPlan) return;
     
@@ -1367,6 +1430,16 @@ export function Plan() {
             <WeatherWidget weather={weatherData} destination={tripPlan.preferences.destination} />
           ) : null}
         </div>
+
+        {/* Route Optimizer */}
+        {getAllStopsForOptimization().length >= 2 && (
+          <div className="mb-6">
+            <RouteOptimizer
+              stops={getAllStopsForOptimization()}
+              onApplyOptimization={handleApplyOptimization}
+            />
+          </div>
+        )}
 
         {/* Days */}
         <div className="space-y-4">
