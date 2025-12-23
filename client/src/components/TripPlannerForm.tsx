@@ -288,12 +288,23 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                       }}
                       onFocus={() => setShowDestinationSuggestions(true)}
                       onBlur={() => setTimeout(() => setShowDestinationSuggestions(false), 200)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && destinationSearch.trim()) {
+                          e.preventDefault();
+                          if (filteredDestinations.length > 0) {
+                            const dest = filteredDestinations[0];
+                            addDestination(`${dest.city}, ${dest.country}`, dest.city, dest.country);
+                          } else {
+                            addDestination(destinationSearch.trim());
+                          }
+                        }
+                      }}
                       disabled={destinations.length >= 5}
                       data-testid="input-destination"
                     />
-                    {showDestinationSuggestions && destinationSearch && filteredDestinations.length > 0 && (
+                    {showDestinationSuggestions && destinationSearch && (
                       <div className="absolute z-10 mt-1 w-full max-h-64 overflow-y-auto rounded-md border border-border bg-popover p-1 shadow-lg">
-                        {filteredDestinations.slice(0, 10).map((dest) => (
+                        {filteredDestinations.slice(0, 8).map((dest) => (
                           <button
                             key={`${dest.code}-${dest.city}`}
                             type="button"
@@ -307,6 +318,16 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                             <span className="ml-2 text-xs text-muted-foreground">({dest.code})</span>
                           </button>
                         ))}
+                        <button
+                          type="button"
+                          className="w-full rounded-sm px-3 py-2 text-left text-sm hover-elevate border-t border-border mt-1 pt-2"
+                          onClick={() => addDestination(destinationSearch.trim())}
+                          data-testid="destination-option-custom"
+                        >
+                          <Plus className="mr-2 inline h-3 w-3" />
+                          <span className="font-medium">Add "{destinationSearch.trim()}"</span>
+                          <span className="text-muted-foreground ml-2">(custom)</span>
+                        </button>
                       </div>
                     )}
                   </div>
