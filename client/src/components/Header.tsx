@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/lib/theme-context";
-import { Moon, Sun, Menu, X, ChevronDown, Plane, Building, Calendar, GraduationCap, MapPin, Bot, Layers, Globe, Languages, QrCode, BarChart3 } from "lucide-react";
+import { Moon, Sun, Menu, X, ChevronDown, Plane, Building, Calendar, GraduationCap, MapPin, Bot, Layers, Globe, Languages, QrCode, BarChart3, ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import {
   NavigationMenu,
@@ -12,12 +12,14 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { usePartner } from "@/contexts/PartnerContext";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
   const { language, setLanguage, t } = useLanguage();
-  const [location] = useLocation();
+  const { partner, isPartnerSite } = usePartner();
+  const [location, setLocation] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const platformItems = [
@@ -44,6 +46,119 @@ export function Header() {
     { href: "/for-partners#use-cases", label: t("nav.partnersMenu.useCases") },
     { href: "/partner-login", label: t("nav.partnersMenu.partnerLogin") },
   ];
+
+  const partnerHomeUrl = partner ? `/partner/${partner.subdomain}` : "/";
+  const partnerPlanUrl = partner ? `/partner/${partner.subdomain}/plan` : "/plan";
+
+  if (isPartnerSite && partner) {
+    return (
+      <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="flex h-16 items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Link href={partnerHomeUrl} className="flex items-center gap-2" data-testid="link-partner-home">
+                {partner.branding?.logoUrl ? (
+                  <img 
+                    src={partner.branding.logoUrl} 
+                    alt={partner.name} 
+                    className="h-8 sm:h-10 max-w-[140px] object-contain"
+                  />
+                ) : (
+                  <span className="font-serif text-sm sm:text-lg font-semibold tracking-tight leading-tight truncate">
+                    {partner.name}
+                  </span>
+                )}
+              </Link>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <div className="flex items-center border rounded-md overflow-hidden">
+                <button
+                  onClick={() => setLanguage("en")}
+                  className={cn(
+                    "px-2 py-1 text-xs font-medium transition-colors",
+                    language === "en" 
+                      ? "bg-primary text-primary-foreground" 
+                      : "bg-background hover:bg-muted"
+                  )}
+                  data-testid="button-language-en"
+                >
+                  EN
+                </button>
+                <button
+                  onClick={() => setLanguage("es")}
+                  className={cn(
+                    "px-2 py-1 text-xs font-medium transition-colors",
+                    language === "es" 
+                      ? "bg-primary text-primary-foreground" 
+                      : "bg-background hover:bg-muted"
+                  )}
+                  data-testid="button-language-es"
+                >
+                  ES
+                </button>
+              </div>
+
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={toggleTheme}
+                aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+                data-testid="button-theme-toggle"
+              >
+                {theme === "light" ? (
+                  <Moon className="h-5 w-5" />
+                ) : (
+                  <Sun className="h-5 w-5" />
+                )}
+              </Button>
+
+              <Button
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label="Toggle menu"
+                data-testid="button-mobile-menu"
+              >
+                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </Button>
+            </div>
+          </div>
+
+          {mobileMenuOpen && (
+            <nav className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-50 shadow-lg" role="navigation">
+              <div className="flex flex-col gap-2 px-4">
+                <Link 
+                  href={partnerPlanUrl}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 py-3 px-4 bg-primary text-primary-foreground rounded-md font-medium"
+                  data-testid="mobile-nav-plan-trip"
+                >
+                  <Plane className="h-4 w-4" />
+                  {language === "es" ? "Planificar un Viaje" : "Plan a Trip"}
+                </Link>
+                <Link 
+                  href={`${partnerHomeUrl}/destinations`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2 text-sm hover-elevate rounded-md px-2"
+                >
+                  {language === "es" ? "Destinos" : "Destinations"}
+                </Link>
+                <Link 
+                  href={`${partnerHomeUrl}/my-trips`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2 text-sm hover-elevate rounded-md px-2"
+                >
+                  {language === "es" ? "Mis Viajes" : "My Trips"}
+                </Link>
+              </div>
+            </nav>
+          )}
+        </div>
+      </header>
+    );
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
