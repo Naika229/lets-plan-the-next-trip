@@ -1444,45 +1444,49 @@ export function Plan() {
             <PersonalizationEngine
               stops={getAllStopsForOptimization()}
               onApplyPersonalization={(personalizedStops) => {
-                const updatedItinerary = tripPlan.itinerary.map((day, dayIndex) => {
-                  const dayStops = personalizedStops.filter((_, i) => 
-                    Math.floor(i / Math.max(1, Math.ceil(personalizedStops.length / tripPlan.itinerary.length))) === dayIndex
-                  );
-                  if (dayStops.length === 0) return day;
-                  return {
-                    ...day,
-                    activities: dayStops.map((stop) => ({
-                      id: stop.id,
-                      title: stop.title,
-                      description: stop.description || "",
-                      type: stop.type as SchemaActivity["type"],
-                      time: stop.estimatedArrival || stop.time || "09:00",
-                      duration: stop.duration,
-                      location: stop.location,
-                    })),
-                  };
+                setTripPlan((prev) => {
+                  const updatedItinerary = prev.itinerary.map((day, dayIndex) => {
+                    const dayStops = personalizedStops.filter((_, i) => 
+                      Math.floor(i / Math.max(1, Math.ceil(personalizedStops.length / prev.itinerary.length))) === dayIndex
+                    );
+                    if (dayStops.length === 0) return day;
+                    return {
+                      ...day,
+                      activities: dayStops.map((stop) => ({
+                        id: stop.id,
+                        title: stop.title,
+                        description: stop.description || "",
+                        type: stop.type as SchemaActivity["type"],
+                        time: stop.estimatedArrival || stop.time || "09:00",
+                        duration: stop.duration,
+                        location: stop.location,
+                      })),
+                    };
+                  });
+                  return { ...prev, itinerary: updatedItinerary };
                 });
-                setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
               }}
               onAddRecommendation={(rec) => {
-                const firstDay = tripPlan.itinerary[0];
-                if (!firstDay) return;
-                const newActivity: SchemaActivity = {
-                  id: `rec-${Date.now()}`,
-                  title: language === "es" ? rec.titleEs : rec.title,
-                  description: language === "es" ? rec.descriptionEs : rec.description,
-                  type: rec.type as SchemaActivity["type"],
-                  time: "12:00",
-                  duration: rec.duration,
-                  location: rec.location,
-                };
-                const updatedDay = {
-                  ...firstDay,
-                  activities: [...firstDay.activities, newActivity],
-                };
-                setTripPlan({
-                  ...tripPlan,
-                  itinerary: tripPlan.itinerary.map((d) => (d.day === 1 ? updatedDay : d)),
+                setTripPlan((prev) => {
+                  const firstDay = prev.itinerary[0];
+                  if (!firstDay) return prev;
+                  const newActivity: SchemaActivity = {
+                    id: `rec-${Date.now()}`,
+                    title: language === "es" ? rec.titleEs : rec.title,
+                    description: language === "es" ? rec.descriptionEs : rec.description,
+                    type: rec.type as SchemaActivity["type"],
+                    time: "12:00",
+                    duration: rec.duration,
+                    location: rec.location,
+                  };
+                  const updatedDay = {
+                    ...firstDay,
+                    activities: [...firstDay.activities, newActivity],
+                  };
+                  return {
+                    ...prev,
+                    itinerary: prev.itinerary.map((d) => (d.day === 1 ? updatedDay : d)),
+                  };
                 });
               }}
             />
