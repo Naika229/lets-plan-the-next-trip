@@ -51,14 +51,6 @@ export function HomeSaaS() {
     t("homeSaas.capabilities.7"),
   ];
 
-  const trustSignals = [
-    t("homeSaas.trustSignals.0"),
-    t("homeSaas.trustSignals.1"),
-    t("homeSaas.trustSignals.2"),
-    t("homeSaas.trustSignals.3"),
-    t("homeSaas.trustSignals.4"),
-  ];
-
   return (
     <div className="flex min-h-screen flex-col">
       <section className="relative flex min-h-[85vh] items-center justify-center overflow-hidden bg-gradient-to-br from-background via-background to-muted">
@@ -207,32 +199,6 @@ export function HomeSaaS() {
                 </Card>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 px-6 bg-muted/30">
-        <div className="mx-auto max-w-4xl">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-trust-title">
-              {t("homeSaas.trustTitle")}
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              {t("homeSaas.trustSubtitle")}
-            </p>
-          </div>
-          
-          <div className="flex flex-col items-center gap-4">
-            {trustSignals.map((signal, index) => (
-              <div 
-                key={index} 
-                className="flex items-center gap-3 px-6 py-3 rounded-full bg-background border"
-                data-testid={`trust-signal-${index}`}
-              >
-                <Shield className="h-5 w-5 text-primary shrink-0" />
-                <span className="font-medium">{signal}</span>
-              </div>
-            ))}
           </div>
         </div>
       </section>
