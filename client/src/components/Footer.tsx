@@ -45,28 +45,28 @@ export function Footer() {
               className="text-muted-foreground hover:text-foreground transition-colors"
               data-testid="footer-link-destinations"
             >
-              {t.nav.destinations}
+              {t("nav.destinations")}
             </Link>
             <Link 
               href={getPartnerPath("/inspiration")} 
               className="text-muted-foreground hover:text-foreground transition-colors"
               data-testid="footer-link-inspiration"
             >
-              {t.nav.inspiration}
+              {t("nav.inspiration")}
             </Link>
             <Link 
               href={getPartnerPath("/contact")} 
               className="text-muted-foreground hover:text-foreground transition-colors"
               data-testid="footer-link-advertise"
             >
-              {t.footer.partner}
+              {t("footer.partner")}
             </Link>
             <button 
               onClick={() => setShowTerms(true)}
               className="text-muted-foreground hover:text-foreground transition-colors underline"
               data-testid="footer-link-terms"
             >
-              {t.footer.terms}
+              {t("footer.terms")}
             </button>
             <a 
               href="/sitemap.xml" 
@@ -82,7 +82,7 @@ export function Footer() {
           {isPartnerSite && partner ? (
             <div className="text-center space-y-2">
               <p className="text-xs text-muted-foreground">
-                {t.footer.licensedTo}{" "}
+                {t("footer.licensedTo")}{" "}
                 {partner.websiteUrl ? (
                   <a 
                     href={partner.websiteUrl}
@@ -99,18 +99,17 @@ export function Footer() {
                 )}
               </p>
               <p className="text-xs text-muted-foreground">
-                {t.footer.poweredBy} Amo Properties LLC - {t.footer.licensedUse}
+                {t("footer.poweredBy")} Amo Properties LLC - {t("footer.licensedUse")}
               </p>
             </div>
           ) : (
             <p className="text-xs text-muted-foreground leading-relaxed text-center max-w-2xl mx-auto">
-              2025 Amo Properties LLC - {t.footer.allRights}
+              2025 Amo Properties LLC - {t("footer.allRights")}
             </p>
           )}
         </div>
       </div>
 
-      {/* Terms of Use Modal */}
       <Dialog open={showTerms} onOpenChange={setShowTerms}>
         <DialogContent className="max-w-2xl max-h-[80vh]">
           <DialogHeader>
@@ -165,7 +164,7 @@ export function Footer() {
           </ScrollArea>
           <div className="flex justify-end pt-4">
             <Button onClick={() => setShowTerms(false)} data-testid="button-close-terms">
-              Close
+              {t("common.close")}
             </Button>
           </div>
         </DialogContent>

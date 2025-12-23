@@ -1,10 +1,10 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
-import { translations, type Language, type TranslationKeys } from "@/lib/translations";
+import { createTranslator, type Language } from "@/utils/i18n";
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: TranslationKeys;
+  t: (key: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | null>(null);
@@ -27,7 +27,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setLanguageState(lang);
   };
 
-  const t = translations[language] as TranslationKeys;
+  const t = createTranslator(language);
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
@@ -43,3 +43,5 @@ export function useLanguage() {
   }
   return context;
 }
+
+export type { Language };

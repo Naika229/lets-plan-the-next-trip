@@ -64,11 +64,9 @@ export function Header() {
   };
 
   const getPartnerPath = (path: string) => {
-    // Always use /partner/ format when partner is active (from any detection method)
     if (isPartnerSite && partner) {
       return path === "/" ? `/partner/${partner.subdomain}` : `/partner/${partner.subdomain}${path}`;
     }
-    // Fallback: check pathname for partner prefix
     const pathname = window.location.pathname;
     const partnerMatch = pathname.match(/^\/partner\/([^\/]+)/);
     if (partnerMatch) {
@@ -79,11 +77,11 @@ export function Header() {
   };
 
   const navLinks = [
-    { href: getPartnerPath("/"), label: t.nav.home },
-    { href: getPartnerPath("/plan"), label: t.nav.plan },
-    { href: getPartnerPath("/my-trips"), label: t.nav.myTrips },
-    { href: getPartnerPath("/destinations"), label: t.nav.destinations },
-    { href: getPartnerPath("/inspiration"), label: t.nav.inspiration },
+    { href: getPartnerPath("/"), label: t("nav.home") },
+    { href: getPartnerPath("/plan"), label: t("nav.plan") },
+    { href: getPartnerPath("/my-trips"), label: t("nav.myTrips") },
+    { href: getPartnerPath("/destinations"), label: t("nav.destinations") },
+    { href: getPartnerPath("/inspiration"), label: t("nav.inspiration") },
   ];
 
   return (
@@ -238,7 +236,7 @@ export function Header() {
 
             <Link href={`${getPartnerPath("/plan")}${getPartnerPath("/plan").includes("?") ? "&" : "?"}new=true`} className="hidden md:block">
               <Button data-testid="button-start-planning">
-                {t.hero.startPlanning}
+                {t("hero.startPlanning")}
               </Button>
             </Link>
           </div>
@@ -290,7 +288,7 @@ export function Header() {
 
               <Link href={`${getPartnerPath("/plan")}${getPartnerPath("/plan").includes("?") ? "&" : "?"}new=true`} onClick={() => setMobileMenuOpen(false)}>
                 <Button className="mt-3 w-full" data-testid="mobile-button-start-planning">
-                  {t.hero.startPlanning}
+                  {t("hero.startPlanning")}
                 </Button>
               </Link>
             </div>
