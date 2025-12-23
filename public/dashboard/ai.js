@@ -127,7 +127,7 @@ async function handleGenerate(e) {
   e.preventDefault();
   
   const btn = document.getElementById('generate-btn');
-  const originalText = btn.innerHTML;
+  const originalText = btn.textContent;
   
   try {
     btn.disabled = true;
@@ -163,7 +163,7 @@ async function handleGenerate(e) {
     showToast('Failed to generate content: ' + error.message);
   } finally {
     btn.disabled = false;
-    btn.innerHTML = originalText;
+    btn.textContent = originalText;
   }
 }
 
@@ -172,7 +172,7 @@ async function handleRewrite(e) {
   e.preventDefault();
   
   const btn = document.getElementById('rewrite-btn');
-  const originalText = btn.innerHTML;
+  const originalText = btn.textContent;
   
   try {
     btn.disabled = true;
@@ -204,7 +204,7 @@ async function handleRewrite(e) {
     showToast('Failed to rewrite content: ' + error.message);
   } finally {
     btn.disabled = false;
-    btn.innerHTML = originalText;
+    btn.textContent = originalText;
   }
 }
 
