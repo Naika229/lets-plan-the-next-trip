@@ -184,6 +184,11 @@
       },
       "poweredBy": "Powered by",
       "exploreAll": "Explore All Partners"
+    },
+    "becomePartner": {
+      "title": "Become a Partner",
+      "description": "Join our growing network of hosts, airports, municipalities, and organizations using our platform to power travel and community experiences.",
+      "button": "Get Started"
     }
   },
   "forPartners": {

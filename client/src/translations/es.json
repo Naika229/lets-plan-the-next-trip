@@ -184,6 +184,11 @@
       },
       "poweredBy": "Impulsado por",
       "exploreAll": "Explorar Todos los Socios"
+    },
+    "becomePartner": {
+      "title": "Conviértete en Socio",
+      "description": "Únete a nuestra creciente red de anfitriones, aeropuertos, municipios y organizaciones que usan nuestra plataforma para impulsar viajes y experiencias comunitarias.",
+      "button": "Comenzar"
     }
   },
   "forPartners": {

@@ -269,6 +269,14 @@ export function HomeSaaS() {
         <p>{t("homeSaas.partnersShowcase.poweredBy")} <strong>Plan The Next Trip</strong></p>
       </div>
 
+      <section className="become-partner">
+        <h2>{t("homeSaas.becomePartner.title")}</h2>
+        <p>{t("homeSaas.becomePartner.description")}</p>
+        <Link href="/contact" className="partner-btn" data-testid="button-become-partner">
+          {t("homeSaas.becomePartner.button")}
+        </Link>
+      </section>
+
       <section className="py-16 px-5 bg-muted/30">
         <div className="mx-auto max-w-[1100px]">
           <h2 className="font-serif text-3xl font-bold text-center mb-10" data-testid="section-all-partners-title">

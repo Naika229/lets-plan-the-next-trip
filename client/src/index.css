@@ -437,3 +437,36 @@
   border-radius: 12px;
   margin-bottom: 20px;
 }
+
+/* Become a Partner Section */
+.become-partner {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f4f8ff;
+  border-radius: 12px;
+  margin: 60px auto;
+  max-width: 900px;
+}
+.become-partner h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #222;
+}
+.become-partner p {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto 25px auto;
+  color: #555;
+}
+.partner-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #0052cc;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.partner-btn:hover {
+  background: #003f99;
+}
