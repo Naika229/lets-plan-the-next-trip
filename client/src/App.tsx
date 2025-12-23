@@ -75,6 +75,8 @@ function PartnerPage() {
       return <Home />;
     case "/plan":
       return <Plan />;
+    case "/example-experience":
+      return <ExampleExperience />;
     case "/my-trips":
       return <SavedTrips />;
     case "/retrieve":

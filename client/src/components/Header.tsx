@@ -61,6 +61,9 @@ export function Header() {
                 href="/" 
                 className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
                 data-testid="link-back-to-main"
+                onClick={() => {
+                  sessionStorage.removeItem("activePartner");
+                }}
               >
                 <ArrowLeft className="h-3 w-3" />
                 <span className="hidden sm:inline">{t("nav.mainSite")}</span>
