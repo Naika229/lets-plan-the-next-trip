@@ -38,7 +38,27 @@ interface PartnerData {
   features: string[];
   features_es: string[];
   branding: { primaryColor: string; accentColor: string };
+  category?: string;
 }
+
+interface PartnerListItem {
+  id: string;
+  path: string;
+  category: string;
+}
+
+const categoryLabels: Record<string, Record<string, string>> = {
+  en: {
+    Tourism: "Tourism",
+    Hospitality: "Hospitality",
+    Transportation: "Transportation"
+  },
+  es: {
+    Tourism: "Turismo",
+    Hospitality: "Hospitalidad",
+    Transportation: "Transporte"
+  }
+};
 
 const verticalIcons = [Plane, Calendar, Building2, Tent, Ship];
 const verticalKeys = [
@@ -64,13 +84,13 @@ export function HomeSaaS() {
     async function loadPartners() {
       try {
         const listRes = await fetch("/partners/partners.json");
-        const partnerList = await listRes.json();
+        const partnerList: PartnerListItem[] = await listRes.json();
 
         const loadedPartners: PartnerData[] = [];
         for (const partner of partnerList) {
           const dataRes = await fetch(partner.path);
           const data = await dataRes.json();
-          loadedPartners.push(data);
+          loadedPartners.push({ ...data, category: partner.category });
         }
         setPartnerData(loadedPartners);
       } catch (err) {
@@ -276,7 +296,7 @@ export function HomeSaaS() {
                 <div className="partner-card" data-testid={`partner-card-${partner.id}`}>
                   <h3>{partner.name}</h3>
                   <p>{language === "es" ? partner.description_es : partner.description}</p>
-                  <span className="partner-tag">{language === "es" ? (partner.type_es || partner.type) : partner.type}</span>
+                  <span className="partner-tag">{partner.category ? categoryLabels[language][partner.category] : (language === "es" ? (partner.type_es || partner.type) : partner.type)}</span>
                 </div>
               </Link>
             ))}

@@ -1,14 +1,17 @@
 [
   {
     "id": "airbnb",
-    "path": "/partners/airbnb/data.json"
+    "path": "/partners/airbnb/data.json",
+    "category": "Hospitality"
   },
   {
     "id": "airport",
-    "path": "/partners/airport/data.json"
+    "path": "/partners/airport/data.json",
+    "category": "Transportation"
   },
   {
     "id": "santaisabel",
-    "path": "/partners/santaisabel/data.json"
+    "path": "/partners/santaisabel/data.json",
+    "category": "Tourism"
   }
 ]
