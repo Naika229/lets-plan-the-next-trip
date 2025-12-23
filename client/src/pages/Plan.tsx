@@ -190,9 +190,9 @@ export function Plan() {
   };
 
   const getLocalizedDayTitle = (title: string, dayIndex: number, totalDays: number) => {
-    if (title === "Arrival" || dayIndex === 0) return t.plan.arrival;
-    if (title === "Departure" || dayIndex === totalDays - 1) return t.plan.departure;
-    return `${t.plan.dayLabel} ${dayIndex + 1}`;
+    if (title === "Arrival" || dayIndex === 0) return t("plan.arrival");
+    if (title === "Departure" || dayIndex === totalDays - 1) return t("plan.departure");
+    return `${t("plan.dayLabel")} ${dayIndex + 1}`;
   };
   
   const [step, setStep] = useState<PlanningStep>(() => {
@@ -401,8 +401,8 @@ export function Plan() {
     socket.on("connect_error", (error) => {
       console.error("[Sync] Connection error:", error.message);
       toast({
-        title: t.plan.connectionIssue,
-        description: t.plan.tryingReconnect,
+        title: t("plan.connectionIssue"),
+        description: t("plan.tryingReconnect"),
         variant: "destructive",
       });
     });
@@ -466,7 +466,7 @@ export function Plan() {
         return [...prev, { id: Date.now().toString(), name: data.userName }];
       });
       toast({
-        title: t.plan.travelerJoined,
+        title: t("plan.travelerJoined"),
         description: `${data.userName} is now viewing this trip`,
       });
     });
@@ -567,8 +567,8 @@ export function Plan() {
       
       if (!data.isInitialSync) {
         toast({
-          title: t.plan.tripUpdated,
-          description: t.plan.madeChanges.replace("{name}", data.updatedBy),
+          title: t("plan.tripUpdated"),
+          description: t("plan.madeChanges").replace("{name}", data.updatedBy),
         });
       }
       
@@ -672,7 +672,7 @@ export function Plan() {
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     setShowEditActivityDialog(false);
     setEditingActivity(null);
-    toast({ title: t.plan.activityUpdated });
+    toast({ title: t("plan.activityUpdated") });
   };
 
   // Save completed plan to saved itineraries list
@@ -702,8 +702,8 @@ export function Plan() {
     localStorage.setItem(SAVED_TRIPS_KEY, JSON.stringify(updatedTrips));
     
     toast({ 
-      title: t.plan.planSaved, 
-      description: t.plan.planSavedDesc 
+      title: t("plan.planSaved"), 
+      description: t("plan.planSavedDesc") 
     });
   };
 
@@ -752,8 +752,8 @@ export function Plan() {
     setStep("results");
     setExpandedDays(new Set([1]));
     toast({
-      title: t.plan.tripCreated,
-      description: t.plan.startAddingActivities.replace("{count}", String(emptyPlan.itinerary.length)),
+      title: t("plan.tripCreated"),
+      description: t("plan.startAddingActivities").replace("{count}", String(emptyPlan.itinerary.length)),
     });
   };
 
@@ -767,8 +767,8 @@ export function Plan() {
   const handleUpdateTravelers = (updatedTravelers: Array<{ id: string; name: string }>) => {
     setTravelers(updatedTravelers);
     toast({
-      title: t.plan.travelersUpdated,
-      description: t.plan.yourTripNowHas.replace("{count}", String(updatedTravelers.length)),
+      title: t("plan.travelersUpdated"),
+      description: t("plan.yourTripNowHas").replace("{count}", String(updatedTravelers.length)),
     });
   };
 
@@ -780,12 +780,12 @@ export function Plan() {
     };
     setTravelers([...travelers, newTraveler]);
     setNewTravelerName("");
-    toast({ title: t.plan.travelerAdded, description: `${newTraveler.name} ${t.plan.canNowEditTrip}` });
+    toast({ title: t("plan.travelerAdded"), description: `${newTraveler.name} ${t("plan.canNowEditTrip")}` });
   };
 
   const handleRemoveTraveler = (id: string) => {
     setTravelers(travelers.filter(t => t.id !== id));
-    toast({ title: t.plan.travelerRemoved });
+    toast({ title: t("plan.travelerRemoved") });
   };
 
   const generateShareableLink = async () => {
@@ -820,12 +820,12 @@ export function Plan() {
         setShareableLink(link);
         // Enable real-time collaboration using the trip ID as room
         setCollaborationRoomId(`trip-${data.id}`);
-        toast({ title: t.plan.shareableLinkCreated, description: t.plan.realtimeSyncEnabled });
+        toast({ title: t("plan.shareableLinkCreated"), description: t("plan.realtimeSyncEnabled") });
       } else {
-        toast({ title: t.plan.errorCreatingLink, variant: "destructive" });
+        toast({ title: t("plan.errorCreatingLink"), variant: "destructive" });
       }
     } catch (error) {
-      toast({ title: t.plan.failedCreateLink, variant: "destructive" });
+      toast({ title: t("plan.failedCreateLink"), variant: "destructive" });
     } finally {
       setIsGeneratingLink(false);
     }
@@ -882,8 +882,8 @@ export function Plan() {
     });
     setShowDateDialog(false);
     toast({ 
-      title: t.plan.dateUpdated, 
-      description: t.plan.dateChangedTo.replace("{type}", editingDateType === "start" ? t.plan.startType : t.plan.endType).replace("{date}", formattedDate)
+      title: t("plan.dateUpdated"), 
+      description: t("plan.dateChangedTo").replace("{type}", editingDateType === "start" ? t("plan.startType") : t("plan.endType")).replace("{date}", formattedDate)
     });
   };
 
@@ -908,7 +908,7 @@ export function Plan() {
     const updatedItinerary = recalculateDayDates(newItinerary, tripPlan.preferences.startDate);
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     setExpandedDays(prev => new Set([...Array.from(prev), dayNum]));
-    toast({ title: t.plan.dayAdded, description: `${t.plan.dayInsertedBefore} ${dayNum}` });
+    toast({ title: t("plan.dayAdded"), description: `${t("plan.dayInsertedBefore")} ${dayNum}` });
   };
 
   const handleAddDayAfter = (dayNum: number) => {
@@ -932,7 +932,7 @@ export function Plan() {
     const updatedItinerary = recalculateDayDates(newItinerary, tripPlan.preferences.startDate);
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     setExpandedDays(prev => new Set([...Array.from(prev), dayNum + 1]));
-    toast({ title: t.plan.dayAdded, description: `${t.plan.dayInsertedAfter} ${dayNum}` });
+    toast({ title: t("plan.dayAdded"), description: `${t("plan.dayInsertedAfter")} ${dayNum}` });
   };
 
   const handleDeleteDay = (dayNum: number) => {
@@ -941,7 +941,7 @@ export function Plan() {
     const filteredItinerary = tripPlan.itinerary.filter(day => day.day !== dayNum);
     const updatedItinerary = recalculateDayDates(filteredItinerary, tripPlan.preferences.startDate);
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
-    toast({ title: t.plan.dayRemoved, description: `${t.plan.day} ${dayNum} ${t.plan.dayDeleted}` });
+    toast({ title: t("plan.dayRemoved"), description: `${t("plan.day")} ${dayNum} ${t("plan.dayDeleted")}` });
   };
 
   const openAddDialog = (dayNum: number) => {
@@ -992,7 +992,7 @@ export function Plan() {
 
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     setShowAddDialog(false);
-    toast({ title: t.plan.activityAdded, description: `${newActivity.title} ${t.plan.activityAddedDesc} ${selectedDay}` });
+    toast({ title: t("plan.activityAdded"), description: `${newActivity.title} ${t("plan.activityAddedDesc")} ${selectedDay}` });
   };
 
   const handleAddFromSearch = (place: {
@@ -1027,7 +1027,7 @@ export function Plan() {
     });
 
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
-    toast({ title: t.plan.placeAdded, description: `${place.title} ${t.plan.activityAddedDesc} ${place.dayNumber}` });
+    toast({ title: t("plan.placeAdded"), description: `${place.title} ${t("plan.activityAddedDesc")} ${place.dayNumber}` });
   };
 
   const handleAddSuggestedActivity = (activity: Activity) => {
@@ -1064,7 +1064,7 @@ export function Plan() {
 
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
     setShowSuggestionsDialog(false);
-    toast({ title: t.plan.activityAdded, description: `${activity.name} ${t.plan.activityAddedDesc} ${selectedDay}` });
+    toast({ title: t("plan.activityAdded"), description: `${activity.name} ${t("plan.activityAddedDesc")} ${selectedDay}` });
   };
 
   const handleRemoveActivity = (dayNum: number, activityId: string) => {
@@ -1078,25 +1078,25 @@ export function Plan() {
     });
 
     setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
-    toast({ title: t.plan.activityRemoved });
+    toast({ title: t("plan.activityRemoved") });
   };
 
   const handleDownload = () => {
     if (!tripPlan) return;
     
-    let text = t.plan.myTripTo.replace("{destination}", tripPlan.preferences.destination) + "\n";
-    text += t.plan.toDateRange.replace("{start}", tripPlan.preferences.startDate).replace("{end}", tripPlan.preferences.endDate) + "\n";
-    text += t.plan.travelersCount.replace("{count}", String(tripPlan.preferences.travelers)) + "\n\n";
+    let text = t("plan.myTripTo").replace("{destination}", tripPlan.preferences.destination) + "\n";
+    text += t("plan.toDateRange").replace("{start}", tripPlan.preferences.startDate).replace("{end}", tripPlan.preferences.endDate) + "\n";
+    text += t("plan.travelersCount").replace("{count}", String(tripPlan.preferences.travelers)) + "\n\n";
     
     tripPlan.itinerary.forEach((day) => {
-      text += `=== ${t.plan.dayLabel} ${day.day}: ${day.date} ===\n`;
+      text += `=== ${t("plan.dayLabel")} ${day.day}: ${day.date} ===\n`;
       if (day.activities.length === 0) {
-        text += `  ${t.plan.noActivitiesPlanned}\n`;
+        text += `  ${t("plan.noActivitiesPlanned")}\n`;
       } else {
         day.activities.forEach((activity) => {
           text += `  ${formatTime12Hour(activity.time)} - ${activity.title}\n`;
-          text += `    ${t.plan.locationLabel}: ${activity.location}\n`;
-          text += `    ${t.plan.durationLabel}: ${activity.duration}\n`;
+          text += `    ${t("plan.locationLabel")}: ${activity.location}\n`;
+          text += `    ${t("plan.durationLabel")}: ${activity.duration}\n`;
         });
       }
       text += "\n";
@@ -1111,18 +1111,18 @@ export function Plan() {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    toast({ title: t.plan.tripDownloaded });
+    toast({ title: t("plan.tripDownloaded") });
   };
 
   const getTripText = () => {
     if (!tripPlan) return "";
     
-    let text = t.plan.myTripTo.replace("{destination}", tripPlan.preferences.destination) + "\n";
+    let text = t("plan.myTripTo").replace("{destination}", tripPlan.preferences.destination) + "\n";
     text += `${tripPlan.preferences.startDate} - ${tripPlan.preferences.endDate}\n\n`;
     
     tripPlan.itinerary.forEach((day) => {
       if (day.activities.length > 0) {
-        text += `${t.plan.dayLabel} ${day.day}:\n`;
+        text += `${t("plan.dayLabel")} ${day.day}:\n`;
         day.activities.forEach((a) => text += `- ${formatTime12Hour(a.time)}: ${a.title}\n`);
         text += "\n";
       }
@@ -1167,7 +1167,7 @@ export function Plan() {
     const subject = encodeURIComponent(`My Trip to ${tripPlan?.preferences.destination || "Puerto Rico"}`);
     const body = encodeURIComponent(text + linkSection);
     window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
-    toast({ title: t.plan.openingEmail, description: linkToShare ? t.plan.collabLinkIncluded : undefined });
+    toast({ title: t("plan.openingEmail"), description: linkToShare ? t("plan.collabLinkIncluded") : undefined });
   };
 
   const handleShareText = async () => {
@@ -1206,7 +1206,7 @@ export function Plan() {
     const linkSection = linkToShare ? `\n\nView trip: ${linkToShare}` : "";
     const encoded = encodeURIComponent(text + linkSection);
     window.open(`sms:?body=${encoded}`, "_blank");
-    toast({ title: t.plan.openingMessages, description: linkToShare ? t.plan.collabLinkIncluded : undefined });
+    toast({ title: t("plan.openingMessages"), description: linkToShare ? t("plan.collabLinkIncluded") : undefined });
   };
 
   const handleShareCopy = async () => {
@@ -1245,9 +1245,9 @@ export function Plan() {
     const linkSection = linkToShare ? `\n\nView and collaborate: ${linkToShare}` : "";
     try {
       await navigator.clipboard.writeText(text + linkSection);
-      toast({ title: t.plan.copiedToClipboard, description: linkToShare ? t.plan.collabLinkIncluded : undefined });
+      toast({ title: t("plan.copiedToClipboard"), description: linkToShare ? t("plan.collabLinkIncluded") : undefined });
     } catch {
-      toast({ title: t.plan.couldNotCopy, variant: "destructive" });
+      toast({ title: t("plan.couldNotCopy"), variant: "destructive" });
     }
   };
 
@@ -1290,7 +1290,7 @@ export function Plan() {
                 </span>
                 <span className="flex items-center gap-1">
                   <MapPin className="h-4 w-4" />
-                  {totalActivities} {t.plan.activities}
+                  {totalActivities} {t("plan.activities")}
                 </span>
               </p>
             </div>
@@ -1298,39 +1298,39 @@ export function Plan() {
               {isCollabConnected && connectedTravelers.length > 0 && (
                 <Badge variant="outline" className="text-blue-600 border-blue-600">
                   <Users className="h-3 w-3 mr-1" />
-                  {connectedTravelers.length} {t.plan.online}
+                  {connectedTravelers.length} {t("plan.online")}
                 </Badge>
               )}
               <Badge variant="outline" className="text-green-600 border-green-600">
                 <Check className="h-3 w-3 mr-1" />
-                {isCollabConnected ? t.plan.synced : t.plan.autoSaved}
+                {isCollabConnected ? t("plan.synced") : t("plan.autoSaved")}
               </Badge>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm" data-testid="button-share">
                     <Share2 className="h-4 w-4 mr-1" />
-                    {t.plan.share}
+                    {t("plan.share")}
                     <ChevronDown className="h-4 w-4 ml-1" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem onClick={handleShareEmail} data-testid="share-email">
                     <Mail className="h-4 w-4 mr-2" />
-                    {t.plan.shareViaEmail}
+                    {t("plan.shareViaEmail")}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={handleShareText} data-testid="share-text">
                     <MessageSquare className="h-4 w-4 mr-2" />
-                    {t.plan.shareViaText}
+                    {t("plan.shareViaText")}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={handleShareCopy} data-testid="share-copy">
                     <Copy className="h-4 w-4 mr-2" />
-                    {t.plan.copyToClipboard}
+                    {t("plan.copyToClipboard")}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
               <Button variant="outline" size="sm" onClick={handleDownload} data-testid="button-download">
                 <Download className="h-4 w-4 mr-1" />
-                {t.plan.download}
+                {t("plan.download")}
               </Button>
             </div>
           </div>
@@ -1342,18 +1342,18 @@ export function Plan() {
             <Users className={`h-5 w-5 shrink-0 mt-0.5 ${isCollabConnected ? 'text-green-600 dark:text-green-400' : 'text-yellow-600 dark:text-yellow-400'}`} />
             <div className="flex-1">
               <p className={`text-sm font-medium ${isCollabConnected ? 'text-green-900 dark:text-green-100' : 'text-yellow-900 dark:text-yellow-100'}`}>
-                {isCollabConnected ? t.plan.realtimeSyncTitle : t.plan.connectingCollab}
+                {isCollabConnected ? t("plan.realtimeSyncTitle") : t("plan.connectingCollab")}
               </p>
               <p className={`text-sm ${isCollabConnected ? 'text-green-700 dark:text-green-300' : 'text-yellow-700 dark:text-yellow-300'}`}>
-                {isCollabConnected ? t.plan.realtimeSyncDesc : t.plan.pleaseWaitConnect}
+                {isCollabConnected ? t("plan.realtimeSyncDesc") : t("plan.pleaseWaitConnect")}
               </p>
               {connectedTravelers.length > 0 && (
                 <p className="text-xs text-muted-foreground mt-1">
-                  {t.plan.connectedTravelers} {connectedTravelers.map(tr => tr.name).join(", ")}
+                  {t("plan.connectedTravelers")} {connectedTravelers.map(tr => tr.name).join(", ")}
                 </p>
               )}
               <p className="text-xs text-muted-foreground mt-1">
-                {t.plan.room} {collaborationRoomId}
+                {t("plan.room")} {collaborationRoomId}
               </p>
             </div>
           </div>
@@ -1385,8 +1385,8 @@ export function Plan() {
                     <h3 className="font-medium">{formatLocalizedDate(day.date)}</h3>
                     <p className="text-sm text-muted-foreground">
                       {day.activities.length === 0 
-                        ? t.plan.noActivities 
-                        : `${day.activities.length} ${t.plan.activities}`}
+                        ? t("plan.noActivities") 
+                        : `${day.activities.length} ${t("plan.activities")}`}
                     </p>
                   </div>
                 </div>
@@ -1424,7 +1424,7 @@ export function Plan() {
                         data-testid={`add-day-before-${day.day}`}
                       >
                         <Plus className="h-4 w-4 mr-2" />
-                        {t.plan.addDayBefore}
+                        {t("plan.addDayBefore")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onClick={(e) => {
@@ -1434,7 +1434,7 @@ export function Plan() {
                         data-testid={`add-day-after-${day.day}`}
                       >
                         <Plus className="h-4 w-4 mr-2" />
-                        {t.plan.addDayAfter}
+                        {t("plan.addDayAfter")}
                       </DropdownMenuItem>
                       {tripPlan.itinerary.length > 2 && (
                         <DropdownMenuItem
@@ -1446,7 +1446,7 @@ export function Plan() {
                           data-testid={`delete-day-${day.day}`}
                         >
                           <Trash2 className="h-4 w-4 mr-2" />
-                          {t.plan.deleteDay}
+                          {t("plan.deleteDay")}
                         </DropdownMenuItem>
                       )}
                     </DropdownMenuContent>
@@ -1509,7 +1509,7 @@ export function Plan() {
                   {/* Empty State */}
                   {day.activities.length === 0 && (
                     <div className="text-center py-4 text-muted-foreground">
-                      <p className="text-sm">{t.plan.noActivitiesYet}</p>
+                      <p className="text-sm">{t("plan.noActivitiesYet")}</p>
                     </div>
                   )}
 
@@ -1519,19 +1519,19 @@ export function Plan() {
                       <DropdownMenuTrigger asChild>
                         <Button variant="outline" size="sm" data-testid={`add-activity-day-${day.day}`}>
                           <Plus className="h-4 w-4 mr-1" />
-                          {t.plan.addActivity}
+                          {t("plan.addActivity")}
                           <ChevronDown className="h-4 w-4 ml-1" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="start">
                         {[
-                          { label: t.plan.beach, type: "activity" },
-                          { label: t.plan.food, type: "food" },
-                          { label: t.plan.shopping, type: "activity" },
-                          { label: t.plan.accommodation, type: "activity" },
-                          { label: t.plan.attraction, type: "sightseeing" },
-                          { label: t.plan.nightlife, type: "activity" },
-                          { label: t.plan.adventure, type: "activity" },
+                          { label: t("plan.beach"), type: "activity" },
+                          { label: t("plan.food"), type: "food" },
+                          { label: t("plan.shopping"), type: "activity" },
+                          { label: t("plan.accommodation"), type: "activity" },
+                          { label: t("plan.attraction"), type: "sightseeing" },
+                          { label: t("plan.nightlife"), type: "activity" },
+                          { label: t("plan.adventure"), type: "activity" },
                         ].map((item) => (
                           <DropdownMenuItem
                             key={item.label}
@@ -1559,9 +1559,9 @@ export function Plan() {
 
                   {/* Daily Notes */}
                   <div className="pt-3">
-                    <Label className="text-xs text-muted-foreground mb-1 block">{t.plan.dayNotes}</Label>
+                    <Label className="text-xs text-muted-foreground mb-1 block">{t("plan.dayNotes")}</Label>
                     <Textarea
-                      placeholder={t.plan.addNotesForDay}
+                      placeholder={t("plan.addNotesForDay")}
                       className="min-h-[60px] text-sm"
                       value={dayNotes[day.day] || ""}
                       onChange={(e) => setDayNotes({ ...dayNotes, [day.day]: e.target.value })}
@@ -1596,12 +1596,12 @@ export function Plan() {
               const updatedItinerary = recalculateDayDates(newItinerary, tripPlan.preferences.startDate);
               setTripPlan({ ...tripPlan, itinerary: updatedItinerary });
               setExpandedDays(prev => new Set([...Array.from(prev), newDayNumber]));
-              toast({ title: t.plan.dayAdded, description: `${t.plan.day} ${newDayNumber} ${t.plan.dayAddedToTrip}` });
+              toast({ title: t("plan.dayAdded"), description: `${t("plan.day")} ${newDayNumber} ${t("plan.dayAddedToTrip")}` });
             }}
             data-testid="button-add-day"
           >
             <Plus className="h-4 w-4 mr-2" />
-            {t.plan.addDay}
+            {t("plan.addDay")}
           </Button>
 
           {/* Complete Plan Section */}
@@ -1609,14 +1609,14 @@ export function Plan() {
             <CardContent className="p-4">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-medium">{t.plan.readyToFinalize}</h3>
+                  <h3 className="font-medium">{t("plan.readyToFinalize")}</h3>
                   <p className="text-sm text-muted-foreground">
-                    {t.plan.savePlanDesc}
+                    {t("plan.savePlanDesc")}
                   </p>
                 </div>
                 <Button onClick={handleCompletePlan} data-testid="button-complete-plan">
                   <Check className="h-4 w-4 mr-2" />
-                  {t.plan.completePlan}
+                  {t("plan.completePlan")}
                 </Button>
               </div>
             </CardContent>
@@ -1627,14 +1627,14 @@ export function Plan() {
         <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
-              <DialogTitle>{t.plan.addActivityToDay} {selectedDay}</DialogTitle>
+              <DialogTitle>{t("plan.addActivityToDay")} {selectedDay}</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="title">{t.plan.activityNameLabel} *</Label>
+                <Label htmlFor="title">{t("plan.activityNameLabel")} *</Label>
                 <Input
                   id="title"
-                  placeholder={t.plan.activityPlaceholder}
+                  placeholder={t("plan.activityPlaceholder")}
                   value={customActivity.title}
                   onChange={(e) => setCustomActivity({ ...customActivity, title: e.target.value })}
                   data-testid="input-activity-title"
@@ -1644,7 +1644,7 @@ export function Plan() {
                 <Label htmlFor="location">Location</Label>
                 <Input
                   id="location"
-                  placeholder={t.plan.locationPlaceholder}
+                  placeholder={t("plan.locationPlaceholder")}
                   value={customActivity.location}
                   onChange={(e) => setCustomActivity({ ...customActivity, location: e.target.value })}
                   data-testid="input-activity-location"
@@ -1652,7 +1652,7 @@ export function Plan() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="time">{t.plan.timeLabel}</Label>
+                  <Label htmlFor="time">{t("plan.timeLabel")}</Label>
                   <Input
                     id="time"
                     type="time"
@@ -1662,7 +1662,7 @@ export function Plan() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="duration">{t.plan.durationLabel}</Label>
+                  <Label htmlFor="duration">{t("plan.durationLabel")}</Label>
                   <Select 
                     value={customActivity.duration} 
                     onValueChange={(v) => setCustomActivity({ ...customActivity, duration: v })}
@@ -1671,19 +1671,19 @@ export function Plan() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="30 minutes">{t.plan.thirtyMin}</SelectItem>
-                      <SelectItem value="1 hour">{t.plan.oneHour}</SelectItem>
-                      <SelectItem value="1.5 hours">{t.plan.onePointFiveHours}</SelectItem>
-                      <SelectItem value="2 hours">{t.plan.twoHours}</SelectItem>
-                      <SelectItem value="3 hours">{t.plan.threeHours}</SelectItem>
-                      <SelectItem value="Half day">{t.plan.halfDay}</SelectItem>
-                      <SelectItem value="Full day">{t.plan.fullDay}</SelectItem>
+                      <SelectItem value="30 minutes">{t("plan.thirtyMin")}</SelectItem>
+                      <SelectItem value="1 hour">{t("plan.oneHour")}</SelectItem>
+                      <SelectItem value="1.5 hours">{t("plan.onePointFiveHours")}</SelectItem>
+                      <SelectItem value="2 hours">{t("plan.twoHours")}</SelectItem>
+                      <SelectItem value="3 hours">{t("plan.threeHours")}</SelectItem>
+                      <SelectItem value="Half day">{t("plan.halfDay")}</SelectItem>
+                      <SelectItem value="Full day">{t("plan.fullDay")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="type">{t.plan.categoryLabel}</Label>
+                <Label htmlFor="type">{t("plan.categoryLabel")}</Label>
                 <Select 
                   value={customActivity.type} 
                   onValueChange={(v) => setCustomActivity({ ...customActivity, type: v as SchemaActivity["type"] })}
@@ -1692,20 +1692,20 @@ export function Plan() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="sightseeing">{t.plan.sightseeing}</SelectItem>
-                    <SelectItem value="activity">{t.plan.activityType}</SelectItem>
-                    <SelectItem value="food">{t.plan.foodDining}</SelectItem>
-                    <SelectItem value="transport">{t.plan.transport}</SelectItem>
-                    <SelectItem value="accommodation">{t.plan.accommodationType}</SelectItem>
-                    <SelectItem value="shopping">{t.plan.shoppingType}</SelectItem>
+                    <SelectItem value="sightseeing">{t("plan.sightseeing")}</SelectItem>
+                    <SelectItem value="activity">{t("plan.activityType")}</SelectItem>
+                    <SelectItem value="food">{t("plan.foodDining")}</SelectItem>
+                    <SelectItem value="transport">{t("plan.transport")}</SelectItem>
+                    <SelectItem value="accommodation">{t("plan.accommodationType")}</SelectItem>
+                    <SelectItem value="shopping">{t("plan.shoppingType")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="description">{t.plan.notesOptional}</Label>
+                <Label htmlFor="description">{t("plan.notesOptional")}</Label>
                 <Textarea
                   id="description"
-                  placeholder={t.plan.additionalNotes}
+                  placeholder={t("plan.additionalNotes")}
                   value={customActivity.description}
                   onChange={(e) => setCustomActivity({ ...customActivity, description: e.target.value })}
                   data-testid="input-activity-description"
@@ -1713,9 +1713,9 @@ export function Plan() {
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setShowAddDialog(false)}>{t.plan.cancelBtn}</Button>
+              <Button variant="outline" onClick={() => setShowAddDialog(false)}>{t("plan.cancelBtn")}</Button>
               <Button onClick={handleAddCustomActivity} disabled={!customActivity.title.trim()} data-testid="button-save-activity">
-                {t.plan.addActivity}
+                {t("plan.addActivity")}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -1725,12 +1725,12 @@ export function Plan() {
         <Dialog open={showEditActivityDialog} onOpenChange={setShowEditActivityDialog}>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
-              <DialogTitle>{t.plan.edit} {t.plan.activityType}</DialogTitle>
+              <DialogTitle>{t("plan.edit")} {t("plan.activityType")}</DialogTitle>
             </DialogHeader>
             {editingActivity && (
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
-                  <Label htmlFor="edit-title">{t.plan.activityNameLabel}</Label>
+                  <Label htmlFor="edit-title">{t("plan.activityNameLabel")}</Label>
                   <Input
                     id="edit-title"
                     value={editingActivity.title}
@@ -1739,7 +1739,7 @@ export function Plan() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="edit-location">{t.plan.locationLabel}</Label>
+                  <Label htmlFor="edit-location">{t("plan.locationLabel")}</Label>
                   <Input
                     id="edit-location"
                     value={editingActivity.location}
@@ -1749,7 +1749,7 @@ export function Plan() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="edit-time">{t.plan.timeLabel}</Label>
+                    <Label htmlFor="edit-time">{t("plan.timeLabel")}</Label>
                     <Input
                       id="edit-time"
                       type="time"
@@ -1759,7 +1759,7 @@ export function Plan() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="edit-duration">{t.plan.durationLabel}</Label>
+                    <Label htmlFor="edit-duration">{t("plan.durationLabel")}</Label>
                     <Select 
                       value={editingActivity.duration} 
                       onValueChange={(v) => setEditingActivity({ ...editingActivity, duration: v })}
@@ -1768,18 +1768,18 @@ export function Plan() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="30 minutes">{t.plan.thirtyMin}</SelectItem>
-                        <SelectItem value="1 hour">{t.plan.oneHour}</SelectItem>
-                        <SelectItem value="1-2 hours">{t.plan.oneToTwoHours}</SelectItem>
-                        <SelectItem value="2-3 hours">{t.plan.twoToThreeHours}</SelectItem>
-                        <SelectItem value="Half day">{t.plan.halfDay}</SelectItem>
-                        <SelectItem value="Full day">{t.plan.fullDay}</SelectItem>
+                        <SelectItem value="30 minutes">{t("plan.thirtyMin")}</SelectItem>
+                        <SelectItem value="1 hour">{t("plan.oneHour")}</SelectItem>
+                        <SelectItem value="1-2 hours">{t("plan.oneToTwoHours")}</SelectItem>
+                        <SelectItem value="2-3 hours">{t("plan.twoToThreeHours")}</SelectItem>
+                        <SelectItem value="Half day">{t("plan.halfDay")}</SelectItem>
+                        <SelectItem value="Full day">{t("plan.fullDay")}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="edit-description">{t.plan.descriptionLabel}</Label>
+                  <Label htmlFor="edit-description">{t("plan.descriptionLabel")}</Label>
                   <Textarea
                     id="edit-description"
                     value={editingActivity.description}
@@ -1792,10 +1792,10 @@ export function Plan() {
             )}
             <DialogFooter>
               <Button variant="outline" onClick={() => setShowEditActivityDialog(false)}>
-                {t.plan.cancelBtn}
+                {t("plan.cancelBtn")}
               </Button>
               <Button onClick={handleSaveEditedActivity} data-testid="button-save-edited-activity">
-                {t.plan.saveChanges}
+                {t("plan.saveChanges")}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -1805,7 +1805,7 @@ export function Plan() {
         <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
           <DialogContent className="sm:max-w-2xl max-h-[80vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>{t.plan.searchPlacesToAdd}</DialogTitle>
+              <DialogTitle>{t("plan.searchPlacesToAdd")}</DialogTitle>
             </DialogHeader>
             <PlaceSearch
               onAddPlace={(place) => {
@@ -1821,7 +1821,7 @@ export function Plan() {
         <Dialog open={showSuggestionsDialog} onOpenChange={setShowSuggestionsDialog}>
           <DialogContent className="sm:max-w-2xl max-h-[80vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>{t.plan.suggestedActivitiesFor} {selectedDay}</DialogTitle>
+              <DialogTitle>{t("plan.suggestedActivitiesFor")} {selectedDay}</DialogTitle>
             </DialogHeader>
             <SuggestedActivities
               destination={tripPlan.preferences.destination}
@@ -1884,7 +1884,7 @@ export function Plan() {
                         <Input
                           value={tempOwnerName}
                           onChange={(e) => setTempOwnerName(e.target.value)}
-                          placeholder={t.plan.yourName}
+                          placeholder={t("plan.yourName")}
                           className="h-8 text-sm"
                           onKeyDown={(e) => {
                             if (e.key === "Enter") {
@@ -1955,7 +1955,7 @@ export function Plan() {
               {/* Add new traveler */}
               <div className="flex gap-2">
                 <Input
-                  placeholder={t.plan.enterTravelerNameEmail}
+                  placeholder={t("plan.enterTravelerNameEmail")}
                   value={newTravelerName}
                   onChange={(e) => setNewTravelerName(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleAddTraveler()}
@@ -1963,15 +1963,15 @@ export function Plan() {
                 />
                 <Button onClick={handleAddTraveler} disabled={!newTravelerName.trim()} data-testid="button-add-traveler">
                   <Plus className="h-4 w-4 mr-1" />
-                  {t.plan.add}
+                  {t("plan.add")}
                 </Button>
               </div>
 
               {/* Share with travelers section */}
               <div className="pt-4 border-t space-y-3">
-                <Label className="text-sm font-medium">{t.plan.shareTripWithTravelers}</Label>
+                <Label className="text-sm font-medium">{t("plan.shareTripWithTravelers")}</Label>
                 <p className="text-xs text-muted-foreground">
-                  {t.plan.generateLinkDesc}
+                  {t("plan.generateLinkDesc")}
                 </p>
                 
                 {!shareableLink ? (
@@ -1983,18 +1983,18 @@ export function Plan() {
                     data-testid="button-generate-share-link"
                   >
                     {isGeneratingLink ? (
-                      <>{t.plan.generatingLink}</>
+                      <>{t("plan.generatingLink")}</>
                     ) : (
                       <>
                         <Share2 className="h-4 w-4 mr-2" />
-                        {t.plan.generateShareableLink}
+                        {t("plan.generateShareableLink")}
                       </>
                     )}
                   </Button>
                 ) : (
                   <div className="space-y-2">
                     <p className="text-xs text-muted-foreground text-center py-2">
-                      {t.plan.linkReadyShare}
+                      {t("plan.linkReadyShare")}
                     </p>
                     <Button
                       variant="default"
@@ -2002,8 +2002,8 @@ export function Plan() {
                       onClick={async () => {
                         const dest = tripPlan?.preferences.destination || "Puerto Rico";
                         const shareData = {
-                          title: t.plan.shareTripTitle.replace("{destination}", dest),
-                          text: t.plan.shareTripText.replace("{destination}", dest),
+                          title: t("plan.shareTripTitle").replace("{destination}", dest),
+                          text: t("plan.shareTripText").replace("{destination}", dest),
                           url: shareableLink,
                         };
                         
@@ -2011,19 +2011,19 @@ export function Plan() {
                           if (navigator.clipboard?.writeText) {
                             try {
                               await navigator.clipboard.writeText(shareableLink);
-                              toast({ title: t.plan.linkCopied, description: t.plan.shareWithTravelers });
+                              toast({ title: t("plan.linkCopied"), description: t("plan.shareWithTravelers") });
                             } catch {
-                              toast({ title: t.plan.linkReady, description: `${t.plan.copyThisLink} ${shareableLink}` });
+                              toast({ title: t("plan.linkReady"), description: `${t("plan.copyThisLink")} ${shareableLink}` });
                             }
                           } else {
-                            toast({ title: t.plan.linkReady, description: `${t.plan.copyThisLink} ${shareableLink}` });
+                            toast({ title: t("plan.linkReady"), description: `${t("plan.copyThisLink")} ${shareableLink}` });
                           }
                         };
                         
                         if (navigator.share && navigator.canShare?.(shareData)) {
                           try {
                             await navigator.share(shareData);
-                            toast({ title: t.plan.sharedSuccessfully });
+                            toast({ title: t("plan.sharedSuccessfully") });
                           } catch (err: any) {
                             if (err.name !== "AbortError") {
                               await copyToClipboard();
@@ -2036,7 +2036,7 @@ export function Plan() {
                       data-testid="button-share-link"
                     >
                       <Share2 className="h-4 w-4 mr-2" />
-                      {t.plan.shareTripLink}
+                      {t("plan.shareTripLink")}
                     </Button>
                     <div className="flex gap-2">
                       <Button
@@ -2044,31 +2044,31 @@ export function Plan() {
                         className="flex-1"
                         onClick={() => {
                           const dest = tripPlan?.preferences.destination || "Puerto Rico";
-                          const subject = encodeURIComponent(t.plan.emailSubject.replace("{destination}", dest));
-                          const travelerNames = travelers.length > 0 ? travelers.map(tr => tr.name).join(", ") : t.plan.friend;
-                          const bodyText = t.plan.emailGreeting.replace("{names}", travelerNames) + "\n\n" + t.plan.emailBody.replace("{link}", shareableLink);
+                          const subject = encodeURIComponent(t("plan.emailSubject").replace("{destination}", dest));
+                          const travelerNames = travelers.length > 0 ? travelers.map(tr => tr.name).join(", ") : t("plan.friend");
+                          const bodyText = t("plan.emailGreeting").replace("{names}", travelerNames) + "\n\n" + t("plan.emailBody").replace("{link}", shareableLink);
                           const body = encodeURIComponent(bodyText);
                           window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
-                          toast({ title: t.plan.openingEmail, description: t.plan.sendLinkTravelers });
+                          toast({ title: t("plan.openingEmail"), description: t("plan.sendLinkTravelers") });
                         }}
                         data-testid="button-email-share-link"
                       >
                         <Mail className="h-4 w-4 mr-2" />
-                        {t.plan.email}
+                        {t("plan.email")}
                       </Button>
                       <Button
                         variant="outline"
                         className="flex-1"
                         onClick={() => {
                           const dest = tripPlan?.preferences.destination || "Puerto Rico";
-                          const message = encodeURIComponent(t.plan.checkOutTrip.replace("{destination}", dest) + " " + shareableLink);
+                          const message = encodeURIComponent(t("plan.checkOutTrip").replace("{destination}", dest) + " " + shareableLink);
                           window.open(`sms:?body=${message}`, "_blank");
-                          toast({ title: t.plan.openingMessages, description: t.plan.sendLinkViaText });
+                          toast({ title: t("plan.openingMessages"), description: t("plan.sendLinkViaText") });
                         }}
                         data-testid="button-text-share-link"
                       >
                         <MessageSquare className="h-4 w-4 mr-2" />
-                        {t.plan.text}
+                        {t("plan.text")}
                       </Button>
                     </div>
                     <Button
@@ -2081,7 +2081,7 @@ export function Plan() {
                       }}
                       data-testid="button-regenerate-link"
                     >
-                      {t.plan.generateNewLink}
+                      {t("plan.generateNewLink")}
                     </Button>
                   </div>
                 )}
@@ -2089,13 +2089,13 @@ export function Plan() {
 
               {/* Trip Notes */}
               <div className="space-y-2 pt-4 border-t">
-                <Label htmlFor="trip-notes">{t.plan.tripNotesLabel}</Label>
+                <Label htmlFor="trip-notes">{t("plan.tripNotesLabel")}</Label>
                 <p className="text-xs text-muted-foreground">
-                  {t.plan.addNotesDesc}
+                  {t("plan.addNotesDesc")}
                 </p>
                 <Textarea
                   id="trip-notes"
-                  placeholder={t.plan.tripNotesPlaceholder}
+                  placeholder={t("plan.tripNotesPlaceholder")}
                   value={tripNotes}
                   onChange={(e) => setTripNotes(e.target.value)}
                   className="min-h-[100px]"
