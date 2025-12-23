@@ -20,6 +20,17 @@ const TOKEN_KEY = 'admin_token';
 const ADMIN_KEY = 'admin_data';
 
 // =============================================================================
+// SECURITY UTILITIES
+// =============================================================================
+
+function escapeHtml(str) {
+  if (str == null) return '';
+  const div = document.createElement('div');
+  div.textContent = String(str);
+  return div.innerHTML;
+}
+
+// =============================================================================
 // AUTH UTILITIES
 // =============================================================================
 
@@ -262,18 +273,18 @@ async function loadPartners() {
     leaderboardBody.innerHTML = sortedByScans.slice(0, 10).map((partner, idx) => `
       <tr>
         <td><strong>${idx + 1}</strong></td>
-        <td>${partner.name}</td>
-        <td><code>${partner.subdomain}</code></td>
+        <td>${escapeHtml(partner.name)}</td>
+        <td><code>${escapeHtml(partner.subdomain)}</code></td>
         <td>${formatNumber(partner.totalScans)}</td>
-        <td>${partner.qrCodeCount}</td>
-        <td>${partner.teamMemberCount}</td>
+        <td>${escapeHtml(partner.qrCodeCount)}</td>
+        <td>${escapeHtml(partner.teamMemberCount)}</td>
         <td>
           <span class="status-badge ${partner.isActive ? 'status-active' : 'status-inactive'}">
             ${partner.isActive ? 'Active' : 'Inactive'}
           </span>
         </td>
         <td>
-          <button class="btn btn-sm btn-outline" onclick="viewPartnerDetails('${partner.id}')">
+          <button class="btn btn-sm btn-outline" onclick="viewPartnerDetails('${escapeHtml(partner.id)}')">
             View
           </button>
         </td>
@@ -289,9 +300,9 @@ async function loadPartners() {
       
       return `
         <tr>
-          <td>${partner.name}</td>
-          <td>${partner.email}</td>
-          <td><code>${partner.subdomain}</code></td>
+          <td>${escapeHtml(partner.name)}</td>
+          <td>${escapeHtml(partner.email)}</td>
+          <td><code>${escapeHtml(partner.subdomain)}</code></td>
           <td>${formatDate(partner.createdAt)}</td>
           <td>${formatDate(partner.lastLoginAt)}</td>
           <td>
