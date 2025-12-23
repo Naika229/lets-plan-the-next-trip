@@ -646,6 +646,16 @@
       "title": "Experience a Live Example",
       "subtitle": "See how organizations use Plan The Next Trip to create engaging visitor experiences.",
       "cta": "Try the Example Experience"
+    },
+    "group": {
+      "title": "Built for shared journeys",
+      "subtitle": "Invite guests, travelers, attendees, or participants into a shared experience they can follow together — before, during, and after the trip.",
+      "point1": "Add participants instantly: include guests, travelers, or attendees with one link.",
+      "point2": "Shared itineraries: everyone sees the same curated route, updates, and recommendations.",
+      "point3": "Real-time sync: changes update instantly across all participants.",
+      "point4": "Multi-device friendly: works on any phone, tablet, or desktop — no app required.",
+      "point5": "Perfect for groups: families, teams, cohorts, retreats, conferences, and community programs.",
+      "cta": "See how shared journeys work"
     }
   },
   "platformFeatures": {
