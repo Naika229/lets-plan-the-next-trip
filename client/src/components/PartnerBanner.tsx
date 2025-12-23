@@ -1,14 +1,16 @@
 import { usePartner } from "@/contexts/PartnerContext";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Sparkles, MapPin, ArrowRight } from "lucide-react";
+import { ExternalLink, Sparkles, MapPin, ArrowRight, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 import { usePartnerTranslation } from "@/hooks/usePartnerTranslation";
 import { PartnerLanguageToggle } from "@/components/PartnerLanguageToggle";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function PartnerBanner() {
   const { partner, isPartnerSite } = usePartner();
   const { translate } = usePartnerTranslation();
+  const { language } = useLanguage();
 
   if (!isPartnerSite || !partner) {
     return null;
@@ -30,11 +32,21 @@ export function PartnerBanner() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-6 md:py-10">
         <div className="flex flex-col items-center text-center gap-4">
           <div className="flex items-center gap-3">
+            <Link href="/">
+              <Button 
+                size="sm" 
+                variant="ghost" 
+                className="text-white/80 hover:text-white hover:bg-white/20"
+                data-testid="button-return-platform"
+              >
+                <ArrowLeft className="mr-1 h-4 w-4" />
+                {language === "es" ? "Volver" : "Return"}
+              </Button>
+            </Link>
             <Badge className="bg-white/20 text-white border-white/30 text-xs">
               <Sparkles className="mr-1 h-3 w-3" />
-              Official Partner
+              {language === "es" ? "Socio Oficial" : "Official Partner"}
             </Badge>
-            {/* Language Toggle - lets visitors switch between EN/ES */}
             <PartnerLanguageToggle variant="compact" />
           </div>
           
