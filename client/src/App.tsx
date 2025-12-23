@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Switch, Route, useParams } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -51,6 +52,10 @@ function PartnerPage() {
   const partnerExists = partners.some(p => p.subdomain === partnerName);
   
   const pagePath = rest ? `/${rest}` : "/";
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [partnerName, rest]);
   
   switch (pagePath) {
     case "/":
