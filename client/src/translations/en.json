@@ -643,9 +643,10 @@
   },
   "homepage": {
     "example": {
-      "title": "Experience a Live Example",
-      "subtitle": "See how organizations use Plan The Next Trip to create engaging visitor experiences.",
-      "cta": "Try the Example Experience"
+      "title": "Experience a live example",
+      "subtitle": "See how organizations use our platform to build interactive, bilingual trips and invite guests into shared journeys.",
+      "cta": "Open Example Experience",
+      "description": "This is a sample experience built with our multi-tenant engine. Partners can create their own branded versions, add participants, and publish curated routes in minutes."
     },
     "group": {
       "title": "Built for shared journeys",

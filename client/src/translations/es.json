@@ -643,9 +643,10 @@
   },
   "homepage": {
     "example": {
-      "title": "Experimenta un Ejemplo en Vivo",
-      "subtitle": "Mira como las organizaciones usan Plan The Next Trip para crear experiencias atractivas para visitantes.",
-      "cta": "Prueba la Experiencia de Ejemplo"
+      "title": "Explora un ejemplo en vivo",
+      "subtitle": "Descubre cómo las organizaciones usan nuestra plataforma para crear viajes interactivos y bilingües e invitar a los participantes a experiencias compartidas.",
+      "cta": "Abrir experiencia de ejemplo",
+      "description": "Esta es una experiencia de muestra creada con nuestro motor multiinquilino. Los socios pueden crear sus propias versiones con marca, agregar participantes y publicar rutas curadas en minutos."
     },
     "group": {
       "title": "Diseñado para viajes compartidos",

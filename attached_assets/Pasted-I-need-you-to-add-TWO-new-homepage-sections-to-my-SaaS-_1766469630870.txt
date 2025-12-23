@@ -1,0 +1,135 @@
+I need you to add TWO new homepage sections to my SaaS platform website, and integrate them into my existing bilingual (EN/ES) translation system. These sections must be placed directly under the hero and above the deeper SaaS sections.
+
+-----------------------------------------
+SECTION 1 — “Experience a Live Example”
+-----------------------------------------
+
+Create a homepage section called “Experience a Live Example” that showcases the interactive trip-building tool as a DEMO of the platform, NOT as a free consumer trip planner.
+
+Use this exact text:
+
+Headline:
+Experience a live example
+
+Subheadline:
+See how organizations use our platform to build interactive, bilingual trips and invite guests into shared journeys.
+
+CTA:
+Open Example Experience
+
+Supporting text:
+This is a sample experience built with our multi-tenant engine. Partners can create their own branded versions, add participants, and publish curated routes in minutes.
+
+-----------------------------------------
+SECTION 2 — “Built for Shared Journeys”
+-----------------------------------------
+
+Create a second homepage section that highlights the group-centric capabilities of the platform. This must appear directly after the Example Experience section.
+
+Use this exact text:
+
+Headline:
+Built for shared journeys
+
+Subheadline:
+Invite guests, travelers, attendees, or participants into a shared experience they can follow together — before, during, and after the trip.
+
+Bullet points:
+- Add participants instantly: include guests, travelers, or attendees with one link.
+- Shared itineraries: everyone sees the same curated route, updates, and recommendations.
+- Real-time sync: changes update instantly across all participants.
+- Multi-device friendly: works on any phone, tablet, or desktop — no app required.
+- Perfect for groups: families, teams, cohorts, retreats, conferences, and community programs.
+
+CTA:
+See how shared journeys work
+
+-----------------------------------------
+HTML STRUCTURE
+-----------------------------------------
+
+Use this exact structure for both sections (no styling, just semantic containers):
+
+<section class="example-experience">
+  <div class="container">
+    <h2>{t("homepage.example.title")}</h2>
+    <p class="subtitle">{t("homepage.example.subtitle")}</p>
+    <a href="/example-experience" class="cta-primary">{t("homepage.example.cta")}</a>
+    <p class="supporting-text">{t("homepage.example.description")}</p>
+  </div>
+</section>
+
+<section class="group-centric">
+  <div class="container">
+    <h2>{t("homepage.group.title")}</h2>
+    <p class="subtitle">{t("homepage.group.subtitle")}</p>
+    <ul class="feature-list">
+      <li>{t("homepage.group.point1")}</li>
+      <li>{t("homepage.group.point2")}</li>
+      <li>{t("homepage.group.point3")}</li>
+      <li>{t("homepage.group.point4")}</li>
+      <li>{t("homepage.group.point5")}</li>
+    </ul>
+    <a href="/example-experience" class="cta-secondary">{t("homepage.group.cta")}</a>
+  </div>
+</section>
+
+-----------------------------------------
+TRANSLATION KEYS — ADD TO en.json
+-----------------------------------------
+
+"homepage": {
+  "example": {
+    "title": "Experience a live example",
+    "subtitle": "See how organizations use our platform to build interactive, bilingual trips and invite guests into shared journeys.",
+    "cta": "Open Example Experience",
+    "description": "This is a sample experience built with our multi-tenant engine. Partners can create their own branded versions, add participants, and publish curated routes in minutes."
+  },
+  "group": {
+    "title": "Built for shared journeys",
+    "subtitle": "Invite guests, travelers, attendees, or participants into a shared experience they can follow together — before, during, and after the trip.",
+    "point1": "Add participants instantly: include guests, travelers, or attendees with one link.",
+    "point2": "Shared itineraries: everyone sees the same curated route, updates, and recommendations.",
+    "point3": "Real-time sync: changes update instantly across all participants.",
+    "point4": "Multi-device friendly: works on any phone, tablet, or desktop — no app required.",
+    "point5": "Perfect for groups: families, teams, cohorts, retreats, conferences, and community programs.",
+    "cta": "See how shared journeys work"
+  }
+}
+
+-----------------------------------------
+TRANSLATION KEYS — ADD TO es.json
+-----------------------------------------
+
+"homepage": {
+  "example": {
+    "title": "Explora un ejemplo en vivo",
+    "subtitle": "Descubre cómo las organizaciones usan nuestra plataforma para crear viajes interactivos y bilingües e invitar a los participantes a experiencias compartidas.",
+    "cta": "Abrir experiencia de ejemplo",
+    "description": "Esta es una experiencia de muestra creada con nuestro motor multiinquilino. Los socios pueden crear sus propias versiones con marca, agregar participantes y publicar rutas curadas en minutos."
+  },
+  "group": {
+    "title": "Diseñado para viajes compartidos",
+    "subtitle": "Invita a huéspedes, viajeros, asistentes o participantes a una experiencia compartida que pueden seguir juntos — antes, durante y después del viaje.",
+    "point1": "Agrega participantes al instante: incluye invitados, viajeros o asistentes con un solo enlace.",
+    "point2": "Itinerarios compartidos: todos ven la misma ruta curada, actualizaciones y recomendaciones.",
+    "point3": "Sincronización en tiempo real: los cambios se actualizan al instante para todos.",
+    "point4": "Compatible con múltiples dispositivos: funciona en cualquier teléfono, tableta o computadora — sin necesidad de app.",
+    "point5": "Perfecto para grupos: familias, equipos, cohortes, retiros, conferencias y programas comunitarios.",
+    "cta": "Ver cómo funcionan los viajes compartidos"
+  }
+}
+
+-----------------------------------------
+FINAL INSTRUCTIONS
+-----------------------------------------
+
+1. Insert both sections directly under the homepage hero.
+2. Use the translation keys exactly as provided.
+3. Do not change layout or styling — only add the new sections.
+4. Ensure both sections switch languages correctly using the existing t() function.
+5. Confirm the sections appear in both English and Spanish.
+
+-----------------------------------------
+END OF PROMPT
+-----------------------------------------
