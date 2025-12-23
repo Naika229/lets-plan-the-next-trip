@@ -452,6 +452,40 @@
       "button": "Abrir experiencia de ejemplo"
     }
   },
+  "contact": {
+    "hero": {
+      "title": "Habla con nuestro equipo de ventas",
+      "subtitle": "Descubre cómo nuestra plataforma multiinquilino y de marca blanca puede apoyar las necesidades de tu organización a escala."
+    },
+    "why": {
+      "title": "Por qué las organizaciones nos contactan",
+      "point1": "Implementaciones multiinquilino",
+      "point2": "Personalización de marca blanca",
+      "point3": "Uso a gran escala de participantes",
+      "point4": "Acceso a API e integraciones",
+      "point5": "Incorporación empresarial",
+      "point6": "Precios personalizados"
+    },
+    "help": {
+      "title": "En qué podemos ayudarte",
+      "point1": "Evaluar tu caso de uso",
+      "point2": "Diseñar experiencias con marca",
+      "point3": "Despliegues en múltiples ubicaciones",
+      "point4": "Requisitos técnicos",
+      "point5": "Opciones de soporte empresarial"
+    },
+    "form": {
+      "title": "Envíanos un mensaje",
+      "name": "Nombre completo",
+      "organization": "Organización",
+      "email": "Correo electrónico",
+      "phone": "Teléfono (opcional)",
+      "message": "Mensaje",
+      "submit": "Enviar",
+      "success": "Gracias! Nos pondremos en contacto pronto.",
+      "error": "Algo salió mal. Por favor intenta de nuevo."
+    }
+  },
   "docs": {
     "hero": {
       "title": "Documentación para socios",

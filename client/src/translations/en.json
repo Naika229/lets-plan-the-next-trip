@@ -452,6 +452,40 @@
       "button": "Open Example Experience"
     }
   },
+  "contact": {
+    "hero": {
+      "title": "Talk to our sales team",
+      "subtitle": "Learn how our multi-tenant, white-label platform can support your organization's needs at scale."
+    },
+    "why": {
+      "title": "Why organizations reach out",
+      "point1": "Multi-tenant deployments",
+      "point2": "White-label customization",
+      "point3": "Large-scale participant usage",
+      "point4": "API access and integrations",
+      "point5": "Enterprise onboarding",
+      "point6": "Custom pricing"
+    },
+    "help": {
+      "title": "What we can help you with",
+      "point1": "Evaluating your use case",
+      "point2": "Designing branded experiences",
+      "point3": "Multi-location rollouts",
+      "point4": "Technical requirements",
+      "point5": "Enterprise support options"
+    },
+    "form": {
+      "title": "Send us a message",
+      "name": "Full Name",
+      "organization": "Organization",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "message": "Message",
+      "submit": "Submit",
+      "success": "Thank you! We'll be in touch soon.",
+      "error": "Something went wrong. Please try again."
+    }
+  },
   "docs": {
     "hero": {
       "title": "Documentation for partners",
