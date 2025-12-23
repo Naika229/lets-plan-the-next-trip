@@ -41,13 +41,6 @@ export function Footer() {
           
           <div className="flex flex-wrap justify-center gap-4 mb-4 text-sm">
             <Link 
-              href={getPartnerPath("/destinations")} 
-              className="text-muted-foreground hover:text-foreground transition-colors"
-              data-testid="footer-link-destinations"
-            >
-              {t("nav.destinations")}
-            </Link>
-            <Link 
               href={getPartnerPath("/inspiration")} 
               className="text-muted-foreground hover:text-foreground transition-colors"
               data-testid="footer-link-inspiration"
