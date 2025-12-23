@@ -221,44 +221,87 @@ function updateUsageDisplay() {
 
 function renderPlansGrid() {
   const grid = document.getElementById('plans-grid');
+  grid.textContent = '';
   
   if (!availablePlans.length) {
-    grid.innerHTML = '<p class="loading-text">No plans available</p>';
+    const p = document.createElement('p');
+    p.className = 'loading-text';
+    p.textContent = 'No plans available';
+    grid.appendChild(p);
     return;
   }
 
   const currentPlanId = currentSubscription?.plan || 'starter';
   
-  grid.innerHTML = availablePlans.map(plan => {
+  availablePlans.forEach(plan => {
     const isCurrent = plan.id === currentPlanId;
     const isUpgrade = getPlanRank(plan.id) > getPlanRank(currentPlanId);
     
-    return `
-      <div class="plan-card ${plan.popular ? 'popular' : ''} ${isCurrent ? 'current' : ''}" 
-           data-testid="card-plan-${plan.id}">
-        ${plan.popular ? '<span class="popular-badge">Most Popular</span>' : ''}
-        <div class="plan-card-header">
-          ${isCurrent ? '<span class="current-badge">Current Plan</span>' : ''}
-          <h3 class="plan-card-name">${plan.name}</h3>
-          <div class="plan-card-price">
-            ${formatCurrency(plan.priceMonthly)}<span>/month</span>
-          </div>
-          <p class="plan-card-description">${plan.description}</p>
-        </div>
-        <ul class="plan-features">
-          ${plan.features.map(feature => `<li>${feature}</li>`).join('')}
-        </ul>
-        ${isCurrent 
-          ? '<button class="btn btn-outline" disabled>Current Plan</button>'
-          : `<button class="btn ${isUpgrade ? 'btn-primary' : 'btn-outline'}" 
-                     onclick="selectPlanUpgrade('${plan.id}')"
-                     data-testid="button-select-${plan.id}">
-               ${isUpgrade ? 'Upgrade' : 'Switch'} to ${plan.name}
-             </button>`
-        }
-      </div>
-    `;
-  }).join('');
+    const card = document.createElement('div');
+    card.className = `plan-card ${plan.popular ? 'popular' : ''} ${isCurrent ? 'current' : ''}`;
+    card.dataset.testid = `card-plan-${plan.id}`;
+    
+    if (plan.popular) {
+      const popularBadge = document.createElement('span');
+      popularBadge.className = 'popular-badge';
+      popularBadge.textContent = 'Most Popular';
+      card.appendChild(popularBadge);
+    }
+    
+    const header = document.createElement('div');
+    header.className = 'plan-card-header';
+    
+    if (isCurrent) {
+      const currentBadge = document.createElement('span');
+      currentBadge.className = 'current-badge';
+      currentBadge.textContent = 'Current Plan';
+      header.appendChild(currentBadge);
+    }
+    
+    const nameEl = document.createElement('h3');
+    nameEl.className = 'plan-card-name';
+    nameEl.textContent = plan.name;
+    header.appendChild(nameEl);
+    
+    const priceEl = document.createElement('div');
+    priceEl.className = 'plan-card-price';
+    priceEl.textContent = formatCurrency(plan.priceMonthly);
+    const perMonth = document.createElement('span');
+    perMonth.textContent = '/month';
+    priceEl.appendChild(perMonth);
+    header.appendChild(priceEl);
+    
+    const descEl = document.createElement('p');
+    descEl.className = 'plan-card-description';
+    descEl.textContent = plan.description;
+    header.appendChild(descEl);
+    
+    card.appendChild(header);
+    
+    const featuresList = document.createElement('ul');
+    featuresList.className = 'plan-features';
+    plan.features.forEach(feature => {
+      const li = document.createElement('li');
+      li.textContent = feature;
+      featuresList.appendChild(li);
+    });
+    card.appendChild(featuresList);
+    
+    const button = document.createElement('button');
+    if (isCurrent) {
+      button.className = 'btn btn-outline';
+      button.disabled = true;
+      button.textContent = 'Current Plan';
+    } else {
+      button.className = `btn ${isUpgrade ? 'btn-primary' : 'btn-outline'}`;
+      button.dataset.testid = `button-select-${plan.id}`;
+      button.textContent = `${isUpgrade ? 'Upgrade' : 'Switch'} to ${plan.name}`;
+      button.addEventListener('click', () => selectPlanUpgrade(plan.id));
+    }
+    card.appendChild(button);
+    
+    grid.appendChild(card);
+  });
 }
 
 function getPlanRank(planId) {
