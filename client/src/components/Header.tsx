@@ -1,166 +1,182 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/lib/theme-context";
-import { useCurrency, currencies } from "@/lib/currency-context";
-import { Moon, Sun, Menu, X, Share2, ExternalLink, Copy, MessageCircle, Mail } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { Moon, Sun, Menu, X, ChevronDown, Plane, Building, Calendar, GraduationCap, MapPin, Bot, Layers, Globe, Languages, QrCode, BarChart3 } from "lucide-react";
 import { useState } from "react";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { usePartner } from "@/contexts/PartnerContext";
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
-  const { currency, setCurrency } = useCurrency();
   const { language, setLanguage, t } = useLanguage();
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { toast } = useToast();
-  const { partner, isPartnerSite } = usePartner();
 
-  const getShareUrl = () => {
-    const pathname = window.location.pathname;
-    const partnerMatch = pathname.match(/^\/partner\/([^\/]+)/);
-    if (partnerMatch) {
-      return `${window.location.origin}/partner/${partnerMatch[1]}?ref=share`;
-    }
-    if (isPartnerSite && partner) {
-      return `${window.location.origin}/partner/${partner.subdomain}?ref=share`;
-    }
-    return `${window.location.origin}?ref=share`;
-  };
-  const shareUrl = getShareUrl();
-  const shareMessage = isPartnerSite && partner 
-    ? `Plan your Puerto Rico trip with ${partner.name}!`
-    : "Plan your Puerto Rico trip with this awesome tool!";
+  const platformItems = [
+    { href: "/platform", label: t("nav.platformOverview"), icon: Layers },
+    { href: "/ai-features", label: t("nav.platformAiFeatures"), icon: Bot },
+    { href: "/platform/multi-tenant", label: t("nav.platformMultiTenant"), icon: Globe },
+    { href: "/platform/white-label", label: t("nav.platformWhiteLabel"), icon: Layers },
+    { href: "/platform/bilingual", label: t("nav.platformBilingual"), icon: Languages },
+    { href: "/platform/qr", label: t("nav.platformQr"), icon: QrCode },
+    { href: "/platform/analytics", label: t("nav.platformAnalytics"), icon: BarChart3 },
+  ];
 
-  const handleCopyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      toast({
-        title: "Link copied!",
-        description: "Share this link with friends to help them discover Puerto Rico trip planning.",
-      });
-    } catch {
-      prompt("Copy this link:", shareUrl);
-    }
-  };
+  const solutionItems = [
+    { href: "/solutions/airports", label: t("nav.solutionsAirports"), icon: Plane },
+    { href: "/solutions/hotels", label: t("nav.solutionsHotels"), icon: Building },
+    { href: "/solutions/events", label: t("nav.solutionsEvents"), icon: Calendar },
+    { href: "/solutions/schools", label: t("nav.solutionsSchools"), icon: GraduationCap },
+    { href: "/solutions/cities", label: t("nav.solutionsCities"), icon: MapPin },
+  ];
 
-  const handleShareText = () => {
-    const body = encodeURIComponent(`${shareMessage}\n\n${shareUrl}`);
-    window.location.href = `sms:?&body=${body}`;
-  };
-
-  const handleShareEmail = () => {
-    const subject = encodeURIComponent("Plan Your Puerto Rico Trip!");
-    const body = encodeURIComponent(`${shareMessage}\n\n${shareUrl}`);
-    window.location.href = `mailto:?subject=${subject}&body=${body}`;
-  };
-
-  const getPartnerPath = (path: string) => {
-    if (isPartnerSite && partner) {
-      return path === "/" ? `/partner/${partner.subdomain}` : `/partner/${partner.subdomain}${path}`;
-    }
-    const pathname = window.location.pathname;
-    const partnerMatch = pathname.match(/^\/partner\/([^\/]+)/);
-    if (partnerMatch) {
-      const partnerSlug = partnerMatch[1];
-      return path === "/" ? `/partner/${partnerSlug}` : `/partner/${partnerSlug}${path}`;
-    }
-    return path;
-  };
-
-  const navLinks = [
-    { href: getPartnerPath("/"), label: t("nav.home") },
-    { href: getPartnerPath("/plan"), label: t("nav.plan") },
-    { href: getPartnerPath("/my-trips"), label: t("nav.myTrips") },
-    { href: getPartnerPath("/destinations"), label: t("nav.destinations") },
-    { href: getPartnerPath("/inspiration"), label: t("nav.inspiration") },
+  const partnerItems = [
+    { href: "/for-partners", label: t("nav.partnersForPartners") },
+    { href: "/for-partners#how-it-works", label: t("nav.partnersHowItWorks") },
+    { href: "/for-partners#use-cases", label: t("nav.partnersUseCases") },
+    { href: "/partner-login", label: t("nav.partnersStartTrial") },
   ];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="h-1 w-full bg-gradient-to-r from-[hsl(355,92%,49%)] via-white to-[hsl(220,100%,47%)]" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Link href={getPartnerPath("/")} className="flex items-center gap-2" data-testid="link-home">
+            <Link href="/" className="flex items-center gap-2" data-testid="link-home">
               <img 
                 src="/logo.png" 
                 alt={t("brand.name")} 
                 className="h-8 w-8 sm:h-9 sm:w-9 shrink-0"
               />
               <span className="font-serif text-sm sm:text-lg font-semibold tracking-tight leading-tight truncate">
-                  {t("brand.name")}
-                </span>
+                {t("brand.name")}
+              </span>
             </Link>
-            
-            {isPartnerSite && partner && (
-              <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-border">
-                <Badge variant="secondary" className="text-xs">
-                  {t("brand.licensedTo")}
-                </Badge>
-                {partner.websiteUrl ? (
-                  <a 
-                    href={partner.websiteUrl} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors"
-                    data-testid="link-partner-website"
-                  >
-                    {partner.name}
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                ) : (
-                  <span className="text-sm font-medium text-foreground" data-testid="text-partner-name">
-                    {partner.name}
-                  </span>
-                )}
-              </div>
-            )}
           </div>
 
-          <nav className="hidden items-center gap-1 md:flex" role="navigation" aria-label="Main navigation">
-            {navLinks.map((link) => (
-              <Button
-                key={link.href}
-                asChild
-                variant={location === link.href ? "secondary" : "ghost"}
-                size="sm"
-                data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
-              >
-                <Link href={link.href}>{link.label}</Link>
-              </Button>
-            ))}
-          </nav>
+          <NavigationMenu className="hidden lg:flex">
+            <NavigationMenuList>
+              <NavigationMenuItem>
+                <NavigationMenuTrigger data-testid="nav-platform">
+                  {t("nav.platform")}
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="grid w-[400px] gap-1 p-4 md:w-[500px] md:grid-cols-2">
+                    {platformItems.map((item) => (
+                      <li key={item.href}>
+                        <NavigationMenuLink asChild>
+                          <Link
+                            href={item.href}
+                            className={cn(
+                              "flex items-center gap-3 select-none rounded-md p-3 leading-none no-underline outline-none transition-colors hover-elevate",
+                              location === item.href && "bg-accent"
+                            )}
+                            data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
+                          >
+                            <item.icon className="h-5 w-5 text-muted-foreground" />
+                            <span className="text-sm font-medium">{item.label}</span>
+                          </Link>
+                        </NavigationMenuLink>
+                      </li>
+                    ))}
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuTrigger data-testid="nav-solutions">
+                  {t("nav.solutions")}
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="grid w-[400px] gap-1 p-4 md:w-[500px] md:grid-cols-2">
+                    {solutionItems.map((item) => (
+                      <li key={item.href}>
+                        <NavigationMenuLink asChild>
+                          <Link
+                            href={item.href}
+                            className={cn(
+                              "flex items-center gap-3 select-none rounded-md p-3 leading-none no-underline outline-none transition-colors hover-elevate",
+                              location === item.href && "bg-accent"
+                            )}
+                            data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
+                          >
+                            <item.icon className="h-5 w-5 text-muted-foreground" />
+                            <span className="text-sm font-medium">{item.label}</span>
+                          </Link>
+                        </NavigationMenuLink>
+                      </li>
+                    ))}
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuTrigger data-testid="nav-partners">
+                  {t("nav.partners")}
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="grid w-[250px] gap-1 p-4">
+                    {partnerItems.map((item) => (
+                      <li key={item.href}>
+                        <NavigationMenuLink asChild>
+                          <Link
+                            href={item.href}
+                            className={cn(
+                              "block select-none rounded-md p-3 leading-none no-underline outline-none transition-colors hover-elevate",
+                              location === item.href && "bg-accent"
+                            )}
+                            data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
+                          >
+                            <span className="text-sm font-medium">{item.label}</span>
+                          </Link>
+                        </NavigationMenuLink>
+                      </li>
+                    ))}
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuLink asChild>
+                  <Link
+                    href="/pricing"
+                    className={cn(
+                      "group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover-elevate focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                      location === "/pricing" && "bg-accent"
+                    )}
+                    data-testid="nav-pricing"
+                  >
+                    {t("nav.pricing")}
+                  </Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuLink asChild>
+                  <Link
+                    href="/demo"
+                    className={cn(
+                      "group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover-elevate focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                      location === "/demo" && "bg-accent"
+                    )}
+                    data-testid="nav-demo"
+                  >
+                    {t("nav.demo")}
+                  </Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
 
           <div className="flex items-center gap-1 sm:gap-2">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="px-1.5 sm:px-3 text-xs sm:text-sm" data-testid="button-currency-selector">
-                  <span className="hidden sm:inline">{currency.symbol} {currency.code}</span>
-                  <span className="sm:hidden">{currency.symbol}</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                {currencies.map((c) => (
-                  <DropdownMenuItem
-                    key={c.code}
-                    onClick={() => setCurrency(c)}
-                    data-testid={`currency-option-${c.code.toLowerCase()}`}
-                  >
-                    {c.symbol} {c.code} - {c.name}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-
             <div className="flex items-center border rounded-md overflow-hidden" data-testid="language-toggle">
               <Button
                 variant={language === "en" ? "default" : "ghost"}
@@ -182,33 +198,6 @@ export function Header() {
               </Button>
             </div>
 
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Share this website"
-                  data-testid="button-share-website"
-                >
-                  <Share2 className="h-4 w-4 sm:h-5 sm:w-5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={handleCopyLink} data-testid="share-copy-link">
-                  <Copy className="h-4 w-4 mr-2" />
-                  {t("brand.copyLink")}
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleShareText} data-testid="share-text-message">
-                  <MessageCircle className="h-4 w-4 mr-2" />
-                  {t("brand.textMessage")}
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleShareEmail} data-testid="share-email">
-                  <Mail className="h-4 w-4 mr-2" />
-                  {t("brand.email")}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
             <Button
               variant="ghost"
               size="icon"
@@ -226,7 +215,7 @@ export function Header() {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="lg:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
               data-testid="button-mobile-menu"
@@ -234,63 +223,96 @@ export function Header() {
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
 
-            <Link href={`${getPartnerPath("/plan")}${getPartnerPath("/plan").includes("?") ? "&" : "?"}new=true`} className="hidden md:block">
-              <Button data-testid="button-start-planning">
-                {t("hero.startPlanning")}
+            <Link href="/partner-login" className="hidden lg:block">
+              <Button data-testid="button-start-trial">
+                {t("nav.startFreeTrial")}
               </Button>
             </Link>
           </div>
         </div>
 
         {mobileMenuOpen && (
-          <nav className="border-t border-border py-4 md:hidden" role="navigation" aria-label="Mobile navigation">
+          <nav className="border-t border-border py-4 lg:hidden" role="navigation" aria-label="Mobile navigation">
             <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <Button
-                  key={link.href}
-                  asChild
-                  variant={location === link.href ? "secondary" : "ghost"}
-                  className="w-full justify-start"
-                  data-testid={`mobile-nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
-                >
-                  <Link href={link.href} onClick={() => setMobileMenuOpen(false)}>{link.label}</Link>
-                </Button>
-              ))}
-              
-              <div className="border-t border-border pt-3 mt-2">
-                <p className="text-xs text-muted-foreground mb-2 px-4">{t("brand.currency")}</p>
-                <div className="flex flex-wrap gap-1 px-4">
-                  {currencies.map((c) => (
-                    <Button
-                      key={c.code}
-                      variant={currency.code === c.code ? "secondary" : "ghost"}
-                      size="sm"
-                      onClick={() => setCurrency(c)}
-                      data-testid={`mobile-currency-${c.code.toLowerCase()}`}
+              <div className="px-4 py-2">
+                <p className="text-sm font-semibold text-muted-foreground mb-2">{t("nav.platform")}</p>
+                <div className="flex flex-col gap-1 pl-2">
+                  {platformItems.map((item) => (
+                    <Link 
+                      key={item.href}
+                      href={item.href} 
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-2 py-2 text-sm hover-elevate rounded-md px-2"
+                      data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                     >
-                      {c.symbol} {c.code}
-                    </Button>
+                      <item.icon className="h-4 w-4 text-muted-foreground" />
+                      {item.label}
+                    </Link>
                   ))}
                 </div>
               </div>
 
-              <div className="border-t border-border pt-3 mt-2">
-                <p className="text-xs text-muted-foreground mb-2 px-4">{t("brand.share")}</p>
-                <div className="flex gap-2 px-4">
-                  <Button variant="outline" size="sm" onClick={handleCopyLink} data-testid="mobile-share-copy">
-                    <Copy className="h-4 w-4 mr-1" /> {t("brand.copyLink")}
-                  </Button>
-                  <Button variant="outline" size="sm" onClick={handleShareText} data-testid="mobile-share-text">
-                    <MessageCircle className="h-4 w-4 mr-1" /> {t("brand.textMessage")}
-                  </Button>
+              <div className="px-4 py-2 border-t border-border">
+                <p className="text-sm font-semibold text-muted-foreground mb-2">{t("nav.solutions")}</p>
+                <div className="flex flex-col gap-1 pl-2">
+                  {solutionItems.map((item) => (
+                    <Link 
+                      key={item.href}
+                      href={item.href} 
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-2 py-2 text-sm hover-elevate rounded-md px-2"
+                      data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      <item.icon className="h-4 w-4 text-muted-foreground" />
+                      {item.label}
+                    </Link>
+                  ))}
                 </div>
               </div>
 
-              <Link href={`${getPartnerPath("/plan")}${getPartnerPath("/plan").includes("?") ? "&" : "?"}new=true`} onClick={() => setMobileMenuOpen(false)}>
-                <Button className="mt-3 w-full" data-testid="mobile-button-start-planning">
-                  {t("hero.startPlanning")}
-                </Button>
-              </Link>
+              <div className="px-4 py-2 border-t border-border">
+                <p className="text-sm font-semibold text-muted-foreground mb-2">{t("nav.partners")}</p>
+                <div className="flex flex-col gap-1 pl-2">
+                  {partnerItems.map((item) => (
+                    <Link 
+                      key={item.href}
+                      href={item.href} 
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="py-2 text-sm hover-elevate rounded-md px-2 block"
+                      data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="px-4 py-2 border-t border-border flex flex-col gap-1">
+                <Link 
+                  href="/pricing" 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2 text-sm font-medium hover-elevate rounded-md px-2"
+                  data-testid="mobile-nav-pricing"
+                >
+                  {t("nav.pricing")}
+                </Link>
+                <Link 
+                  href="/demo" 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2 text-sm font-medium hover-elevate rounded-md px-2"
+                  data-testid="mobile-nav-demo"
+                >
+                  {t("nav.demo")}
+                </Link>
+              </div>
+
+              <div className="px-4 pt-3 border-t border-border">
+                <Link href="/partner-login" onClick={() => setMobileMenuOpen(false)}>
+                  <Button className="w-full" data-testid="mobile-button-start-trial">
+                    {t("nav.startFreeTrial")}
+                  </Button>
+                </Link>
+              </div>
             </div>
           </nav>
         )}

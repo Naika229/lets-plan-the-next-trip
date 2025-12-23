@@ -18,7 +18,27 @@
     "forPartners": "For Partners",
     "pricing": "Pricing",
     "demo": "Demo",
-    "aiFeatures": "AI Features"
+    "aiFeatures": "AI Features",
+    "platform": "Platform",
+    "platformOverview": "Overview",
+    "platformAiFeatures": "AI Features",
+    "platformMultiTenant": "Multi-Tenant Engine",
+    "platformWhiteLabel": "White-Labeling",
+    "platformBilingual": "Bilingual Support",
+    "platformQr": "QR Experiences",
+    "platformAnalytics": "Analytics",
+    "solutions": "Solutions",
+    "solutionsAirports": "Airports",
+    "solutionsHotels": "Hotels & Rentals",
+    "solutionsEvents": "Events & Conferences",
+    "solutionsSchools": "Schools & Universities",
+    "solutionsCities": "Cities & Tourism Programs",
+    "partners": "Partners",
+    "partnersForPartners": "For Partners",
+    "partnersHowItWorks": "How It Works",
+    "partnersUseCases": "Example Use Cases",
+    "partnersStartTrial": "Start Free Trial",
+    "startFreeTrial": "Start Free Trial"
   },
   "hero": {
     "startPlanning": "Start Planning"

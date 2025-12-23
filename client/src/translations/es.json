@@ -18,7 +18,27 @@
     "forPartners": "Para Socios",
     "pricing": "Precios",
     "demo": "Demo",
-    "aiFeatures": "Funciones de IA"
+    "aiFeatures": "Funciones de IA",
+    "platform": "Plataforma",
+    "platformOverview": "Vista General",
+    "platformAiFeatures": "Funciones de IA",
+    "platformMultiTenant": "Motor Multi-Tenant",
+    "platformWhiteLabel": "Marca Blanca",
+    "platformBilingual": "Soporte Bilingue",
+    "platformQr": "Experiencias QR",
+    "platformAnalytics": "Analitica",
+    "solutions": "Soluciones",
+    "solutionsAirports": "Aeropuertos",
+    "solutionsHotels": "Hoteles y Alquileres",
+    "solutionsEvents": "Eventos y Conferencias",
+    "solutionsSchools": "Escuelas y Universidades",
+    "solutionsCities": "Ciudades y Programas de Turismo",
+    "partners": "Socios",
+    "partnersForPartners": "Para Socios",
+    "partnersHowItWorks": "Como Funciona",
+    "partnersUseCases": "Casos de Uso",
+    "partnersStartTrial": "Iniciar Prueba Gratis",
+    "startFreeTrial": "Iniciar Prueba Gratis"
   },
   "hero": {
     "startPlanning": "Comenzar a Planificar"
