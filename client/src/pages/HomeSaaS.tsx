@@ -76,9 +76,8 @@ const valuePropIcons = [Zap, Users, Shield];
 const valuePropKeys = ["launchFast", "builtForTeams", "enterpriseReliability"];
 
 export function HomeSaaS() {
-  const { t, language, setLanguage } = useLanguage();
+  const { t, language } = useLanguage();
   const [partnerData, setPartnerData] = useState<PartnerData[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     async function loadPartners() {
@@ -236,99 +235,137 @@ export function HomeSaaS() {
         </div>
       </section>
 
-      <section className="partner-hero" data-testid="section-partners-hero">
-        <h1>{t("homeSaas.partnersShowcase.title")}</h1>
-        <p>{t("homeSaas.partnersShowcase.subtitle")}</p>
+      <section className="py-20 px-6" data-testid="section-how-it-works">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl">
+              {t("forPartners.howItWorksTitle")}
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              {t("forPartners.howItWorksSubtitle")}
+            </p>
+          </div>
+          
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {["signUp", "customize", "deploy", "analyze"].map((step, index) => (
+              <div key={step} className="text-center" data-testid={`step-${step}`}>
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-xl">
+                  {index + 1}
+                </div>
+                <h3 className="font-semibold mb-2">{t(`forPartners.steps.${step}.title`)}</h3>
+                <p className="text-sm text-muted-foreground">{t(`forPartners.steps.${step}.description`)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <div className="language-toggle" data-testid="language-toggle">
-        <button
-          onClick={() => setLanguage("en")}
-          style={{ background: language === "en" ? "#0052cc" : "#eee", color: language === "en" ? "#fff" : "#222" }}
-          data-testid="button-lang-en"
-        >
-          English
-        </button>
-        <button
-          onClick={() => setLanguage("es")}
-          style={{ background: language === "es" ? "#0052cc" : "#eee", color: language === "es" ? "#fff" : "#222" }}
-          data-testid="button-lang-es"
-        >
-          Español
-        </button>
-      </div>
+      <section className="py-20 px-6 bg-muted/30" data-testid="section-use-cases">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl">
+              {t("forPartners.useCasesTitle")}
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+              {t("forPartners.useCasesSubtitle")}
+            </p>
+          </div>
+          
+          <div className="grid gap-6 sm:grid-cols-2">
+            {["airport", "hotel", "conference", "school"].map((useCase) => (
+              <Card key={useCase} className="hover-elevate" data-testid={`use-case-${useCase}`}>
+                <CardHeader>
+                  <CardTitle className="text-lg">{t(`forPartners.useCases.${useCase}.title`)}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{t(`forPartners.useCases.${useCase}.scenario`)}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <div className="partner-search">
-        <input
-          type="text"
-          id="searchInput"
-          placeholder={language === "es" ? "Buscar socios..." : "Search partners..."}
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          data-testid="input-partner-search"
-        />
-      </div>
+      <section className="py-20 px-6 bg-gradient-to-br from-primary/5 to-primary/10" data-testid="section-demo">
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 mb-6">
+            <Play className="h-4 w-4 text-primary" />
+            <span className="text-sm font-medium">{language === "es" ? "Experimenta la Plataforma" : "Experience the Platform"}</span>
+          </div>
+          <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-4">
+            {language === "es" ? "Explora una Experiencia de Ejemplo" : "Explore an Example Experience"}
+          </h2>
+          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+            {language === "es" 
+              ? "Mira como nuestros socios usan la plataforma para crear experiencias memorables para sus visitantes."
+              : "See how our partners use the platform to create memorable experiences for their visitors."}
+          </p>
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
+            <Link href="/demo">
+              <Button size="lg" data-testid="button-explore-demo">
+                <Play className="mr-2 h-5 w-5" />
+                {t("homeSaas.watchDemo")}
+              </Button>
+            </Link>
+            <Link href="/partner/santaisabel">
+              <Button size="lg" variant="outline" data-testid="button-view-example">
+                <Globe className="mr-2 h-5 w-5" />
+                {language === "es" ? "Ver Portal de Ejemplo" : "View Example Portal"}
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
 
-      <section className="partner-showcase">
-        <h2 className="partner-title" data-testid="featured-partners-title">
-          {t("homeSaas.partnersShowcase.featuredTitle")}
-        </h2>
-        <p className="partner-subtitle">
-          {t("homeSaas.partnersShowcase.featuredSubtitle")}
-        </p>
+      <section className="py-20 px-6" data-testid="section-partner-showcase">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl">
+              {t("homeSaas.partnersShowcase.title")}
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+              {t("homeSaas.partnersShowcase.subtitle")}
+            </p>
+          </div>
 
-        <div className="partner-grid" id="partnerGrid">
-          {partnerData
-            .filter((partner) => {
-              if (!searchQuery) return true;
-              const query = searchQuery.toLowerCase();
-              const desc = language === "es" ? partner.description_es : partner.description;
-              const type = language === "es" ? (partner.type_es || partner.type) : partner.type;
-              return (
-                partner.name.toLowerCase().includes(query) ||
-                desc.toLowerCase().includes(query) ||
-                type.toLowerCase().includes(query) ||
-                partner.location.toLowerCase().includes(query)
-              );
-            })
-            .map((partner) => (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-12">
+            {partnerData.map((partner) => (
               <Link key={partner.id} href={`/partner/${partner.id}`}>
-                <div className="partner-card" data-testid={`partner-card-${partner.id}`}>
-                  <h3>{partner.name}</h3>
-                  <p>{language === "es" ? partner.description_es : partner.description}</p>
-                  <span className="partner-tag">{partner.category ? categoryLabels[language][partner.category] : (language === "es" ? (partner.type_es || partner.type) : partner.type)}</span>
-                </div>
+                <Card className="h-full hover-elevate cursor-pointer" data-testid={`partner-card-${partner.id}`}>
+                  <CardHeader>
+                    <div className="flex items-center gap-3 mb-2">
+                      <div 
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold"
+                        style={{ backgroundColor: partner.branding?.primaryColor ? `hsl(${partner.branding.primaryColor})` : 'hsl(var(--primary))' }}
+                      >
+                        {partner.name.charAt(0)}
+                      </div>
+                      <div>
+                        <CardTitle className="text-lg">{partner.name}</CardTitle>
+                        <Badge variant="secondary" className="text-xs">
+                          {partner.category ? categoryLabels[language][partner.category] : (language === "es" ? (partner.type_es || partner.type) : partner.type)}
+                        </Badge>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground">
+                      {language === "es" ? partner.description_es : partner.description}
+                    </p>
+                  </CardContent>
+                </Card>
               </Link>
             ))}
+          </div>
         </div>
       </section>
 
-      <div className="partner-carousel">
-        <div className="carousel-track">
-          {partnerData.map((partner) => (
-            <div key={partner.id} className="carousel-item">{partner.name}</div>
-          ))}
-        </div>
-      </div>
-
-      <div className="powered-by" data-testid="powered-by">
-        <p>{t("homeSaas.partnersShowcase.poweredBy")} <strong>Plan The Next Trip</strong></p>
-      </div>
-
-      <section className="become-partner">
-        <h2>{t("homeSaas.becomePartner.title")}</h2>
-        <p>{t("homeSaas.becomePartner.description")}</p>
-        <Link href="/contact" className="partner-btn" data-testid="button-become-partner">
-          {t("homeSaas.becomePartner.button")}
-        </Link>
-      </section>
-
-      <section className="py-16 px-5 bg-muted/30">
-        <div className="mx-auto max-w-[1100px]">
-          <h2 className="font-serif text-3xl font-bold text-center mb-10" data-testid="section-all-partners-title">
+      <section className="py-16 px-6 bg-muted/30">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="font-serif text-3xl font-bold text-center mb-6" data-testid="section-all-partners-title">
             {t("homeSaas.partnersShowcase.exploreAll")}
           </h2>
-          <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 mb-10">
             {partners.map((partner) => (
               <Link key={partner.id} href={`/partner/${partner.id}`}>
                 <div 
@@ -345,6 +382,21 @@ export function HomeSaaS() {
                 </div>
               </Link>
             ))}
+          </div>
+          
+          <div className="text-center pt-6 border-t border-border">
+            <h3 className="font-serif text-xl font-bold mb-3">
+              {t("homeSaas.becomePartner.title")}
+            </h3>
+            <p className="text-muted-foreground mb-6 max-w-xl mx-auto text-sm">
+              {t("homeSaas.becomePartner.description")}
+            </p>
+            <Link href="/partner-login">
+              <Button data-testid="button-become-partner">
+                {t("homeSaas.becomePartner.button")}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
