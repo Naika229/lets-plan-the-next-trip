@@ -1633,6 +1633,51 @@
       "addSuggestion": "Agregar a la ruta",
       "selectAlternative": "Usar esta ruta",
       "stopNumber": "Parada"
+    },
+    "personalize": {
+      "title": "Personalizar con IA",
+      "subtitle": "Adapta esta experiencia a tu grupo o participantes.",
+      "run": "Personalizar",
+      "regenerate": "Regenerar",
+      "accept": "Aplicar personalizacion",
+      "loading": "Personalizando tu experiencia...",
+      "before": "Experiencia original",
+      "after": "Experiencia personalizada",
+      "estimatedDuration": "Duracion estimada",
+      "notes": "Notas de IA",
+      "error": "No se pudo personalizar la experiencia",
+      "success": "Experiencia personalizada exitosamente",
+      "groupType": "Tipo de grupo",
+      "groupTypes": {
+        "family": "Familia",
+        "business": "Viajeros de negocios",
+        "students": "Estudiantes",
+        "eventAttendees": "Asistentes a eventos",
+        "tourists": "Turistas",
+        "custom": "Personalizado"
+      },
+      "preferences": "Preferencias",
+      "preferenceOptions": {
+        "food": "Comida y Gastronomia",
+        "culture": "Cultura e Historia",
+        "nature": "Naturaleza y Actividades al Aire Libre",
+        "adventure": "Aventura",
+        "relaxation": "Relajacion",
+        "shopping": "Compras",
+        "nightlife": "Vida Nocturna",
+        "family": "Familiar"
+      },
+      "timeAvailable": "Tiempo disponible",
+      "accessibility": "Necesidades de accesibilidad",
+      "accessibilityOptions": {
+        "none": "Sin necesidades especificas",
+        "wheelchair": "Accesible en silla de ruedas",
+        "limitedMobility": "Movilidad limitada",
+        "visualImpairment": "Discapacidad visual",
+        "hearingImpairment": "Discapacidad auditiva"
+      },
+      "recommendedAdditions": "Adiciones recomendadas",
+      "addRecommendation": "Agregar a la experiencia"
     }
   }
 }

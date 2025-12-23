@@ -1633,6 +1633,51 @@
       "addSuggestion": "Add to Route",
       "selectAlternative": "Use This Route",
       "stopNumber": "Stop"
+    },
+    "personalize": {
+      "title": "Personalize with AI",
+      "subtitle": "Tailor this experience to your group or participants.",
+      "run": "Personalize",
+      "regenerate": "Regenerate",
+      "accept": "Apply Personalization",
+      "loading": "Personalizing your experience...",
+      "before": "Original Experience",
+      "after": "Personalized Experience",
+      "estimatedDuration": "Estimated Duration",
+      "notes": "AI Notes",
+      "error": "Could not personalize experience",
+      "success": "Experience personalized successfully",
+      "groupType": "Group Type",
+      "groupTypes": {
+        "family": "Family",
+        "business": "Business Travelers",
+        "students": "Students",
+        "eventAttendees": "Event Attendees",
+        "tourists": "Tourists",
+        "custom": "Custom"
+      },
+      "preferences": "Preferences",
+      "preferenceOptions": {
+        "food": "Food & Dining",
+        "culture": "Culture & History",
+        "nature": "Nature & Outdoors",
+        "adventure": "Adventure",
+        "relaxation": "Relaxation",
+        "shopping": "Shopping",
+        "nightlife": "Nightlife",
+        "family": "Family-Friendly"
+      },
+      "timeAvailable": "Time Available",
+      "accessibility": "Accessibility Needs",
+      "accessibilityOptions": {
+        "none": "No specific needs",
+        "wheelchair": "Wheelchair accessible",
+        "limitedMobility": "Limited mobility",
+        "visualImpairment": "Visual impairment",
+        "hearingImpairment": "Hearing impairment"
+      },
+      "recommendedAdditions": "Recommended Additions",
+      "addRecommendation": "Add to Experience"
     }
   }
 }
