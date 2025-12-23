@@ -1,10 +1,10 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Play } from "lucide-react";
+import { Play, Users, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function Demo() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center">
@@ -32,6 +32,13 @@ export function Demo() {
               <Button size="lg" data-testid="button-open-example">
                 <Play className="mr-2 h-5 w-5" />
                 {t("homepage.example.cta")}
+              </Button>
+            </Link>
+            <Link href="/partner/santaisabel/plan">
+              <Button size="lg" variant="outline" data-testid="button-see-shared-journeys">
+                <Users className="mr-2 h-5 w-5" />
+                {language === "es" ? "Ver el Planificador Grupal" : "See the Group Planner"}
+                <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
           </div>
