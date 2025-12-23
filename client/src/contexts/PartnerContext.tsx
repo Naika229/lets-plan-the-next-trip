@@ -6,12 +6,14 @@ interface PartnerContextValue {
   partner: PartnerConfig | null;
   isPartnerSite: boolean;
   isLoading: boolean;
+  getPartnerLink: (path: string) => string;
 }
 
 const PartnerContext = createContext<PartnerContextValue>({
   partner: null,
   isPartnerSite: false,
   isLoading: true,
+  getPartnerLink: (path: string) => path,
 });
 
 function applyPartnerBranding(partner: PartnerConfig | null) {
@@ -66,6 +68,18 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const [location] = useLocation();
 
+  const getPartnerLink = useCallback((path: string) => {
+    if (!partner) return path;
+    
+    const cleanPath = path.startsWith("/") ? path : `/${path}`;
+    
+    if (cleanPath.startsWith("/partner/")) {
+      return cleanPath;
+    }
+    
+    return `/partner/${partner.subdomain}${cleanPath}`;
+  }, [partner]);
+
   const updatePartner = useCallback(() => {
     const detected = detectPartner();
     setPartner(detected);
@@ -107,6 +121,7 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
         partner,
         isPartnerSite: partner !== null,
         isLoading,
+        getPartnerLink,
       }}
     >
       {children}

@@ -8,7 +8,7 @@ import { PartnerLanguageToggle } from "@/components/PartnerLanguageToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function PartnerBanner() {
-  const { partner, isPartnerSite } = usePartner();
+  const { partner, isPartnerSite, getPartnerLink } = usePartner();
   const { translate } = usePartnerTranslation();
   const { language, t } = useLanguage();
 
@@ -99,7 +99,7 @@ export function PartnerBanner() {
               <MapPin className="h-4 w-4 text-white/80" />
               <span className="text-sm text-white/80">{language === "es" ? "Destacados:" : "Featured:"}</span>
               {partner.featuredTowns.slice(0, 4).map((town) => (
-                <Link key={town} href={`/plan?destination=${encodeURIComponent(town)}`}>
+                <Link key={town} href={getPartnerLink(`/plan?destination=${encodeURIComponent(town)}`)}>
                   <Badge 
                     variant="secondary" 
                     className="bg-white/20 text-white border-0 text-xs cursor-pointer hover:bg-white/30"
@@ -119,7 +119,7 @@ export function PartnerBanner() {
               className="border-white/50 text-white hover:bg-white/20 bg-white/10"
               data-testid="partner-start-planning"
             >
-              <Link href={partner.defaultDestination ? `/plan?destination=${encodeURIComponent(partner.defaultDestination)}` : `/plan`}>
+              <Link href={getPartnerLink(partner.defaultDestination ? `/plan?destination=${encodeURIComponent(partner.defaultDestination)}` : `/plan`)}>
                 {t("partners.cta.startPlanning")}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
