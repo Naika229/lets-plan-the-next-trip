@@ -232,7 +232,7 @@ export function Header() {
         </div>
 
         {mobileMenuOpen && (
-          <nav className="border-t border-border py-4 lg:hidden" role="navigation" aria-label="Mobile navigation">
+          <nav className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-50 max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg" role="navigation" aria-label="Mobile navigation">
             <div className="flex flex-col gap-2">
               <div className="px-4 py-2">
                 <p className="text-sm font-semibold text-muted-foreground mb-2">{t("nav.platform")}</p>

@@ -1,0 +1,31 @@
+{
+  "id": "oterovillage",
+  "name": "Otero Village",
+  "type": "Vacation Rental",
+  "type_es": "Alquiler Vacacional",
+  "location": "Puerto Rico",
+  "description": "A premier vacation rental community offering curated local experiences and bilingual hospitality.",
+  "description_es": "Una comunidad de alquiler vacacional de primera que ofrece experiencias locales curadas y hospitalidad bilingüe.",
+  "features": [
+    "Local guidebook",
+    "QR check-in",
+    "Bilingual content",
+    "Nearby attractions"
+  ],
+  "features_es": [
+    "Guía local",
+    "Registro con QR",
+    "Contenido bilingüe",
+    "Atracciones cercanas"
+  ],
+  "lat": 18.4655,
+  "lng": -66.1057,
+  "branding": {
+    "primaryColor": "220 70% 50%",
+    "accentColor": "220 80% 55%"
+  },
+  "contact": {
+    "email": "info@oterovillage.com",
+    "website": "https://www.oterovillage.com"
+  }
+}
