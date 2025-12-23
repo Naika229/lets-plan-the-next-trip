@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 export function Header() {
   const { theme } = useTheme();
   const { language, setLanguage, t } = useLanguage();
-  const { partner, isPartnerSite } = usePartner();
+  const { partner, isPartnerSite, getPartnerLink } = usePartner();
   const [location, setLocation] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -48,8 +48,8 @@ export function Header() {
     { href: "/partner-login", label: t("nav.partnersMenu.partnerLogin") },
   ];
 
-  const partnerHomeUrl = partner ? `/partner/${partner.subdomain}` : "/";
-  const partnerPlanUrl = partner ? `/partner/${partner.subdomain}/example-experience` : "/example-experience";
+  const partnerHomeUrl = getPartnerLink("/");
+  const partnerPlanUrl = getPartnerLink("/example-experience");
 
   if (isPartnerSite && partner) {
     return (

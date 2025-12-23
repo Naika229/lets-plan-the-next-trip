@@ -80,14 +80,7 @@ export function Home() {
   const isSharedVisit = searchParams.includes("ref=share");
   const [showWelcomeBanner, setShowWelcomeBanner] = useState(isSharedVisit);
   const { t, language } = useLanguage();
-  const { partner, isPartnerSite } = usePartner();
-
-  const getPartnerLink = (path: string) => {
-    if (isPartnerSite && partner) {
-      return `/partner/${partner.subdomain}${path}`;
-    }
-    return path;
-  };
+  const { partner, isPartnerSite, getPartnerLink } = usePartner();
 
   const features = [
     {
