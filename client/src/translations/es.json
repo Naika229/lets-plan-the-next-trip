@@ -11,6 +11,7 @@
   "nav": {
     "home": "Inicio",
     "plan": "Planificar Viaje",
+    "planTrip": "Experiencia de ejemplo",
     "destinations": "Destinos",
     "inspiration": "Inspiracion",
     "myTrips": "Mis Viajes",
@@ -50,6 +51,11 @@
     "title": "Bienvenido a Plan The Next Trip",
     "subtitle": "Descubre la magia de Puerto Rico con planificacion de viajes impulsada por IA. Desde playas pristinas hasta sitios historicos, crea tu itinerario perfecto.",
     "startPlanning": "Comenzar a Planificar"
+  },
+  "homepage": {
+    "cta": {
+      "planTrip": "Abrir experiencia de ejemplo"
+    }
   },
   "home": {
     "mainTitle": "Descubre Puerto Rico",
