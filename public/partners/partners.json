@@ -5,8 +5,8 @@
     "category": "Hospitality"
   },
   {
-    "id": "airport",
-    "path": "/partners/airport/data.json",
+    "id": "tweed",
+    "path": "/partners/tweed/data.json",
     "category": "Transportation"
   },
   {

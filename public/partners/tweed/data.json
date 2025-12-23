@@ -1,0 +1,31 @@
+{
+  "id": "tweed",
+  "name": "Tweed New Haven Airport",
+  "type": "Airport",
+  "type_es": "Aeropuerto",
+  "location": "New Haven, CT",
+  "description": "Discover Puerto Rico from Tweed New Haven Airport. Your gateway to Caribbean adventures with direct flights and curated travel experiences.",
+  "description_es": "Descubre Puerto Rico desde el Aeropuerto Tweed New Haven. Tu puerta a aventuras en el Caribe con vuelos directos y experiencias de viaje curadas.",
+  "features": [
+    "Direct flights to PR",
+    "Travel guides",
+    "QR destination info",
+    "Bilingual support"
+  ],
+  "features_es": [
+    "Vuelos directos a PR",
+    "Guias de viaje",
+    "Info de destino QR",
+    "Soporte bilingue"
+  ],
+  "lat": 41.2639,
+  "lng": -72.8868,
+  "branding": {
+    "primaryColor": "210 80% 45%",
+    "accentColor": "35 90% 55%"
+  },
+  "contact": {
+    "email": "info@flytweed.com",
+    "website": "https://flytweed.com"
+  }
+}
