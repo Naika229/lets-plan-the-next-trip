@@ -194,18 +194,26 @@ export function TripPlannerForm({ onSubmit, isLoading }: TripPlannerFormProps) {
                 step.id <= currentStep ? "text-foreground" : "text-muted-foreground"
               )}
             >
-              <div
+              <button
+                type="button"
+                onClick={() => {
+                  if (step.id < currentStep) {
+                    setCurrentStep(step.id);
+                  }
+                }}
+                disabled={step.id > currentStep}
                 className={cn(
                   "flex h-8 w-8 items-center justify-center rounded-full border-2 text-sm font-medium transition-colors",
                   step.id === currentStep
                     ? "border-primary bg-primary text-primary-foreground"
                     : step.id < currentStep
-                    ? "border-primary bg-primary/10 text-primary"
-                    : "border-muted"
+                    ? "border-primary bg-primary/10 text-primary cursor-pointer hover:bg-primary/20"
+                    : "border-muted cursor-not-allowed"
                 )}
+                data-testid={`step-${step.id}`}
               >
                 {step.id}
-              </div>
+              </button>
               <span className="hidden text-sm font-medium sm:inline">{step.title}</span>
               {index < steps.length - 1 && (
                 <div
