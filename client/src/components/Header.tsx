@@ -26,7 +26,7 @@ export function Header() {
 
   useEffect(() => {
     const checkAdminStatus = () => {
-      const adminToken = localStorage.getItem("adminToken");
+      const adminToken = localStorage.getItem("admin_token");
       setIsAdmin(!!adminToken);
     };
     checkAdminStatus();

@@ -103,6 +103,42 @@ export default function AdminApprovalWidget({ adminToken }: AdminApprovalWidgetP
     setUpdating(null);
   };
 
+  const deletePartner = async (userId: string, userName: string) => {
+    setDeleting(userId);
+    try {
+      const res = await fetch(`/api/admin/delete-partner/${userId}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${adminToken}`,
+        },
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        toast({
+          title: "Partner Deleted",
+          description: data.message,
+        });
+        loadUsers();
+      } else {
+        toast({
+          title: "Error",
+          description: data.error || "Failed to delete partner",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error("Failed to delete partner:", error);
+      toast({
+        title: "Error",
+        description: "Failed to delete partner",
+        variant: "destructive",
+      });
+    }
+    setDeleting(null);
+  };
+
   useEffect(() => {
     loadUsers();
   }, []);
@@ -217,15 +253,47 @@ export default function AdminApprovalWidget({ adminToken }: AdminApprovalWidgetP
                       <p className="text-sm text-muted-foreground">{user.email}</p>
                     </div>
                   </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => updateStatus(user.id, "pending")}
-                    disabled={updating === user.id}
-                    data-testid={`button-revoke-${user.id}`}
-                  >
-                    Revoke
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => updateStatus(user.id, "pending")}
+                      disabled={updating === user.id}
+                      data-testid={`button-revoke-${user.id}`}
+                    >
+                      Revoke
+                    </Button>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          disabled={deleting === user.id}
+                          data-testid={`button-delete-${user.id}`}
+                        >
+                          {deleting === user.id ? (
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                          ) : (
+                            <Trash2 className="w-4 h-4" />
+                          )}
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Delete Partner?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            This will permanently delete "{user.name}" and all their data including QR codes and team members. This action cannot be undone.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction onClick={() => deletePartner(user.id, user.name)}>
+                            Delete
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </div>
                 </div>
               ))}
             </div>
@@ -259,15 +327,47 @@ export default function AdminApprovalWidget({ adminToken }: AdminApprovalWidgetP
                       <p className="text-sm text-muted-foreground">{user.email}</p>
                     </div>
                   </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => updateStatus(user.id, "approved")}
-                    disabled={updating === user.id}
-                    data-testid={`button-reapprove-${user.id}`}
-                  >
-                    Re-approve
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => updateStatus(user.id, "approved")}
+                      disabled={updating === user.id}
+                      data-testid={`button-reapprove-${user.id}`}
+                    >
+                      Re-approve
+                    </Button>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          disabled={deleting === user.id}
+                          data-testid={`button-delete-rejected-${user.id}`}
+                        >
+                          {deleting === user.id ? (
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                          ) : (
+                            <Trash2 className="w-4 h-4" />
+                          )}
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Delete Partner?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            This will permanently delete "{user.name}" and all their data. This action cannot be undone.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction onClick={() => deletePartner(user.id, user.name)}>
+                            Delete
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </div>
                 </div>
               ))}
             </div>
