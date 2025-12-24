@@ -454,11 +454,11 @@ router.post("/ai-template", async (req: Request, res: Response) => {
       messages: [
         {
           role: "system",
-          content: "You generate clean, structured templates for partners: onboarding flows, itineraries, event plans, checklists, SOPs, and group workflows."
+          content: "You are a travel experience designer. Generate detailed trip itineraries, experience schedules, and activity templates. Include day-by-day schedules, timing, locations, activities, dining recommendations, and travel tips. Format with clear headings, times, and bullet points for easy reading."
         },
         {
           role: "user",
-          content: `Create a partner-ready template based on this request: ${prompt}`
+          content: `Create a trip template based on this request: ${prompt}`
         }
       ]
     });
