@@ -1,0 +1,205 @@
+import React, { useState, useEffect } from "react";
+
+export default function OnboardingHybrid({ partnerId }) {
+  const [language, setLanguage] = useState("en");
+  const [partnerType, setPartnerType] = useState("general");
+
+  const [staticSteps, setStaticSteps] = useState([]);
+  const [aiSteps, setAiSteps] = useState([]);
+
+  const [completed, setCompleted] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [draggingId, setDraggingId] = useState(null);
+
+  // Load onboarding data: partner info, steps, completion, language
+  const loadOnboarding = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/partners/${partnerId}/onboarding`);
+      const data = await res.json();
+
+      setLanguage(data.language || "en");
+      setPartnerType(data.partnerType || "general");
+      setStaticSteps(data.staticSteps || []);
+      setAiSteps(data.aiSteps || []);
+      setCompleted(data.completedStepIds || []);
+    } catch (err) {
+      console.error("Error loading onboarding", err);
+    }
+    setLoading(false);
+  };
+
+  // Save progress (order + completion) to DB
+  const saveOnboarding = async () => {
+    setSaving(true);
+    try {
+      await fetch(`/api/partners/${partnerId}/onboarding`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          staticSteps,
+          aiSteps,
+          completedStepIds: completed
+        })
+      });
+    } catch (err) {
+      console.error("Error saving onboarding", err);
+    }
+    setSaving(false);
+  };
+
+  // Initial load
+  useEffect(() => {
+    if (partnerId) loadOnboarding();
+  }, [partnerId]);
+
+  // Toggle completion state
+  const toggleComplete = (id) => {
+    setCompleted((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  // Drag-and-drop helpers (simple implementation)
+  const onDragStart = (id) => {
+    setDraggingId(id);
+  };
+
+  const onDrop = (targetId, listType) => {
+    if (!draggingId || draggingId === targetId) return;
+
+    const list = listType === "static" ? [...staticSteps] : [...aiSteps];
+    const fromIndex = list.findIndex((step) => step.id === draggingId);
+    const toIndex = list.findIndex((step) => step.id === targetId);
+    if (fromIndex === -1 || toIndex === -1) return;
+
+    const [moved] = list.splice(fromIndex, 1);
+    list.splice(toIndex, 0, moved);
+
+    if (listType === "static") setStaticSteps(list);
+    else setAiSteps(list);
+
+    setDraggingId(null);
+  };
+
+  const onDragOver = (e) => {
+    e.preventDefault();
+  };
+
+  const t = (obj) => obj?.[language] || obj?.["en"] || "";
+
+  if (loading) {
+    return (
+      <div className="w-full max-w-3xl mx-auto p-6 bg-white rounded-xl shadow">
+        <p>{language === "es" ? "Cargando onboarding..." : "Loading onboarding..."}</p>
+      </div>
+    );
+  }
+
+  const titleText =
+    language === "es" ? "Tu Proceso de Onboarding" : "Your Onboarding Process";
+  const coreTitle = language === "es" ? "Pasos Básicos" : "Core Steps";
+  const aiTitle =
+    language === "es" ? "Pasos Personalizados por IA" : "AI‑Generated Steps";
+  const saveText = language === "es" ? "Guardar Progreso" : "Save Progress";
+  const savingText = language === "es" ? "Guardando..." : "Saving...";
+
+  return (
+    <div className="w-full max-w-3xl mx-auto p-6 bg-white rounded-xl shadow">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-2xl font-bold">{titleText}</h2>
+        <div className="flex items-center gap-3">
+          <span className="text-sm text-gray-500">
+            {language === "es" ? "Idioma" : "Language"}: {language.toUpperCase()}
+          </span>
+          <span className="text-sm text-gray-500">
+            {language === "es" ? "Tipo de Partner" : "Partner Type"}: {partnerType}
+          </span>
+        </div>
+      </div>
+
+      {/* Static Steps */}
+      <h3 className="text-xl font-semibold mb-2">{coreTitle}</h3>
+
+      <ul className="mb-6">
+        {staticSteps.map((step) => (
+          <li
+            key={step.id}
+            className="flex flex-col mb-3 p-2 border rounded bg-gray-50"
+            draggable
+            onDragStart={() => onDragStart(step.id)}
+            onDragOver={onDragOver}
+            onDrop={() => onDrop(step.id, "static")}
+          >
+            <div className="flex items-center">
+              <input
+                type="checkbox"
+                checked={completed.includes(step.id)}
+                onChange={() => toggleComplete(step.id)}
+                className="mr-3"
+              />
+              <span className="font-medium">{t(step.text)}</span>
+            </div>
+
+            {step.videoUrl && (
+              <div className="mt-2">
+                <video
+                  src={step.videoUrl}
+                  controls
+                  className="w-full rounded"
+                  style={{ maxHeight: "220px" }}
+                />
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      {/* AI Steps */}
+      <h3 className="text-xl font-semibold mb-2">{aiTitle}</h3>
+
+      <ul className="mb-4">
+        {aiSteps.map((step) => (
+          <li
+            key={step.id}
+            className="flex flex-col mb-3 p-2 border rounded bg-gray-50"
+            draggable
+            onDragStart={() => onDragStart(step.id)}
+            onDragOver={onDragOver}
+            onDrop={() => onDrop(step.id, "ai")}
+          >
+            <div className="flex items-center">
+              <input
+                type="checkbox"
+                checked={completed.includes(step.id)}
+                onChange={() => toggleComplete(step.id)}
+                className="mr-3"
+              />
+              <span className="font-medium">{step.text}</span>
+            </div>
+
+            {step.videoUrl && (
+              <div className="mt-2">
+                <video
+                  src={step.videoUrl}
+                  controls
+                  className="w-full rounded"
+                  style={{ maxHeight: "220px" }}
+                />
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <button
+        onClick={saveOnboarding}
+        disabled={saving}
+        className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-60"
+      >
+        {saving ? savingText : saveText}
+      </button>
+    </div>
+  );
+}

@@ -388,6 +388,55 @@ const partnerTemplateSchema = z.object({
   prompt: z.string().min(10, "Prompt must be at least 10 characters").max(500, "Prompt too long"),
 });
 
+/**
+ * POST /api/ai/onboarding-steps
+ * Generate personalized onboarding steps based on partner type
+ */
+const onboardingStepsSchema = z.object({
+  partnerType: z.string().default("general"),
+  language: z.enum(["en", "es"]).default("en"),
+});
+
+router.post("/onboarding-steps", async (req: Request, res: Response) => {
+  try {
+    const parseResult = onboardingStepsSchema.safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({ error: "Validation failed", details: parseResult.error.flatten() });
+    }
+
+    const { partnerType, language } = parseResult.data;
+
+    const completion = await openaiClient.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "system",
+          content: "You generate onboarding steps for partners in a SaaS platform. Output short, actionable steps."
+        },
+        {
+          role: "user",
+          content: `Partner type: ${partnerType}. Language: ${language}. Generate 5 onboarding steps.`
+        }
+      ]
+    });
+
+    const text = completion.choices?.[0]?.message?.content || "";
+
+    const steps = text
+      .split("\n")
+      .filter((line: string) => line.trim())
+      .map((line: string, index: number) => ({
+        id: `ai-${index + 1}`,
+        text: line.replace(/^\d+\.\s*/, "")
+      }));
+
+    res.json({ steps });
+  } catch (error) {
+    console.error("AI onboarding steps error:", error);
+    res.status(500).json({ error: "AI request failed.", steps: [] });
+  }
+});
+
 router.post("/ai-template", async (req: Request, res: Response) => {
   try {
     const parseResult = partnerTemplateSchema.safeParse(req.body);

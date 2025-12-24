@@ -1,0 +1,94 @@
+import React, { useState, useEffect } from "react";
+
+export default function OnboardingHybrid({ partnerType = "general", language = "en" }) {
+  const [staticSteps] = useState([
+    { id: 1, text: { en: "Add your branding", es: "Agrega tu marca" } },
+    { id: 2, text: { en: "Create your first group", es: "Crea tu primer grupo" } },
+    { id: 3, text: { en: "Invite members", es: "Invita a los miembros" } },
+    { id: 4, text: { en: "Publish your first template", es: "Publica tu primera plantilla" } },
+    { id: 5, text: { en: "Set up your dashboard preferences", es: "Configura tus preferencias del panel" } }
+  ]);
+
+  const [aiSteps, setAiSteps] = useState([]);
+  const [loadingAI, setLoadingAI] = useState(false);
+  const [completed, setCompleted] = useState([]);
+
+  const toggleComplete = (id) => {
+    setCompleted((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const generateAISteps = async () => {
+    setLoadingAI(true);
+
+    try {
+      const res = await fetch("/api/ai/onboarding-steps", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ partnerType, language })
+      });
+
+      const data = await res.json();
+      setAiSteps(data.steps || []);
+    } catch (err) {
+      setAiSteps([{ id: "error", text: "AI steps could not be loaded." }]);
+    }
+
+    setLoadingAI(false);
+  };
+
+  useEffect(() => {
+    generateAISteps();
+  }, []);
+
+  const t = (obj) => obj[language] || obj["en"];
+
+  return (
+    <div className="w-full max-w-3xl mx-auto p-6 bg-white rounded-xl shadow">
+      <h2 className="text-2xl font-bold mb-4">
+        {language === "es" ? "Tu Proceso de Onboarding" : "Your Onboarding Process"}
+      </h2>
+
+      {/* Static Steps */}
+      <h3 className="text-xl font-semibold mb-2">
+        {language === "es" ? "Pasos Básicos" : "Core Steps"}
+      </h3>
+
+      <ul className="mb-6">
+        {staticSteps.map((step) => (
+          <li key={step.id} className="flex items-center mb-3">
+            <input
+              type="checkbox"
+              checked={completed.includes(step.id)}
+              onChange={() => toggleComplete(step.id)}
+              className="mr-3"
+            />
+            <span>{t(step.text)}</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* AI Steps */}
+      <h3 className="text-xl font-semibold mb-2">
+        {language === "es" ? "Pasos Personalizados por IA" : "AI‑Generated Steps"}
+      </h3>
+
+      {loadingAI && <p>{language === "es" ? "Cargando..." : "Loading..."}</p>}
+
+      <ul>
+        {aiSteps.map((step) => (
+          <li key={step.id} className="flex items-center mb-3">
+            <input
+              type="checkbox"
+              checked={completed.includes(step.id)}
+              onChange={() => toggleComplete(step.id)}
+              className="mr-3"
+            />
+            <span>{step.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

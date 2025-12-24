@@ -24,6 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import OnboardingWizard from "@/components/OnboardingWizard";
+import OnboardingHybrid from "@/components/OnboardingHybrid";
 import BrandPreview from "@/components/BrandPreview";
 import PartnerAITemplateGenerator from "@/components/PartnerAITemplateGenerator";
 import { TenantId, hexToHsl, hslToHex } from "@/lib/theme";
@@ -124,7 +125,7 @@ interface TripTemplate {
 
 export default function PartnerDashboard() {
   const { toast } = useToast();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [, setLocation] = useLocation();
   
   // Get auth data from centralized auth utils
@@ -643,6 +644,13 @@ export default function PartnerDashboard() {
           </Button>
         </div>
       </div>
+
+      {/* Onboarding Progress */}
+      {setupCompleted && (
+        <div className="mb-8">
+          <OnboardingHybrid partnerType="travel" language={language} />
+        </div>
+      )}
 
       {/* Analytics Summary Cards */}
       <div className="grid gap-4 md:grid-cols-4 mb-8">
