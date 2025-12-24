@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation, Link } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -45,6 +45,10 @@ export default function PartnerRegister() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const { t } = useLanguage();
+
+  useEffect(() => {
+    document.title = t("partnerRegister.title") + " | Plan The Next Trip";
+  }, [t]);
 
   const form = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
