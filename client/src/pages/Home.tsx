@@ -33,6 +33,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { PartnerBanner } from "@/components/PartnerBanner";
 import { usePartner } from "@/contexts/PartnerContext";
 import { setVideoRedirectContext } from "@/components/ReturnBanner";
+import { TemplateGallery } from "@/components/TemplateGallery";
 
 // Puerto Rico content - verified YouTube search links that always work
 const featuredVideos = [
@@ -243,6 +244,11 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      {/* Trip Templates Gallery - Only shown on partner sites with published templates */}
+      {isPartnerSite && partner?.id && (
+        <TemplateGallery partnerId={partner.id} />
+      )}
 
       {/* Featured Location Section */}
       <section className="relative overflow-hidden bg-gradient-to-r from-primary to-primary/80 py-8">

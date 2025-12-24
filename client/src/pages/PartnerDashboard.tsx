@@ -59,6 +59,11 @@ import {
   LogIn,
   LogOut,
   RefreshCw,
+  Map,
+  Pencil,
+  Trash2,
+  Globe,
+  Clock,
 } from "lucide-react";
 
 interface QRCodeData {
@@ -87,6 +92,24 @@ interface AnalyticsData {
   trafficSources: Array<{ source: string; visits: number; percentage: number }>;
   deviceBreakdown: Array<{ device: string; visits: number; percentage: number }>;
   dataSource: "real" | "demo";
+}
+
+interface TripTemplate {
+  id: string;
+  partnerId: string;
+  title: string;
+  description: string | null;
+  duration: number;
+  coverImage: string | null;
+  itinerary: any[];
+  category: string;
+  tags: string[];
+  isPublished: boolean;
+  isFeatured: boolean;
+  viewCount: number;
+  useCount: number;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export default function PartnerDashboard() {
@@ -188,6 +211,129 @@ export default function PartnerDashboard() {
       return res.json();
     },
   });
+
+  // Trip Templates state
+  const [isTemplateDialogOpen, setIsTemplateDialogOpen] = useState(false);
+  const [editingTemplate, setEditingTemplate] = useState<TripTemplate | null>(null);
+  const [templateForm, setTemplateForm] = useState({
+    title: "",
+    description: "",
+    duration: 3,
+    category: "general",
+  });
+
+  // Fetch trip templates
+  const { data: templatesData, isLoading: isLoadingTemplates } = useQuery<TripTemplate[]>({
+    queryKey: ["/api/partner-templates/partner", partnerId],
+    enabled: !!partnerId,
+    queryFn: async () => {
+      const res = await fetch(`/api/partner-templates/partner/${partnerId}`);
+      if (!res.ok) throw new Error("Failed to fetch templates");
+      return res.json();
+    },
+  });
+
+  // Create template mutation
+  const createTemplateMutation = useMutation({
+    mutationFn: async (data: { title: string; description: string; duration: number; category: string; partnerId: string }) => {
+      const res = await fetch("/api/partner-templates", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error("Failed to create template");
+      return res.json();
+    },
+    onSuccess: () => {
+      toast({ title: t("partnerDashboard.templateCreated") });
+      setIsTemplateDialogOpen(false);
+      setTemplateForm({ title: "", description: "", duration: 3, category: "general" });
+      queryClient.invalidateQueries({ queryKey: ["/api/partner-templates/partner", partnerId] });
+    },
+    onError: () => {
+      toast({ title: t("partnerDashboard.templateCreateFailed"), variant: "destructive" });
+    },
+  });
+
+  // Update template mutation
+  const updateTemplateMutation = useMutation({
+    mutationFn: async ({ id, ...data }: { id: string; isPublished?: boolean; title?: string; description?: string; duration?: number; category?: string }) => {
+      const res = await fetch(`/api/partner-templates/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error("Failed to update template");
+      return res.json();
+    },
+    onSuccess: () => {
+      toast({ title: t("partnerDashboard.templateUpdated") });
+      setIsTemplateDialogOpen(false);
+      setEditingTemplate(null);
+      setTemplateForm({ title: "", description: "", duration: 3, category: "general" });
+      queryClient.invalidateQueries({ queryKey: ["/api/partner-templates/partner", partnerId] });
+    },
+    onError: () => {
+      toast({ title: t("partnerDashboard.templateUpdateFailed"), variant: "destructive" });
+    },
+  });
+
+  // Delete template mutation
+  const deleteTemplateMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const res = await fetch(`/api/partner-templates/${id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error("Failed to delete template");
+      return res.json();
+    },
+    onSuccess: () => {
+      toast({ title: t("partnerDashboard.templateDeleted") });
+      queryClient.invalidateQueries({ queryKey: ["/api/partner-templates/partner", partnerId] });
+    },
+    onError: () => {
+      toast({ title: t("partnerDashboard.templateDeleteFailed"), variant: "destructive" });
+    },
+  });
+
+  // Handle template form submission
+  const handleTemplateSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!templateForm.title.trim() || !partnerId) return;
+
+    if (editingTemplate) {
+      updateTemplateMutation.mutate({
+        id: editingTemplate.id,
+        title: templateForm.title.trim(),
+        description: templateForm.description.trim(),
+        duration: templateForm.duration,
+        category: templateForm.category,
+      });
+    } else {
+      createTemplateMutation.mutate({
+        ...templateForm,
+        partnerId,
+      });
+    }
+  };
+
+  // Open edit dialog
+  const handleEditTemplate = (template: TripTemplate) => {
+    setEditingTemplate(template);
+    setTemplateForm({
+      title: template.title,
+      description: template.description || "",
+      duration: template.duration,
+      category: template.category,
+    });
+    setIsTemplateDialogOpen(true);
+  };
+
+  // Toggle publish status
+  const handleTogglePublish = (template: TripTemplate) => {
+    updateTemplateMutation.mutate({
+      id: template.id,
+      isPublished: !template.isPublished,
+    });
+  };
 
   // Generate QR mutation
   const generateQRMutation = useMutation({
@@ -605,6 +751,216 @@ export default function PartnerDashboard() {
                       data-testid={`button-refresh-${qr.shortCode}`}
                     >
                       <RefreshCw className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Trip Templates Section */}
+      <div className="mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 className="text-xl font-semibold">{t("partnerDashboard.tripTemplates")}</h2>
+            <p className="text-sm text-muted-foreground">{t("partnerDashboard.createTripTemplates")}</p>
+          </div>
+          
+          <Dialog open={isTemplateDialogOpen} onOpenChange={(open) => {
+            setIsTemplateDialogOpen(open);
+            if (!open) {
+              setEditingTemplate(null);
+              setTemplateForm({ title: "", description: "", duration: 3, category: "general" });
+            }
+          }}>
+            <DialogTrigger asChild>
+              <Button data-testid="button-create-template">
+                <Plus className="w-4 h-4 mr-2" />
+                {t("partnerDashboard.createTemplate")}
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>
+                  {editingTemplate ? t("partnerDashboard.editTemplate") : t("partnerDashboard.createNewTemplate")}
+                </DialogTitle>
+                <DialogDescription>
+                  {t("partnerDashboard.templateDescription")}
+                </DialogDescription>
+              </DialogHeader>
+              <form onSubmit={handleTemplateSubmit} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="template-title">{t("partnerDashboard.templateTitle")} *</Label>
+                  <Input
+                    id="template-title"
+                    placeholder={t("partnerDashboard.templateTitlePlaceholder")}
+                    value={templateForm.title}
+                    onChange={(e) => setTemplateForm(prev => ({ ...prev, title: e.target.value }))}
+                    required
+                    data-testid="input-template-title"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="template-description">{t("partnerDashboard.templateDescLabel")}</Label>
+                  <Input
+                    id="template-description"
+                    placeholder={t("partnerDashboard.templateDescPlaceholder")}
+                    value={templateForm.description}
+                    onChange={(e) => setTemplateForm(prev => ({ ...prev, description: e.target.value }))}
+                    data-testid="input-template-description"
+                  />
+                </div>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="template-duration">{t("partnerDashboard.duration")}</Label>
+                    <Select 
+                      value={String(templateForm.duration)} 
+                      onValueChange={(v) => setTemplateForm(prev => ({ ...prev, duration: parseInt(v) }))}
+                    >
+                      <SelectTrigger data-testid="select-template-duration">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {[1, 2, 3, 4, 5, 6, 7, 10, 14].map(d => (
+                          <SelectItem key={d} value={String(d)}>{d} {d === 1 ? t("partnerDashboard.day") : t("partnerDashboard.days")}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="template-category">{t("partnerDashboard.category")}</Label>
+                    <Select 
+                      value={templateForm.category} 
+                      onValueChange={(v) => setTemplateForm(prev => ({ ...prev, category: v }))}
+                    >
+                      <SelectTrigger data-testid="select-template-category">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="general">{t("partnerDashboard.categoryGeneral")}</SelectItem>
+                        <SelectItem value="adventure">{t("partnerDashboard.categoryAdventure")}</SelectItem>
+                        <SelectItem value="relaxation">{t("partnerDashboard.categoryRelaxation")}</SelectItem>
+                        <SelectItem value="cultural">{t("partnerDashboard.categoryCultural")}</SelectItem>
+                        <SelectItem value="family">{t("partnerDashboard.categoryFamily")}</SelectItem>
+                        <SelectItem value="romantic">{t("partnerDashboard.categoryRomantic")}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                
+                <Button 
+                  type="submit" 
+                  className="w-full" 
+                  disabled={createTemplateMutation.isPending || updateTemplateMutation.isPending}
+                  data-testid="button-submit-template"
+                >
+                  {(createTemplateMutation.isPending || updateTemplateMutation.isPending) ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      {t("partnerDashboard.saving")}
+                    </>
+                  ) : (
+                    <>
+                      <Map className="w-4 h-4 mr-2" />
+                      {editingTemplate ? t("partnerDashboard.updateTemplate") : t("partnerDashboard.createTemplate")}
+                    </>
+                  )}
+                </Button>
+              </form>
+            </DialogContent>
+          </Dialog>
+        </div>
+
+        {/* Templates Grid */}
+        {isLoadingTemplates ? (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((i) => (
+              <Skeleton key={i} className="h-48" />
+            ))}
+          </div>
+        ) : !templatesData || templatesData.length === 0 ? (
+          <Card className="text-center py-12">
+            <CardContent>
+              <Map className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+              <h3 className="text-lg font-medium mb-2">{t("partnerDashboard.noTemplatesYet")}</h3>
+              <p className="text-muted-foreground mb-4">
+                {t("partnerDashboard.createFirstTemplate")}
+              </p>
+              <Button onClick={() => setIsTemplateDialogOpen(true)} data-testid="button-first-template">
+                <Plus className="w-4 h-4 mr-2" />
+                {t("partnerDashboard.createFirstTemplateBtn")}
+              </Button>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {templatesData.map((template) => (
+              <Card key={template.id} data-testid={`card-template-${template.id}`}>
+                <CardHeader className="pb-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <CardTitle className="text-base">{template.title}</CardTitle>
+                      {template.description && (
+                        <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{template.description}</p>
+                      )}
+                    </div>
+                    <Badge variant={template.isPublished ? "default" : "secondary"}>
+                      {template.isPublished ? t("partnerDashboard.published") : t("partnerDashboard.draft")}
+                    </Badge>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                    <span className="flex items-center gap-1">
+                      <Clock className="w-3 h-3" />
+                      {template.duration} {template.duration === 1 ? t("partnerDashboard.day") : t("partnerDashboard.days")}
+                    </span>
+                    <Badge variant="outline" className="text-xs">{template.category}</Badge>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-2 text-center">
+                    <div className="bg-muted rounded-md p-2">
+                      <div className="text-lg font-bold">{template.viewCount || 0}</div>
+                      <div className="text-xs text-muted-foreground">{t("partnerDashboard.views")}</div>
+                    </div>
+                    <div className="bg-muted rounded-md p-2">
+                      <div className="text-lg font-bold">{template.useCount || 0}</div>
+                      <div className="text-xs text-muted-foreground">{t("partnerDashboard.uses")}</div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex gap-2">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="flex-1"
+                      onClick={() => handleEditTemplate(template)}
+                      data-testid={`button-edit-template-${template.id}`}
+                    >
+                      <Pencil className="w-4 h-4 mr-1" />
+                      {t("partnerDashboard.edit")}
+                    </Button>
+                    <Button
+                      variant={template.isPublished ? "secondary" : "default"}
+                      size="sm"
+                      onClick={() => handleTogglePublish(template)}
+                      data-testid={`button-publish-template-${template.id}`}
+                    >
+                      <Globe className="w-4 h-4 mr-1" />
+                      {template.isPublished ? t("partnerDashboard.unpublish") : t("partnerDashboard.publish")}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => deleteTemplateMutation.mutate(template.id)}
+                      data-testid={`button-delete-template-${template.id}`}
+                    >
+                      <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>
                 </CardContent>

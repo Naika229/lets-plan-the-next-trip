@@ -713,6 +713,90 @@ export function Plan() {
   const destinationFromUrl = urlParams.get("destination") || "";
   const isNewTrip = urlParams.get("new") === "true";
   const collaborateFromUrl = urlParams.get("collaborate");
+  const templateIdFromUrl = urlParams.get("template");
+
+  // Load template when template parameter is present
+  useEffect(() => {
+    if (templateIdFromUrl && step === "preferences") {
+      (async () => {
+        try {
+          // Track template usage
+          const useRes = await fetch(`/api/partner-templates/${templateIdFromUrl}/use`, {
+            method: "POST",
+          });
+          if (!useRes.ok) throw new Error("Failed to use template");
+          const template = await useRes.json();
+
+          if (template) {
+            // Create a trip plan from the template
+            const today = new Date();
+            const startDate = today.toISOString().split("T")[0];
+            const endDate = new Date(today.getTime() + (template.duration - 1) * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
+
+            // Map template category to travel style
+            const categoryToStyle: Record<string, string[]> = {
+              adventure: ["adventure", "nature"],
+              relaxation: ["relaxation"],
+              cultural: ["cultural"],
+              family: ["family"],
+              romantic: ["romantic"],
+              general: ["relaxation"],
+            };
+
+            const preferences: TripPreferences = {
+              destination: template.title || "Trip",
+              departureCity: "Local",
+              startDate,
+              endDate,
+              budget: "moderate" as const,
+              travelStyle: (categoryToStyle[template.category] || ["relaxation"]) as any,
+              interests: template.tags && template.tags.length > 0 ? template.tags : ["sightseeing"],
+              travelers: 2,
+            };
+
+            // Use template itinerary if available, otherwise create empty days
+            let itinerary: ItineraryDay[];
+            if (template.itinerary && Array.isArray(template.itinerary) && template.itinerary.length > 0) {
+              itinerary = template.itinerary.map((day: any, index: number) => ({
+                day: index + 1,
+                date: new Date(today.getTime() + index * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { 
+                  weekday: "short", month: "short", day: "numeric" 
+                }),
+                title: day.title || (index === 0 ? "Arrival" : index === template.duration - 1 ? "Departure" : `Day ${index + 1}`),
+                activities: day.activities || [],
+              }));
+            } else {
+              itinerary = generateInitialDays(startDate, endDate);
+            }
+
+            const templatePlan: TripPlan = {
+              id: `template-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+              preferences,
+              itinerary,
+            };
+
+            setTripPlan(templatePlan);
+            setStep("results");
+            setExpandedDays(new Set([1]));
+            
+            toast({
+              title: t("plan.templateLoaded"),
+              description: template.title,
+            });
+
+            // Clear the template param from URL
+            navigate("/plan", { replace: true });
+          }
+        } catch (error) {
+          console.error("Failed to load template:", error);
+          toast({
+            title: t("plan.templateLoadFailed"),
+            variant: "destructive",
+          });
+        }
+      })();
+    }
+  }, [templateIdFromUrl, step]);
 
   // Enable collaboration if coming from a shared link
   useEffect(() => {
