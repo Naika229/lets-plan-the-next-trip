@@ -65,7 +65,13 @@ import {
   Globe,
   Clock,
   Sparkles,
+  Settings,
+  Palette,
+  Image,
+  ExternalLink,
+  Save,
 } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
 
 interface QRCodeData {
   id: string;
@@ -222,6 +228,18 @@ export default function PartnerDashboard() {
     duration: 3,
     category: "general",
   });
+  
+  // Branding settings state
+  const [isBrandingOpen, setIsBrandingOpen] = useState(false);
+  const [brandingForm, setBrandingForm] = useState({
+    tagline_en: "",
+    tagline_es: "",
+    primaryColor: "",
+    accentColor: "",
+    logoUrl: "",
+    heroImageUrl: "",
+    welcomeText: "",
+  });
 
   // Fetch trip templates
   const { data: templatesData, isLoading: isLoadingTemplates } = useQuery<TripTemplate[]>({
@@ -326,6 +344,60 @@ export default function PartnerDashboard() {
       });
     },
   });
+
+  // Update branding mutation
+  const updateBrandingMutation = useMutation({
+    mutationFn: async (data: typeof brandingForm) => {
+      const res = await fetch(`/api/dashboard/${partnerId}/branding`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || "Failed to update branding");
+      }
+      return res.json();
+    },
+    onSuccess: () => {
+      toast({ title: t("partnerDashboard.brandingSaved") });
+      setIsBrandingOpen(false);
+      queryClient.invalidateQueries({ queryKey: ["/api/partners/me"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/dashboard", partnerId, "onboarding"] });
+    },
+    onError: (error: Error) => {
+      toast({ 
+        title: t("partnerDashboard.brandingSaveFailed"), 
+        description: error.message,
+        variant: "destructive" 
+      });
+    },
+  });
+
+  // Populate branding form when partner info loads
+  useEffect(() => {
+    if (partnerInfo?.partner?.branding) {
+      const branding = partnerInfo.partner.branding;
+      setBrandingForm({
+        tagline_en: branding.tagline_en || branding.tagline || "",
+        tagline_es: branding.tagline_es || "",
+        primaryColor: branding.primaryColor || "",
+        accentColor: branding.accentColor || "",
+        logoUrl: branding.logoUrl || "",
+        heroImageUrl: branding.heroImageUrl || "",
+        welcomeText: branding.welcomeText || "",
+      });
+    }
+  }, [partnerInfo]);
+
+  // Handle branding form submission
+  const handleBrandingSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateBrandingMutation.mutate(brandingForm);
+  };
 
   // Handle template form submission
   const handleTemplateSubmit = (e: React.FormEvent) => {
@@ -1020,6 +1092,211 @@ export default function PartnerDashboard() {
             ))}
           </div>
         )}
+      </div>
+
+      {/* Branding & Settings Section */}
+      <div className="mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 className="text-xl font-semibold">{t("partnerDashboard.brandingSettings")}</h2>
+            <p className="text-sm text-muted-foreground">{t("partnerDashboard.customizePartnerPage")}</p>
+          </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <Link href={`/partner/${partnerInfo?.partner?.subdomain || partnerInfo?.subdomain}`} target="_blank">
+              <Button variant="outline" data-testid="button-preview-page">
+                <ExternalLink className="w-4 h-4 mr-2" />
+                {t("partnerDashboard.previewPage")}
+              </Button>
+            </Link>
+            <Dialog open={isBrandingOpen} onOpenChange={setIsBrandingOpen}>
+              <DialogTrigger asChild>
+                <Button data-testid="button-edit-branding">
+                  <Settings className="w-4 h-4 mr-2" />
+                  {t("partnerDashboard.editBranding")}
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle>{t("partnerDashboard.brandingSettings")}</DialogTitle>
+                  <DialogDescription>
+                    {t("partnerDashboard.brandingDescription")}
+                  </DialogDescription>
+                </DialogHeader>
+                <form onSubmit={handleBrandingSubmit} className="space-y-6">
+                  {/* Taglines */}
+                  <div className="space-y-4">
+                    <h3 className="text-sm font-medium flex items-center gap-2">
+                      <Palette className="w-4 h-4" />
+                      {t("partnerDashboard.taglines")}
+                    </h3>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div className="space-y-2">
+                        <Label htmlFor="tagline-en">{t("partnerDashboard.taglineEnglish")}</Label>
+                        <Input
+                          id="tagline-en"
+                          placeholder="Your Complimentary Trip Planner"
+                          value={brandingForm.tagline_en}
+                          onChange={(e) => setBrandingForm(prev => ({ ...prev, tagline_en: e.target.value }))}
+                          data-testid="input-tagline-en"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="tagline-es">{t("partnerDashboard.taglineSpanish")}</Label>
+                        <Input
+                          id="tagline-es"
+                          placeholder="Tu Planificador de Viajes Gratuito"
+                          value={brandingForm.tagline_es}
+                          onChange={(e) => setBrandingForm(prev => ({ ...prev, tagline_es: e.target.value }))}
+                          data-testid="input-tagline-es"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Colors */}
+                  <div className="space-y-4">
+                    <h3 className="text-sm font-medium flex items-center gap-2">
+                      <Palette className="w-4 h-4" />
+                      {t("partnerDashboard.colors")}
+                    </h3>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div className="space-y-2">
+                        <Label htmlFor="primary-color">{t("partnerDashboard.primaryColor")}</Label>
+                        <Input
+                          id="primary-color"
+                          placeholder="217 91% 60%"
+                          value={brandingForm.primaryColor}
+                          onChange={(e) => setBrandingForm(prev => ({ ...prev, primaryColor: e.target.value }))}
+                          data-testid="input-primary-color"
+                        />
+                        <p className="text-xs text-muted-foreground">{t("partnerDashboard.colorFormatHint")}</p>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="accent-color">{t("partnerDashboard.accentColor")}</Label>
+                        <Input
+                          id="accent-color"
+                          placeholder="160 84% 39%"
+                          value={brandingForm.accentColor}
+                          onChange={(e) => setBrandingForm(prev => ({ ...prev, accentColor: e.target.value }))}
+                          data-testid="input-accent-color"
+                        />
+                        <p className="text-xs text-muted-foreground">{t("partnerDashboard.colorFormatHint")}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Images */}
+                  <div className="space-y-4">
+                    <h3 className="text-sm font-medium flex items-center gap-2">
+                      <Image className="w-4 h-4" />
+                      {t("partnerDashboard.images")}
+                    </h3>
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="logo-url">{t("partnerDashboard.logoUrl")}</Label>
+                        <Input
+                          id="logo-url"
+                          type="url"
+                          placeholder="https://example.com/logo.png"
+                          value={brandingForm.logoUrl}
+                          onChange={(e) => setBrandingForm(prev => ({ ...prev, logoUrl: e.target.value }))}
+                          data-testid="input-logo-url"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="hero-image-url">{t("partnerDashboard.heroImageUrl")}</Label>
+                        <Input
+                          id="hero-image-url"
+                          type="url"
+                          placeholder="https://example.com/hero.jpg"
+                          value={brandingForm.heroImageUrl}
+                          onChange={(e) => setBrandingForm(prev => ({ ...prev, heroImageUrl: e.target.value }))}
+                          data-testid="input-hero-image-url"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Welcome Text */}
+                  <div className="space-y-2">
+                    <Label htmlFor="welcome-text">{t("partnerDashboard.welcomeText")}</Label>
+                    <Textarea
+                      id="welcome-text"
+                      placeholder={t("partnerDashboard.welcomeTextPlaceholder")}
+                      value={brandingForm.welcomeText}
+                      onChange={(e) => setBrandingForm(prev => ({ ...prev, welcomeText: e.target.value }))}
+                      rows={3}
+                      data-testid="input-welcome-text"
+                    />
+                  </div>
+
+                  <Button 
+                    type="submit" 
+                    className="w-full" 
+                    disabled={updateBrandingMutation.isPending}
+                    data-testid="button-save-branding"
+                  >
+                    {updateBrandingMutation.isPending ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        {t("partnerDashboard.saving")}
+                      </>
+                    ) : (
+                      <>
+                        <Save className="w-4 h-4 mr-2" />
+                        {t("partnerDashboard.saveBranding")}
+                      </>
+                    )}
+                  </Button>
+                </form>
+              </DialogContent>
+            </Dialog>
+          </div>
+        </div>
+
+        {/* Current Branding Preview */}
+        <Card>
+          <CardContent className="pt-6">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <div className="space-y-1">
+                <p className="text-sm font-medium">{t("partnerDashboard.taglineEnglish")}</p>
+                <p className="text-sm text-muted-foreground">
+                  {partnerInfo?.partner?.branding?.tagline_en || partnerInfo?.partner?.branding?.tagline || t("partnerDashboard.notSet")}
+                </p>
+              </div>
+              <div className="space-y-1">
+                <p className="text-sm font-medium">{t("partnerDashboard.primaryColor")}</p>
+                <div className="flex items-center gap-2">
+                  <div 
+                    className="w-6 h-6 rounded-md border"
+                    style={{ backgroundColor: partnerInfo?.partner?.branding?.primaryColor ? `hsl(${partnerInfo.partner.branding.primaryColor})` : "hsl(var(--primary))" }}
+                  />
+                  <span className="text-sm text-muted-foreground">
+                    {partnerInfo?.partner?.branding?.primaryColor || t("partnerDashboard.default")}
+                  </span>
+                </div>
+              </div>
+              <div className="space-y-1">
+                <p className="text-sm font-medium">{t("partnerDashboard.accentColor")}</p>
+                <div className="flex items-center gap-2">
+                  <div 
+                    className="w-6 h-6 rounded-md border"
+                    style={{ backgroundColor: partnerInfo?.partner?.branding?.accentColor ? `hsl(${partnerInfo.partner.branding.accentColor})` : "hsl(var(--accent))" }}
+                  />
+                  <span className="text-sm text-muted-foreground">
+                    {partnerInfo?.partner?.branding?.accentColor || t("partnerDashboard.default")}
+                  </span>
+                </div>
+              </div>
+              <div className="space-y-1">
+                <p className="text-sm font-medium">{t("partnerDashboard.logoUrl")}</p>
+                <p className="text-sm text-muted-foreground truncate">
+                  {partnerInfo?.partner?.branding?.logoUrl || t("partnerDashboard.notSet")}
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Traffic Sources Section */}
