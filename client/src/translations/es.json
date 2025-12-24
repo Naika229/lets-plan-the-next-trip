@@ -11,8 +11,8 @@
   "nav": {
     "home": "Inicio",
     "plan": "Planificar Viaje",
-    "planTrip": "Planificar un Viaje",
-    "exampleExperience": "Planificar un Viaje",
+    "planTrip": "Experiencia de ejemplo",
+    "exampleExperience": "Experiencia de ejemplo",
     "mainSite": "Sitio principal",
     "destinations": "Destinos",
     "inspiration": "Inspiracion",
@@ -52,18 +52,18 @@
   "hero": {
     "title": "Bienvenido a Plan The Next Trip",
     "subtitle": "Ofrezca experiencias bilingues impulsadas por IA a sus huespedes, viajeros y participantes. Nuestra plataforma multiinquilino ayuda a las organizaciones a crear viajes memorables.",
-    "startPlanning": "Planificar un Viaje"
+    "startPlanning": "Abrir Experiencia de Ejemplo"
   },
   "homepage": {
     "cta": {
-      "planTrip": "Planificar un Viaje"
+      "planTrip": "Abrir experiencia de ejemplo"
     }
   },
   "partners": {
     "hero": {
       "title": "Asociate con una plataforma disenada para escalar",
       "subtitle": "Ofrece experiencias interactivas y bilingues a tus huespedes, viajeros, asistentes, estudiantes o visitantes — todo impulsado por nuestra infraestructura multiinquilino y de marca blanca.",
-      "cta": "Planificar un Viaje"
+      "cta": "Abrir experiencia de ejemplo"
     },
     "why": {
       "title": "Por que las organizaciones se asocian con nosotros",
@@ -102,9 +102,9 @@
     },
     "cta": {
       "title": "Mira la plataforma en accion",
-      "button": "Planificar un Viaje",
-      "planTrip": "Planificar un Viaje",
-      "startPlanning": "Planificar un Viaje"
+      "button": "Abrir experiencia de ejemplo",
+      "planTrip": "Abrir experiencia de ejemplo",
+      "startPlanning": "Abrir experiencia de ejemplo"
     }
   },
   "home": {

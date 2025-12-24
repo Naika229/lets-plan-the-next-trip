@@ -11,8 +11,8 @@
   "nav": {
     "home": "Home",
     "plan": "Plan Trip",
-    "planTrip": "Plan a Trip",
-    "exampleExperience": "Plan a Trip",
+    "planTrip": "Example Experience",
+    "exampleExperience": "Example Experience",
     "mainSite": "Main site",
     "destinations": "Destinations",
     "inspiration": "Inspiration",
@@ -52,18 +52,18 @@
   "hero": {
     "title": "Welcome to Plan The Next Trip",
     "subtitle": "Deliver AI-powered, bilingual experiences to your guests, travelers, and participants. Our multi-tenant platform helps organizations create memorable journeys.",
-    "startPlanning": "Plan a Trip"
+    "startPlanning": "Open Example Experience"
   },
   "homepage": {
     "cta": {
-      "planTrip": "Plan a Trip"
+      "planTrip": "Open Example Experience"
     }
   },
   "partners": {
     "hero": {
       "title": "Partner with a platform built for scale",
       "subtitle": "Deliver interactive, bilingual experiences to your guests, travelers, attendees, students, or visitors — all powered by our multi-tenant, white-label infrastructure.",
-      "cta": "Plan a Trip"
+      "cta": "Open Example Experience"
     },
     "why": {
       "title": "Why organizations partner with us",
@@ -102,9 +102,9 @@
     },
     "cta": {
       "title": "See the platform in action",
-      "button": "Plan a Trip",
-      "planTrip": "Plan a Trip",
-      "startPlanning": "Plan a Trip"
+      "button": "Open Example Experience",
+      "planTrip": "Open Example Experience",
+      "startPlanning": "Open Example Experience"
     }
   },
   "home": {
@@ -421,14 +421,14 @@
     },
     "cta": {
       "title": "See how organizations use the platform",
-      "button": "Plan a Trip"
+      "button": "Open Example Experience"
     }
   },
   "demo": {
     "hero": {
       "title": "See the platform in action",
       "subtitle": "Explore a live example of our synchronized, bilingual, multi-tenant experience engine.",
-      "cta": "Plan a Trip"
+      "cta": "Open Example Experience"
     },
     "what": {
       "title": "What you'll experience",
@@ -449,7 +449,7 @@
     },
     "cta": {
       "title": "Open the live demo",
-      "button": "Plan a Trip"
+      "button": "Open Example Experience"
     }
   },
   "platform": {
@@ -508,7 +508,7 @@
     },
     "cta": {
       "title": "See the platform in action",
-      "button": "Plan a Trip"
+      "button": "Open Example Experience"
     }
   },
   "usecases": {
@@ -620,7 +620,7 @@
     },
     "cta": {
       "title": "See the platform in action",
-      "button": "Plan a Trip"
+      "button": "Open Example Experience"
     }
   },
   "contact": {
@@ -701,7 +701,7 @@
     },
     "cta": {
       "title": "Ready to explore the platform?",
-      "button": "Plan a Trip"
+      "button": "Open Example Experience"
     }
   },
   "trial": {
@@ -743,7 +743,7 @@
   },
   "example": {
     "hero": {
-      "title": "Explore the Trip Planner",
+      "title": "Explore a live example experience",
       "subtitle": "See how organizations use our synchronized, bilingual experience engine to guide guests, travelers, attendees, students, and visitors.",
       "cta": "Open Live Demo"
     },
@@ -758,7 +758,7 @@
     },
     "how": {
       "title": "How it works",
-      "description": "This trip planner demonstrates how partners can build interactive, guided journeys using our AI-powered platform. Every route, recommendation, and update is synced across all participants.",
+      "description": "This example experience demonstrates how partners can build interactive, guided journeys using our AI-powered platform. Every route, recommendation, and update is synced across all participants.",
       "point1": "AI-powered experience creation",
       "point2": "QR-based access",
       "point3": "Real-time updates",
@@ -1130,7 +1130,7 @@
     "partners": "Partners",
     "pricing": "Pricing",
     "demo": "Demo",
-    "example": "Plan a Trip",
+    "example": "Example Experience",
     "sol": {
       "airports": "Airports",
       "hotels": "Hotels & Rentals",
