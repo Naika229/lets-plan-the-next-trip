@@ -379,6 +379,12 @@ router.get("/:partnerId/qr-codes", authenticatePartner, verifyOwnership, canView
   }
   
   try {
+    // Determine base URL based on environment
+    const isDev = process.env.NODE_ENV === "development";
+    const protocol = req.protocol || (isDev ? "http" : "https");
+    const host = req.get("host") || "planthenexttrip.com";
+    const baseUrl = isDev ? `${protocol}://${host}` : "https://planthenexttrip.com";
+    
     const qrCodes = await db
       .select()
       .from(partnerQrCodes)
@@ -391,7 +397,7 @@ router.get("/:partnerId/qr-codes", authenticatePartner, verifyOwnership, canView
       const filename = `qr_${partner.subdomain}_${qr.shortCode}.png`;
       const filepath = path.join(qrDir, filename);
       const imagePath = `/qr/${filename}`;
-      const qrUrl = `https://planthenexttrip.com/qr/${qr.shortCode}`;
+      const qrUrl = `${baseUrl}/qr/${qr.shortCode}`;
       
       // Check if image exists, regenerate if missing
       try {
@@ -493,6 +499,12 @@ router.post("/:partnerId/generate-qr", authenticatePartner, verifyOwnership, can
     // Generate unique short code for tracking
     const shortCode = randomBytes(4).toString("hex");
     
+    // Determine base URL based on environment
+    const isDev = process.env.NODE_ENV === "development";
+    const protocol = req.protocol || (isDev ? "http" : "https");
+    const host = req.get("host") || "planthenexttrip.com";
+    const baseUrl = isDev ? `${protocol}://${host}` : "https://planthenexttrip.com";
+    
     // =================================================================
     // QR TYPE HANDLING
     // Add new QR types here as the platform grows
@@ -503,30 +515,30 @@ router.post("/:partnerId/generate-qr", authenticatePartner, verifyOwnership, can
       case "trip":
         // Future: Link to a specific trip itinerary
         // Example: /partner/{subdomain}/trip/{tripId}
-        finalTargetUrl = targetUrl || `https://planthenexttrip.com/partner/${partner.subdomain}`;
+        finalTargetUrl = targetUrl || `${baseUrl}/partner/${partner.subdomain}`;
         break;
       
       case "event":
         // Future: Link to a specific event or promotion
         // Example: /partner/{subdomain}/event/{eventId}
-        finalTargetUrl = targetUrl || `https://planthenexttrip.com/partner/${partner.subdomain}`;
+        finalTargetUrl = targetUrl || `${baseUrl}/partner/${partner.subdomain}`;
         break;
       
       case "program":
         // Future: Link to a loyalty/rewards program
         // Example: /partner/{subdomain}/rewards
-        finalTargetUrl = targetUrl || `https://planthenexttrip.com/partner/${partner.subdomain}`;
+        finalTargetUrl = targetUrl || `${baseUrl}/partner/${partner.subdomain}`;
         break;
       
       case "general":
       default:
         // Default: Partner's branded homepage with QR tracking
-        finalTargetUrl = targetUrl || `https://planthenexttrip.com/partner/${partner.subdomain}`;
+        finalTargetUrl = targetUrl || `${baseUrl}/partner/${partner.subdomain}`;
         break;
     }
     
     // The actual URL to encode in QR - includes shortCode for tracking
-    const qrUrl = `https://planthenexttrip.com/qr/${shortCode}`;
+    const qrUrl = `${baseUrl}/qr/${shortCode}`;
     
     // =================================================================
     // GENERATE QR CODE IMAGE
