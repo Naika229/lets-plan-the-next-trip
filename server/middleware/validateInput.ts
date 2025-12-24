@@ -34,11 +34,13 @@ const SUSPICIOUS_PATTERNS = [
 
 /**
  * SQL injection patterns
+ * Note: Avoid matching common JSON characters like quotes and semicolons
  */
 const SQL_INJECTION_PATTERNS = [
   /(\b(SELECT|INSERT|UPDATE|DELETE|DROP|CREATE|ALTER|EXEC|UNION|FETCH|DECLARE|TRUNCATE)\b)/gi,
-  /('|"|;|--|\*|\/\*|\*\/)/g, // Common SQL special chars
+  /(--|\/\*|\*\/)/g, // SQL comments only
   /(\b(OR|AND)\b\s+\d+\s*=\s*\d+)/gi, // OR 1=1 patterns
+  /('\s*(OR|AND)\s*'?\s*\d*\s*=)/gi, // ' OR '1'= patterns
 ];
 
 /**
