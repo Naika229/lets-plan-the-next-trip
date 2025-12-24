@@ -1790,6 +1790,7 @@ export default function PartnerDashboard() {
       <div className="mt-8">
         <BrandPreview 
           tenantId={(partnerInfo?.type as TenantId) || "default"}
+          subdomain={partnerInfo?.partner?.subdomain}
           onPublish={() => {
             toast({ 
               title: t("preview.publishChanges"), 

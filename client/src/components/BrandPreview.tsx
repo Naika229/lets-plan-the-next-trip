@@ -28,10 +28,11 @@ type PreviewMode = "default" | "tenant" | "dark";
 
 interface BrandPreviewProps {
   tenantId?: TenantId;
+  subdomain?: string;
   onPublish?: () => void;
 }
 
-export default function BrandPreview({ tenantId = "default", onPublish }: BrandPreviewProps) {
+export default function BrandPreview({ tenantId = "default", subdomain, onPublish }: BrandPreviewProps) {
   const { t } = useLanguage();
   const [, navigate] = useLocation();
   const [previewMode, setPreviewMode] = useState<PreviewMode>("default");
@@ -310,7 +311,15 @@ export default function BrandPreview({ tenantId = "default", onPublish }: BrandP
       </div>
 
       <div className="flex justify-end gap-spacing-sm">
-        <Button variant="outline" data-testid="button-view-live">
+        <Button 
+          variant="outline" 
+          data-testid="button-view-live"
+          onClick={() => {
+            if (subdomain) {
+              window.open(`/partner/${subdomain}`, "_blank");
+            }
+          }}
+        >
           <ExternalLink className="w-4 h-4 mr-2" />
           {t("preview.viewLive")}
         </Button>
