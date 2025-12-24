@@ -518,4 +518,82 @@ router.get("/metrics/funnel", authenticateAdmin, async (req: Request, res: Respo
   }
 });
 
+// =============================================================================
+// USER APPROVAL MANAGEMENT
+// =============================================================================
+
+/**
+ * GET /api/admin/users
+ * Returns all users grouped by approval status
+ */
+router.get("/users", authenticateAdmin, async (req: Request, res: Response) => {
+  try {
+    const users = await db
+      .select({
+        id: partnerAccounts.id,
+        name: partnerAccounts.name,
+        email: partnerAccounts.email,
+        subdomain: partnerAccounts.subdomain,
+        approvalStatus: partnerAccounts.approvalStatus,
+        createdAt: partnerAccounts.createdAt,
+        lastLoginAt: partnerAccounts.lastLoginAt,
+      })
+      .from(partnerAccounts)
+      .orderBy(desc(partnerAccounts.createdAt));
+    
+    const pending = users.filter(u => u.approvalStatus === "pending" || !u.approvalStatus);
+    const approved = users.filter(u => u.approvalStatus === "approved");
+    const rejected = users.filter(u => u.approvalStatus === "rejected");
+    
+    res.json({
+      success: true,
+      pending,
+      approved,
+      rejected,
+      total: users.length,
+    });
+  } catch (error) {
+    console.error("Users list error:", error);
+    res.status(500).json({ error: "Failed to fetch users" });
+  }
+});
+
+/**
+ * POST /api/admin/update-user-status
+ * Update a user's approval status
+ */
+router.post("/update-user-status", authenticateAdmin, async (req: Request, res: Response) => {
+  try {
+    const { userId, status } = req.body;
+    
+    if (!userId || !status) {
+      return res.status(400).json({ error: "userId and status are required" });
+    }
+    
+    if (!["pending", "approved", "rejected"].includes(status)) {
+      return res.status(400).json({ error: "Invalid status. Must be 'pending', 'approved', or 'rejected'" });
+    }
+    
+    // Update the user's approval status
+    const [updated] = await db
+      .update(partnerAccounts)
+      .set({ approvalStatus: status })
+      .where(eq(partnerAccounts.id, userId))
+      .returning({ id: partnerAccounts.id, approvalStatus: partnerAccounts.approvalStatus });
+    
+    if (!updated) {
+      return res.status(404).json({ error: "User not found" });
+    }
+    
+    res.json({
+      success: true,
+      user: updated,
+      message: `User ${status === "approved" ? "approved" : status === "rejected" ? "rejected" : "set to pending"} successfully`,
+    });
+  } catch (error) {
+    console.error("Update user status error:", error);
+    res.status(500).json({ error: "Failed to update user status" });
+  }
+});
+
 export default router;
