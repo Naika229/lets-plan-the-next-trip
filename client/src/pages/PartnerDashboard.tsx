@@ -25,7 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import OnboardingWizard from "@/components/OnboardingWizard";
 import BrandPreview from "@/components/BrandPreview";
-import { TenantId } from "@/lib/theme";
+import { TenantId, hexToHsl, hslToHex } from "@/lib/theme";
 import {
   Select,
   SelectContent,
@@ -1162,25 +1162,51 @@ export default function PartnerDashboard() {
                     <div className="grid gap-4 md:grid-cols-2">
                       <div className="space-y-2">
                         <Label htmlFor="primary-color">{t("partnerDashboard.primaryColor")}</Label>
-                        <Input
-                          id="primary-color"
-                          placeholder="217 91% 60%"
-                          value={brandingForm.primaryColor}
-                          onChange={(e) => setBrandingForm(prev => ({ ...prev, primaryColor: e.target.value }))}
-                          data-testid="input-primary-color"
-                        />
-                        <p className="text-xs text-muted-foreground">{t("partnerDashboard.colorFormatHint")}</p>
+                        <div className="flex items-center gap-3">
+                          <input
+                            type="color"
+                            id="primary-color"
+                            className="w-12 h-9 rounded-md border cursor-pointer"
+                            value={brandingForm.primaryColor ? hslToHex(brandingForm.primaryColor) : "#3B82F6"}
+                            onChange={(e) => setBrandingForm(prev => ({ 
+                              ...prev, 
+                              primaryColor: hexToHsl(e.target.value) 
+                            }))}
+                            data-testid="input-primary-color"
+                          />
+                          <div 
+                            className="flex-1 h-9 rounded-md border flex items-center justify-center text-sm"
+                            style={{ backgroundColor: brandingForm.primaryColor ? `hsl(${brandingForm.primaryColor})` : "hsl(var(--primary))" }}
+                          >
+                            <span className="px-2 py-1 bg-background/80 rounded text-xs">
+                              {brandingForm.primaryColor || t("partnerDashboard.default")}
+                            </span>
+                          </div>
+                        </div>
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="accent-color">{t("partnerDashboard.accentColor")}</Label>
-                        <Input
-                          id="accent-color"
-                          placeholder="160 84% 39%"
-                          value={brandingForm.accentColor}
-                          onChange={(e) => setBrandingForm(prev => ({ ...prev, accentColor: e.target.value }))}
-                          data-testid="input-accent-color"
-                        />
-                        <p className="text-xs text-muted-foreground">{t("partnerDashboard.colorFormatHint")}</p>
+                        <div className="flex items-center gap-3">
+                          <input
+                            type="color"
+                            id="accent-color"
+                            className="w-12 h-9 rounded-md border cursor-pointer"
+                            value={brandingForm.accentColor ? hslToHex(brandingForm.accentColor) : "#10B981"}
+                            onChange={(e) => setBrandingForm(prev => ({ 
+                              ...prev, 
+                              accentColor: hexToHsl(e.target.value) 
+                            }))}
+                            data-testid="input-accent-color"
+                          />
+                          <div 
+                            className="flex-1 h-9 rounded-md border flex items-center justify-center text-sm"
+                            style={{ backgroundColor: brandingForm.accentColor ? `hsl(${brandingForm.accentColor})` : "hsl(var(--accent))" }}
+                          >
+                            <span className="px-2 py-1 bg-background/80 rounded text-xs">
+                              {brandingForm.accentColor || t("partnerDashboard.default")}
+                            </span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
