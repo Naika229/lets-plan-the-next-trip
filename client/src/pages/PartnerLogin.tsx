@@ -49,20 +49,6 @@ export default function PartnerLogin() {
   const [showPassword, setShowPassword] = useState(false);
   const [shouldRedirect, setShouldRedirect] = useState(false);
 
-  // Check for existing auth on mount
-  useEffect(() => {
-    const existingToken = getToken();
-    const existingPartner = getPartnerData();
-    if (existingToken && existingPartner) {
-      setShouldRedirect(true);
-    }
-  }, []);
-
-  // Redirect if already authenticated
-  if (shouldRedirect) {
-    return <Redirect to="/partner-dashboard" />;
-  }
-
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -103,9 +89,23 @@ export default function PartnerLogin() {
     },
   });
 
+  // Check for existing auth on mount
+  useEffect(() => {
+    const existingToken = getToken();
+    const existingPartner = getPartnerData();
+    if (existingToken && existingPartner) {
+      setShouldRedirect(true);
+    }
+  }, []);
+
   const onSubmit = (data: LoginFormData) => {
     loginMutation.mutate(data);
   };
+
+  // Redirect if already authenticated
+  if (shouldRedirect) {
+    return <Redirect to="/partner-dashboard" />;
+  }
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center py-12 px-4">
