@@ -355,8 +355,8 @@ export async function registerRoutes(
         .limit(1);
       
       if (!qrCode) {
-        // QR code not found - redirect to main site
-        return res.redirect("https://planthenexttrip.com");
+        // QR code not found - redirect to home page
+        return res.redirect("/");
       }
       
       // Increment scan count and update last scanned timestamp
@@ -368,12 +368,22 @@ export async function registerRoutes(
         })
         .where(eq(partnerQrCodes.id, qrCode.id));
       
-      // Redirect to the target URL
-      res.redirect(qrCode.targetUrl);
+      // Extract path from targetUrl for relative redirect
+      // This ensures QR scans work in both dev and production
+      let redirectPath = qrCode.targetUrl;
+      try {
+        const url = new URL(qrCode.targetUrl);
+        redirectPath = url.pathname + url.search + url.hash;
+      } catch {
+        // If URL parsing fails, use as-is (might already be a path)
+      }
+      
+      // Redirect to the target path
+      res.redirect(redirectPath);
     } catch (error) {
       console.error("QR redirect error:", error);
-      // On error, redirect to main site
-      res.redirect("https://planthenexttrip.com");
+      // On error, redirect to home
+      res.redirect("/");
     }
   });
   
