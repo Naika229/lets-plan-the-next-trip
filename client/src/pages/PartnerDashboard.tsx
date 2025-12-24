@@ -646,9 +646,9 @@ export default function PartnerDashboard() {
       </div>
 
       {/* Onboarding Progress */}
-      {setupCompleted && (
+      {setupCompleted && partnerId && token && (
         <div className="mb-8">
-          <OnboardingHybrid partnerType="travel" language={language} />
+          <OnboardingHybrid partnerId={partnerId} token={token} />
         </div>
       )}
 

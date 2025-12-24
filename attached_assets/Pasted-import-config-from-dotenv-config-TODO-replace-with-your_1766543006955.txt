@@ -1,0 +1,174 @@
+import { config } from "dotenv";
+config();
+
+// TODO: replace with your real DB access
+async function getPartnerById(partnerId) {
+  // Example fake object
+  return {
+    id: partnerId,
+    type: "travel", // "events", "education", "hospitality", etc.
+    language: "en", // or "es"
+  };
+}
+
+// TODO: replace with your real DB access
+async function getOnboardingState(partnerId) {
+  // Fetch saved data from DB. If none, return null
+  return null;
+}
+
+// TODO: replace with your real DB access
+async function saveOnboardingState(partnerId, data) {
+  // Persist to DB
+  console.log("Saving onboarding for", partnerId, data);
+}
+
+async function getAISteps(partnerType, language) {
+  const aiRes = await fetch(process.env.AI_ENDPOINT, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.AI_KEY}`,
+    },
+    body: JSON.stringify({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "system",
+          content:
+            "You generate onboarding steps for partners in a SaaS platform. Output short, actionable steps as a numbered list.",
+        },
+        {
+          role: "user",
+          content: `Partner type: ${partnerType}. Language: ${language}. Generate 5 onboarding steps.`,
+        },
+      ],
+    }),
+  });
+
+  const data = await aiRes.json();
+  const text = data.choices?.[0]?.message?.content || "";
+
+  const steps = text
+    .split("\n")
+    .filter((line) => line.trim())
+    .map((line, index) => ({
+      id: `ai-${index + 1}`,
+      text: line.replace(/^\d+\.\s*/, ""),
+      videoUrl: null, // attach later if needed
+    }));
+
+  return steps;
+}
+
+// Default static steps (with optional video URLs)
+function getDefaultStaticSteps() {
+  return [
+    {
+      id: "static-1",
+      text: {
+        en: "Add your branding",
+        es: "Agrega tu marca",
+      },
+      videoUrl: null, // e.g. "https://yourcdn.com/videos/branding.mp4"
+    },
+    {
+      id: "static-2",
+      text: {
+        en: "Create your first group",
+        es: "Crea tu primer grupo",
+      },
+      videoUrl: null,
+    },
+    {
+      id: "static-3",
+      text: {
+        en: "Invite members",
+        es: "Invita a los miembros",
+      },
+      videoUrl: null,
+    },
+    {
+      id: "static-4",
+      text: {
+        en: "Publish your first template",
+        es: "Publica tu primera plantilla",
+      },
+      videoUrl: null,
+    },
+    {
+      id: "static-5",
+      text: {
+        en: "Set up your dashboard preferences",
+        es: "Configura tus preferencias del panel",
+      },
+      videoUrl: null,
+    },
+  ];
+}
+
+export default async function handler(req, res) {
+  const {
+    query: { partnerId },
+    method,
+  } = req;
+
+  if (!partnerId) {
+    return res.status(400).json({ error: "Missing partnerId" });
+  }
+
+  if (method === "GET") {
+    try {
+      const partner = await getPartnerById(partnerId);
+      const saved = await getOnboardingState(partnerId);
+
+      const language = saved?.language || partner.language || "en";
+      const partnerType = saved?.partnerType || partner.type || "general";
+
+      const staticSteps = saved?.staticSteps || getDefaultStaticSteps();
+      const aiSteps =
+        saved?.aiSteps && saved.aiSteps.length > 0
+          ? saved.aiSteps
+          : await getAISteps(partnerType, language);
+
+      const completedStepIds = saved?.completedStepIds || [];
+
+      return res.status(200).json({
+        partnerId,
+        language,
+        partnerType,
+        staticSteps,
+        aiSteps,
+        completedStepIds,
+      });
+    } catch (err) {
+      console.error(err);
+      return res.status(500).json({ error: "Failed to load onboarding" });
+    }
+  }
+
+  if (method === "POST") {
+    try {
+      const { staticSteps, aiSteps, completedStepIds } = req.body;
+
+      const partner = await getPartnerById(partnerId);
+      const language = partner.language || "en";
+      const partnerType = partner.type || "general";
+
+      await saveOnboardingState(partnerId, {
+        language,
+        partnerType,
+        staticSteps,
+        aiSteps,
+        completedStepIds,
+      });
+
+      return res.status(200).json({ ok: true });
+    } catch (err) {
+      console.error(err);
+      return res.status(500).json({ error: "Failed to save onboarding" });
+    }
+  }
+
+  return res.status(405).json({ error: "Method not allowed" });
+}

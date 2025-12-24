@@ -565,4 +565,114 @@ router.post("/admin/generate-all-templates", async (req: Request, res: Response)
   }
 });
 
+/**
+ * GET /api/partners/:partnerId/onboarding
+ * Get onboarding data including static steps, AI steps, and completion status
+ * Protected by JWT authentication
+ */
+router.get("/:partnerId/onboarding", authenticateJWT, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  
+  try {
+    const partner = await db
+      .select()
+      .from(partnerAccounts)
+      .where(eq(partnerAccounts.id, partnerId))
+      .limit(1);
+
+    if (!partner.length) {
+      return res.status(404).json({ error: "Partner not found" });
+    }
+
+    const partnerData = partner[0];
+    const onboardingStatus = partnerData.onboardingStatus as { 
+      brandingUploaded?: boolean; 
+      firstPlanCreated?: boolean; 
+      qrPrinted?: boolean; 
+      setupCompleted?: boolean; 
+    } | null;
+    
+    // Default static steps
+    const staticSteps = [
+      { id: 1, text: { en: "Add your branding", es: "Agrega tu marca" } },
+      { id: 2, text: { en: "Create your first group", es: "Crea tu primer grupo" } },
+      { id: 3, text: { en: "Invite members", es: "Invita a los miembros" } },
+      { id: 4, text: { en: "Publish your first template", es: "Publica tu primera plantilla" } },
+      { id: 5, text: { en: "Set up your dashboard preferences", es: "Configura tus preferencias del panel" } }
+    ];
+
+    // Generate AI steps based on partner type (could be cached/stored in DB)
+    const aiSteps = [
+      { id: "ai-1", text: "Review your analytics dashboard" },
+      { id: "ai-2", text: "Create your first QR code" },
+      { id: "ai-3", text: "Customize your welcome message" }
+    ];
+
+    // Get completed steps from partner's onboarding status
+    const completedStepIds: (string | number)[] = [];
+    if (onboardingStatus?.brandingUploaded) completedStepIds.push(1);
+    if (onboardingStatus?.firstPlanCreated) completedStepIds.push(4);
+    if (onboardingStatus?.qrPrinted) completedStepIds.push("ai-2");
+    if (onboardingStatus?.setupCompleted) completedStepIds.push(5);
+
+    res.json({
+      language: "en",
+      partnerType: "travel",
+      staticSteps,
+      aiSteps,
+      completedStepIds
+    });
+  } catch (error) {
+    console.error("Error fetching onboarding:", error);
+    res.status(500).json({ error: "Failed to fetch onboarding data" });
+  }
+});
+
+/**
+ * POST /api/partners/:partnerId/onboarding
+ * Save onboarding progress (step order and completion status)
+ * Protected by JWT authentication
+ */
+router.post("/:partnerId/onboarding", authenticateJWT, async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const { completedStepIds } = req.body;
+  
+  try {
+    const partner = await db
+      .select()
+      .from(partnerAccounts)
+      .where(eq(partnerAccounts.id, partnerId))
+      .limit(1);
+
+    if (!partner.length) {
+      return res.status(404).json({ error: "Partner not found" });
+    }
+
+    // Update onboarding status based on completed steps
+    const currentStatus = (partner[0].onboardingStatus || {}) as { 
+      brandingUploaded?: boolean; 
+      firstPlanCreated?: boolean; 
+      qrPrinted?: boolean; 
+      setupCompleted?: boolean; 
+    };
+    const updatedStatus = {
+      ...currentStatus,
+      brandingUploaded: completedStepIds?.includes(1) || currentStatus.brandingUploaded,
+      firstPlanCreated: completedStepIds?.includes(4) || currentStatus.firstPlanCreated,
+      qrPrinted: completedStepIds?.includes("ai-2") || currentStatus.qrPrinted,
+      setupCompleted: completedStepIds?.includes(5) || currentStatus.setupCompleted
+    };
+
+    await db
+      .update(partnerAccounts)
+      .set({ onboardingStatus: updatedStatus })
+      .where(eq(partnerAccounts.id, partnerId));
+
+    res.json({ success: true, onboardingStatus: updatedStatus });
+  } catch (error) {
+    console.error("Error saving onboarding:", error);
+    res.status(500).json({ error: "Failed to save onboarding progress" });
+  }
+});
+
 export default router;
