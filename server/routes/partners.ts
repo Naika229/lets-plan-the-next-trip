@@ -565,6 +565,88 @@ router.post("/admin/generate-all-templates", async (req: Request, res: Response)
   }
 });
 
+// Type for onboarding state stored in DB
+interface OnboardingState {
+  language?: string;
+  partnerType?: string;
+  staticSteps?: Array<{ id: string | number; text: string | { en: string; es: string }; videoUrl?: string | null }>;
+  aiSteps?: Array<{ id: string; text: string; videoUrl?: string | null }>;
+  completedStepIds?: Array<string | number>;
+}
+
+// Default static steps with bilingual text
+function getDefaultStaticSteps() {
+  return [
+    { id: "static-1", text: { en: "Add your branding", es: "Agrega tu marca" }, videoUrl: null },
+    { id: "static-2", text: { en: "Create your first group", es: "Crea tu primer grupo" }, videoUrl: null },
+    { id: "static-3", text: { en: "Invite members", es: "Invita a los miembros" }, videoUrl: null },
+    { id: "static-4", text: { en: "Publish your first template", es: "Publica tu primera plantilla" }, videoUrl: null },
+    { id: "static-5", text: { en: "Set up your dashboard preferences", es: "Configura tus preferencias del panel" }, videoUrl: null }
+  ];
+}
+
+// Generate AI steps using OpenAI
+async function generateAISteps(partnerType: string, language: string) {
+  try {
+    const baseUrl = process.env.AI_INTEGRATIONS_OPENAI_BASE_URL || "https://api.openai.com/v1";
+    const apiKey = process.env.AI_INTEGRATIONS_OPENAI_API_KEY || process.env.OPENAI_API_KEY;
+    
+    if (!apiKey) {
+      return [
+        { id: "ai-1", text: "Review your analytics dashboard", videoUrl: null },
+        { id: "ai-2", text: "Create your first QR code", videoUrl: null },
+        { id: "ai-3", text: "Customize your welcome message", videoUrl: null }
+      ];
+    }
+
+    const response = await fetch(`${baseUrl}/chat/completions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: "gpt-4o-mini",
+        messages: [
+          {
+            role: "system",
+            content: "You generate onboarding steps for partners in a SaaS platform. Output short, actionable steps as a numbered list."
+          },
+          {
+            role: "user",
+            content: `Partner type: ${partnerType}. Language: ${language}. Generate 5 onboarding steps.`
+          }
+        ]
+      })
+    });
+
+    const data = await response.json();
+    const text = data.choices?.[0]?.message?.content || "";
+
+    const steps = text
+      .split("\n")
+      .filter((line: string) => line.trim())
+      .map((line: string, index: number) => ({
+        id: `ai-${index + 1}`,
+        text: line.replace(/^\d+\.\s*/, "").trim(),
+        videoUrl: null
+      }));
+
+    return steps.length > 0 ? steps : [
+      { id: "ai-1", text: "Review your analytics dashboard", videoUrl: null },
+      { id: "ai-2", text: "Create your first QR code", videoUrl: null },
+      { id: "ai-3", text: "Customize your welcome message", videoUrl: null }
+    ];
+  } catch (error) {
+    console.error("AI steps generation error:", error);
+    return [
+      { id: "ai-1", text: "Review your analytics dashboard", videoUrl: null },
+      { id: "ai-2", text: "Create your first QR code", videoUrl: null },
+      { id: "ai-3", text: "Customize your welcome message", videoUrl: null }
+    ];
+  }
+}
+
 /**
  * GET /api/partners/:partnerId/onboarding
  * Get onboarding data including static steps, AI steps, and completion status
@@ -572,6 +654,12 @@ router.post("/admin/generate-all-templates", async (req: Request, res: Response)
  */
 router.get("/:partnerId/onboarding", authenticateJWT, async (req: Request, res: Response) => {
   const { partnerId } = req.params;
+  const authenticatedPartnerId = (req as any).partner?.id;
+  
+  // Verify partner ownership
+  if (authenticatedPartnerId !== partnerId) {
+    return res.status(403).json({ error: "Unauthorized access to partner data" });
+  }
   
   try {
     const partner = await db
@@ -585,39 +673,25 @@ router.get("/:partnerId/onboarding", authenticateJWT, async (req: Request, res: 
     }
 
     const partnerData = partner[0];
-    const onboardingStatus = partnerData.onboardingStatus as { 
-      brandingUploaded?: boolean; 
-      firstPlanCreated?: boolean; 
-      qrPrinted?: boolean; 
-      setupCompleted?: boolean; 
-    } | null;
+    const saved = partnerData.onboardingStatus as OnboardingState | null;
+
+    const language = saved?.language || "en";
+    const partnerType = saved?.partnerType || "travel";
+
+    // Use saved steps or defaults
+    const staticSteps = saved?.staticSteps || getDefaultStaticSteps();
     
-    // Default static steps
-    const staticSteps = [
-      { id: 1, text: { en: "Add your branding", es: "Agrega tu marca" } },
-      { id: 2, text: { en: "Create your first group", es: "Crea tu primer grupo" } },
-      { id: 3, text: { en: "Invite members", es: "Invita a los miembros" } },
-      { id: 4, text: { en: "Publish your first template", es: "Publica tu primera plantilla" } },
-      { id: 5, text: { en: "Set up your dashboard preferences", es: "Configura tus preferencias del panel" } }
-    ];
+    // Use saved AI steps or generate new ones
+    const aiSteps = (saved?.aiSteps && saved.aiSteps.length > 0)
+      ? saved.aiSteps
+      : await generateAISteps(partnerType, language);
 
-    // Generate AI steps based on partner type (could be cached/stored in DB)
-    const aiSteps = [
-      { id: "ai-1", text: "Review your analytics dashboard" },
-      { id: "ai-2", text: "Create your first QR code" },
-      { id: "ai-3", text: "Customize your welcome message" }
-    ];
-
-    // Get completed steps from partner's onboarding status
-    const completedStepIds: (string | number)[] = [];
-    if (onboardingStatus?.brandingUploaded) completedStepIds.push(1);
-    if (onboardingStatus?.firstPlanCreated) completedStepIds.push(4);
-    if (onboardingStatus?.qrPrinted) completedStepIds.push("ai-2");
-    if (onboardingStatus?.setupCompleted) completedStepIds.push(5);
+    const completedStepIds = saved?.completedStepIds || [];
 
     res.json({
-      language: "en",
-      partnerType: "travel",
+      partnerId,
+      language,
+      partnerType,
       staticSteps,
       aiSteps,
       completedStepIds
@@ -630,12 +704,29 @@ router.get("/:partnerId/onboarding", authenticateJWT, async (req: Request, res: 
 
 /**
  * POST /api/partners/:partnerId/onboarding
- * Save onboarding progress (step order and completion status)
+ * Save onboarding progress (step order, video URLs, and completion status)
  * Protected by JWT authentication
  */
 router.post("/:partnerId/onboarding", authenticateJWT, async (req: Request, res: Response) => {
   const { partnerId } = req.params;
-  const { completedStepIds } = req.body;
+  const { staticSteps, aiSteps, completedStepIds } = req.body;
+  const authenticatedPartnerId = (req as any).partner?.id;
+  
+  // Verify partner ownership
+  if (authenticatedPartnerId !== partnerId) {
+    return res.status(403).json({ error: "Unauthorized access to partner data" });
+  }
+  
+  // Basic validation
+  if (staticSteps && !Array.isArray(staticSteps)) {
+    return res.status(400).json({ error: "Invalid staticSteps format" });
+  }
+  if (aiSteps && !Array.isArray(aiSteps)) {
+    return res.status(400).json({ error: "Invalid aiSteps format" });
+  }
+  if (completedStepIds && !Array.isArray(completedStepIds)) {
+    return res.status(400).json({ error: "Invalid completedStepIds format" });
+  }
   
   try {
     const partner = await db
@@ -648,19 +739,19 @@ router.post("/:partnerId/onboarding", authenticateJWT, async (req: Request, res:
       return res.status(404).json({ error: "Partner not found" });
     }
 
-    // Update onboarding status based on completed steps
-    const currentStatus = (partner[0].onboardingStatus || {}) as { 
-      brandingUploaded?: boolean; 
-      firstPlanCreated?: boolean; 
-      qrPrinted?: boolean; 
-      setupCompleted?: boolean; 
-    };
+    const partnerData = partner[0];
+    const existingStatus = (partnerData.onboardingStatus || {}) as Record<string, unknown>;
+    const language = "en";
+    const partnerType = "travel";
+
+    // Merge with existing status to preserve legacy fields
     const updatedStatus = {
-      ...currentStatus,
-      brandingUploaded: completedStepIds?.includes(1) || currentStatus.brandingUploaded,
-      firstPlanCreated: completedStepIds?.includes(4) || currentStatus.firstPlanCreated,
-      qrPrinted: completedStepIds?.includes("ai-2") || currentStatus.qrPrinted,
-      setupCompleted: completedStepIds?.includes(5) || currentStatus.setupCompleted
+      ...existingStatus,
+      language,
+      partnerType,
+      staticSteps,
+      aiSteps,
+      completedStepIds
     };
 
     await db
@@ -668,7 +759,7 @@ router.post("/:partnerId/onboarding", authenticateJWT, async (req: Request, res:
       .set({ onboardingStatus: updatedStatus })
       .where(eq(partnerAccounts.id, partnerId));
 
-    res.json({ success: true, onboardingStatus: updatedStatus });
+    res.json({ ok: true });
   } catch (error) {
     console.error("Error saving onboarding:", error);
     res.status(500).json({ error: "Failed to save onboarding progress" });
