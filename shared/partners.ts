@@ -61,7 +61,7 @@ export const partners: PartnerConfig[] = [
       logoUrl: "/partners/oterovillage/logo.png",
       tagline: "Visitor Trip Planner",
     },
-    defaultDestination: "Ponce",
+    defaultDestination: "Puerto Rico",
     featuredTowns: ["Ponce", "Santa Isabel", "Coamo"],
   },
   {
