@@ -610,11 +610,11 @@ async function generateAISteps(partnerType: string, language: string) {
         messages: [
           {
             role: "system",
-            content: "You generate onboarding steps for partners in a SaaS platform. Output short, actionable steps as a numbered list."
+            content: "You generate onboarding steps for partners in a SaaS platform. Output short, actionable steps as a numbered list. Do not include training resources or webinars - those are coming soon."
           },
           {
             role: "user",
-            content: `Partner type: ${partnerType}. Language: ${language}. Generate 5 onboarding steps.`
+            content: `Partner type: ${partnerType}. Language: ${language}. Generate 5 onboarding steps focused on: creating account profile, setting up branding, creating QR codes, exploring analytics, and customizing welcome messages.`
           }
         ]
       })

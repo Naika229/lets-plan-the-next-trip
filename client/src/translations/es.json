@@ -134,7 +134,17 @@
     "exploreAllLocations": "Explorar Todas las Ubicaciones",
     "exploreAllLocationsDesc": "Descubra cada rincon de su destino con nuestro mapa interactivo.",
     "funFact": "Sabias Que",
-    "funFactGeneric": "Nuestra plataforma impulsa experiencias en multiples industrias en todo el mundo."
+    "funFactGeneric": "Nuestra plataforma impulsa experiencias en multiples industrias en todo el mundo.",
+    "prTravelVideos": "Videos de Viaje e Inspiracion de Puerto Rico",
+    "prTravelVideosDesc": "Mira videos de los mejores influencers puertorriquenos y creadores de viaje para descubrir joyas ocultas."
+  },
+  "inspiration": {
+    "discoverThroughVideo": "Descubre Puerto Rico a Traves de Video",
+    "watchCurated": "Mira videos seleccionados de los mejores influencers de viaje con bahias bioluminiscentes, el Bosque Nacional El Yunque, el historico Viejo San Juan y autentica cocina puertorriquena.",
+    "featuredVideos": "Videos Destacados de Puerto Rico",
+    "handPicked": "Contenido seleccionado de los mejores creadores de viajes",
+    "videoGuide": "Guia de Videos de Puerto Rico",
+    "featured": "Destacado"
   },
   "homeSaas": {
     "badge": "Infraestructura de Experiencias con IA",

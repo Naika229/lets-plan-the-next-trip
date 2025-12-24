@@ -134,7 +134,17 @@
     "exploreAllLocations": "Explore All Locations",
     "exploreAllLocationsDesc": "Discover every corner of your destination with our interactive map.",
     "funFact": "Did You Know",
-    "funFactGeneric": "Our platform powers experiences across multiple industries worldwide."
+    "funFactGeneric": "Our platform powers experiences across multiple industries worldwide.",
+    "prTravelVideos": "Puerto Rico Travel Videos & Inspiration",
+    "prTravelVideosDesc": "Watch videos from top Puerto Rican influencers and travel creators to discover hidden gems."
+  },
+  "inspiration": {
+    "discoverThroughVideo": "Discover Puerto Rico Through Video",
+    "watchCurated": "Watch curated videos from top travel influencers featuring bioluminescent bays, El Yunque rainforest, historic Old San Juan, and authentic Puerto Rican cuisine.",
+    "featuredVideos": "Featured Puerto Rico Videos",
+    "handPicked": "Hand-picked content from top travel creators",
+    "videoGuide": "Puerto Rico Video Guide",
+    "featured": "Featured"
   },
   "homeSaas": {
     "badge": "AI-Powered Experience Infrastructure",
