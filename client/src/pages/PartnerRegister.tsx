@@ -115,20 +115,20 @@ export default function PartnerRegister() {
             </div>
           </div>
           <h1 className="text-2xl font-bold tracking-tight">
-            {t("partnerRegister.title") || "Start Your Free Trial"}
+            {t("partnerRegister.title")}
           </h1>
           <p className="text-muted-foreground">
-            {t("partnerRegister.subtitle") || "Create your partner account to get started"}
+            {t("partnerRegister.subtitle")}
           </p>
         </div>
 
         <Card>
           <CardHeader className="space-y-1">
             <CardTitle className="text-xl">
-              {t("partnerRegister.createAccount") || "Create Account"}
+              {t("partnerRegister.createAccount")}
             </CardTitle>
             <CardDescription>
-              {t("partnerRegister.description") || "14-day free trial, no credit card required"}
+              {t("partnerRegister.description")}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -139,13 +139,13 @@ export default function PartnerRegister() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("partnerRegister.orgName") || "Organization Name"}</FormLabel>
+                      <FormLabel>{t("partnerRegister.orgName")}</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Input
                             {...field}
-                            placeholder={t("partnerRegister.orgNamePlaceholder") || "Your Hotel or Business"}
+                            placeholder={t("partnerRegister.orgNamePlaceholder")}
                             className="pl-10"
                             data-testid="input-org-name"
                           />
@@ -161,7 +161,7 @@ export default function PartnerRegister() {
                   name="subdomain"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("partnerRegister.subdomain") || "Your URL"}</FormLabel>
+                      <FormLabel>{t("partnerRegister.subdomain")}</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -174,7 +174,7 @@ export default function PartnerRegister() {
                         </div>
                       </FormControl>
                       <p className="text-xs text-muted-foreground mt-1">
-                        {t("partnerRegister.subdomainHint") || "Your experience will be at"}: <span className="font-mono">/p/{field.value || "your-business"}</span>
+                        {t("partnerRegister.subdomainHint")}: <span className="font-mono">/p/{field.value || "your-business"}</span>
                       </p>
                       <FormMessage />
                     </FormItem>
@@ -186,14 +186,14 @@ export default function PartnerRegister() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("partnerRegister.email") || "Email"}</FormLabel>
+                      <FormLabel>{t("partnerRegister.email")}</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Input
                             {...field}
                             type="email"
-                            placeholder={t("partnerRegister.emailPlaceholder") || "you@company.com"}
+                            placeholder={t("partnerRegister.emailPlaceholder")}
                             className="pl-10"
                             data-testid="input-email"
                           />
@@ -209,7 +209,7 @@ export default function PartnerRegister() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("partnerRegister.password") || "Password"}</FormLabel>
+                      <FormLabel>{t("partnerRegister.password")}</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -232,7 +232,7 @@ export default function PartnerRegister() {
                   name="confirmPassword"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("partnerRegister.confirmPassword") || "Confirm Password"}</FormLabel>
+                      <FormLabel>{t("partnerRegister.confirmPassword")}</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -259,12 +259,12 @@ export default function PartnerRegister() {
                   {registerMutation.isPending ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      {t("partnerRegister.creating") || "Creating account..."}
+                      {t("partnerRegister.creating")}
                     </>
                   ) : (
                     <>
                       <UserPlus className="mr-2 h-4 w-4" />
-                      {t("partnerRegister.startTrial") || "Start Free Trial"}
+                      {t("partnerRegister.startTrial")}
                     </>
                   )}
                 </Button>
@@ -273,9 +273,9 @@ export default function PartnerRegister() {
 
             <div className="mt-6 text-center text-sm">
               <p className="text-muted-foreground">
-                {t("partnerRegister.alreadyHaveAccount") || "Already have an account?"}{" "}
+                {t("partnerRegister.alreadyHaveAccount")}{" "}
                 <Link href="/partner-login" className="text-primary underline-offset-4 hover:underline">
-                  {t("partnerRegister.signIn") || "Sign in"}
+                  {t("partnerRegister.signIn")}
                 </Link>
               </p>
             </div>
@@ -283,13 +283,13 @@ export default function PartnerRegister() {
         </Card>
 
         <p className="text-center text-xs text-muted-foreground">
-          {t("partnerRegister.termsAgreement") || "By creating an account, you agree to our"}{" "}
+          {t("partnerRegister.termsAgreement")}{" "}
           <Link href="/terms" className="underline underline-offset-4 hover:text-primary">
-            {t("partnerRegister.terms") || "Terms of Service"}
+            {t("partnerRegister.terms")}
           </Link>{" "}
-          {t("partnerRegister.and") || "and"}{" "}
+          {t("partnerRegister.and")}{" "}
           <Link href="/privacy" className="underline underline-offset-4 hover:text-primary">
-            {t("partnerRegister.privacy") || "Privacy Policy"}
+            {t("partnerRegister.privacy")}
           </Link>
           .
         </p>
