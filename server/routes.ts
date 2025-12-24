@@ -32,7 +32,7 @@ import scalingRoutes from "./routes/scaling";
 import demoRoutes from "./routes/demo";
 import { tenantResolver, requireTenant } from "./middleware/tenantResolver";
 import { validateInput, validateInputStrict } from "./middleware/validateInput";
-import { globalRateLimit, apiRateLimit, authRateLimit } from "./middleware/rateLimit";
+import { globalRateLimit, apiRateLimit, authRateLimit, publicRateLimit } from "./middleware/rateLimit";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
 import { appConfig, debugLog } from "./config/appConfig";
 
@@ -640,8 +640,8 @@ export async function registerRoutes(
     }
   });
   
-  // Get collaborative trip by ID
-  app.get("/api/collab-trips/:tripId", async (req, res) => {
+  // Get collaborative trip by ID - PUBLIC ACCESS, no rate limit for shared viewing
+  app.get("/api/collab-trips/:tripId", publicRateLimit, async (req, res) => {
     try {
       const { tripId } = req.params;
       
@@ -669,8 +669,8 @@ export async function registerRoutes(
     }
   });
   
-  // Get trip by partner code (for QR codes / subdomains)
-  app.get("/api/collab-trips/partner/:partnerCode", async (req, res) => {
+  // Get trip by partner code (for QR codes / subdomains) - PUBLIC ACCESS, no rate limit
+  app.get("/api/collab-trips/partner/:partnerCode", publicRateLimit, async (req, res) => {
     try {
       const { partnerCode } = req.params;
       
@@ -696,8 +696,8 @@ export async function registerRoutes(
     }
   });
   
-  // Get read-only embed view for hotels/resorts
-  app.get("/api/embed/:tripId", async (req, res) => {
+  // Get read-only embed view for hotels/resorts - PUBLIC ACCESS, no rate limit
+  app.get("/api/embed/:tripId", publicRateLimit, async (req, res) => {
     try {
       const { tripId } = req.params;
       
@@ -938,8 +938,8 @@ export async function registerRoutes(
     }
   });
   
-  // Validate and use invite token (returns role to assign)
-  app.get("/api/invites/:token", async (req, res) => {
+  // Validate and use invite token (returns role to assign) - PUBLIC ACCESS, no rate limit
+  app.get("/api/invites/:token", publicRateLimit, async (req, res) => {
     try {
       const { token } = req.params;
       

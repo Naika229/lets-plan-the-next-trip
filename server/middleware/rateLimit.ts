@@ -204,6 +204,18 @@ export const authRateLimit = createRateLimiter({
 });
 
 /**
+ * Public/shared content rate limiter - unlimited for shared links
+ * Used for invite links, shared trips, and public viewing
+ */
+export const publicRateLimit = createRateLimiter({
+  keyPrefix: "public",
+  maxRequests: 999999, // Effectively unlimited for shared content
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  enabled: false, // Disabled for public/shared content
+  message: "Too many requests, please try again later",
+});
+
+/**
  * Partner-specific rate limiter
  * Applies different limits based on subscription tier
  */
@@ -274,6 +286,7 @@ export default {
   globalRateLimit,
   apiRateLimit,
   authRateLimit,
+  publicRateLimit,
   partnerRateLimit,
   createRateLimiter,
   getRateLimitStats,
