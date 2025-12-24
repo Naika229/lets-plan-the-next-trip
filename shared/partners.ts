@@ -61,8 +61,8 @@ export const partners: PartnerConfig[] = [
       logoUrl: "/partners/oterovillage/logo.png",
       tagline: "Visitor Trip Planner",
     },
-    defaultDestination: "Salinas",
-    featuredTowns: ["Ponce", "Santa Isabel", "Coamo", "Salinas"],
+    defaultDestination: "Ponce",
+    featuredTowns: ["Ponce", "Santa Isabel", "Coamo"],
   },
   {
     id: "santaisabel",
