@@ -23,6 +23,13 @@ import {
   type PartnerAccount,
   type PartnerRole,
 } from "@shared/schema";
+import { z } from "zod";
+
+// Zod schema for password change validation
+const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, "Current password is required"),
+  newPassword: z.string().min(6, "New password must be at least 6 characters"),
+});
 import { eq } from "drizzle-orm";
 import { generateItinerary } from "../openai-helper";
 import { generateToken, authenticateJWT, verifyToken } from "../middleware/auth";
@@ -310,16 +317,15 @@ router.post("/logout", async (req: Request, res: Response) => {
 router.post("/change-password", authenticateJWT, async (req: Request, res: Response) => {
   try {
     const partner = (req as any).partner as PartnerAccount;
-    const { currentPassword, newPassword } = req.body;
     
-    // Validate input
-    if (!currentPassword || !newPassword) {
-      return res.status(400).json({ error: "Current password and new password are required" });
+    // Validate input with Zod schema
+    const parseResult = changePasswordSchema.safeParse(req.body);
+    if (!parseResult.success) {
+      const errorMessage = parseResult.error.errors[0]?.message || "Invalid input";
+      return res.status(400).json({ error: errorMessage });
     }
     
-    if (newPassword.length < 6) {
-      return res.status(400).json({ error: "New password must be at least 6 characters" });
-    }
+    const { currentPassword, newPassword } = parseResult.data;
     
     // Verify current password
     const passwordValid = await verifyPassword(currentPassword, partner.passwordHash);
