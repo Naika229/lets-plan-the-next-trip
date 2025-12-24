@@ -5,7 +5,7 @@ import { storage } from "./storage";
 import { 
   tripPreferencesSchema, insertInquirySchema,
   collabTrips, tripItems, tripEdits, collabTripMembers, tripInviteTokens, pageViews,
-  insertTripItemSchema, tripItemContentSchema,
+  insertTripItemSchema, tripItemContentSchema, partnerQrCodes,
   type CollabTrip, type TripItem, type TripEdit, type TripInviteToken
 } from "@shared/schema";
 import { generateItinerary } from "./openai-helper";
@@ -338,6 +338,42 @@ export async function registerRoutes(
       return res.status(404).json({ error: "Partner not found" });
     }
     res.json(partner);
+  });
+  
+  // ========== QR CODE REDIRECT ==========
+  // Handle QR code scans - redirect to target URL and increment scan count
+  app.get("/qr/:code", async (req, res) => {
+    try {
+      const { code } = req.params;
+      
+      // Look up the QR code by short code
+      const [qrCode] = await db
+        .select()
+        .from(partnerQrCodes)
+        .where(eq(partnerQrCodes.shortCode, code))
+        .limit(1);
+      
+      if (!qrCode) {
+        // QR code not found - redirect to main site
+        return res.redirect("https://planthenexttrip.com");
+      }
+      
+      // Increment scan count and update last scanned timestamp
+      await db
+        .update(partnerQrCodes)
+        .set({
+          scanCount: sql`${partnerQrCodes.scanCount} + 1`,
+          lastScannedAt: new Date(),
+        })
+        .where(eq(partnerQrCodes.id, qrCode.id));
+      
+      // Redirect to the target URL
+      res.redirect(qrCode.targetUrl);
+    } catch (error) {
+      console.error("QR redirect error:", error);
+      // On error, redirect to main site
+      res.redirect("https://planthenexttrip.com");
+    }
   });
   
   // ========== COLLABORATIVE TRIP API ROUTES ==========
