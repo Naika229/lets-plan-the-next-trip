@@ -57,18 +57,24 @@ function SpanishSolutionsRedirect() {
 
 function PartnerPage() {
   const params = useParams<{ partnerName: string; rest?: string }>();
+  const [location] = useLocation();
   const partnerName = params.partnerName;
-  const rest = params.rest || "";
   
   const partnerExists = partners.some(p => p.subdomain === partnerName);
   
-  // Extract just the path without query parameters
-  const pathWithoutQuery = rest.split("?")[0];
-  const pagePath = pathWithoutQuery ? `/${pathWithoutQuery}` : "/";
+  // Extract the page path from the full location for more reliable detection
+  const partnerPrefix = `/partner/${partnerName}`;
+  let pagePath = "/";
+  if (location.startsWith(partnerPrefix)) {
+    const remainder = location.slice(partnerPrefix.length);
+    // Remove query parameters
+    const pathWithoutQuery = remainder.split("?")[0];
+    pagePath = pathWithoutQuery || "/";
+  }
   
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [partnerName, rest]);
+  }, [location]);
   
   switch (pagePath) {
     case "/":
