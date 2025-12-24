@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Users,
   Layers,
+  ExternalLink,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -63,6 +64,38 @@ export function ForPartners() {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
+          </div>
+
+          <div className="mt-16">
+            <p className="text-sm text-muted-foreground mb-6 uppercase tracking-wide font-medium">
+              {t("partners.hero.livePartners") || "Live Partner Experiences"}
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a 
+                href="/p/oterovillage" 
+                className="group flex items-center gap-2 px-5 py-3 rounded-lg bg-background/80 backdrop-blur border border-border/50 hover:border-primary/50 hover:bg-background transition-all duration-200"
+                data-testid="link-partner-otero"
+              >
+                <span className="font-medium">Otero Village</span>
+                <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              </a>
+              <a 
+                href="/p/tweed" 
+                className="group flex items-center gap-2 px-5 py-3 rounded-lg bg-background/80 backdrop-blur border border-border/50 hover:border-primary/50 hover:bg-background transition-all duration-200"
+                data-testid="link-partner-tweed"
+              >
+                <span className="font-medium">Tweed Airport</span>
+                <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              </a>
+              <a 
+                href="/p/santaisabel" 
+                className="group flex items-center gap-2 px-5 py-3 rounded-lg bg-background/80 backdrop-blur border border-border/50 hover:border-primary/50 hover:bg-background transition-all duration-200"
+                data-testid="link-partner-santaisabel"
+              >
+                <span className="font-medium">Santa Isabel Tourism</span>
+                <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

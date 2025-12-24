@@ -64,7 +64,8 @@
     "hero": {
       "title": "Partner with a platform built for scale",
       "subtitle": "Deliver interactive, bilingual experiences to your guests, travelers, attendees, students, or visitors — all powered by our multi-tenant, white-label infrastructure.",
-      "cta": "Open Example Experience"
+      "cta": "Open Example Experience",
+      "livePartners": "Live Partner Experiences"
     },
     "why": {
       "title": "Why organizations partner with us",
