@@ -78,6 +78,9 @@ import {
   Crown,
   CheckCircle,
   ArrowUpCircle,
+  Type,
+  Square,
+  Upload,
 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -295,7 +298,13 @@ export default function PartnerDashboard() {
     logoUrl: "",
     heroImageUrl: "",
     welcomeText: "",
+    colorPalette: "custom" as "ocean" | "sunset" | "forest" | "lavender" | "coral" | "midnight" | "custom",
+    fontFamily: "inter" as "inter" | "roboto" | "poppins" | "open-sans" | "lato" | "montserrat",
+    headingFont: "playfair" as "playfair" | "merriweather" | "lora" | "crimson" | "source-serif" | "same",
+    buttonShape: "rounded" as "rounded" | "pill" | "square",
+    buttonVariant: "solid" as "solid" | "outline" | "ghost",
   });
+  const [isUploadingLogo, setIsUploadingLogo] = useState(false);
   
   // Password change state
   const [isPasswordDialogOpen, setIsPasswordDialogOpen] = useState(false);
@@ -520,6 +529,11 @@ export default function PartnerDashboard() {
         logoUrl: branding.logoUrl || "",
         heroImageUrl: branding.heroImageUrl || "",
         welcomeText: branding.welcomeText || "",
+        colorPalette: branding.colorPalette || "custom",
+        fontFamily: branding.fontFamily || "inter",
+        headingFont: branding.headingFont || "playfair",
+        buttonShape: branding.buttonShape || "rounded",
+        buttonVariant: branding.buttonVariant || "solid",
       });
     }
   }, [partnerInfo]);
@@ -1408,59 +1422,209 @@ export default function PartnerDashboard() {
                     </div>
                   </div>
 
-                  {/* Colors */}
+                  {/* Color Palettes */}
                   <div className="space-y-4">
                     <h3 className="text-sm font-medium flex items-center gap-2">
                       <Palette className="w-4 h-4" />
-                      {t("partnerDashboard.colors")}
+                      Color Palette
                     </h3>
-                    <div className="grid gap-4 md:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label htmlFor="primary-color">{t("partnerDashboard.primaryColor")}</Label>
-                        <div className="flex items-center gap-3">
-                          <input
-                            type="color"
-                            id="primary-color"
-                            className="w-12 h-9 rounded-md border cursor-pointer"
-                            value={brandingForm.primaryColor ? hslToHex(brandingForm.primaryColor) : "#3B82F6"}
-                            onChange={(e) => setBrandingForm(prev => ({ 
-                              ...prev, 
-                              primaryColor: hexToHsl(e.target.value) 
-                            }))}
-                            data-testid="input-primary-color"
-                          />
-                          <div 
-                            className="flex-1 h-9 rounded-md border flex items-center justify-center text-sm"
-                            style={{ backgroundColor: brandingForm.primaryColor ? `hsl(${brandingForm.primaryColor})` : "hsl(var(--primary))" }}
-                          >
-                            <span className="px-2 py-1 bg-background/80 rounded text-xs">
-                              {brandingForm.primaryColor || t("partnerDashboard.default")}
-                            </span>
+                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                      {[
+                        { id: "ocean", name: "Ocean", primary: "#0EA5E9", accent: "#06B6D4" },
+                        { id: "sunset", name: "Sunset", primary: "#F97316", accent: "#EAB308" },
+                        { id: "forest", name: "Forest", primary: "#22C55E", accent: "#84CC16" },
+                        { id: "lavender", name: "Lavender", primary: "#8B5CF6", accent: "#A855F7" },
+                        { id: "coral", name: "Coral", primary: "#F43F5E", accent: "#FB7185" },
+                        { id: "midnight", name: "Midnight", primary: "#3B82F6", accent: "#6366F1" },
+                      ].map((palette) => (
+                        <button
+                          key={palette.id}
+                          type="button"
+                          className={`p-3 rounded-md border-2 transition-all ${brandingForm.colorPalette === palette.id ? "border-primary ring-2 ring-primary/20" : "border-border hover:border-primary/50"}`}
+                          onClick={() => setBrandingForm(prev => ({ 
+                            ...prev, 
+                            colorPalette: palette.id as typeof prev.colorPalette,
+                            primaryColor: hexToHsl(palette.primary),
+                            accentColor: hexToHsl(palette.accent),
+                          }))}
+                          data-testid={`button-palette-${palette.id}`}
+                        >
+                          <div className="flex gap-1 mb-1">
+                            <div className="w-4 h-4 rounded-full" style={{ backgroundColor: palette.primary }} />
+                            <div className="w-4 h-4 rounded-full" style={{ backgroundColor: palette.accent }} />
+                          </div>
+                          <span className="text-xs">{palette.name}</span>
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        className={`p-3 rounded-md border-2 transition-all ${brandingForm.colorPalette === "custom" ? "border-primary ring-2 ring-primary/20" : "border-border hover:border-primary/50"}`}
+                        onClick={() => setBrandingForm(prev => ({ ...prev, colorPalette: "custom" }))}
+                        data-testid="button-palette-custom"
+                      >
+                        <div className="flex gap-1 mb-1">
+                          <div className="w-4 h-4 rounded-full bg-gradient-to-r from-red-500 via-green-500 to-blue-500" />
+                        </div>
+                        <span className="text-xs">Custom</span>
+                      </button>
+                    </div>
+                    
+                    {brandingForm.colorPalette === "custom" && (
+                      <div className="grid gap-4 md:grid-cols-2 pt-2">
+                        <div className="space-y-2">
+                          <Label htmlFor="primary-color">{t("partnerDashboard.primaryColor")}</Label>
+                          <div className="flex items-center gap-3">
+                            <input
+                              type="color"
+                              id="primary-color"
+                              className="w-12 h-9 rounded-md border cursor-pointer"
+                              value={brandingForm.primaryColor ? hslToHex(brandingForm.primaryColor) : "#3B82F6"}
+                              onChange={(e) => setBrandingForm(prev => ({ 
+                                ...prev, 
+                                primaryColor: hexToHsl(e.target.value) 
+                              }))}
+                              data-testid="input-primary-color"
+                            />
+                            <div 
+                              className="flex-1 h-9 rounded-md border flex items-center justify-center text-sm"
+                              style={{ backgroundColor: brandingForm.primaryColor ? `hsl(${brandingForm.primaryColor})` : "hsl(var(--primary))" }}
+                            >
+                              <span className="px-2 py-1 bg-background/80 rounded text-xs">
+                                {brandingForm.primaryColor || t("partnerDashboard.default")}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="accent-color">{t("partnerDashboard.accentColor")}</Label>
+                          <div className="flex items-center gap-3">
+                            <input
+                              type="color"
+                              id="accent-color"
+                              className="w-12 h-9 rounded-md border cursor-pointer"
+                              value={brandingForm.accentColor ? hslToHex(brandingForm.accentColor) : "#10B981"}
+                              onChange={(e) => setBrandingForm(prev => ({ 
+                                ...prev, 
+                                accentColor: hexToHsl(e.target.value) 
+                              }))}
+                              data-testid="input-accent-color"
+                            />
+                            <div 
+                              className="flex-1 h-9 rounded-md border flex items-center justify-center text-sm"
+                              style={{ backgroundColor: brandingForm.accentColor ? `hsl(${brandingForm.accentColor})` : "hsl(var(--accent))" }}
+                            >
+                              <span className="px-2 py-1 bg-background/80 rounded text-xs">
+                                {brandingForm.accentColor || t("partnerDashboard.default")}
+                              </span>
+                            </div>
                           </div>
                         </div>
                       </div>
+                    )}
+                  </div>
+
+                  {/* Typography */}
+                  <div className="space-y-4">
+                    <h3 className="text-sm font-medium flex items-center gap-2">
+                      <Type className="w-4 h-4" />
+                      Typography
+                    </h3>
+                    <div className="grid gap-4 md:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="accent-color">{t("partnerDashboard.accentColor")}</Label>
-                        <div className="flex items-center gap-3">
-                          <input
-                            type="color"
-                            id="accent-color"
-                            className="w-12 h-9 rounded-md border cursor-pointer"
-                            value={brandingForm.accentColor ? hslToHex(brandingForm.accentColor) : "#10B981"}
-                            onChange={(e) => setBrandingForm(prev => ({ 
-                              ...prev, 
-                              accentColor: hexToHsl(e.target.value) 
-                            }))}
-                            data-testid="input-accent-color"
-                          />
-                          <div 
-                            className="flex-1 h-9 rounded-md border flex items-center justify-center text-sm"
-                            style={{ backgroundColor: brandingForm.accentColor ? `hsl(${brandingForm.accentColor})` : "hsl(var(--accent))" }}
-                          >
-                            <span className="px-2 py-1 bg-background/80 rounded text-xs">
-                              {brandingForm.accentColor || t("partnerDashboard.default")}
-                            </span>
-                          </div>
+                        <Label>Body Font</Label>
+                        <div className="grid grid-cols-3 gap-2">
+                          {[
+                            { id: "inter", name: "Inter" },
+                            { id: "roboto", name: "Roboto" },
+                            { id: "poppins", name: "Poppins" },
+                            { id: "open-sans", name: "Open Sans" },
+                            { id: "lato", name: "Lato" },
+                            { id: "montserrat", name: "Montserrat" },
+                          ].map((font) => (
+                            <button
+                              key={font.id}
+                              type="button"
+                              className={`p-2 rounded-md border text-sm transition-all ${brandingForm.fontFamily === font.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/50"}`}
+                              onClick={() => setBrandingForm(prev => ({ ...prev, fontFamily: font.id as typeof prev.fontFamily }))}
+                              data-testid={`button-font-${font.id}`}
+                            >
+                              {font.name}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Heading Font</Label>
+                        <div className="grid grid-cols-3 gap-2">
+                          {[
+                            { id: "playfair", name: "Playfair" },
+                            { id: "merriweather", name: "Merriweather" },
+                            { id: "lora", name: "Lora" },
+                            { id: "crimson", name: "Crimson" },
+                            { id: "source-serif", name: "Source Serif" },
+                            { id: "same", name: "Same as Body" },
+                          ].map((font) => (
+                            <button
+                              key={font.id}
+                              type="button"
+                              className={`p-2 rounded-md border text-sm transition-all ${brandingForm.headingFont === font.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/50"}`}
+                              onClick={() => setBrandingForm(prev => ({ ...prev, headingFont: font.id as typeof prev.headingFont }))}
+                              data-testid={`button-heading-${font.id}`}
+                            >
+                              {font.name}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Button Styles */}
+                  <div className="space-y-4">
+                    <h3 className="text-sm font-medium flex items-center gap-2">
+                      <Square className="w-4 h-4" />
+                      Button Style
+                    </h3>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div className="space-y-2">
+                        <Label>Shape</Label>
+                        <div className="flex gap-2">
+                          {[
+                            { id: "rounded", name: "Rounded", radius: "rounded-md" },
+                            { id: "pill", name: "Pill", radius: "rounded-full" },
+                            { id: "square", name: "Square", radius: "rounded-none" },
+                          ].map((shape) => (
+                            <button
+                              key={shape.id}
+                              type="button"
+                              className={`flex-1 p-2 border text-sm transition-all ${shape.radius} ${brandingForm.buttonShape === shape.id ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary/50"}`}
+                              onClick={() => setBrandingForm(prev => ({ ...prev, buttonShape: shape.id as typeof prev.buttonShape }))}
+                              data-testid={`button-shape-${shape.id}`}
+                            >
+                              {shape.name}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Variant</Label>
+                        <div className="flex gap-2">
+                          {[
+                            { id: "solid", name: "Solid" },
+                            { id: "outline", name: "Outline" },
+                            { id: "ghost", name: "Ghost" },
+                          ].map((variant) => (
+                            <Button
+                              key={variant.id}
+                              type="button"
+                              variant={variant.id === "solid" ? "default" : variant.id as "outline" | "ghost"}
+                              className={`flex-1 ${brandingForm.buttonVariant === variant.id ? "ring-2 ring-primary/50" : ""}`}
+                              onClick={() => setBrandingForm(prev => ({ ...prev, buttonVariant: variant.id as typeof prev.buttonVariant }))}
+                              data-testid={`button-variant-${variant.id}`}
+                            >
+                              {variant.name}
+                            </Button>
+                          ))}
                         </div>
                       </div>
                     </div>
@@ -1474,15 +1638,78 @@ export default function PartnerDashboard() {
                     </h3>
                     <div className="space-y-4">
                       <div className="space-y-2">
-                        <Label htmlFor="logo-url">{t("partnerDashboard.logoUrl")}</Label>
-                        <Input
-                          id="logo-url"
-                          type="url"
-                          placeholder="https://example.com/logo.png"
-                          value={brandingForm.logoUrl}
-                          onChange={(e) => setBrandingForm(prev => ({ ...prev, logoUrl: e.target.value }))}
-                          data-testid="input-logo-url"
-                        />
+                        <Label htmlFor="logo-upload">Logo</Label>
+                        <div className="flex items-center gap-3">
+                          <Input
+                            id="logo-url"
+                            type="url"
+                            placeholder="https://example.com/logo.png"
+                            value={brandingForm.logoUrl}
+                            onChange={(e) => setBrandingForm(prev => ({ ...prev, logoUrl: e.target.value }))}
+                            className="flex-1"
+                            data-testid="input-logo-url"
+                          />
+                          <Label htmlFor="logo-file-input" className="cursor-pointer">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              disabled={isUploadingLogo}
+                              asChild
+                            >
+                              <span>
+                                {isUploadingLogo ? (
+                                  <Loader2 className="w-4 h-4 animate-spin" />
+                                ) : (
+                                  <Upload className="w-4 h-4" />
+                                )}
+                              </span>
+                            </Button>
+                          </Label>
+                          <input
+                            id="logo-file-input"
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              if (!file || !partnerId) return;
+                              
+                              setIsUploadingLogo(true);
+                              const formData = new FormData();
+                              formData.append("logo", file);
+                              
+                              try {
+                                const res = await fetch(`/api/dashboard/${partnerId}/upload-logo`, {
+                                  method: "POST",
+                                  headers: { Authorization: `Bearer ${token}` },
+                                  body: formData,
+                                });
+                                if (res.ok) {
+                                  const data = await res.json();
+                                  setBrandingForm(prev => ({ ...prev, logoUrl: data.logoUrl }));
+                                  toast({ title: "Logo uploaded successfully" });
+                                } else {
+                                  toast({ title: "Failed to upload logo", variant: "destructive" });
+                                }
+                              } catch {
+                                toast({ title: "Upload error", variant: "destructive" });
+                              } finally {
+                                setIsUploadingLogo(false);
+                              }
+                            }}
+                            data-testid="input-logo-file"
+                          />
+                        </div>
+                        {brandingForm.logoUrl && (
+                          <div className="mt-2 p-2 border rounded-md bg-muted/50">
+                            <img 
+                              src={brandingForm.logoUrl} 
+                              alt="Logo preview" 
+                              className="h-12 object-contain"
+                              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                            />
+                          </div>
+                        )}
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="hero-image-url">{t("partnerDashboard.heroImageUrl")}</Label>

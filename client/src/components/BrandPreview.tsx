@@ -36,6 +36,7 @@ export default function BrandPreview({ tenantId = "default", subdomain, onPublis
   const { t } = useLanguage();
   const [, navigate] = useLocation();
   const [previewMode, setPreviewMode] = useState<PreviewMode>("default");
+  const [iframeLoading, setIframeLoading] = useState(true);
   const previewRef = useRef<HTMLDivElement>(null);
   
   const defaultTheme = baseTheme;
@@ -298,13 +299,31 @@ export default function BrandPreview({ tenantId = "default", subdomain, onPublis
               </div>
             </CardHeader>
             <CardContent>
-              <div 
-                className="h-40 rounded-md flex items-center justify-center border-2 border-dashed border-primary/40"
-              >
-                <Muted data-testid="text-route-placeholder">
-                  {t("preview.routePlaceholder")}
-                </Muted>
-              </div>
+              {subdomain ? (
+                <div className="relative rounded-md overflow-hidden border bg-muted">
+                  {iframeLoading && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-muted/80 z-10 pointer-events-none transition-opacity">
+                      <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
+                    </div>
+                  )}
+                  <iframe
+                    src={`/partner/${subdomain}`}
+                    className="w-full h-[400px] border-0"
+                    title="Partner Landing Page Preview"
+                    data-testid="iframe-partner-preview"
+                    onLoad={() => setIframeLoading(false)}
+                    sandbox="allow-scripts allow-same-origin"
+                  />
+                </div>
+              ) : (
+                <div 
+                  className="h-40 rounded-md flex items-center justify-center border-2 border-dashed border-primary/40"
+                >
+                  <Muted data-testid="text-route-placeholder">
+                    {t("preview.routePlaceholder")}
+                  </Muted>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
