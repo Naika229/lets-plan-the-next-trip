@@ -78,7 +78,7 @@ import {
   Crown,
   CheckCircle,
   ArrowUpCircle,
-  Type,
+  ALargeSmall,
   Square,
   Upload,
 } from "lucide-react";
@@ -1526,7 +1526,7 @@ export default function PartnerDashboard() {
                   {/* Typography */}
                   <div className="space-y-4">
                     <h3 className="text-sm font-medium flex items-center gap-2">
-                      <Type className="w-4 h-4" />
+                      <ALargeSmall className="w-4 h-4" />
                       Typography
                     </h3>
                     <div className="grid gap-4 md:grid-cols-2">
