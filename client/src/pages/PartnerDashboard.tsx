@@ -882,10 +882,19 @@ export default function PartnerDashboard() {
                     </div>
                   </div>
 
-                  {/* Target URL */}
+                  {/* Target URL - display path only for cleaner look */}
                   <div className="text-xs text-muted-foreground truncate flex items-center gap-1">
                     <LinkIcon className="w-3 h-3 flex-shrink-0" />
-                    <span className="truncate">{qr.targetUrl}</span>
+                    <span className="truncate">
+                      {(() => {
+                        try {
+                          const url = new URL(qr.targetUrl);
+                          return url.pathname;
+                        } catch {
+                          return qr.targetUrl;
+                        }
+                      })()}
+                    </span>
                   </div>
 
                   {/* Actions */}
