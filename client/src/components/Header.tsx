@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/lib/theme-context";
-import { Menu, X, ChevronDown, Plane, Building, Calendar, GraduationCap, MapPin, Bot, Layers, Globe, Languages, QrCode, BarChart3, ArrowLeft } from "lucide-react";
+import { Menu, X, ChevronDown, Plane, Building, Calendar, GraduationCap, MapPin, Bot, Layers, Globe, Languages, QrCode, BarChart3, ArrowLeft, LayoutDashboard } from "lucide-react";
 import { useState } from "react";
 import { ThemeSwitcher, ThemeSwitcherMobile } from "@/components/ThemeSwitcher";
 import {
@@ -114,6 +114,13 @@ export function Header() {
 
               <ThemeSwitcher data-testid="button-theme-toggle" />
 
+              <Button asChild variant="outline" size="sm" className="hidden sm:flex">
+                <Link href="/partner-login" data-testid="link-partner-dashboard">
+                  <LayoutDashboard className="h-4 w-4 mr-1" />
+                  Dashboard
+                </Link>
+              </Button>
+
               <Button
                 variant="ghost"
                 size="icon"
@@ -138,6 +145,16 @@ export function Header() {
                   >
                     <Plane className="h-4 w-4 mr-1" />
                     {t("nav.plan")}
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="w-full">
+                  <Link 
+                    href="/partner-login"
+                    onClick={() => setMobileMenuOpen(false)}
+                    data-testid="mobile-nav-dashboard"
+                  >
+                    <LayoutDashboard className="h-4 w-4 mr-1" />
+                    Dashboard
                   </Link>
                 </Button>
                 <ThemeSwitcherMobile />
