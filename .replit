@@ -46,3 +46,4 @@ integrations = ["javascript_openai_ai_integrations:1.0.0", "javascript_database:
 [userenv.shared]
 INQUIRY_EMAIL = "abargainstop@gmail.com"
 ADMIN_EMAIL = "Letsplanthenexttrip@gmail.com"
+ADMIN_PASSWORD_HASH = "$2b$10$5sE7RxHlIgjiybYX4nf5XuQngwccPpHzTzGXftx9J7wSrqFR7Ucmq"
