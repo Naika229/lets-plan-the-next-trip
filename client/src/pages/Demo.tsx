@@ -1,121 +1,100 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Check, ArrowRight, Plane, Building, Calendar, GraduationCap, MapPin } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { ArrowRight, Play, ExternalLink } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function Demo() {
   const { t } = useLanguage();
 
-  const whatPoints = [
-    t("demo.what.point1"),
-    t("demo.what.point2"),
-    t("demo.what.point3"),
-    t("demo.what.point4"),
-    t("demo.what.point5"),
-    t("demo.what.point6"),
-  ];
-
-  const orgsPoints = [
-    { text: t("demo.orgs.point1"), icon: Plane },
-    { text: t("demo.orgs.point2"), icon: Building },
-    { text: t("demo.orgs.point3"), icon: Calendar },
-    { text: t("demo.orgs.point4"), icon: GraduationCap },
-    { text: t("demo.orgs.point5"), icon: MapPin },
+  const partnerShowcase = [
+    { name: "Otero Village", subdomain: "oterovillage", description: t("demo.partners.otero") || "Boutique hospitality experience" },
+    { name: "Tweed Airport", subdomain: "tweed", description: t("demo.partners.tweed") || "Regional airport services" },
+    { name: "Santa Isabel Tourism", subdomain: "santaisabel", description: t("demo.partners.santaisabel") || "Municipal tourism board" },
   ];
 
   return (
     <div className="flex min-h-screen flex-col">
-      <section className="relative py-24 px-6 bg-gradient-to-br from-background via-background to-muted">
-        <div className="mx-auto max-w-4xl text-center">
-          <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl" data-testid="hero-headline">
+      <section className="relative py-20 md:py-32 px-6">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
+        <div className="mx-auto max-w-4xl text-center relative z-10">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-8">
+            <Play className="h-4 w-4" />
+            {t("demo.badge") || "Interactive Demo"}
+          </div>
+          
+          <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6" data-testid="hero-headline">
             {t("demo.hero.title")}
           </h1>
           
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl" data-testid="hero-subheadline">
+          <p className="mx-auto max-w-2xl text-lg text-muted-foreground sm:text-xl mb-10" data-testid="hero-subheadline">
             {t("demo.hero.subtitle")}
           </p>
           
-          <div className="mt-10">
-            <Button asChild size="lg" data-testid="button-hero-cta">
-              <Link href="/example-experience">
-                {t("demo.hero.cta")}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-          </div>
+          <Button asChild size="lg" data-testid="button-hero-cta">
+            <Link href="/plan">
+              {t("demo.hero.cta")}
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </Button>
         </div>
       </section>
 
       <section className="py-20 px-6 bg-muted/30">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-5xl">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-what-title">
-              {t("demo.what.title")}
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-4" data-testid="section-partners-title">
+              {t("demo.partnersSection.title") || "See It In Action"}
             </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              {t("demo.partnersSection.subtitle") || "Explore live partner experiences powered by our platform"}
+            </p>
           </div>
           
-          <div className="grid gap-4 sm:grid-cols-2">
-            {whatPoints.map((point, index) => (
-              <div 
-                key={index} 
-                className="flex items-center gap-3 p-4 rounded-lg bg-background border"
-                data-testid={`what-point-${index}`}
-              >
-                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/20">
-                  <Check className="h-4 w-4 text-primary" />
-                </div>
-                <span className="font-medium">{point}</span>
-              </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {partnerShowcase.map((partner) => (
+              <Card key={partner.subdomain} className="group overflow-visible">
+                <CardContent className="p-6">
+                  <div className="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                      <h3 className="font-semibold text-lg mb-1">{partner.name}</h3>
+                      <p className="text-sm text-muted-foreground">{partner.description}</p>
+                    </div>
+                  </div>
+                  <Button asChild variant="outline" className="w-full">
+                    <a href={`/p/${partner.subdomain}`} data-testid={`link-partner-${partner.subdomain}`}>
+                      {t("demo.visitExperience") || "Visit Experience"}
+                      <ExternalLink className="ml-2 h-4 w-4" />
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>
       </section>
 
       <section className="py-20 px-6">
-        <div className="mx-auto max-w-4xl">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl" data-testid="section-orgs-title">
-              {t("demo.orgs.title")}
-            </h2>
-          </div>
-          
-          <div className="space-y-4">
-            {orgsPoints.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <div 
-                  key={index} 
-                  className="flex items-center gap-4 p-4 rounded-lg bg-muted/50"
-                  data-testid={`orgs-point-${index}`}
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                    <Icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <span className="font-medium">{item.text}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 px-6 bg-primary text-primary-foreground">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-10" data-testid="section-cta-title">
+          <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-6" data-testid="section-cta-title">
             {t("demo.cta.title")}
           </h2>
-          
-          <Button 
-            asChild
-            size="lg" 
-            variant="secondary" 
-            data-testid="button-cta-example"
-          >
-            <Link href="/example-experience">
-              {t("demo.cta.button")}
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+          <p className="text-lg text-muted-foreground mb-10">
+            {t("demo.cta.subtitle") || "Try the trip planner yourself and see how it works"}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button asChild size="lg" data-testid="button-try-planner">
+              <Link href="/plan">
+                {t("demo.cta.button")}
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" data-testid="button-become-partner">
+              <Link href="/for-partners">
+                {t("demo.cta.partnerButton") || "Become a Partner"}
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>

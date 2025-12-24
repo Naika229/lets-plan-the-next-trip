@@ -7,6 +7,9 @@ import {
   Users,
   Layers,
   ExternalLink,
+  Building,
+  Plane,
+  MapPin,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -67,33 +70,45 @@ export function ForPartners() {
           </div>
 
           <div className="mt-16">
-            <p className="text-sm text-muted-foreground mb-6 uppercase tracking-wide font-medium">
+            <p className="text-sm text-muted-foreground/80 mb-8 uppercase tracking-wider font-semibold">
               {t("partners.hero.livePartners") || "Live Partner Experiences"}
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
               <a 
                 href="/p/oterovillage" 
-                className="group flex items-center gap-2 px-5 py-3 rounded-lg bg-background/80 backdrop-blur border border-border/50 hover:border-primary/50 hover:bg-background transition-all duration-200"
+                className="group relative flex flex-col items-center gap-3 p-6 rounded-xl bg-card/90 backdrop-blur-sm border-2 border-border hover:border-primary hover:shadow-lg hover:shadow-primary/10 transition-all duration-300"
                 data-testid="link-partner-otero"
               >
-                <span className="font-medium">Otero Village</span>
-                <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                  <Building className="h-6 w-6 text-primary" />
+                </div>
+                <span className="font-semibold text-lg">Otero Village</span>
+                <span className="text-xs text-muted-foreground">Boutique Hospitality</span>
+                <ExternalLink className="absolute top-4 right-4 h-4 w-4 text-muted-foreground/50 group-hover:text-primary transition-colors" />
               </a>
               <a 
                 href="/p/tweed" 
-                className="group flex items-center gap-2 px-5 py-3 rounded-lg bg-background/80 backdrop-blur border border-border/50 hover:border-primary/50 hover:bg-background transition-all duration-200"
+                className="group relative flex flex-col items-center gap-3 p-6 rounded-xl bg-card/90 backdrop-blur-sm border-2 border-border hover:border-primary hover:shadow-lg hover:shadow-primary/10 transition-all duration-300"
                 data-testid="link-partner-tweed"
               >
-                <span className="font-medium">Tweed Airport</span>
-                <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                  <Plane className="h-6 w-6 text-primary" />
+                </div>
+                <span className="font-semibold text-lg">Tweed Airport</span>
+                <span className="text-xs text-muted-foreground">Regional Airport</span>
+                <ExternalLink className="absolute top-4 right-4 h-4 w-4 text-muted-foreground/50 group-hover:text-primary transition-colors" />
               </a>
               <a 
                 href="/p/santaisabel" 
-                className="group flex items-center gap-2 px-5 py-3 rounded-lg bg-background/80 backdrop-blur border border-border/50 hover:border-primary/50 hover:bg-background transition-all duration-200"
+                className="group relative flex flex-col items-center gap-3 p-6 rounded-xl bg-card/90 backdrop-blur-sm border-2 border-border hover:border-primary hover:shadow-lg hover:shadow-primary/10 transition-all duration-300"
                 data-testid="link-partner-santaisabel"
               >
-                <span className="font-medium">Santa Isabel Tourism</span>
-                <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                  <MapPin className="h-6 w-6 text-primary" />
+                </div>
+                <span className="font-semibold text-lg">Santa Isabel</span>
+                <span className="text-xs text-muted-foreground">Municipal Tourism</span>
+                <ExternalLink className="absolute top-4 right-4 h-4 w-4 text-muted-foreground/50 group-hover:text-primary transition-colors" />
               </a>
             </div>
           </div>
