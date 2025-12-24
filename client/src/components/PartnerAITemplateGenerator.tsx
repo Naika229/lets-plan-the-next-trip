@@ -91,6 +91,16 @@ export default function PartnerAITemplateGenerator({ onTemplateGenerated }: Part
             className="resize-none"
             data-testid="textarea-ai-prompt"
           />
+          {input.trim().length > 0 && input.trim().length < 10 && (
+            <p className="text-sm text-muted-foreground">
+              Please enter at least 10 characters ({10 - input.trim().length} more needed)
+            </p>
+          )}
+          {input.trim().length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              Type a description to enable generation
+            </p>
+          )}
         </div>
 
         <Button
