@@ -303,6 +303,44 @@ router.post("/logout", async (req: Request, res: Response) => {
 });
 
 /**
+ * POST /api/partners/change-password
+ * Change the current partner's password
+ * Requires valid JWT token and current password verification
+ */
+router.post("/change-password", authenticateJWT, async (req: Request, res: Response) => {
+  try {
+    const partner = (req as any).partner as PartnerAccount;
+    const { currentPassword, newPassword } = req.body;
+    
+    // Validate input
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ error: "Current password and new password are required" });
+    }
+    
+    if (newPassword.length < 6) {
+      return res.status(400).json({ error: "New password must be at least 6 characters" });
+    }
+    
+    // Verify current password
+    const passwordValid = await verifyPassword(currentPassword, partner.passwordHash);
+    if (!passwordValid) {
+      return res.status(401).json({ error: "Current password is incorrect" });
+    }
+    
+    // Hash new password and update
+    const newPasswordHash = await hashPassword(newPassword);
+    await db.update(partnerAccounts)
+      .set({ passwordHash: newPasswordHash })
+      .where(eq(partnerAccounts.id, partner.id));
+    
+    res.json({ message: "Password changed successfully" });
+  } catch (error) {
+    console.error("Change password error:", error);
+    res.status(500).json({ error: "Failed to change password" });
+  }
+});
+
+/**
  * POST /api/partners/verify-token
  * Verify if a JWT token is still valid
  * Useful for checking token validity before making requests
