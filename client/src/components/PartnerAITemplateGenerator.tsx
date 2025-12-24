@@ -43,9 +43,13 @@ export default function PartnerAITemplateGenerator({ onTemplateGenerated }: Part
         throw new Error(data.error || "Failed to generate template");
       }
 
-      setOutput(data.template);
-      onTemplateGenerated?.(data.template);
-      toast({ title: "Template generated successfully" });
+      if (data.template && data.template.trim()) {
+        setOutput(data.template);
+        onTemplateGenerated?.(data.template);
+        toast({ title: "Template generated successfully" });
+      } else {
+        throw new Error("AI returned an empty template. Please try again.");
+      }
     } catch (error) {
       toast({ 
         title: "Generation failed", 

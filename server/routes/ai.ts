@@ -51,6 +51,13 @@ import {
 import { optimizeRoute, routeOptimizationSchema } from "../services/routeOptimizationService";
 import { personalizeExperience, personalizationSchema } from "../services/personalizationService";
 import { z } from "zod";
+import OpenAI from "openai";
+
+// OpenAI client for direct AI template generation
+const openaiClient = new OpenAI({
+  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+});
 
 const router = Router();
 
@@ -369,6 +376,8 @@ router.post("/personalize", async (req: Request, res: Response) => {
  * POST /api/partner/ai-template (aliased as /api/ai/partner-template)
  * Generate a custom trip template based on a natural language prompt
  * 
+ * Uses direct OpenAI integration for high-quality template generation.
+ * 
  * Request body:
  * - prompt: string - Description of the template to generate
  * 
@@ -379,7 +388,7 @@ const partnerTemplateSchema = z.object({
   prompt: z.string().min(10, "Prompt must be at least 10 characters").max(500, "Prompt too long"),
 });
 
-router.post("/partner-template", async (req: Request, res: Response) => {
+router.post("/ai-template", async (req: Request, res: Response) => {
   try {
     const parseResult = partnerTemplateSchema.safeParse(req.body);
     if (!parseResult.success) {
@@ -391,27 +400,27 @@ router.post("/partner-template", async (req: Request, res: Response) => {
 
     const { prompt } = parseResult.data;
     
-    // Generate template using AI content service with "custom" type
-    const result = await generateContent({
-      prompt: `Create a trip template based on this request: ${prompt}. Include title, description, duration, recommended activities, and tips.`,
-      type: "custom",
-      language: "en",
-      targetLength: "medium",
-      context: {
-        partnerName: "Partner",
-        categoryName: "Trip Template",
-      },
+    const completion = await openaiClient.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "system",
+          content: "You generate clean, structured templates for partners: onboarding flows, itineraries, event plans, checklists, SOPs, and group workflows."
+        },
+        {
+          role: "user",
+          content: `Create a partner-ready template based on this request: ${prompt}`
+        }
+      ]
     });
+
+    const template = completion.choices[0]?.message?.content || "";
     
-    res.json({
-      success: true,
-      template: result.content,
-      generatedAt: new Date().toISOString(),
-    });
+    res.json({ template });
   } catch (error) {
     console.error("AI partner template generation error:", error);
     res.status(500).json({ 
-      error: "Failed to generate template",
+      error: "Template generation failed",
     });
   }
 });

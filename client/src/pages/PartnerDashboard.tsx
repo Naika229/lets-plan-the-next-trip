@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import OnboardingWizard from "@/components/OnboardingWizard";
 import BrandPreview from "@/components/BrandPreview";
+import PartnerAITemplateGenerator from "@/components/PartnerAITemplateGenerator";
 import { TenantId, hexToHsl, hslToHex } from "@/lib/theme";
 import {
   Select,
@@ -1157,6 +1158,11 @@ export default function PartnerDashboard() {
             ))}
           </div>
         )}
+        
+        {/* AI Template Generator */}
+        <div className="mt-6">
+          <PartnerAITemplateGenerator />
+        </div>
       </div>
 
       {/* Branding & Settings Section */}
