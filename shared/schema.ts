@@ -995,6 +995,7 @@ export const partnerAccounts = pgTable("partner_accounts", {
   analytics: jsonb("analytics").default({}), // { totalScans, totalVisits, trafficSources, deviceBreakdown, geoBreakdown }
   engagement: jsonb("engagement").default({}), // Analytics 2.0: { categories, blocks, scrollDepth, timeOnPage, deviceBreakdown, geoBreakdown, funnel }
   isActive: boolean("is_active").default(true),
+  approvalStatus: text("approval_status").default("pending"), // "pending", "approved", "rejected"
   createdAt: timestamp("created_at").defaultNow(),
   lastLoginAt: timestamp("last_login_at"),
   

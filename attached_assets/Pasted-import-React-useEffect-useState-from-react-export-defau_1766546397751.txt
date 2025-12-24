@@ -1,0 +1,96 @@
+import React, { useEffect, useState } from "react";
+
+export default function AdminApprovalWidget() {
+  const [pending, setPending] = useState([]);
+  const [approved, setApproved] = useState([]);
+  const [rejected, setRejected] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const loadUsers = async () => {
+    setLoading(true);
+    const res = await fetch("/api/admin/users");
+    const data = await res.json();
+
+    setPending(data.pending || []);
+    setApproved(data.approved || []);
+    setRejected(data.rejected || []);
+    setLoading(false);
+  };
+
+  const updateStatus = async (userId, status) => {
+    await fetch("/api/admin/update-user-status", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId, status })
+    });
+
+    loadUsers();
+  };
+
+  useEffect(() => {
+    loadUsers();
+  }, []);
+
+  if (loading) {
+    return <p>Loading admin data…</p>;
+  }
+
+  return (
+    <div className="p-6 bg-white rounded-xl shadow max-w-3xl mx-auto">
+      <h2 className="text-2xl font-bold mb-4">Admin User Approvals</h2>
+
+      {/* Pending Users */}
+      <section className="mb-6">
+        <h3 className="text-xl font-semibold mb-2">Pending Approval</h3>
+        {pending.length === 0 && <p>No pending users.</p>}
+
+        {pending.map((user) => (
+          <div
+            key={user.id}
+            className="flex justify-between items-center p-3 border rounded mb-2"
+          >
+            <span>{user.email}</span>
+            <div className="flex gap-2">
+              <button
+                onClick={() => updateStatus(user.id, "approved")}
+                className="px-3 py-1 bg-green-600 text-white rounded"
+              >
+                Approve
+              </button>
+              <button
+                onClick={() => updateStatus(user.id, "rejected")}
+                className="px-3 py-1 bg-red-600 text-white rounded"
+              >
+                Reject
+              </button>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* Approved Users */}
+      <section className="mb-6">
+        <h3 className="text-xl font-semibold mb-2">Approved Users</h3>
+        {approved.length === 0 && <p>No approved users yet.</p>}
+
+        {approved.map((user) => (
+          <div key={user.id} className="p-3 border rounded mb-2">
+            {user.email}
+          </div>
+        ))}
+      </section>
+
+      {/* Rejected Users */}
+      <section>
+        <h3 className="text-xl font-semibold mb-2">Rejected Users</h3>
+        {rejected.length === 0 && <p>No rejected users.</p>}
+
+        {rejected.map((user) => (
+          <div key={user.id} className="p-3 border rounded mb-2">
+            {user.email}
+          </div>
+        ))}
+      </section>
+    </div>
+  );
+}
