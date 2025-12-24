@@ -48,6 +48,7 @@ import RetrieveTrip from "@/pages/RetrieveTrip";
 import OteroFlyer from "@/pages/OteroFlyer";
 import TweedFlyer from "@/pages/TweedFlyer";
 import TenantOnboarding from "@/pages/TenantOnboarding";
+import JoinTrip from "@/pages/JoinTrip";
 import NotFound from "@/pages/not-found";
 import { partners } from "@/lib/partners";
 
@@ -125,6 +126,9 @@ function Router() {
     <Switch>
       <Route path="/" component={HomeSaaS} />
       <Route path="/example-experience" component={ExampleExperience} />
+      
+      {/* Collaborative trip invite routes - public access */}
+      <Route path="/join/invite/:token" component={JoinTrip} />
       
       {/* Consumer routes kept for partner sites but redirect to enterprise alternatives from main site */}
       <Route path="/plan" component={Plan} />
