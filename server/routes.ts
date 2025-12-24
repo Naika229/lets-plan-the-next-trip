@@ -506,6 +506,70 @@ export async function registerRoutes(
     }
   });
   
+  // AI-generate a trip template
+  app.post("/api/partner-templates/ai-generate", async (req, res) => {
+    try {
+      const { destination, duration, category, partnerId } = req.body;
+      
+      if (!destination || !duration || !partnerId) {
+        return res.status(400).json({ error: "Missing required fields: destination, duration, partnerId" });
+      }
+      
+      const { generateItinerary } = await import("./openai-helper");
+      
+      // Generate itinerary using AI
+      const today = new Date();
+      const startDate = today.toISOString().split("T")[0];
+      const endDate = new Date(today.getTime() + (duration - 1) * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
+      
+      const categoryToStyle: Record<string, string[]> = {
+        adventure: ["adventure", "nature"],
+        relaxation: ["relaxation"],
+        cultural: ["cultural"],
+        family: ["family"],
+        romantic: ["romantic"],
+        general: ["relaxation"],
+      };
+      
+      const itineraryResult = await generateItinerary({
+        destination,
+        departureCity: "Local",
+        startDate,
+        endDate,
+        budget: "moderate",
+        travelStyle: categoryToStyle[category] || ["relaxation"],
+        interests: ["sightseeing", "local experiences"],
+        travelers: 2,
+      });
+      
+      // Transform AI result to template format
+      const templateItinerary = itineraryResult.days.map(day => ({
+        day: day.day,
+        title: day.title,
+        activities: day.activities.map(act => ({
+          id: act.id,
+          time: act.time,
+          title: act.title,
+          description: act.description,
+          location: act.location,
+          duration: act.duration,
+          type: act.type,
+          estimatedCost: act.estimatedCost,
+        })),
+      }));
+      
+      res.json({
+        success: true,
+        itinerary: templateItinerary,
+        title: `${destination} ${duration}-Day ${category.charAt(0).toUpperCase() + category.slice(1)} Escape`,
+        description: `AI-generated ${duration}-day itinerary for ${destination} featuring ${category} experiences.`,
+      });
+    } catch (error) {
+      console.error("Error generating AI template:", error);
+      res.status(500).json({ error: "Failed to generate template with AI" });
+    }
+  });
+  
   // ========== COLLABORATIVE TRIP API ROUTES ==========
   
   // Validation schemas for collaborative trips
