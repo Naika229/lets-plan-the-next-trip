@@ -207,7 +207,7 @@ export default function PartnerDashboard() {
       return res.json();
     },
     onSuccess: () => {
-      toast({ title: t.partnerDashboard.qrGenerated, description: t.partnerDashboard.readyToDownload });
+      toast({ title: t("partnerDashboard.qrGenerated"), description: t("partnerDashboard.readyToDownload") });
       setNewQRLabel("");
       setNewQRUrl("");
       setNewQRType("general");
@@ -216,8 +216,8 @@ export default function PartnerDashboard() {
     },
     onError: (error: any) => {
       toast({ 
-        title: t.partnerDashboard.generationFailed, 
-        description: error.message || t.partnerDashboard.couldNotGenerate,
+        title: t("partnerDashboard.generationFailed"), 
+        description: error.message || t("partnerDashboard.couldNotGenerate"),
         variant: "destructive",
       });
     },
@@ -229,7 +229,7 @@ export default function PartnerDashboard() {
     setToken(null);
     setPartnerId(null);
     queryClient.clear();
-    toast({ title: t.partnerDashboard.loggedOut, description: t.partnerDashboard.seeYouNextTime });
+    toast({ title: t("partnerDashboard.loggedOut"), description: t("partnerDashboard.seeYouNextTime") });
     setLocation("/partner-login");
   };
 
@@ -237,7 +237,7 @@ export default function PartnerDashboard() {
   const handleGenerateQR = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newQRLabel.trim()) {
-      toast({ title: t.partnerDashboard.labelRequired, variant: "destructive" });
+      toast({ title: t("partnerDashboard.labelRequired"), variant: "destructive" });
       return;
     }
     
@@ -292,7 +292,7 @@ export default function PartnerDashboard() {
             onClick={() => setShowOnboarding(false)}
             data-testid="button-skip-onboarding"
           >
-            {t.partnerDashboard.skipToDashboard}
+            {t("partnerDashboard.skipToDashboard")}
           </Button>
         </div>
         <OnboardingWizard
@@ -318,20 +318,20 @@ export default function PartnerDashboard() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-bold">{t.partnerDashboard.nameDashboard.replace("{name}", partnerInfo?.name || "Partner")}</h1>
-          <p className="text-muted-foreground">{t.partnerDashboard.manageQRCodes}</p>
+          <h1 className="text-3xl font-bold">{t("partnerDashboard.nameDashboard").replace("{name}", partnerInfo?.name || "Partner")}</h1>
+          <p className="text-muted-foreground">{t("partnerDashboard.manageQRCodes")}</p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <Badge variant="outline">{partnerInfo?.subdomain}</Badge>
           <Link href="/partner-dashboard/team">
             <Button variant="outline" size="sm" data-testid="button-team">
               <Users className="w-4 h-4 mr-2" />
-              {t.partnerDashboard.team}
+              {t("partnerDashboard.team")}
             </Button>
           </Link>
           <Button variant="ghost" size="sm" onClick={handleLogout} data-testid="button-logout">
             <LogOut className="w-4 h-4 mr-2" />
-            {t.partnerDashboard.logout}
+            {t("partnerDashboard.logout")}
           </Button>
         </div>
       </div>
@@ -340,7 +340,7 @@ export default function PartnerDashboard() {
       <div className="grid gap-4 md:grid-cols-4 mb-8">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t.partnerDashboard.totalVisits}</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("partnerDashboard.totalVisits")}</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -356,7 +356,7 @@ export default function PartnerDashboard() {
         
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t.partnerDashboard.qrScans}</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("partnerDashboard.qrScans")}</CardTitle>
             <QrCode className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -368,7 +368,7 @@ export default function PartnerDashboard() {
         
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t.partnerDashboard.pageViews}</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("partnerDashboard.pageViews")}</CardTitle>
             <Eye className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -384,7 +384,7 @@ export default function PartnerDashboard() {
         
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t.partnerDashboard.conversionRate}</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("partnerDashboard.conversionRate")}</CardTitle>
             <MousePointerClick className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -402,7 +402,7 @@ export default function PartnerDashboard() {
       {/* Data Source Indicator */}
       {analyticsData?.dataSource === "demo" && (
         <div className="mb-4 p-3 bg-muted rounded-md text-sm text-muted-foreground">
-          {t.partnerDashboard.demoData}
+          {t("partnerDashboard.demoData")}
         </div>
       )}
 
@@ -410,30 +410,30 @@ export default function PartnerDashboard() {
       <div className="mb-8">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
           <div>
-            <h2 className="text-xl font-semibold">{t.partnerDashboard.yourQRCodes}</h2>
-            <p className="text-sm text-muted-foreground">{t.partnerDashboard.generateAndManage}</p>
+            <h2 className="text-xl font-semibold">{t("partnerDashboard.yourQRCodes")}</h2>
+            <p className="text-sm text-muted-foreground">{t("partnerDashboard.generateAndManage")}</p>
           </div>
           
           <Dialog open={isGenerateOpen} onOpenChange={setIsGenerateOpen}>
             <DialogTrigger asChild>
               <Button data-testid="button-generate-qr">
                 <Plus className="w-4 h-4 mr-2" />
-                {t.partnerDashboard.generateNewQR}
+                {t("partnerDashboard.generateNewQR")}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>{t.partnerDashboard.generateNewQRCode}</DialogTitle>
+                <DialogTitle>{t("partnerDashboard.generateNewQRCode")}</DialogTitle>
                 <DialogDescription>
-                  {t.partnerDashboard.createTrackableQR}
+                  {t("partnerDashboard.createTrackableQR")}
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={handleGenerateQR} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="qr-label">{t.partnerDashboard.qrLabel} *</Label>
+                  <Label htmlFor="qr-label">{t("partnerDashboard.qrLabel")} *</Label>
                   <Input
                     id="qr-label"
-                    placeholder={t.partnerDashboard.labelPlaceholder}
+                    placeholder={t("partnerDashboard.labelPlaceholder")}
                     value={newQRLabel}
                     onChange={(e) => setNewQRLabel(e.target.value)}
                     required
@@ -442,7 +442,7 @@ export default function PartnerDashboard() {
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="qr-type">{t.partnerDashboard.qrType}</Label>
+                  <Label htmlFor="qr-type">{t("partnerDashboard.qrType")}</Label>
                   {/* 
                     FUTURE QR TYPES:
                     To add new QR types, update this select and the backend route.
@@ -452,19 +452,19 @@ export default function PartnerDashboard() {
                   */}
                   <Select value={newQRType} onValueChange={setNewQRType}>
                     <SelectTrigger data-testid="select-qr-type">
-                      <SelectValue placeholder={t.partnerDashboard.selectType} />
+                      <SelectValue placeholder={t("partnerDashboard.selectType")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="general">{t.partnerDashboard.typeGeneral}</SelectItem>
-                      <SelectItem value="trip">{t.partnerDashboard.typeTrip}</SelectItem>
-                      <SelectItem value="event">{t.partnerDashboard.typeEvent}</SelectItem>
-                      <SelectItem value="program">{t.partnerDashboard.typeProgram}</SelectItem>
+                      <SelectItem value="general">{t("partnerDashboard.typeGeneral")}</SelectItem>
+                      <SelectItem value="trip">{t("partnerDashboard.typeTrip")}</SelectItem>
+                      <SelectItem value="event">{t("partnerDashboard.typeEvent")}</SelectItem>
+                      <SelectItem value="program">{t("partnerDashboard.typeProgram")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="qr-url">{t.partnerDashboard.qrUrl}</Label>
+                  <Label htmlFor="qr-url">{t("partnerDashboard.qrUrl")}</Label>
                   <Input
                     id="qr-url"
                     type="url"
@@ -474,7 +474,7 @@ export default function PartnerDashboard() {
                     data-testid="input-qr-url"
                   />
                   <p className="text-xs text-muted-foreground">
-                    {t.partnerDashboard.leaveBlank}
+                    {t("partnerDashboard.leaveBlank")}
                   </p>
                 </div>
                 
@@ -487,12 +487,12 @@ export default function PartnerDashboard() {
                   {generateQRMutation.isPending ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      {t.partnerDashboard.generating}
+                      {t("partnerDashboard.generating")}
                     </>
                   ) : (
                     <>
                       <QrCode className="w-4 h-4 mr-2" />
-                      {t.partnerDashboard.generate}
+                      {t("partnerDashboard.generate")}
                     </>
                   )}
                 </Button>
@@ -512,13 +512,13 @@ export default function PartnerDashboard() {
           <Card className="text-center py-12">
             <CardContent>
               <QrCode className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
-              <h3 className="text-lg font-medium mb-2">{t.partnerDashboard.noQRCodesYet}</h3>
+              <h3 className="text-lg font-medium mb-2">{t("partnerDashboard.noQRCodesYet")}</h3>
               <p className="text-muted-foreground mb-4">
-                {t.partnerDashboard.generateFirst}
+                {t("partnerDashboard.generateFirst")}
               </p>
               <Button onClick={() => setIsGenerateOpen(true)} data-testid="button-first-qr">
                 <Plus className="w-4 h-4 mr-2" />
-                {t.partnerDashboard.generateFirstQR}
+                {t("partnerDashboard.generateFirstQR")}
               </Button>
             </CardContent>
           </Card>
@@ -535,7 +535,7 @@ export default function PartnerDashboard() {
                       </p>
                     </div>
                     <Badge variant={qr.isActive ? "default" : "secondary"}>
-                      {qr.isActive ? t.partnerDashboard.active : t.partnerDashboard.inactive}
+                      {qr.isActive ? t("partnerDashboard.active") : t("partnerDashboard.inactive")}
                     </Badge>
                   </div>
                 </CardHeader>
@@ -564,14 +564,14 @@ export default function PartnerDashboard() {
                       <div className="text-lg font-bold" data-testid={`text-scans-${qr.shortCode}`}>
                         {qr.scanCount || 0}
                       </div>
-                      <div className="text-xs text-muted-foreground">{t.partnerDashboard.scans}</div>
+                      <div className="text-xs text-muted-foreground">{t("partnerDashboard.scans")}</div>
                     </div>
                     <div className="bg-muted rounded-md p-2">
                       <div className="text-xs font-medium flex items-center justify-center gap-1">
                         <Calendar className="w-3 h-3" />
                         {new Date(qr.createdAt).toLocaleDateString()}
                       </div>
-                      <div className="text-xs text-muted-foreground">{t.partnerDashboard.created}</div>
+                      <div className="text-xs text-muted-foreground">{t("partnerDashboard.created")}</div>
                     </div>
                   </div>
 
@@ -592,7 +592,7 @@ export default function PartnerDashboard() {
                       data-testid={`button-download-${qr.shortCode}`}
                     >
                       <Download className="w-4 h-4 mr-1" />
-                      {t.partnerDashboard.download}
+                      {t("partnerDashboard.download")}
                     </Button>
                     <Button
                       variant="ghost"
@@ -621,7 +621,7 @@ export default function PartnerDashboard() {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <BarChart3 className="w-5 h-5" />
-                {t.partnerDashboard.trafficSources}
+                {t("partnerDashboard.trafficSources")}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -650,7 +650,7 @@ export default function PartnerDashboard() {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <Users className="w-5 h-5" />
-                {t.partnerDashboard.deviceBreakdown}
+                {t("partnerDashboard.deviceBreakdown")}
               </CardTitle>
             </CardHeader>
             <CardContent>
