@@ -179,7 +179,7 @@ router.post("/login", async (req: Request, res: Response) => {
     
     // Method 2: Check env-based admin credentials (fallback)
     if (ADMIN_EMAIL && ADMIN_PASSWORD_HASH) {
-      if (email === ADMIN_EMAIL) {
+      if (email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
         const passwordValid = await bcrypt.compare(password, ADMIN_PASSWORD_HASH);
         if (passwordValid) {
           recordLoginAttempt(clientIp, true);
