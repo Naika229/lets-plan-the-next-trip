@@ -1445,7 +1445,12 @@
     "templateUpdated": "Template updated successfully",
     "templateUpdateFailed": "Failed to update template",
     "templateDeleted": "Template deleted",
-    "templateDeleteFailed": "Failed to delete template"
+    "templateDeleteFailed": "Failed to delete template",
+    "generateWithAI": "Generate with AI",
+    "generatingAI": "Generating...",
+    "aiTemplatesGenerated": "AI Templates Generated",
+    "aiTemplatesGeneratedDesc": "Successfully created {count} trip templates for your guests",
+    "aiTemplatesGenerateFailed": "Failed to generate AI templates"
   },
   "templateGallery": {
     "title": "Curated Trip Ideas",

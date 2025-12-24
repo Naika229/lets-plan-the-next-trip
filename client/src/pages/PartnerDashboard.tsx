@@ -64,6 +64,7 @@ import {
   Trash2,
   Globe,
   Clock,
+  Sparkles,
 } from "lucide-react";
 
 interface QRCodeData {
@@ -291,6 +292,38 @@ export default function PartnerDashboard() {
     },
     onError: () => {
       toast({ title: t("partnerDashboard.templateDeleteFailed"), variant: "destructive" });
+    },
+  });
+  
+  // Generate AI templates mutation
+  const generateAITemplatesMutation = useMutation({
+    mutationFn: async () => {
+      const res = await fetch(`/api/partners/${partnerId}/generate-templates`, { 
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${localStorage.getItem("partnerToken")}`,
+        },
+      });
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || "Failed to generate templates");
+      }
+      return res.json();
+    },
+    onSuccess: (data) => {
+      toast({ 
+        title: t("partnerDashboard.aiTemplatesGenerated"), 
+        description: t("partnerDashboard.aiTemplatesGeneratedDesc").replace("{count}", String(data.generated || 3)),
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/partner-templates/partner", partnerId] });
+    },
+    onError: (error: Error) => {
+      toast({ 
+        title: t("partnerDashboard.aiTemplatesGenerateFailed"), 
+        description: error.message,
+        variant: "destructive" 
+      });
     },
   });
 
@@ -891,10 +924,29 @@ export default function PartnerDashboard() {
               <p className="text-muted-foreground mb-4">
                 {t("partnerDashboard.createFirstTemplate")}
               </p>
-              <Button onClick={() => setIsTemplateDialogOpen(true)} data-testid="button-first-template">
-                <Plus className="w-4 h-4 mr-2" />
-                {t("partnerDashboard.createFirstTemplateBtn")}
-              </Button>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Button 
+                  onClick={() => generateAITemplatesMutation.mutate()}
+                  disabled={generateAITemplatesMutation.isPending}
+                  data-testid="button-generate-ai-templates"
+                >
+                  {generateAITemplatesMutation.isPending ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      {t("partnerDashboard.generatingAI")}
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      {t("partnerDashboard.generateWithAI")}
+                    </>
+                  )}
+                </Button>
+                <Button variant="outline" onClick={() => setIsTemplateDialogOpen(true)} data-testid="button-first-template">
+                  <Plus className="w-4 h-4 mr-2" />
+                  {t("partnerDashboard.createFirstTemplateBtn")}
+                </Button>
+              </div>
             </CardContent>
           </Card>
         ) : (

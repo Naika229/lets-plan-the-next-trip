@@ -1445,7 +1445,12 @@
     "templateUpdated": "Plantilla actualizada exitosamente",
     "templateUpdateFailed": "Error al actualizar plantilla",
     "templateDeleted": "Plantilla eliminada",
-    "templateDeleteFailed": "Error al eliminar plantilla"
+    "templateDeleteFailed": "Error al eliminar plantilla",
+    "generateWithAI": "Generar con IA",
+    "generatingAI": "Generando...",
+    "aiTemplatesGenerated": "Plantillas IA Generadas",
+    "aiTemplatesGeneratedDesc": "Se crearon {count} plantillas de viaje para tus huespedes",
+    "aiTemplatesGenerateFailed": "Error al generar plantillas con IA"
   },
   "templateGallery": {
     "title": "Ideas de Viaje Curadas",

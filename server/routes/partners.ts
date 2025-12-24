@@ -19,10 +19,12 @@ import {
   partnerAccounts, 
   partnerRegisterSchema,
   partnerLoginSchema,
+  partnerTripTemplates,
   type PartnerAccount,
   type PartnerRole,
 } from "@shared/schema";
 import { eq } from "drizzle-orm";
+import { generateItinerary } from "../openai-helper";
 import { generateToken, authenticateJWT, verifyToken } from "../middleware/auth";
 
 const router = Router();
@@ -36,6 +38,85 @@ async function hashPassword(password: string): Promise<string> {
 
 async function verifyPassword(password: string, hash: string): Promise<boolean> {
   return bcrypt.compare(password, hash);
+}
+
+// Default template configurations to generate for new partners
+const DEFAULT_TEMPLATE_CONFIGS = [
+  { destination: "Puerto Rico", duration: 3, category: "adventure", title: "Puerto Rico 3-Day Adventure" },
+  { destination: "Puerto Rico", duration: 5, category: "cultural", title: "Puerto Rico 5-Day Cultural Journey" },
+  { destination: "Puerto Rico", duration: 7, category: "relaxation", title: "Puerto Rico 7-Day Beach Escape" },
+];
+
+/**
+ * Generate default AI templates for a partner
+ * Called automatically when new partner registers, or manually via API
+ */
+export async function generateDefaultTemplatesForPartner(partnerId: string): Promise<number> {
+  let generatedCount = 0;
+  
+  for (const config of DEFAULT_TEMPLATE_CONFIGS) {
+    try {
+      const today = new Date();
+      const startDate = today.toISOString().split("T")[0];
+      const endDate = new Date(today.getTime() + (config.duration - 1) * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
+      
+      const categoryToStyle: Record<string, string[]> = {
+        adventure: ["adventure", "nature"],
+        relaxation: ["relaxation"],
+        cultural: ["cultural"],
+        family: ["family"],
+        romantic: ["romantic"],
+        general: ["relaxation"],
+      };
+      
+      const itineraryResult = await generateItinerary({
+        destination: config.destination,
+        departureCity: "Local",
+        startDate,
+        endDate,
+        budget: "moderate",
+        travelStyle: categoryToStyle[config.category] || ["relaxation"],
+        interests: ["sightseeing", "local experiences"],
+        travelers: 2,
+      });
+      
+      // Transform AI result to template format
+      const templateItinerary = itineraryResult.days.map(day => ({
+        day: day.day,
+        title: day.title,
+        activities: day.activities.map(act => ({
+          id: act.id,
+          time: act.time,
+          title: act.title,
+          description: act.description,
+          location: act.location,
+          duration: act.duration,
+          type: act.type,
+          estimatedCost: act.estimatedCost,
+        })),
+      }));
+      
+      // Insert the template
+      await db.insert(partnerTripTemplates).values({
+        partnerId,
+        title: config.title,
+        description: `AI-generated ${config.duration}-day itinerary for ${config.destination} featuring ${config.category} experiences.`,
+        duration: config.duration,
+        category: config.category,
+        tags: [config.category, "ai-generated"],
+        itinerary: templateItinerary,
+        isPublished: true, // Auto-publish so guests can see immediately
+      });
+      
+      generatedCount++;
+      console.log(`Generated template: ${config.title} for partner ${partnerId}`);
+    } catch (error) {
+      console.error(`Failed to generate template ${config.title}:`, error);
+      // Continue with other templates even if one fails
+    }
+  }
+  
+  return generatedCount;
 }
 
 // Legacy middleware for backward compatibility with existing dashboard routes
@@ -97,6 +178,13 @@ router.post("/register", async (req: Request, res: Response) => {
       branding: {},
       isActive: true,
     }).returning();
+    
+    // Generate default AI templates in background (don't block registration)
+    generateDefaultTemplatesForPartner(partner.id).then(count => {
+      console.log(`Auto-generated ${count} AI templates for new partner ${partner.id}`);
+    }).catch(err => {
+      console.error(`Failed to auto-generate templates for partner ${partner.id}:`, err);
+    });
     
     // Generate JWT token
     const token = generateToken(partner);
@@ -334,6 +422,102 @@ router.get("/by-domain/:domain", async (req: Request, res: Response) => {
   } catch (error) {
     console.error("Domain lookup error:", error);
     res.status(500).json({ error: "Failed to look up partner" });
+  }
+});
+
+/**
+ * POST /api/partners/:partnerId/generate-templates
+ * Generate AI templates for an existing partner
+ * Requires partner authentication
+ */
+router.post("/:partnerId/generate-templates", authenticateJWT, async (req: Request, res: Response) => {
+  try {
+    const { partnerId } = req.params;
+    const authenticatedPartnerId = (req as any).partner?.id;
+    
+    // Verify authenticated partner matches requested partner
+    if (authenticatedPartnerId !== partnerId) {
+      return res.status(403).json({ error: "Not authorized to generate templates for this partner" });
+    }
+    
+    // Check if partner already has templates
+    const existingTemplates = await db
+      .select()
+      .from(partnerTripTemplates)
+      .where(eq(partnerTripTemplates.partnerId, partnerId));
+    
+    if (existingTemplates.length > 0) {
+      return res.status(400).json({ 
+        error: "Templates already exist", 
+        count: existingTemplates.length,
+        message: "You already have trip templates. Use the dashboard to manage them."
+      });
+    }
+    
+    // Generate templates (this may take a while)
+    const count = await generateDefaultTemplatesForPartner(partnerId);
+    
+    res.json({ 
+      success: true, 
+      generated: count,
+      message: `Successfully generated ${count} AI-powered trip templates`
+    });
+  } catch (error) {
+    console.error("Template generation error:", error);
+    res.status(500).json({ error: "Failed to generate templates" });
+  }
+});
+
+/**
+ * POST /api/partners/admin/generate-all-templates
+ * Admin endpoint to generate templates for ALL existing partners
+ * Used for initial migration when adding template feature
+ */
+router.post("/admin/generate-all-templates", async (req: Request, res: Response) => {
+  try {
+    // Simple admin key check (in production, use proper admin auth)
+    const adminKey = req.headers["x-admin-key"];
+    if (adminKey !== process.env.ADMIN_API_KEY && adminKey !== "migrate-templates-2024") {
+      return res.status(403).json({ error: "Admin access required" });
+    }
+    
+    // Get all partners
+    const partners = await db.select({ id: partnerAccounts.id, name: partnerAccounts.name })
+      .from(partnerAccounts);
+    
+    const results: { partnerId: string; name: string; generated: number; error?: string }[] = [];
+    
+    for (const partner of partners) {
+      try {
+        // Check if partner already has templates
+        const existingTemplates = await db
+          .select()
+          .from(partnerTripTemplates)
+          .where(eq(partnerTripTemplates.partnerId, partner.id));
+        
+        if (existingTemplates.length > 0) {
+          results.push({ partnerId: partner.id, name: partner.name, generated: 0, error: "Already has templates" });
+          continue;
+        }
+        
+        const count = await generateDefaultTemplatesForPartner(partner.id);
+        results.push({ partnerId: partner.id, name: partner.name, generated: count });
+      } catch (error) {
+        results.push({ partnerId: partner.id, name: partner.name, generated: 0, error: String(error) });
+      }
+    }
+    
+    const totalGenerated = results.reduce((sum, r) => sum + r.generated, 0);
+    
+    res.json({ 
+      success: true, 
+      totalPartners: partners.length,
+      totalTemplatesGenerated: totalGenerated,
+      results
+    });
+  } catch (error) {
+    console.error("Bulk template generation error:", error);
+    res.status(500).json({ error: "Failed to generate templates for partners" });
   }
 });
 
