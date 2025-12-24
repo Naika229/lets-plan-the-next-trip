@@ -102,9 +102,9 @@
     },
     "cta": {
       "title": "Mira la plataforma en accion",
-      "button": "Abrir experiencia de ejemplo",
-      "planTrip": "Abrir experiencia de ejemplo",
-      "startPlanning": "Abrir experiencia de ejemplo"
+      "button": "Planificar un Viaje",
+      "planTrip": "Planificar un Viaje",
+      "startPlanning": "Planificar un Viaje"
     }
   },
   "home": {
