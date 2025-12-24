@@ -1142,3 +1142,48 @@ export type PartnerTeamMember = typeof partnerTeamMembers.$inferSelect;
 export type InsertPartnerTeamMember = z.infer<typeof insertPartnerTeamMemberSchema>;
 export type TeamMemberInvite = z.infer<typeof teamMemberInviteSchema>;
 export type TeamMemberUpdateRole = z.infer<typeof teamMemberUpdateRoleSchema>;
+
+// =============================================================================
+// PARTNER TRIP TEMPLATES
+// =============================================================================
+// Allows partners to create pre-made trip itineraries that guests can browse
+// and use as starting points for their own customized trips.
+
+export const partnerTripTemplates = pgTable("partner_trip_templates", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  partnerId: varchar("partner_id").references(() => partnerAccounts.id).notNull(),
+  
+  title: text("title").notNull(),
+  description: text("description"),
+  duration: integer("duration").notNull(), // Number of days
+  coverImage: text("cover_image"), // URL to cover image
+  
+  // The actual itinerary data - array of days with activities
+  itinerary: jsonb("itinerary").default([]),
+  
+  // Template metadata
+  category: text("category").default("general"), // "adventure", "relaxation", "cultural", "family", "romantic", "general"
+  tags: text("tags").array().default([]),
+  
+  // Publishing status
+  isPublished: boolean("is_published").default(false),
+  isFeatured: boolean("is_featured").default(false),
+  
+  // Analytics
+  viewCount: integer("view_count").default(0),
+  useCount: integer("use_count").default(0), // How many times guests used this template
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertPartnerTripTemplateSchema = createInsertSchema(partnerTripTemplates).omit({
+  id: true,
+  viewCount: true,
+  useCount: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type PartnerTripTemplate = typeof partnerTripTemplates.$inferSelect;
+export type InsertPartnerTripTemplate = z.infer<typeof insertPartnerTripTemplateSchema>;
