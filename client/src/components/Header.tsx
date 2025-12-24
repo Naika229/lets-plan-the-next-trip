@@ -115,7 +115,7 @@ export function Header() {
               <ThemeSwitcher data-testid="button-theme-toggle" />
 
               <Button asChild variant="outline" size="sm" className="hidden sm:flex">
-                <Link href="/partner-login" data-testid="link-partner-dashboard">
+                <Link href={getPartnerLink("/partner-login")} data-testid="link-partner-dashboard">
                   <LayoutDashboard className="h-4 w-4 mr-1" />
                   Dashboard
                 </Link>
@@ -149,7 +149,7 @@ export function Header() {
                 </Button>
                 <Button asChild variant="outline" className="w-full">
                   <Link 
-                    href="/partner-login"
+                    href={getPartnerLink("/partner-login")}
                     onClick={() => setMobileMenuOpen(false)}
                     data-testid="mobile-nav-dashboard"
                   >
