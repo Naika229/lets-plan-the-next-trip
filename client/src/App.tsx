@@ -99,6 +99,12 @@ function PartnerPage() {
       return <Analytics />;
     case "/qr-codes":
       return <QRCodes />;
+    case "/partner-login":
+      return <PartnerLogin />;
+    case "/partner-dashboard":
+      return <PartnerDashboard />;
+    case "/dashboard":
+      return <PartnerDashboard />;
     default:
       if (!partnerExists) {
         return <Home />;
