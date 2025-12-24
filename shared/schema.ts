@@ -704,6 +704,15 @@ export const partnerBrandingSchema = z.object({
   primaryColor: z.string().optional(),
   secondaryColor: z.string().optional(), // Added for white-label theming
   accentColor: z.string().optional(),
+  colorPalette: z.enum(["ocean", "sunset", "forest", "lavender", "coral", "midnight", "custom"]).optional(),
+  
+  // Typography
+  fontFamily: z.enum(["inter", "roboto", "poppins", "open-sans", "lato", "montserrat"]).optional(),
+  headingFont: z.enum(["playfair", "merriweather", "lora", "crimson", "source-serif", "same"]).optional(),
+  
+  // Button styles
+  buttonShape: z.enum(["rounded", "pill", "square"]).optional(),
+  buttonVariant: z.enum(["solid", "outline", "ghost"]).optional(),
   
   // Assets (not translated)
   logoUrl: z.string().optional(),

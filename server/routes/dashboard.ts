@@ -37,8 +37,41 @@ import { z } from "zod";
 import QRCode from "qrcode";
 import { promises as fs } from "fs";
 import path from "path";
+import multer from "multer";
 
 const router = Router();
+
+// Configure multer for logo uploads
+const logoStorage = multer.diskStorage({
+  destination: async (req, file, cb) => {
+    const uploadDir = path.join(process.cwd(), "public", "uploads", "logos");
+    try {
+      await fs.mkdir(uploadDir, { recursive: true });
+      cb(null, uploadDir);
+    } catch (err) {
+      cb(err as Error, uploadDir);
+    }
+  },
+  filename: (req, file, cb) => {
+    const partnerId = req.params.partnerId;
+    const ext = path.extname(file.originalname).toLowerCase();
+    const filename = `logo_${partnerId}_${Date.now()}${ext}`;
+    cb(null, filename);
+  },
+});
+
+const logoUpload = multer({
+  storage: logoStorage,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
+  fileFilter: (req, file, cb) => {
+    const allowedTypes = ["image/jpeg", "image/png", "image/gif", "image/webp", "image/svg+xml"];
+    if (allowedTypes.includes(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error("Invalid file type. Only JPEG, PNG, GIF, WebP, and SVG are allowed."));
+    }
+  },
+});
 
 // =============================================================================
 // FAKE DATA GENERATORS (for demo purposes - replace with real data later)
@@ -662,6 +695,54 @@ router.post("/:partnerId/branding", authenticatePartner, verifyOwnership, canEdi
   } catch (error) {
     console.error("Branding update error:", error);
     res.status(500).json({ error: "Failed to update branding" });
+  }
+});
+
+/**
+ * POST /api/dashboard/:partnerId/upload-logo
+ * Upload a logo file for the partner
+ * Returns the URL of the uploaded logo
+ */
+router.post("/:partnerId/upload-logo", authenticatePartner, verifyOwnership, canEdit, logoUpload.single("logo"), async (req: Request, res: Response) => {
+  const { partnerId } = req.params;
+  const partner = (req as any).partner as PartnerAccount;
+  
+  if (partner.id !== partnerId) {
+    return res.status(403).json({ error: "Access denied" });
+  }
+  
+  try {
+    if (!req.file) {
+      return res.status(400).json({ error: "No file uploaded" });
+    }
+    
+    // The file path relative to public folder
+    const logoUrl = `/uploads/logos/${req.file.filename}`;
+    
+    // Update partner branding with the new logo URL
+    const currentBranding = partner.branding as PartnerBranding || {};
+    const newBranding = { ...currentBranding, logoUrl };
+    
+    // Also mark branding as uploaded in onboarding
+    const currentOnboarding = partner.onboardingStatus as PartnerOnboarding || {};
+    const newOnboarding = { ...currentOnboarding, brandingUploaded: true };
+    
+    const [updated] = await db.update(partnerAccounts)
+      .set({ 
+        branding: newBranding,
+        onboardingStatus: newOnboarding,
+      })
+      .where(eq(partnerAccounts.id, partnerId))
+      .returning();
+    
+    res.json({
+      logoUrl,
+      branding: updated.branding as PartnerBranding,
+      message: "Logo uploaded successfully",
+    });
+  } catch (error) {
+    console.error("Logo upload error:", error);
+    res.status(500).json({ error: "Failed to upload logo" });
   }
 });
 
