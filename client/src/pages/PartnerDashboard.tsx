@@ -74,6 +74,10 @@ import {
   ExternalLink,
   Save,
   Lock,
+  CreditCard,
+  Crown,
+  CheckCircle,
+  ArrowUpCircle,
 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -121,6 +125,54 @@ interface TripTemplate {
   useCount: number;
   createdAt: string;
   updatedAt: string;
+}
+
+interface PlanDetails {
+  id: string;
+  name: string;
+  price: number;
+  billingPeriod: string;
+  description: string;
+  features: string[];
+  limits: {
+    categories: number | string;
+    qrCodes: number | string;
+    teamMembers: number | string;
+    analyticsHistory: string;
+  };
+}
+
+interface SubscriptionData {
+  success: boolean;
+  subscription: {
+    partnerId: string;
+    plan: string;
+    planDetails: PlanDetails;
+    status: string;
+    subscriptionStartDate: string | null;
+    subscriptionEndDate: string | null;
+    trialEndsAt: string | null;
+    daysRemaining: number | null;
+    nextBillingDate: string | null;
+    usage: {
+      categories: number;
+      qrCodes: number;
+      teamMembers: number;
+    };
+    limits: {
+      categories: number | string;
+      qrCodes: number | string;
+      teamMembers: number | string;
+      analyticsHistory: string;
+    };
+  };
+}
+
+interface PlansData {
+  success: boolean;
+  plans: PlanDetails[];
+  trialDays: number;
+  defaultPlan: string;
 }
 
 export default function PartnerDashboard() {
@@ -263,6 +315,27 @@ export default function PartnerDashboard() {
     queryFn: async () => {
       const res = await fetch(`/api/partner-templates/partner/${partnerId}`);
       if (!res.ok) throw new Error("Failed to fetch templates");
+      return res.json();
+    },
+  });
+
+  // Fetch subscription status
+  const { data: subscriptionData, isLoading: isLoadingSubscription } = useQuery<SubscriptionData>({
+    queryKey: ["/api/billing/subscription-status", partnerId],
+    enabled: !!partnerId,
+    queryFn: async () => {
+      const res = await fetch(`/api/billing/subscription-status/${partnerId}`);
+      if (!res.ok) throw new Error("Failed to fetch subscription");
+      return res.json();
+    },
+  });
+
+  // Fetch available plans
+  const { data: plansData } = useQuery<PlansData>({
+    queryKey: ["/api/billing/plans"],
+    queryFn: async () => {
+      const res = await fetch("/api/billing/plans");
+      if (!res.ok) throw new Error("Failed to fetch plans");
       return res.json();
     },
   });
@@ -1505,6 +1578,149 @@ export default function PartnerDashboard() {
             </div>
           </CardContent>
         </Card>
+      </div>
+
+      {/* Billing & Subscription Section */}
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-semibold flex items-center gap-2">
+              <CreditCard className="w-5 h-5" />
+              Billing & Subscription
+            </h2>
+            <p className="text-sm text-muted-foreground">Manage your plan and payment settings</p>
+          </div>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {/* Current Plan */}
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium flex items-center gap-2">
+                <Crown className="w-4 h-4 text-yellow-500" />
+                Current Plan
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {isLoadingSubscription ? (
+                <Skeleton className="h-8 w-24" />
+              ) : (
+                <div className="space-y-2">
+                  <p className="text-2xl font-bold capitalize">
+                    {subscriptionData?.subscription?.planDetails?.name || subscriptionData?.subscription?.plan || "Starter"}
+                  </p>
+                  <Badge variant={subscriptionData?.subscription?.status === "active" ? "success" : subscriptionData?.subscription?.status === "trial" ? "default" : "secondary"}>
+                    {subscriptionData?.subscription?.status === "trial" ? "Trial" : subscriptionData?.subscription?.status === "active" ? "Active" : "Inactive"}
+                  </Badge>
+                  {subscriptionData?.subscription?.status === "trial" && subscriptionData?.subscription?.daysRemaining !== null && (
+                    <p className="text-xs text-muted-foreground">
+                      {subscriptionData.subscription.daysRemaining} days remaining
+                    </p>
+                  )}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Usage */}
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium">Usage</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {isLoadingSubscription ? (
+                <div className="space-y-2">
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-full" />
+                </div>
+              ) : (
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">QR Codes</span>
+                    <span>{subscriptionData?.subscription?.usage?.qrCodes || 0} / {subscriptionData?.subscription?.limits?.qrCodes || 5}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Categories</span>
+                    <span>{subscriptionData?.subscription?.usage?.categories || 0} / {subscriptionData?.subscription?.limits?.categories || 3}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Team Members</span>
+                    <span>{subscriptionData?.subscription?.usage?.teamMembers || 0} / {subscriptionData?.subscription?.limits?.teamMembers || 2}</span>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Upgrade */}
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium flex items-center gap-2">
+                <ArrowUpCircle className="w-4 h-4 text-primary" />
+                Upgrade Plan
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground mb-3">
+                Get more QR codes, team members, and advanced analytics.
+              </p>
+              <Button 
+                className="w-full" 
+                data-testid="button-upgrade-plan"
+                onClick={() => toast({ title: "Coming Soon", description: "Payment integration will be available soon." })}
+              >
+                <Crown className="w-4 h-4 mr-2" />
+                View Plans
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Available Plans */}
+        {plansData?.plans && plansData.plans.length > 0 && (
+          <div className="grid gap-4 md:grid-cols-3">
+            {plansData.plans.map((plan) => (
+              <Card 
+                key={plan.id} 
+                className={subscriptionData?.subscription?.plan === plan.id ? "border-primary" : ""}
+              >
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-lg">{plan.name}</CardTitle>
+                    {subscriptionData?.subscription?.plan === plan.id && (
+                      <Badge variant="default">Current</Badge>
+                    )}
+                  </div>
+                  <CardDescription>
+                    <span className="text-2xl font-bold">${plan.price}</span>
+                    <span className="text-muted-foreground">/{plan.billingPeriod}</span>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <ul className="space-y-2 text-sm">
+                    {plan.features?.slice(0, 4).map((feature, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {subscriptionData?.subscription?.plan !== plan.id && (
+                    <Button 
+                      variant="outline" 
+                      className="w-full"
+                      onClick={() => toast({ title: "Coming Soon", description: "Payment integration will be available soon." })}
+                      data-testid={`button-select-plan-${plan.id}`}
+                    >
+                      {plan.price > (subscriptionData?.subscription?.planDetails?.price || 0) ? "Upgrade" : "Select"}
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Traffic Sources Section */}
