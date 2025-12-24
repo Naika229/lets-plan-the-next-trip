@@ -152,38 +152,54 @@ router.post("/login", async (req: Request, res: Response) => {
       return res.status(400).json({ error: "Email and password are required" });
     }
     
-    // Check if admin credentials are configured
-    if (!ADMIN_EMAIL || !ADMIN_PASSWORD_HASH) {
-      console.error("Admin credentials not configured. Set ADMIN_EMAIL and ADMIN_PASSWORD_HASH environment variables.");
-      return res.status(503).json({ 
-        error: "Admin access not configured. Contact system administrator." 
-      });
+    // Method 1: Check if user is a partner with role: "admin"
+    const [partnerAdmin] = await db
+      .select()
+      .from(partnerAccounts)
+      .where(eq(partnerAccounts.email, email))
+      .limit(1);
+    
+    if (partnerAdmin && partnerAdmin.role === "admin") {
+      const passwordValid = await bcrypt.compare(password, partnerAdmin.passwordHash);
+      if (passwordValid) {
+        recordLoginAttempt(clientIp, true);
+        const token = generateAdminToken(email);
+        
+        return res.json({
+          success: true,
+          token,
+          admin: {
+            email,
+            role: "admin",
+            name: partnerAdmin.name,
+          },
+        });
+      }
     }
     
-    // Verify email matches
-    if (email !== ADMIN_EMAIL) {
-      recordLoginAttempt(clientIp, false);
-      return res.status(401).json({ error: "Invalid credentials" });
+    // Method 2: Check env-based admin credentials (fallback)
+    if (ADMIN_EMAIL && ADMIN_PASSWORD_HASH) {
+      if (email === ADMIN_EMAIL) {
+        const passwordValid = await bcrypt.compare(password, ADMIN_PASSWORD_HASH);
+        if (passwordValid) {
+          recordLoginAttempt(clientIp, true);
+          const token = generateAdminToken(email);
+          
+          return res.json({
+            success: true,
+            token,
+            admin: {
+              email,
+              role: "admin",
+            },
+          });
+        }
+      }
     }
     
-    // Verify password using bcrypt hash comparison
-    const passwordValid = await bcrypt.compare(password, ADMIN_PASSWORD_HASH);
-    if (!passwordValid) {
-      recordLoginAttempt(clientIp, false);
-      return res.status(401).json({ error: "Invalid credentials" });
-    }
-    
-    recordLoginAttempt(clientIp, true);
-    const token = generateAdminToken(email);
-    
-    res.json({
-      success: true,
-      token,
-      admin: {
-        email,
-        role: "admin",
-      },
-    });
+    // Neither method succeeded
+    recordLoginAttempt(clientIp, false);
+    return res.status(401).json({ error: "Invalid credentials" });
   } catch (error) {
     console.error("Admin login error:", error);
     res.status(500).json({ error: "Login failed" });
