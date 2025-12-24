@@ -4,8 +4,8 @@
  * Provides a login form for partner dashboard access using JWT authentication.
  */
 
-import { useState } from "react";
-import { useLocation } from "wouter";
+import { useState, useEffect } from "react";
+import { useLocation, Redirect } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -47,12 +47,20 @@ export default function PartnerLogin() {
   const { toast } = useToast();
   const { t } = useLanguage();
   const [showPassword, setShowPassword] = useState(false);
+  const [shouldRedirect, setShouldRedirect] = useState(false);
 
-  const existingToken = getToken();
-  const existingPartner = getPartnerData();
-  if (existingToken && existingPartner) {
-    setLocation("/partner-dashboard");
-    return null;
+  // Check for existing auth on mount
+  useEffect(() => {
+    const existingToken = getToken();
+    const existingPartner = getPartnerData();
+    if (existingToken && existingPartner) {
+      setShouldRedirect(true);
+    }
+  }, []);
+
+  // Redirect if already authenticated
+  if (shouldRedirect) {
+    return <Redirect to="/partner-dashboard" />;
   }
 
   const form = useForm<LoginFormData>({
