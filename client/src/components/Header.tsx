@@ -1,8 +1,8 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/lib/theme-context";
-import { Menu, X, ChevronDown, Plane, Building, Calendar, GraduationCap, MapPin, Bot, Layers, Globe, Languages, QrCode, BarChart3, ArrowLeft, LayoutDashboard } from "lucide-react";
-import { useState } from "react";
+import { Menu, X, ChevronDown, Plane, Building, Calendar, GraduationCap, MapPin, Bot, Layers, Globe, Languages, QrCode, BarChart3, ArrowLeft, LayoutDashboard, Shield } from "lucide-react";
+import { useState, useEffect } from "react";
 import { ThemeSwitcher, ThemeSwitcherMobile } from "@/components/ThemeSwitcher";
 import {
   NavigationMenu,
@@ -22,6 +22,17 @@ export function Header() {
   const { partner, isPartnerSite, getPartnerLink } = usePartner();
   const [location, setLocation] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const checkAdminStatus = () => {
+      const adminToken = localStorage.getItem("adminToken");
+      setIsAdmin(!!adminToken);
+    };
+    checkAdminStatus();
+    window.addEventListener("storage", checkAdminStatus);
+    return () => window.removeEventListener("storage", checkAdminStatus);
+  }, []);
 
   const platformItems = [
     { href: "/platform", label: t("nav.platformMenu.overview"), icon: Layers },
@@ -347,6 +358,20 @@ export function Header() {
             </div>
 
             <ThemeSwitcher data-testid="button-theme-toggle" />
+
+            {isAdmin && (
+              <Button
+                asChild
+                size="icon"
+                variant="outline"
+                className="hidden sm:flex"
+                data-testid="button-admin-panel"
+              >
+                <a href="/admin/admin.html">
+                  <Shield className="h-4 w-4" />
+                </a>
+              </Button>
+            )}
 
             <Button
               variant="ghost"

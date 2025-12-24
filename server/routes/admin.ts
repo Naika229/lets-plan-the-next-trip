@@ -612,4 +612,52 @@ router.post("/update-user-status", authenticateAdmin, async (req: Request, res: 
   }
 });
 
+/**
+ * DELETE /api/admin/delete-partner/:partnerId
+ * Permanently delete a partner account and all associated data
+ */
+router.delete("/delete-partner/:partnerId", authenticateAdmin, async (req: Request, res: Response) => {
+  try {
+    const { partnerId } = req.params;
+    
+    if (!partnerId) {
+      return res.status(400).json({ error: "partnerId is required" });
+    }
+    
+    // First check if partner exists
+    const [partner] = await db
+      .select({ id: partnerAccounts.id, name: partnerAccounts.name })
+      .from(partnerAccounts)
+      .where(eq(partnerAccounts.id, partnerId))
+      .limit(1);
+    
+    if (!partner) {
+      return res.status(404).json({ error: "Partner not found" });
+    }
+    
+    // Delete associated QR codes first
+    await db
+      .delete(partnerQrCodes)
+      .where(eq(partnerQrCodes.partnerId, partnerId));
+    
+    // Delete associated team members
+    await db
+      .delete(partnerTeamMembers)
+      .where(eq(partnerTeamMembers.partnerId, partnerId));
+    
+    // Delete the partner account
+    await db
+      .delete(partnerAccounts)
+      .where(eq(partnerAccounts.id, partnerId));
+    
+    res.json({
+      success: true,
+      message: `Partner "${partner.name}" and all associated data deleted successfully`,
+    });
+  } catch (error) {
+    console.error("Delete partner error:", error);
+    res.status(500).json({ error: "Failed to delete partner" });
+  }
+});
+
 export default router;
