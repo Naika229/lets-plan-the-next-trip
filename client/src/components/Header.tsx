@@ -80,15 +80,20 @@ export function Header() {
                 <span className="hidden sm:inline">{t("nav.mainSite")}</span>
               </a>
               <div className="h-4 w-px bg-border" />
-              <Link href={partnerHomeUrl} className="flex items-center gap-2" data-testid="link-partner-home">
+              <Link 
+                href={partnerHomeUrl} 
+                className="group flex items-center gap-2 sm:gap-3 py-1 px-2 -ml-1 rounded-lg transition-all duration-200 hover:bg-accent/50" 
+                data-testid="link-partner-home"
+              >
                 {partner.branding?.logoUrl ? (
                   <img 
                     src={partner.branding.logoUrl} 
                     alt={partner.name} 
-                    className="h-8 sm:h-10 max-w-[140px] object-contain"
+                    className="h-9 sm:h-11 max-w-[160px] object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-200"
+                    style={{ imageRendering: 'crisp-edges' }}
                   />
                 ) : (
-                  <span className="font-serif text-sm sm:text-lg font-semibold tracking-tight leading-tight truncate">
+                  <span className="font-serif text-base sm:text-xl font-bold tracking-tight leading-tight text-foreground">
                     {partner.name}
                   </span>
                 )}
@@ -181,19 +186,29 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-3" data-testid="link-home">
-              <div className="relative">
-                <div className="absolute inset-0 bg-primary/20 rounded-full blur-sm" />
+          <div className="flex items-center">
+            <Link 
+              href="/" 
+              className="group flex items-center gap-3 sm:gap-4 py-1 px-2 -ml-2 rounded-lg transition-all duration-200 hover:bg-accent/50" 
+              data-testid="link-home"
+            >
+              <div className="relative flex-shrink-0">
+                <div className="absolute inset-0 bg-primary/15 rounded-full blur-md scale-110 group-hover:bg-primary/25 group-hover:scale-125 transition-all duration-300" />
                 <img 
                   src="/logo.png" 
                   alt={t("brand.name")} 
-                  className="relative h-10 w-10 sm:h-12 sm:w-12 shrink-0 drop-shadow-md"
+                  className="relative h-10 w-10 sm:h-11 sm:w-11 md:h-12 md:w-12 object-contain drop-shadow-lg group-hover:scale-105 transition-transform duration-200"
+                  style={{ imageRendering: 'crisp-edges' }}
                 />
               </div>
-              <span className="font-serif text-base sm:text-xl font-bold tracking-tight leading-tight truncate">
-                {t("brand.name")}
-              </span>
+              <div className="flex flex-col">
+                <span className="font-serif text-lg sm:text-xl md:text-2xl font-bold tracking-tight leading-none text-foreground">
+                  {t("brand.name")}
+                </span>
+                <span className="hidden md:block text-[10px] text-muted-foreground font-medium tracking-wide uppercase">
+                  {t("brand.tagline") || "Trip Planning Platform"}
+                </span>
+              </div>
             </Link>
           </div>
 
