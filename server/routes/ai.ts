@@ -366,6 +366,57 @@ router.post("/personalize", async (req: Request, res: Response) => {
 });
 
 /**
+ * POST /api/partner/ai-template (aliased as /api/ai/partner-template)
+ * Generate a custom trip template based on a natural language prompt
+ * 
+ * Request body:
+ * - prompt: string - Description of the template to generate
+ * 
+ * Returns:
+ * - template: string - Generated template content
+ */
+const partnerTemplateSchema = z.object({
+  prompt: z.string().min(10, "Prompt must be at least 10 characters").max(500, "Prompt too long"),
+});
+
+router.post("/partner-template", async (req: Request, res: Response) => {
+  try {
+    const parseResult = partnerTemplateSchema.safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({
+        error: "Validation failed",
+        details: parseResult.error.flatten(),
+      });
+    }
+
+    const { prompt } = parseResult.data;
+    
+    // Generate template using AI content service with "custom" type
+    const result = await generateContent({
+      prompt: `Create a trip template based on this request: ${prompt}. Include title, description, duration, recommended activities, and tips.`,
+      type: "custom",
+      language: "en",
+      targetLength: "medium",
+      context: {
+        partnerName: "Partner",
+        categoryName: "Trip Template",
+      },
+    });
+    
+    res.json({
+      success: true,
+      template: result.content,
+      generatedAt: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error("AI partner template generation error:", error);
+    res.status(500).json({ 
+      error: "Failed to generate template",
+    });
+  }
+});
+
+/**
  * GET /api/ai/usage/:partnerId
  * Get AI usage statistics for a partner
  * 

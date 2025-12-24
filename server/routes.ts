@@ -313,6 +313,8 @@ export async function registerRoutes(
   // SEO routes (sitemap, robots.txt, meta API)
   app.use("/api/seo", seoRoutes);
   app.use("/api/ai", aiRoutes);
+  // Alias for partner AI template endpoint
+  app.use("/api/partner", aiRoutes);
   app.use("/api/marketplace", marketplaceRoutes);
   app.use("/api/scaling", scalingRoutes);
   app.use("/api/demo", demoRoutes);
