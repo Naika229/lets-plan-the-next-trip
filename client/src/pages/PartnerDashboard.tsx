@@ -81,6 +81,7 @@ import {
   ALargeSmall,
   Square,
   Upload,
+  XCircle,
 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -671,6 +672,60 @@ export default function PartnerDashboard() {
             <Skeleton className="h-32" />
           </div>
         </div>
+      </div>
+    );
+  }
+
+  // Check approval status - show pending message if not approved
+  const approvalStatus = partnerInfo?.partner?.approvalStatus || "pending";
+  
+  if (approvalStatus === "pending") {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <Card className="max-w-lg mx-auto">
+          <CardHeader className="text-center">
+            <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
+              <Clock className="w-8 h-8 text-yellow-600 dark:text-yellow-400" />
+            </div>
+            <CardTitle className="text-2xl">{t("partnerDashboard.accountPending")}</CardTitle>
+          </CardHeader>
+          <CardContent className="text-center space-y-4">
+            <p className="text-muted-foreground">
+              {t("partnerDashboard.accountPendingMessage")}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {t("partnerDashboard.accountPendingNote")}
+            </p>
+            <Button variant="outline" onClick={handleLogout} data-testid="button-logout-pending">
+              <LogOut className="w-4 h-4 mr-2" />
+              {t("partnerDashboard.logout")}
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+  
+  if (approvalStatus === "rejected") {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <Card className="max-w-lg mx-auto">
+          <CardHeader className="text-center">
+            <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+              <XCircle className="w-8 h-8 text-red-600 dark:text-red-400" />
+            </div>
+            <CardTitle className="text-2xl">{t("partnerDashboard.accountRejected")}</CardTitle>
+          </CardHeader>
+          <CardContent className="text-center space-y-4">
+            <p className="text-muted-foreground">
+              {t("partnerDashboard.accountRejectedMessage")}
+            </p>
+            <Button variant="outline" onClick={handleLogout} data-testid="button-logout-rejected">
+              <LogOut className="w-4 h-4 mr-2" />
+              {t("partnerDashboard.logout")}
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }

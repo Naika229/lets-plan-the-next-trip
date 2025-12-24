@@ -252,6 +252,9 @@ router.post("/login", async (req: Request, res: Response) => {
       return res.status(403).json({ error: "Account is inactive" });
     }
     
+    // Check approval status - allow login but include status in response
+    const approvalStatus = partner.approvalStatus || "pending";
+    
     // Generate JWT token
     const token = generateToken(partner);
     
@@ -271,9 +274,11 @@ router.post("/login", async (req: Request, res: Response) => {
       partner: {
         ...safePartner,
         role: partner.role || "owner",
+        approvalStatus,
       },
       token,
       expiresAt: expiresAt.toISOString(),
+      approvalStatus,
     });
   } catch (error) {
     console.error("Login error:", error);
@@ -293,6 +298,7 @@ router.get("/me", authenticateJWT, async (req: Request, res: Response) => {
     partner: {
       ...safePartner,
       role: partner.role || "owner",
+      approvalStatus: partner.approvalStatus || "pending",
     },
   });
 });
