@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useLocation, Link } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { storeAuth } from "@/lib/auth-utils";
 import { Loader2, UserPlus, Mail, Lock, Building2, Globe } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SEOHead } from "@/components/SEOHead";
 
 const registerSchema = z.object({
   name: z.string().min(2, "Organization name must be at least 2 characters"),
@@ -46,9 +47,8 @@ export default function PartnerRegister() {
   const { toast } = useToast();
   const { t } = useLanguage();
 
-  useEffect(() => {
-    document.title = t("partnerRegister.title") + " | Plan The Next Trip";
-  }, [t]);
+  const pageTitle = t("partnerRegister.title") + " | PlanTheNextTrip";
+  const pageDescription = t("partnerRegister.description");
 
   const form = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
@@ -110,11 +110,18 @@ export default function PartnerRegister() {
     .slice(0, 30);
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-12 px-4">
-      <div className="w-full max-w-md space-y-6">
-        <div className="text-center space-y-2">
-          <div className="flex justify-center">
-            <div className="rounded-full bg-primary/10 p-3">
+    <>
+      <SEOHead 
+        title={pageTitle}
+        description={pageDescription}
+        canonicalUrl="/partner-register"
+        ogType="website"
+      />
+      <div className="min-h-[80vh] flex items-center justify-center py-12 px-4">
+        <div className="w-full max-w-md space-y-6">
+          <div className="text-center space-y-2">
+            <div className="flex justify-center">
+              <div className="rounded-full bg-primary/10 p-3">
               <Building2 className="h-8 w-8 text-primary" />
             </div>
           </div>
@@ -297,7 +304,8 @@ export default function PartnerRegister() {
           </Link>
           .
         </p>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
