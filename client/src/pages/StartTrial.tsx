@@ -63,7 +63,7 @@ export function StartTrial() {
               {t("trial.hero.subtitle")}
             </p>
             <Button asChild size="lg" data-testid="button-trial-hero-cta">
-              <Link href="/start-trial">
+              <Link href="/partner-register">
                 {t("trial.hero.cta")}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
@@ -144,7 +144,7 @@ export function StartTrial() {
               {t("trial.cta.title")}
             </h2>
             <Button asChild size="lg" data-testid="button-trial-cta">
-              <Link href="/start-trial">
+              <Link href="/partner-register">
                 {t("trial.cta.button")}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>

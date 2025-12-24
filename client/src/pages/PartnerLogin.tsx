@@ -202,10 +202,9 @@ export default function PartnerLogin() {
             <div className="mt-6 text-center text-sm">
               <p className="text-muted-foreground">
                 {t("partnerLogin.dontHaveAccount")}{" "}
-                <Link href="/contact" className="text-primary underline-offset-4 hover:underline">
-                  {t("partnerLogin.contactUs")}
-                </Link>{" "}
-                {t("partnerLogin.toGetStarted")}
+                <Link href="/partner-register" className="text-primary underline-offset-4 hover:underline">
+                  {t("partnerLogin.startTrial") || "Start a free trial"}
+                </Link>
               </p>
             </div>
           </CardContent>

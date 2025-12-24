@@ -37,6 +37,7 @@ import Analytics from "@/pages/Analytics";
 import QRCodes from "@/pages/QRCodes";
 import PartnerDashboard from "@/pages/PartnerDashboard";
 import PartnerLogin from "@/pages/PartnerLogin";
+import PartnerRegister from "@/pages/PartnerRegister";
 import TeamManagement from "@/pages/TeamManagement";
 import { SavedTrips } from "@/pages/SavedTrips";
 import { ExampleExperience } from "@/pages/ExampleExperience";
@@ -187,6 +188,7 @@ function Router() {
         )}
       </Route>
       <Route path="/partner-login" component={PartnerLogin} />
+      <Route path="/partner-register" component={PartnerRegister} />
       <Route path="/partner-dashboard">
         {() => (
           <RouteGuard requirePartner>
