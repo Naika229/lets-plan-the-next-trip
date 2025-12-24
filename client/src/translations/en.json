@@ -135,8 +135,12 @@
     "exploreAllLocationsDesc": "Discover every corner of your destination with our interactive map.",
     "funFact": "Did You Know",
     "funFactGeneric": "Our platform powers experiences across multiple industries worldwide.",
+    "funFactCordero": "Puerto Rico is known as \"La Isla del Encanto\" (The Island of Enchantment)",
+    "funFactCorderoSubtitle": "\"The Island of Enchantment\" - named for its beautiful beaches, rainforests, and rich culture",
     "prTravelVideos": "Puerto Rico Travel Videos & Inspiration",
-    "prTravelVideosDesc": "Watch videos from top Puerto Rican influencers and travel creators to discover hidden gems."
+    "prTravelVideosDesc": "Watch videos from top Puerto Rican influencers and travel creators to discover hidden gems.",
+    "exploreAll78": "Explore All 78 Puerto Rico Municipalities",
+    "exploreAll78Desc": "Discover beaches, rainforests, bioluminescent bays, and historic sites."
   },
   "inspiration": {
     "discoverThroughVideo": "Discover Puerto Rico Through Video",

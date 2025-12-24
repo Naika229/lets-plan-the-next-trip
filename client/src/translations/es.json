@@ -135,8 +135,12 @@
     "exploreAllLocationsDesc": "Descubra cada rincon de su destino con nuestro mapa interactivo.",
     "funFact": "Sabias Que",
     "funFactGeneric": "Nuestra plataforma impulsa experiencias en multiples industrias en todo el mundo.",
+    "funFactCordero": "Puerto Rico es conocida como \"La Isla del Encanto\"",
+    "funFactCorderoSubtitle": "\"La Isla del Encanto\" - nombrada por sus hermosas playas, bosques tropicales y rica cultura",
     "prTravelVideos": "Videos de Viaje e Inspiracion de Puerto Rico",
-    "prTravelVideosDesc": "Mira videos de los mejores influencers puertorriquenos y creadores de viaje para descubrir joyas ocultas."
+    "prTravelVideosDesc": "Mira videos de los mejores influencers puertorriquenos y creadores de viaje para descubrir joyas ocultas.",
+    "exploreAll78": "Explora los 78 Municipios de Puerto Rico",
+    "exploreAll78Desc": "Descubre playas, bosques tropicales, bahias bioluminiscentes y sitios historicos."
   },
   "inspiration": {
     "discoverThroughVideo": "Descubre Puerto Rico a Traves de Video",
