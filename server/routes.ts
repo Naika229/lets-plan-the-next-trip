@@ -5,8 +5,9 @@ import { storage } from "./storage";
 import { 
   tripPreferencesSchema, insertInquirySchema,
   collabTrips, tripItems, tripEdits, collabTripMembers, tripInviteTokens, pageViews,
-  insertTripItemSchema, tripItemContentSchema, partnerQrCodes,
-  type CollabTrip, type TripItem, type TripEdit, type TripInviteToken
+  insertTripItemSchema, tripItemContentSchema, partnerQrCodes, partnerTripTemplates,
+  insertPartnerTripTemplateSchema,
+  type CollabTrip, type TripItem, type TripEdit, type TripInviteToken, type PartnerTripTemplate
 } from "@shared/schema";
 import { generateItinerary } from "./openai-helper";
 import { z } from "zod";
@@ -373,6 +374,135 @@ export async function registerRoutes(
       console.error("QR redirect error:", error);
       // On error, redirect to main site
       res.redirect("https://planthenexttrip.com");
+    }
+  });
+  
+  // ========== PARTNER TRIP TEMPLATES API ==========
+  
+  // Get all templates for a partner (public - for guest browsing)
+  app.get("/api/partner-templates/partner/:partnerId", async (req, res) => {
+    try {
+      const { partnerId } = req.params;
+      const { published } = req.query;
+      
+      let query = db.select().from(partnerTripTemplates)
+        .where(eq(partnerTripTemplates.partnerId, partnerId));
+      
+      // If published=true, only return published templates (for guest view)
+      if (published === "true") {
+        query = db.select().from(partnerTripTemplates)
+          .where(and(
+            eq(partnerTripTemplates.partnerId, partnerId),
+            eq(partnerTripTemplates.isPublished, true)
+          ));
+      }
+      
+      const templates = await query.orderBy(desc(partnerTripTemplates.createdAt));
+      res.json(templates);
+    } catch (error) {
+      console.error("Error fetching partner templates:", error);
+      res.status(500).json({ error: "Failed to fetch templates" });
+    }
+  });
+  
+  // Get a single template by ID
+  app.get("/api/partner-templates/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      
+      const [template] = await db.select().from(partnerTripTemplates)
+        .where(eq(partnerTripTemplates.id, id));
+      
+      if (!template) {
+        return res.status(404).json({ error: "Template not found" });
+      }
+      
+      // Increment view count
+      await db.update(partnerTripTemplates)
+        .set({ viewCount: sql`${partnerTripTemplates.viewCount} + 1` })
+        .where(eq(partnerTripTemplates.id, id));
+      
+      res.json(template);
+    } catch (error) {
+      console.error("Error fetching template:", error);
+      res.status(500).json({ error: "Failed to fetch template" });
+    }
+  });
+  
+  // Create a new template
+  app.post("/api/partner-templates", async (req, res) => {
+    try {
+      const parseResult = insertPartnerTripTemplateSchema.safeParse(req.body);
+      if (!parseResult.success) {
+        return res.status(400).json({ error: "Invalid template data", details: parseResult.error.errors });
+      }
+      
+      const [template] = await db.insert(partnerTripTemplates)
+        .values(parseResult.data)
+        .returning();
+      
+      res.json(template);
+    } catch (error) {
+      console.error("Error creating template:", error);
+      res.status(500).json({ error: "Failed to create template" });
+    }
+  });
+  
+  // Update a template
+  app.put("/api/partner-templates/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const updateData = req.body;
+      
+      const [template] = await db.update(partnerTripTemplates)
+        .set({ ...updateData, updatedAt: new Date() })
+        .where(eq(partnerTripTemplates.id, id))
+        .returning();
+      
+      if (!template) {
+        return res.status(404).json({ error: "Template not found" });
+      }
+      
+      res.json(template);
+    } catch (error) {
+      console.error("Error updating template:", error);
+      res.status(500).json({ error: "Failed to update template" });
+    }
+  });
+  
+  // Delete a template
+  app.delete("/api/partner-templates/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      
+      await db.delete(partnerTripTemplates)
+        .where(eq(partnerTripTemplates.id, id));
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting template:", error);
+      res.status(500).json({ error: "Failed to delete template" });
+    }
+  });
+  
+  // Track when a guest uses a template
+  app.post("/api/partner-templates/:id/use", async (req, res) => {
+    try {
+      const { id } = req.params;
+      
+      // Increment use count
+      await db.update(partnerTripTemplates)
+        .set({ useCount: sql`${partnerTripTemplates.useCount} + 1` })
+        .where(eq(partnerTripTemplates.id, id));
+      
+      // Get the template data to return
+      const [template] = await db.select().from(partnerTripTemplates)
+        .where(eq(partnerTripTemplates.id, id));
+      
+      res.json(template);
+    } catch (error) {
+      console.error("Error using template:", error);
+      res.status(500).json({ error: "Failed to use template" });
     }
   });
   
