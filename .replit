@@ -45,3 +45,4 @@ integrations = ["javascript_openai_ai_integrations:1.0.0", "javascript_database:
 
 [userenv.shared]
 INQUIRY_EMAIL = "abargainstop@gmail.com"
+ADMIN_EMAIL = "Letsplanthenexttrip@gmail.com"
