@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useLocation } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -32,6 +33,7 @@ interface BrandPreviewProps {
 
 export default function BrandPreview({ tenantId = "default", onPublish }: BrandPreviewProps) {
   const { t } = useLanguage();
+  const [, navigate] = useLocation();
   const [previewMode, setPreviewMode] = useState<PreviewMode>("default");
   const previewRef = useRef<HTMLDivElement>(null);
   
@@ -272,6 +274,7 @@ export default function BrandPreview({ tenantId = "default", onPublish }: BrandP
                 <Button 
                   className="mt-spacing-md"
                   data-testid="button-preview-cta"
+                  onClick={() => navigate("/plan")}
                   style={{ 
                     backgroundColor: activeTheme.colors.primary,
                     borderRadius: activeTheme.radius.md
