@@ -211,6 +211,9 @@ export function useCollaborativeTrip({
     (itemId: string) => {
       if (!socketRef.current || !tripId) return;
       
+      // Optimistic update - remove item immediately from UI
+      setItems((prev) => prev.filter((item) => item.id !== itemId));
+      
       socketRef.current.emit("delete-item", {
         tripId,
         itemId,
