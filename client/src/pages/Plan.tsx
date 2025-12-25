@@ -537,6 +537,15 @@ export function Plan() {
       }, 200);
     });
 
+    // Handle version acknowledgment from server to keep local version in sync
+    socket.on("sync-version-ack", (data: { version: number }) => {
+      console.log("[Sync] Received version ack from server:", data.version, "current:", syncVersionRef.current);
+      if (data.version > syncVersionRef.current) {
+        syncVersionRef.current = data.version;
+        setSyncVersion(data.version);
+      }
+    });
+
     return () => {
       socket.disconnect();
       socketRef.current = null;

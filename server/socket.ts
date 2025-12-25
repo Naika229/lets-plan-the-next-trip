@@ -553,6 +553,7 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
     });
 
     // Broadcast trip state changes to all users in sync room
+    // LAST-WRITE-WINS: Incoming state is authoritative, no merging with old cache
     socket.on("sync-trip-state", (data: { roomId: string; tripState: any; userName?: string; version?: number }) => {
       const { roomId, tripState, userName, version = 0 } = data;
       if (!roomId || !tripState) return;
@@ -565,70 +566,36 @@ export function setupSocketIO(httpServer: HTTPServer): SocketIOServer {
       console.log(`[Sync] Room ${roomName} has ${roomSize} sockets`);
       console.log(`[Sync] Activities in state: ${tripState.tripPlan?.itinerary?.reduce((s: number, d: any) => s + (d.activities?.length || 0), 0) || 0}`);
       
-      // Merge with existing cached state to preserve activities from all users
       const existingState = syncRoomStates.get(roomId);
       
-      // Calculate new version (increment from max of existing and incoming)
-      const newVersion = Math.max(existingState?.version || 0, version) + 1;
-      
-      let mergedTripState = tripState;
-      
-      if (existingState?.tripState?.tripPlan && tripState.tripPlan) {
-        // Merge itineraries to combine activities from all users
-        const mergedItinerary = tripState.tripPlan.itinerary.map((incomingDay: any, dayIndex: number) => {
-          const existingDay = existingState.tripState.tripPlan.itinerary?.[dayIndex];
-          if (!existingDay) return incomingDay;
-          
-          // Create a map of all activities by ID
-          const activityMap = new Map<string, any>();
-          
-          // Add existing cached activities first
-          existingDay.activities?.forEach((act: any) => {
-            activityMap.set(act.id, act);
-          });
-          
-          // Add/update with incoming activities
-          incomingDay.activities?.forEach((act: any) => {
-            activityMap.set(act.id, act);
-          });
-          
-          // Convert back to array and sort by time
-          const mergedActivities = Array.from(activityMap.values()).sort((a: any, b: any) => 
-            (a.time || "00:00").localeCompare(b.time || "00:00")
-          );
-          
-          return {
-            ...incomingDay,
-            activities: mergedActivities,
-          };
-        });
-        
-        mergedTripState = {
-          ...tripState,
-          tripPlan: {
-            ...tripState.tripPlan,
-            itinerary: mergedItinerary,
-          },
-        };
-        
-        console.log(`[Sync] Merged activities. Total now: ${mergedItinerary.reduce((s: number, d: any) => s + (d.activities?.length || 0), 0)}`);
+      // Only accept updates with version >= cached version (reject stale updates)
+      if (existingState?.version && version < existingState.version) {
+        console.log(`[Sync] Rejecting stale update: incoming v${version} < cached v${existingState.version}`);
+        return;
       }
       
-      // Update module-level cached state with merged data and incremented version
+      // Server assigns monotonically increasing version to prevent concurrent write conflicts
+      const serverVersion = Math.max(existingState?.version || 0, version) + 1;
+      
+      // Update cached state with incoming data (no merging - deletions are preserved)
+      // Trust client's state completely - this preserves deletions
       syncRoomStates.set(roomId, { 
-        tripState: mergedTripState,
-        version: newVersion, 
+        tripState: tripState,
+        version: serverVersion, 
         userName: userName || "A traveler",
         updatedAt: Date.now()
       });
       
-      // Broadcast merged state to everyone in the room (including sender for version sync)
-      io.to(roomName).emit("sync-state-update", {
-        tripState: mergedTripState,
+      // Send version acknowledgment to sender so they can update their local counter
+      socket.emit("sync-version-ack", { version: serverVersion });
+      
+      // Broadcast to other clients in the room (exclude sender - they already have this state)
+      socket.to(roomName).emit("sync-state-update", {
+        tripState: tripState,
         updatedBy: userName || "A traveler",
-        version: newVersion,
+        version: serverVersion,
       });
-      console.log(`[Sync] Broadcasted version ${newVersion} to ${roomSize} sockets in room`);
+      console.log(`[Sync] Broadcasted v${serverVersion} to ${roomSize - 1} other sockets, sent ack to sender`);
     });
 
     socket.on("disconnect", () => {
