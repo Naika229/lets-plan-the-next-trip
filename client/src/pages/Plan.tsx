@@ -556,31 +556,36 @@ export function Plan() {
       return;
     }
     
+    // CRITICAL: Increment version IMMEDIATELY to protect against race conditions
+    // This ensures incoming syncs during the debounce window are rejected
+    const newVersion = syncVersionRef.current + 1;
+    syncVersionRef.current = newVersion;
+    setSyncVersion(newVersion);
+    
+    // Capture payload immediately to ensure we send the current state
+    const payload = {
+      roomId: collaborationRoomId,
+      tripState: {
+        tripPlan,
+        travelers,
+        dayNotes,
+        tripNotes,
+        ownerName,
+      },
+      userName: ownerName || "Traveler",
+      version: newVersion,
+    };
+    
+    console.log("[Sync] Version bumped to:", newVersion, "Activities count:", tripPlan.itinerary.reduce((sum, d) => sum + d.activities.length, 0));
+    
     const debounceTimer = setTimeout(() => {
       if (socketRef.current?.connected) {
-        // Increment version when we make changes
-        const newVersion = syncVersionRef.current + 1;
-        syncVersionRef.current = newVersion;
-        setSyncVersion(newVersion);
-        
         console.log("[Sync] Broadcasting trip update to room:", collaborationRoomId, "version:", newVersion);
-        console.log("[Sync] Activities count:", tripPlan.itinerary.reduce((sum, d) => sum + d.activities.length, 0));
-        socketRef.current.emit("sync-trip-state", {
-          roomId: collaborationRoomId,
-          tripState: {
-            tripPlan,
-            travelers,
-            dayNotes,
-            tripNotes,
-            ownerName,
-          },
-          userName: ownerName || "Traveler",
-          version: newVersion,
-        });
+        socketRef.current.emit("sync-trip-state", payload);
       } else {
         console.log("[Sync] Socket disconnected during debounce, skipping broadcast");
       }
-    }, 300); // Reduced debounce for faster sync
+    }, 300);
 
     return () => clearTimeout(debounceTimer);
   }, [tripPlan, travelers, dayNotes, tripNotes, collaborationRoomId, ownerName]);

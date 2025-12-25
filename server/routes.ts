@@ -103,17 +103,87 @@ function getWeatherCondition(weatherCode: number): string {
   return codes[weatherCode] || "Clear";
 }
 
+// Extract the primary location from complex destination strings
+function extractPrimaryLocation(destination: string): string {
+  // Split on common separators: →, ->, -, to, and
+  let primary = destination.split(/\s*[→\->\|]\s*/)[0].trim();
+  
+  // Clean up "to" separators
+  primary = primary.split(/\s+to\s+/i)[0].trim();
+  
+  // If still complex, take just the first part before comma if it's a city name
+  // But keep "City, Country" or "City, State" format
+  const parts = primary.split(",");
+  if (parts.length > 2) {
+    primary = parts.slice(0, 2).join(",").trim();
+  }
+  
+  return primary || destination;
+}
+
+// Puerto Rico specific coordinates for accurate weather
+const puertoRicoCoords: Record<string, { lat: number; lon: number }> = {
+  "san juan": { lat: 18.4655, lon: -66.1057 },
+  "ponce": { lat: 18.0111, lon: -66.6141 },
+  "mayaguez": { lat: 18.2013, lon: -67.1397 },
+  "caguas": { lat: 18.2341, lon: -66.0485 },
+  "arecibo": { lat: 18.4725, lon: -66.7156 },
+  "bayamon": { lat: 18.3994, lon: -66.1553 },
+  "carolina": { lat: 18.3811, lon: -65.9572 },
+  "guaynabo": { lat: 18.3577, lon: -66.1106 },
+  "santa isabel": { lat: 17.9664, lon: -66.4050 },
+  "salinas": { lat: 17.9753, lon: -66.2977 },
+  "san german": { lat: 18.0830, lon: -67.0352 },
+  "rincon": { lat: 18.3402, lon: -67.2500 },
+  "fajardo": { lat: 18.3258, lon: -65.6525 },
+  "humacao": { lat: 18.1497, lon: -65.8278 },
+  "vieques": { lat: 18.1263, lon: -65.4400 },
+  "culebra": { lat: 18.3108, lon: -65.3028 },
+  "aguadilla": { lat: 18.4277, lon: -67.1542 },
+  "isabela": { lat: 18.5000, lon: -67.0244 },
+  "cabo rojo": { lat: 18.0866, lon: -67.1457 },
+  "lajas": { lat: 18.0497, lon: -67.0594 },
+  "puerto rico": { lat: 18.2208, lon: -66.5901 },
+};
+
+function getPuertoRicoCoords(destination: string): { lat: number; lon: number; name: string } | null {
+  const lower = destination.toLowerCase();
+  
+  for (const [city, coords] of Object.entries(puertoRicoCoords)) {
+    if (lower.includes(city)) {
+      return { ...coords, name: city.charAt(0).toUpperCase() + city.slice(1) };
+    }
+  }
+  
+  // Default to San Juan for any Puerto Rico destination
+  if (lower.includes("puerto rico") || lower.includes("pr")) {
+    return { ...puertoRicoCoords["san juan"], name: "San Juan" };
+  }
+  
+  return null;
+}
+
 async function fetchRealWeather(destination: string, startDate: string) {
   const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   
   try {
-    // Get coordinates for the destination
-    const coords = await getCoordinates(destination);
+    // Extract the primary location from complex strings
+    const primaryLocation = extractPrimaryLocation(destination);
+    
+    // Check for Puerto Rico locations first (more accurate than geocoding)
+    let coords = getPuertoRicoCoords(destination);
+    
+    // If not PR, try geocoding the primary location
+    if (!coords) {
+      coords = await getCoordinates(primaryLocation);
+    }
     
     if (!coords) {
-      console.log(`Could not geocode "${destination}", using fallback`);
+      console.log(`Could not geocode "${primaryLocation}" (from "${destination}"), using fallback`);
       return generateFallbackWeather(destination, startDate);
     }
+    
+    console.log(`Weather for "${destination}" -> using coords for "${coords.name}" (${coords.lat}, ${coords.lon})`);
     
     // Fetch weather from Open-Meteo
     const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,relative_humidity_2m_mean,wind_speed_10m_max,weather_code&temperature_unit=fahrenheit&wind_speed_unit=kmh&timezone=auto&forecast_days=7`;
