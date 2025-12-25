@@ -448,6 +448,11 @@
       "subtitle": "Explora un ejemplo en vivo de nuestro motor de experiencias sincronizadas, bilingues y multiinquilino.",
       "cta": "Abrir experiencia de ejemplo"
     },
+    "videoSection": {
+      "badge": "Demo de la Plataforma",
+      "title": "Mira la Plataforma en Accion",
+      "subtitle": "Descubre como nuestra infraestructura impulsa las experiencias de los socios"
+    },
     "what": {
       "title": "Lo que experimentaras",
       "point1": "Viajes compartidos con sincronizacion en tiempo real",

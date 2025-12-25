@@ -448,6 +448,11 @@
       "subtitle": "Explore a live example of our synchronized, bilingual, multi-tenant experience engine.",
       "cta": "Open Example Experience"
     },
+    "videoSection": {
+      "badge": "Platform Demo",
+      "title": "Watch the Platform in Action",
+      "subtitle": "See how our infrastructure powers partner experiences"
+    },
     "what": {
       "title": "What you'll experience",
       "point1": "Shared journeys with real-time sync",
