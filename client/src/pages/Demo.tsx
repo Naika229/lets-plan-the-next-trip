@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Play, ExternalLink, Video } from "lucide-react";
+import { ArrowRight, Play, ExternalLink } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function Demo() {
@@ -37,36 +37,6 @@ export function Demo() {
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>
-        </div>
-      </section>
-
-      <section className="py-16 px-6">
-        <div className="mx-auto max-w-4xl">
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-              <Video className="h-4 w-4" />
-              {t("demo.videoSection.badge") || "Platform Demo"}
-            </div>
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl mb-4" data-testid="section-video-title">
-              {t("demo.videoSection.title") || "Watch the Platform in Action"}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t("demo.videoSection.subtitle") || "See how our infrastructure powers partner experiences"}
-            </p>
-          </div>
-          
-          <Card className="overflow-hidden" data-testid="demo-video-card">
-            <CardContent className="p-0">
-              <video
-                controls
-                className="w-full aspect-video"
-                data-testid="video-platform-demo"
-              >
-                <source src="/videos/infrastructure-demo.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </CardContent>
-          </Card>
         </div>
       </section>
 
