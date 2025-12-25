@@ -492,36 +492,27 @@ export function Plan() {
     });
 
     socket.on("sync-state-update", (data: { tripState: any; updatedBy: string; isInitialSync?: boolean; version?: number }) => {
-      console.log("[Sync] Received state update from:", data.updatedBy, "isInitial:", data.isInitialSync, "version:", data.version);
+      console.log("[Sync] Received state update from:", data.updatedBy, "isInitial:", data.isInitialSync, "version:", data.version, "current:", syncVersionRef.current);
       isReceivingUpdate.current = true;
       
-      // Update version tracking
-      if (data.version !== undefined && data.version > syncVersionRef.current) {
-        syncVersionRef.current = data.version;
-        setSyncVersion(data.version);
+      // Check if we should accept incoming state BEFORE updating version
+      const incomingVersion = data.version ?? 0;
+      const shouldAcceptUpdate = data.isInitialSync || incomingVersion > syncVersionRef.current;
+      
+      // Update version tracking after the check
+      if (incomingVersion > syncVersionRef.current) {
+        syncVersionRef.current = incomingVersion;
+        setSyncVersion(incomingVersion);
       }
       
       if (data.tripState.tripPlan) {
-        console.log("[Sync] Updating tripPlan with", data.tripState.tripPlan.itinerary?.length, "days");
+        console.log("[Sync] Updating tripPlan with", data.tripState.tripPlan.itinerary?.length, "days, shouldAccept:", shouldAcceptUpdate);
         
-        // Use incoming state directly when version is higher (newer changes win)
-        // This ensures deletions are properly reflected - no more merging that brings back deleted items
-        setTripPlan(prevPlan => {
-          if (!prevPlan) {
-            return data.tripState.tripPlan;
-          }
-          
-          const incomingPlan = data.tripState.tripPlan;
-          
-          // If incoming version is higher or it's initial sync, use incoming state
-          // This is the "last-write-wins" strategy that properly handles deletions
-          if (data.isInitialSync || (data.version !== undefined && data.version > syncVersionRef.current)) {
-            return incomingPlan;
-          }
-          
-          // If versions are equal or incoming is older, keep current state
-          return prevPlan;
-        });
+        if (shouldAcceptUpdate) {
+          // Directly replace the trip plan with incoming state
+          // This ensures deletions are properly reflected
+          setTripPlan(data.tripState.tripPlan);
+        }
         
         // Auto-switch to results step when trip data is received
         setStep("results");
