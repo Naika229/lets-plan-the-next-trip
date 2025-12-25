@@ -504,56 +504,23 @@ export function Plan() {
       if (data.tripState.tripPlan) {
         console.log("[Sync] Updating tripPlan with", data.tripState.tripPlan.itinerary?.length, "days");
         
-        // Merge activities instead of replacing - combine activities by unique ID
+        // Use incoming state directly when version is higher (newer changes win)
+        // This ensures deletions are properly reflected - no more merging that brings back deleted items
         setTripPlan(prevPlan => {
           if (!prevPlan) {
-            // No local plan, just use incoming
             return data.tripState.tripPlan;
           }
           
           const incomingPlan = data.tripState.tripPlan;
           
-          // If initial sync and we have no activities, accept the incoming state
-          if (data.isInitialSync) {
-            const localActivities = prevPlan.itinerary?.reduce((sum: number, d: any) => sum + (d.activities?.length || 0), 0) || 0;
-            if (localActivities === 0) {
-              return incomingPlan;
-            }
+          // If incoming version is higher or it's initial sync, use incoming state
+          // This is the "last-write-wins" strategy that properly handles deletions
+          if (data.isInitialSync || (data.version !== undefined && data.version > syncVersionRef.current)) {
+            return incomingPlan;
           }
           
-          // Merge itineraries - combine activities from both sources
-          const mergedItinerary = incomingPlan.itinerary.map((incomingDay: any, dayIndex: number) => {
-            const localDay = prevPlan.itinerary[dayIndex];
-            if (!localDay) return incomingDay;
-            
-            // Create a map of all activities by ID
-            const activityMap = new Map<string, any>();
-            
-            // Add local activities first
-            localDay.activities?.forEach((act: any) => {
-              activityMap.set(act.id, act);
-            });
-            
-            // Add/update with incoming activities
-            incomingDay.activities?.forEach((act: any) => {
-              activityMap.set(act.id, act);
-            });
-            
-            // Convert back to array and sort by time
-            const mergedActivities = Array.from(activityMap.values()).sort((a, b) => 
-              (a.time || "00:00").localeCompare(b.time || "00:00")
-            );
-            
-            return {
-              ...incomingDay,
-              activities: mergedActivities,
-            };
-          });
-          
-          return {
-            ...incomingPlan,
-            itinerary: mergedItinerary,
-          };
+          // If versions are equal or incoming is older, keep current state
+          return prevPlan;
         });
         
         // Auto-switch to results step when trip data is received
