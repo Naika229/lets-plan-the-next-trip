@@ -48,66 +48,133 @@ const tripRooms = new Map<string, TripRoom>();
 // Destination email for inquiries (stored in environment variable)
 const INQUIRY_EMAIL = process.env.INQUIRY_EMAIL || "contact@tripplanner.com";
 
-// Mock data generators for demo purposes
-// Geographic climate data for realistic weather (temperatures in Fahrenheit)
-const climateData: Record<string, { baseHigh: number; baseLow: number; conditions: string[] }> = {
-  // Tropical destinations
-  "San Juan": { baseHigh: 84, baseLow: 74, conditions: ["Sunny", "Partly Cloudy", "Light Rain"] },
-  "Ponce": { baseHigh: 86, baseLow: 72, conditions: ["Sunny", "Partly Cloudy", "Clear"] },
-  "Rincon": { baseHigh: 85, baseLow: 73, conditions: ["Sunny", "Partly Cloudy", "Clear"] },
-  "Fajardo": { baseHigh: 84, baseLow: 74, conditions: ["Sunny", "Partly Cloudy", "Light Rain"] },
-  "Miami": { baseHigh: 77, baseLow: 65, conditions: ["Sunny", "Partly Cloudy", "Clear"] },
-  "Honolulu": { baseHigh: 82, baseLow: 70, conditions: ["Sunny", "Partly Cloudy", "Light Rain"] },
-  "Cancun": { baseHigh: 84, baseLow: 72, conditions: ["Sunny", "Partly Cloudy", "Clear"] },
-  "Bangkok": { baseHigh: 90, baseLow: 75, conditions: ["Sunny", "Partly Cloudy", "Cloudy"] },
-  "Bali": { baseHigh: 88, baseLow: 76, conditions: ["Sunny", "Partly Cloudy", "Light Rain"] },
-  // Mediterranean/Warm destinations
-  "Barcelona": { baseHigh: 58, baseLow: 45, conditions: ["Partly Cloudy", "Clear", "Cloudy"] },
-  "Rome": { baseHigh: 55, baseLow: 42, conditions: ["Partly Cloudy", "Cloudy", "Light Rain"] },
-  "Athens": { baseHigh: 58, baseLow: 46, conditions: ["Partly Cloudy", "Clear", "Sunny"] },
-  "Dubai": { baseHigh: 78, baseLow: 62, conditions: ["Sunny", "Clear", "Partly Cloudy"] },
-  // Cold/Temperate winter destinations
-  "Paris": { baseHigh: 45, baseLow: 36, conditions: ["Cloudy", "Light Rain", "Partly Cloudy"] },
-  "London": { baseHigh: 46, baseLow: 38, conditions: ["Cloudy", "Light Rain", "Partly Cloudy"] },
-  "New York": { baseHigh: 42, baseLow: 32, conditions: ["Partly Cloudy", "Cloudy", "Clear"] },
-  "Tokyo": { baseHigh: 52, baseLow: 40, conditions: ["Clear", "Partly Cloudy", "Sunny"] },
-  "Chicago": { baseHigh: 36, baseLow: 24, conditions: ["Cloudy", "Partly Cloudy", "Clear"] },
-  "Boston": { baseHigh: 40, baseLow: 28, conditions: ["Partly Cloudy", "Cloudy", "Clear"] },
-  // Default for unknown destinations (moderate climate)
-  "default": { baseHigh: 68, baseLow: 52, conditions: ["Partly Cloudy", "Clear", "Sunny"] },
-};
+// Real weather data from Open-Meteo API (free, no API key required)
+async function getCoordinates(cityName: string): Promise<{ lat: number; lon: number; name: string } | null> {
+  try {
+    const searchQuery = encodeURIComponent(cityName);
+    const response = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${searchQuery}&count=1&language=en&format=json`
+    );
+    const data = await response.json();
+    
+    if (data.results && data.results.length > 0) {
+      const result = data.results[0];
+      return {
+        lat: result.latitude,
+        lon: result.longitude,
+        name: result.name
+      };
+    }
+    return null;
+  } catch (error) {
+    console.error("Geocoding error:", error);
+    return null;
+  }
+}
 
-function generateMockWeather(destination: string, startDate: string) {
-  const icons: Record<string, string> = {
-    "Sunny": "sun",
-    "Clear": "sun", 
-    "Partly Cloudy": "cloud-sun",
-    "Cloudy": "cloud",
-    "Light Rain": "cloud-rain",
+function getWeatherCondition(weatherCode: number): string {
+  // WMO Weather interpretation codes
+  const codes: Record<number, string> = {
+    0: "Clear",
+    1: "Mainly Clear",
+    2: "Partly Cloudy",
+    3: "Overcast",
+    45: "Foggy",
+    48: "Foggy",
+    51: "Light Drizzle",
+    53: "Drizzle",
+    55: "Heavy Drizzle",
+    61: "Light Rain",
+    63: "Rain",
+    65: "Heavy Rain",
+    71: "Light Snow",
+    73: "Snow",
+    75: "Heavy Snow",
+    77: "Snow Grains",
+    80: "Light Showers",
+    81: "Showers",
+    82: "Heavy Showers",
+    85: "Light Snow Showers",
+    86: "Snow Showers",
+    95: "Thunderstorm",
+    96: "Thunderstorm with Hail",
+    99: "Thunderstorm with Heavy Hail"
   };
+  return codes[weatherCode] || "Clear";
+}
+
+async function fetchRealWeather(destination: string, startDate: string) {
   const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   
-  // Get city name and find matching climate data
-  const city = destination.split(",")[0].trim();
-  const climate = climateData[city] || climateData["default"];
+  try {
+    // Get coordinates for the destination
+    const coords = await getCoordinates(destination);
+    
+    if (!coords) {
+      console.log(`Could not geocode "${destination}", using fallback`);
+      return generateFallbackWeather(destination, startDate);
+    }
+    
+    // Fetch weather from Open-Meteo
+    const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,relative_humidity_2m_mean,wind_speed_10m_max,weather_code&temperature_unit=fahrenheit&wind_speed_unit=kmh&timezone=auto&forecast_days=7`;
+    
+    const response = await fetch(weatherUrl);
+    const data = await response.json();
+    
+    if (!data.daily) {
+      return generateFallbackWeather(destination, startDate);
+    }
+    
+    return data.daily.time.map((date: string, i: number) => {
+      const dateObj = new Date(date);
+      const condition = getWeatherCondition(data.daily.weather_code[i]);
+      
+      return {
+        date,
+        dayName: dayNames[dateObj.getDay()],
+        tempHigh: Math.round(data.daily.temperature_2m_max[i]),
+        tempLow: Math.round(data.daily.temperature_2m_min[i]),
+        condition,
+        icon: condition.toLowerCase().includes("rain") || condition.toLowerCase().includes("shower") ? "cloud-rain" : 
+              condition.toLowerCase().includes("cloud") || condition.toLowerCase().includes("overcast") ? "cloud" :
+              condition.toLowerCase().includes("snow") ? "snowflake" :
+              condition.toLowerCase().includes("thunder") ? "cloud-lightning" : "sun",
+        precipitation: data.daily.precipitation_probability_max[i] || 0,
+        humidity: Math.round(data.daily.relative_humidity_2m_mean[i]) || 65,
+        windSpeed: Math.round(data.daily.wind_speed_10m_max[i]) || 10,
+      };
+    });
+  } catch (error) {
+    console.error("Weather API error:", error);
+    return generateFallbackWeather(destination, startDate);
+  }
+}
 
+function generateFallbackWeather(destination: string, startDate: string) {
+  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  // Default tropical weather for Puerto Rico destinations
+  const isTropical = destination.toLowerCase().includes("puerto rico") || 
+                     destination.toLowerCase().includes("santa isabel") ||
+                     destination.toLowerCase().includes("san juan");
+  
+  const baseHigh = isTropical ? 85 : 70;
+  const baseLow = isTropical ? 75 : 55;
+  
   return Array.from({ length: 7 }, (_, i) => {
-    const date = new Date(startDate);
+    const date = new Date(startDate || new Date().toISOString());
     date.setDate(date.getDate() + i);
-    const condition = climate.conditions[Math.floor(Math.random() * climate.conditions.length)];
-    // Add some daily variation (+/- 4 degrees)
-    const variation = Math.round((Math.random() - 0.5) * 8);
-
+    const variation = Math.round((Math.random() - 0.5) * 6);
+    
     return {
       date: date.toISOString().split("T")[0],
       dayName: dayNames[date.getDay()],
-      tempHigh: climate.baseHigh + variation,
-      tempLow: climate.baseLow + variation,
-      condition,
-      icon: icons[condition] || "sun",
-      precipitation: condition === "Light Rain" ? Math.round(30 + Math.random() * 40) : Math.round(Math.random() * 20),
-      humidity: Math.round(50 + Math.random() * 30),
-      windSpeed: Math.round(5 + Math.random() * 15),
+      tempHigh: baseHigh + variation,
+      tempLow: baseLow + variation,
+      condition: isTropical ? "Partly Cloudy" : "Clear",
+      icon: "sun",
+      precipitation: Math.round(Math.random() * 30),
+      humidity: isTropical ? 75 : 55,
+      windSpeed: Math.round(10 + Math.random() * 10),
     };
   });
 }
@@ -1128,7 +1195,7 @@ export async function registerRoutes(
       
       // Generate all data in parallel (no flights or hotels - focus on attractions only)
       const [weather, currency, videos, itineraryData] = await Promise.all([
-        Promise.resolve(generateMockWeather(preferences.destination, preferences.startDate)),
+        fetchRealWeather(preferences.destination, preferences.startDate),
         Promise.resolve(generateMockCurrency(preferences.destination)),
         Promise.resolve(generateMockVideos(preferences.destination)),
         generateItinerary(preferences),
@@ -1169,9 +1236,10 @@ export async function registerRoutes(
   app.get("/api/weather/:city", async (req, res) => {
     try {
       const { city } = req.params;
-      const weather = generateMockWeather(city, new Date().toISOString());
+      const weather = await fetchRealWeather(city, new Date().toISOString());
       res.json(weather);
     } catch (error) {
+      console.error("Weather fetch error:", error);
       res.status(500).json({ error: "Failed to fetch weather" });
     }
   });
