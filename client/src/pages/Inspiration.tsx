@@ -20,6 +20,7 @@ import {
   Plane,
   Star,
   Users,
+  Video,
 } from "lucide-react";
 import { type YouTubeVideo, popularDestinations } from "@shared/schema";
 import { setVideoRedirectContext } from "@/components/ReturnBanner";
@@ -278,6 +279,37 @@ export function Inspiration() {
           {t("inspiration.watchCurated")}
         </p>
       </div>
+
+      {/* Platform Demo Section */}
+      <section className="mb-12">
+        <div className="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 className="font-serif text-2xl font-bold flex items-center gap-2">
+              <Video className="h-6 w-6 text-primary" />
+              {t("inspiration.infrastructureDemo") || "Infrastructure Demo"}
+            </h2>
+            <p className="text-muted-foreground mt-1">
+              {t("inspiration.seePlatformInAction") || "See the platform in action"}
+            </p>
+          </div>
+          <Badge variant="outline" className="hidden sm:flex">
+            Demo Video
+          </Badge>
+        </div>
+        <Card className="overflow-hidden" data-testid="infrastructure-demo-video">
+          <CardContent className="p-0">
+            <video
+              controls
+              className="w-full aspect-video"
+              poster="/videos/infrastructure-demo-poster.jpg"
+              data-testid="video-infrastructure-demo"
+            >
+              <source src="/videos/infrastructure-demo.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </CardContent>
+        </Card>
+      </section>
 
       {/* Featured Videos Section - Large and Prominent */}
       <section className="mb-12">

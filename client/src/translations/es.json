@@ -150,7 +150,9 @@
     "featuredVideos": "Videos Destacados de Puerto Rico",
     "handPicked": "Contenido seleccionado de los mejores creadores de viajes",
     "videoGuide": "Guia de Videos de Puerto Rico",
-    "featured": "Destacado"
+    "featured": "Destacado",
+    "infrastructureDemo": "Demo de Infraestructura",
+    "seePlatformInAction": "Mira la plataforma en accion"
   },
   "homeSaas": {
     "badge": "Infraestructura de Experiencias con IA",
