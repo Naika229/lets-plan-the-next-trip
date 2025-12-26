@@ -1,68 +1,148 @@
 # Partner Onboarding Guide
 
-This document outlines the onboarding process for new partners joining the platform.
+Welcome to the platform. This guide walks partners through setup, configuration, and activation. It is designed to be simple, clear, and ready for real-world use across travel, events, education, and community organizations.
 
 ---
 
-## Overview
+## Getting Started
 
-Partners can self-register and begin using the platform immediately after approval. The onboarding process is designed to be quick, guided, and customizable.
+### 1. Partner Account Setup
+Each partner receives:
+- A unique partner environment
+- Access to configuration settings
+- Ability to create groups and experiences
 
----
-
-## Onboarding Steps
-
-### 1. Registration
-- Visit the partner registration page
-- Provide organization details
-- Submit for approval
-
-### 2. Approval
-- Admin reviews registration
-- Partner receives approval notification
-- Access granted to partner dashboard
-
-### 3. Configuration
-- Set up branding (logo, colors, typography)
-- Configure subdomain
-- Customize partner profile
-
-### 4. Group Setup
-- Create first group
-- Invite team members
-- Set up roles and permissions
-
-### 5. Experience Creation
-- Build first experience or itinerary
-- Add custom stops and activities
-- Preview and publish
+Partners can begin immediately without custom engineering.
 
 ---
 
-## Partner Dashboard
+## Partner Configuration
 
-After onboarding, partners have access to:
+### 2. Configure Your Partner Profile
+Partners can customize:
+- Organization name
+- Logo and branding
+- Default language (English/Spanish)
+- Contact information
+- Experience categories
 
-- Analytics overview
-- QR code management
-- Group and experience management
-- Branding customization
-- Team member management
-
----
-
-## Support
-
-For onboarding assistance:
-
-**support@yourdomain.com**
-
-See `SUPPORT.md` for response expectations.
+These settings automatically apply across all partner routes.
 
 ---
 
-## Additional Resources
+## Group Creation & Management
 
-- `docs/partner-guide.md` - Detailed partner documentation
-- `docs/admin-guide.md` - Admin documentation
-- `ROADMAP.md` - Upcoming features
+### 3. Create Your First Group
+Partners can create groups for:
+- Trips
+- Events
+- Programs
+- Classes
+- Community activities
+
+Steps:
+1. Navigate to **Groups**
+2. Select **Create Group**
+3. Add group details (name, dates, description)
+4. Save and share with participants
+
+Groups are multi-tenant and isolated per partner.
+
+---
+
+## Experiences & Invitations
+
+### 4. Add Experiences to a Group
+Experiences can include:
+- Activities
+- Tours
+- Sessions
+- Workshops
+- Events
+
+To add an experience:
+1. Open a group
+2. Select **Add Experience**
+3. Enter details
+4. Invite participants
+
+Participants receive a link to join and collaborate.
+
+---
+
+## Multi-Language Support
+
+### 5. Enable Bilingual Mode
+The platform supports:
+- English
+- Spanish
+
+Partners can:
+- Set a default language
+- Override translations for partner-specific terms
+- Add custom translation keys (optional)
+
+All UI elements automatically adapt.
+
+---
+
+## Integrations (Preview)
+
+### 6. API & Webhooks
+Partners can integrate with:
+- CRM systems
+- Booking platforms
+- Notification systems
+- Internal tools
+
+Available endpoints include:
+- Partner configuration
+- Group creation
+- Itinerary retrieval
+- Experience invitations
+
+Webhook events include:
+- Group created
+- Experience added
+- Participant joined
+
+Full API documentation is provided during activation.
+
+---
+
+## Analytics (Roadmap)
+
+### 7. Partner Dashboard (Coming Soon)
+Partners will gain access to:
+- Group activity insights
+- Experience engagement metrics
+- Participant analytics
+- Conversion tracking
+
+This feature is currently in development.
+
+---
+
+## Support & Troubleshooting
+
+### 8. Support Channels
+- General support: **support@yourdomain.com**
+- Technical support: **engineering@yourdomain.com**
+- Security issues: **security@yourdomain.com**
+
+### 9. Common Questions
+- "How do I add more languages?"  
+  Use the translation key system.
+
+- "Can I customize the experience categories?"  
+  Yes, via partner configuration.
+
+- "Can I integrate with my CRM?"  
+  Yes, via API + webhooks (preview).
+
+---
+
+## Notes
+
+This onboarding guide evolves as new features are released.  
+For advanced integrations or enterprise onboarding, additional documentation is available upon request.
