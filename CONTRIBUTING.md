@@ -54,62 +54,46 @@ npm run check
 ```
 
 ### 5. Submit a pull request  
-Open a PR against the `main` branch with a clear description of changes.
+Include:
+
+- Summary of changes  
+- Screenshots (if UI-related)  
+- Any relevant context  
+- Reference to related issues  
 
 ---
 
 ## Code Standards
 
-### General
-- Follow existing code patterns and conventions
-- Use TypeScript for type safety
-- Keep functions focused and modular
-- Avoid unnecessary dependencies
+### Style  
+- Follow ESLint rules  
+- Use consistent naming conventions  
+- Keep components modular and reusable  
 
-### Frontend
-- Use existing Shadcn components
-- Follow the design guidelines in `design_guidelines.md`
-- Add `data-testid` attributes to interactive elements
-- Support both light and dark themes
+### Testing  
+- Include tests for new features where applicable  
+- Ensure existing tests pass  
 
-### Backend
-- Use the storage interface for data operations
-- Validate inputs with Zod schemas
-- Keep routes thin and focused
+### Documentation  
+- Update `/docs` when adding new features  
+- Update `CHANGELOG.md` via automated scripts  
 
 ---
 
-## Testing
+## Security
 
-- Test your changes locally before submitting
-- Ensure existing tests pass
-- Add tests for new features when appropriate
-
----
-
-## Documentation
-
-- Update relevant documentation for new features
-- Keep comments minimal and meaningful
-- Document API changes in the appropriate docs
+Do not submit security vulnerabilities publicly.  
+Use the process described in `SECURITY.md`.
 
 ---
 
-## Review Process
+## Code of Conduct
 
-1. All PRs require at least one review
-2. Address feedback promptly
-3. Keep discussions constructive
-4. Squash commits before merging when appropriate
+All contributors must follow the standards outlined in `CODE_OF_CONDUCT.md`.
 
 ---
 
-## Questions
+## Notes
 
-For questions about contributing, reach out via:
-
-**engineering@yourdomain.com**
-
----
-
-Thank you for helping improve the platform.
+These guidelines evolve as the platform grows.  
+Thank you for helping improve the system.
