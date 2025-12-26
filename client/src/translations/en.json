@@ -1,5 +1,34 @@
 {
   "sharedJourneyDemoButton": "Try the Shared Journey Demo",
+  "demo": {
+    "badge": "Interactive Demo",
+    "hero": {
+      "title": "Explore a live example experience",
+      "subtitle": "See how organizations use our synchronized, bilingual experience engine to guide guests, travelers, attendees, students, and visitors."
+    },
+    "partnersSection": {
+      "title": "See It In Action",
+      "subtitle": "Explore live partner experiences powered by our platform"
+    },
+    "partners": {
+      "otero": "Boutique hospitality experience",
+      "tweed": "Regional airport services",
+      "santaisabel": "Municipal tourism board"
+    },
+    "visitExperience": "Visit Experience",
+    "cta": {
+      "title": "What this demo includes",
+      "subtitle": "Try the trip planner yourself and see how it works",
+      "button": "Open Live Demo",
+      "partnerButton": "Become a Partner"
+    },
+    "features": {
+      "sync": "Shared journeys with real-time sync",
+      "ai": "AI-powered itinerary suggestions",
+      "bilingual": "Bilingual content in English and Spanish",
+      "weather": "Live weather integration"
+    }
+  },
   "brand": {
     "name": "Plan The Next Trip",
     "tagline": "AI-Powered Trip Planning",

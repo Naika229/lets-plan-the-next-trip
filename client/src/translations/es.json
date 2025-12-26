@@ -1,5 +1,34 @@
 {
   "sharedJourneyDemoButton": "Probar la Demo de Viaje Compartido",
+  "demo": {
+    "badge": "Demo Interactivo",
+    "hero": {
+      "title": "Explora una experiencia de ejemplo en vivo",
+      "subtitle": "Descubre como las organizaciones usan nuestro motor de experiencias sincronizado y bilingue para guiar a huespedes, viajeros, asistentes, estudiantes y visitantes."
+    },
+    "partnersSection": {
+      "title": "Velo en Accion",
+      "subtitle": "Explora experiencias de socios en vivo impulsadas por nuestra plataforma"
+    },
+    "partners": {
+      "otero": "Experiencia de hospitalidad boutique",
+      "tweed": "Servicios de aeropuerto regional",
+      "santaisabel": "Junta de turismo municipal"
+    },
+    "visitExperience": "Visitar Experiencia",
+    "cta": {
+      "title": "Que incluye este demo",
+      "subtitle": "Prueba el planificador de viajes tu mismo y ve como funciona",
+      "button": "Abrir Demo en Vivo",
+      "partnerButton": "Convertirse en Socio"
+    },
+    "features": {
+      "sync": "Viajes compartidos con sincronizacion en tiempo real",
+      "ai": "Sugerencias de itinerario con IA",
+      "bilingual": "Contenido bilingue en ingles y espanol",
+      "weather": "Integracion de clima en vivo"
+    }
+  },
   "brand": {
     "name": "Planifica el Proximo Viaje",
     "tagline": "Planificacion de Viajes con IA",
