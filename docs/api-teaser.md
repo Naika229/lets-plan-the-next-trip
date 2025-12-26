@@ -1,52 +1,146 @@
-# API Teaser (Preview)
+# API Teaser
 
-The API is designed for partners, organizations, and integrations across travel, events, and education.  
-Full documentation is available for buyers and brokers.
+This document provides a preview of the platform's API structure.  
+It is designed to show buyers, partners, and engineers how integrations will work as the backend expands.
 
-## REST Endpoint Preview
+The API is intentionally lightweight at this stage, focusing on predictable patterns, clean responses, and multi-tenant compatibility.
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/partner` | Get partner configuration |
-| POST | `/api/plan` | Generate AI itinerary |
-| GET | `/api/groups/:groupId` | Group details |
-| POST | `/api/experiences` | Create experience |
-| GET | `/api/analytics/:partnerId` | Partner analytics |
-
-## Authentication
-
-```
-Authorization: Bearer <api_token>
-Content-Type: application/json
-```
-
-## Rate Limits
-
-| Tier | Requests | Window |
-|------|----------|--------|
-| Free | 100 | 15 min |
-| Pro | 500 | 15 min |
-| Enterprise | Unlimited | - |
-
-## Coming Soon
-
-- Webhook integrations
-- Bulk import/export
-- Custom event triggers
-- Partner SDK
+---
 
 ## Design Principles
-- Multi-tenant
-- Modular
-- Extensible
-- Integration-ready
-- Secure and predictable
 
-## Use Cases
-- Partner onboarding
-- Group automation
-- Experience invitations
-- Translation sync
-- Webhook-based event triggers
+- RESTful structure  
+- Predictable, consistent endpoints  
+- Multi-tenant aware  
+- Clear request/response patterns  
+- Expandable without breaking changes  
+- Ready for authentication and rate limiting  
 
-Contact sales for full API access and documentation.
+---
+
+## Base URL (Preview)
+
+```
+https://api.yourdomain.com/v1
+```
+
+All endpoints live under this root.
+
+---
+
+## Partner Endpoints
+
+```
+GET    /partners
+GET    /partners/:partnerId
+POST   /partners
+PATCH  /partners/:partnerId
+DELETE /partners/:partnerId
+```
+
+---
+
+## Group Endpoints
+
+```
+GET    /groups
+GET    /groups/:groupId
+POST   /groups
+PATCH  /groups/:groupId
+DELETE /groups/:groupId
+```
+
+---
+
+## Experience Endpoints
+
+```
+GET    /experiences
+GET    /experiences/:experienceId
+POST   /experiences
+PATCH  /experiences/:experienceId
+DELETE /experiences/:experienceId
+```
+
+---
+
+## Response Format
+
+All responses follow a consistent structure:
+
+```json
+{
+  "success": true,
+  "data": { ... },
+  "meta": {
+    "timestamp": "2025-01-01T00:00:00Z",
+    "version": "v1"
+  }
+}
+```
+
+---
+
+## Error Format
+
+```json
+{
+  "success": false,
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Resource not found"
+  }
+}
+```
+
+---
+
+## Authentication (Preview)
+
+```
+Authorization: Bearer <token>
+```
+
+Authentication will support:
+
+- API keys for partners  
+- OAuth 2.0 for user flows  
+- SSO integration (roadmap)  
+
+---
+
+## Rate Limiting (Preview)
+
+| Tier       | Requests/min |
+|------------|--------------|
+| Starter    | 60           |
+| Pro        | 300          |
+| Enterprise | 1000         |
+
+---
+
+## Webhooks (Preview)
+
+Events available:
+
+- `partner.created`  
+- `partner.updated`  
+- `group.created`  
+- `group.updated`  
+- `experience.created`  
+- `experience.updated`  
+
+See `integrations.md` for webhook details.
+
+---
+
+## Summary
+
+This API preview demonstrates:
+
+- Clean, RESTful design  
+- Multi-tenant compatibility  
+- Predictable patterns  
+- Expandable structure  
+
+Full API documentation will be available as the backend matures.
