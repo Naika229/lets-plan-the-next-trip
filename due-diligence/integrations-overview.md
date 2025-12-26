@@ -14,25 +14,49 @@ The platform includes a lightweight, modular API designed for partner automation
 https://<your-domain>/api/v1
 ```
 
-### Authentication
+### Available Endpoints
 
-All API requests require authentication via bearer token:
+#### Partner Endpoints
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/partner` | Retrieve partner configuration |
+| PUT | `/partner` | Update partner settings |
+| GET | `/partner/translations` | Retrieve translation keys |
+| PUT | `/partner/translations` | Update or override translation keys |
+
+#### Group Endpoints
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/groups` | Create a new group |
+| GET | `/groups/:groupId` | Retrieve group details |
+| PUT | `/groups/:groupId` | Update group information |
+| GET | `/groups` | List all groups for a partner |
+
+#### Experience Endpoints
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/groups/:groupId/experiences` | Add an experience to a group |
+| GET | `/experiences/:experienceId` | Retrieve experience details |
+| PUT | `/experiences/:experienceId` | Update experience information |
+
+---
+
+## Authentication
+
+The API uses a simple, partner-scoped authentication model.
+
+### API Key (Preview)
+
+Partners receive:
+- A unique API key
+- Scoped access to their own data only
+- No cross-partner access
+
+### Example Header
 
 ```
 Authorization: Bearer <partner_api_token>
 ```
-
-### Available Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/partners/:id` | Retrieve partner details |
-| GET | `/groups` | List groups for authenticated partner |
-| POST | `/groups` | Create a new group |
-| GET | `/groups/:groupId` | Get group details |
-| POST | `/groups/:groupId/experiences` | Add experience to group |
-| GET | `/experiences/:experienceId` | Get experience details |
-| POST | `/invitations` | Send group invitation |
 
 ---
 
