@@ -1,0 +1,98 @@
+
+### **Q: What languages are supported?**
+English + Spanish, with a translation-first architecture that supports easy expansion.
+
+---
+
+## 🔌 Integrations
+
+### **Q: What integrations exist today?**
+- REST API (preview)  
+- Webhook events (preview)  
+
+### **Q: What integrations are planned?**
+- Calendar sync  
+- CRM integrations  
+- Payment gateways  
+- Enterprise authentication (SSO, SCIM)  
+
+---
+
+## 🛠 Engineering & Infrastructure
+
+### **Q: What tools and processes support engineering quality?**
+- CI pipeline  
+- Automated audits  
+- Semantic versioning  
+- Release automation  
+- Changelog generation  
+- Documentation-first development  
+
+### **Q: How is documentation maintained?**
+All documentation lives in a structured `docs/` and `due-diligence/` folder system with clear ownership and update patterns.
+
+---
+
+## 🔐 Security & Governance
+
+### **Q: What governance files are included?**
+- SECURITY.md  
+- SUPPORT.md  
+- CODE_OF_CONDUCT.md  
+- CONTRIBUTING.md  
+
+### **Q: How is security handled?**
+- HTTPS-only communication  
+- Webhook signing (roadmap)  
+- Authentication expansion planned  
+
+---
+
+## 📈 Market & Monetization
+
+### **Q: What markets does the platform serve?**
+Travel, events, education, corporate, community, hospitality — any group-based experience.
+
+### **Q: What is the monetization model?**
+- Partner licensing  
+- Group-based pricing  
+- Marketplace revenue (future)  
+- Enterprise add-ons  
+
+---
+
+## 🧮 Financial & Strategic Value
+
+### **Q: What drives valuation?**
+- Multi-tenant architecture  
+- Multi-language UX  
+- Modular, scalable design  
+- Integration-ready backend  
+- Documentation maturity  
+- Multi-vertical applicability  
+
+### **Q: What is the rebuild cost?**
+Typically 12–24 months of engineering for a buyer to replicate the architecture, UX, and documentation.
+
+---
+
+## 🚀 Roadmap & Future Potential
+
+### **Q: What’s next for the platform?**
+- Full backend implementation  
+- Calendar, CRM, and payment integrations  
+- Enterprise features  
+- Marketplace ecosystem  
+- Vertical expansion  
+
+---
+
+## 🧭 Summary
+
+This FAQ provides buyers with:
+- Clear answers  
+- Strong positioning  
+- Reduced friction  
+- High confidence in the platform’s maturity  
+
+It supports a smooth, efficient acquisition process.
