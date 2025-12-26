@@ -1,119 +1,74 @@
 # Security Policy
 
-This document outlines the security expectations, responsible disclosure process, and guidelines for reporting vulnerabilities in the platform. It is designed to provide clarity for partners, researchers, and technical evaluators.
-
----
-
-## Supported Versions
-
-The platform follows semantic versioning and maintains security support for:
-
-- **Latest major version** — fully supported  
-- **Previous major version** — critical fixes only  
-- **Older versions** — unsupported  
-
-Security patches are released as needed and included in the automated release workflow.
+We take the security of our platform and our users seriously.  
+This document outlines our responsible disclosure process and expectations.
 
 ---
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, please follow responsible disclosure practices:
+If you believe you have found a security vulnerability, please report it responsibly.
 
-1. **Do not publicly disclose the issue.**
-2. Provide a clear description of the vulnerability.
-3. Include steps to reproduce, if possible.
-4. Include any relevant logs, screenshots, or payloads.
-5. Submit your report privately via the designated contact channel.
+Email: **security@yourdomain.com**
 
-We will acknowledge receipt within **72 hours** and provide a status update within **7 days**.
+Include as much detail as possible:
+- Description of the issue  
+- Steps to reproduce  
+- Potential impact  
+- Any proof-of-concept code or screenshots  
+
+We will acknowledge receipt within 72 hours.
 
 ---
 
 ## Responsible Disclosure Guidelines
 
-We ask that researchers:
+To protect our users and partners, we request that you:
 
-- Act in good faith and avoid exploiting vulnerabilities.
-- Avoid accessing, modifying, or deleting data.
-- Avoid actions that degrade system performance.
-- Avoid automated scanning that may disrupt service.
-- Respect rate limits and partner environments.
+- Do not publicly disclose the vulnerability before we have addressed it  
+- Avoid accessing or modifying user data  
+- Avoid actions that could degrade service availability  
+- Provide us reasonable time to investigate and remediate  
 
-In return, we commit to:
-
-- Treating all reports seriously.
-- Not pursuing legal action for good-faith research.
-- Providing credit (optional) for validated findings.
-- Prioritizing fixes based on severity.
+We appreciate your cooperation and professionalism.
 
 ---
 
-## Security Practices
+## Security Commitments
 
-The platform incorporates the following security measures:
+We commit to:
 
-### Code Quality & Audits
-- Automated linting and code checks  
-- Pre-commit hooks  
-- CI-based audits  
-- Lighthouse and bundle analysis  
-
-### Dependency Management
-- Automated dependency updates  
-- Vulnerability scanning  
-- Version pinning  
-
-### Architecture & Data Handling
-- Modular, isolated components  
-- No direct user-generated content storage  
-- No sensitive data stored client-side  
-- API endpoints designed with least-privilege principles  
-
-### Operational Security
-- Release automation  
-- Changelog tracking  
-- Versioned deployments  
+- Investigating all reports promptly  
+- Communicating transparently with reporters  
+- Prioritizing fixes based on severity  
+- Issuing patches and updates as needed  
+- Crediting researchers when appropriate  
 
 ---
 
-## Testing & Verification
+## Scope
 
-Security testing includes:
+This policy applies to:
 
-- Static code analysis  
-- Dependency vulnerability scans  
-- Route and component audits  
-- Manual review of critical flows  
-- Automated CI checks  
-
-Additional penetration testing can be arranged for enterprise buyers.
+- Web application  
+- API endpoints  
+- Authentication flows  
+- Multi-tenant partner environments  
+- Data handling and storage  
 
 ---
 
-## Legal
+## Exclusions
 
-By reporting a vulnerability, you agree to:
+The following are out of scope:
 
-- Follow responsible disclosure  
-- Avoid malicious exploitation  
-- Avoid accessing partner or user data  
-
-We agree to:
-
-- Respond promptly  
-- Fix validated issues  
-- Maintain transparency in security practices  
+- Social engineering  
+- Physical security  
+- Third-party services not controlled by us  
+- Denial-of-service attacks  
 
 ---
 
-## Contact
+## Thank You
 
-For private security reports, please use:
-
-**security@yourdomain.com**  
-(Replace with your preferred secure contact channel.)
-
----
-
-This policy evolves as the platform grows and new features are introduced.
+We value the security community and appreciate your efforts to keep our platform safe.
