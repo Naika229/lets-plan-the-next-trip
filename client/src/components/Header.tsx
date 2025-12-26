@@ -309,20 +309,6 @@ export function Header() {
                 </NavigationMenuLink>
               </NavigationMenuItem>
 
-              <NavigationMenuItem>
-                <NavigationMenuLink asChild>
-                  <Link
-                    href="/demo"
-                    className={cn(
-                      "group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover-elevate focus:outline-none disabled:pointer-events-none disabled:opacity-50",
-                      location === "/demo" && "bg-accent"
-                    )}
-                    data-testid="nav-demo"
-                  >
-                    {t("nav.demo")}
-                  </Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
 
@@ -492,14 +478,6 @@ export function Header() {
                   data-testid="mobile-nav-pricing"
                 >
                   {t("nav.pricing")}
-                </Link>
-                <Link 
-                  href="/demo" 
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-2 text-sm font-medium hover-elevate rounded-md px-2"
-                  data-testid="mobile-nav-demo"
-                >
-                  {t("nav.demo")}
                 </Link>
               </div>
 

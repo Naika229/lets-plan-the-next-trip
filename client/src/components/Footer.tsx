@@ -24,7 +24,6 @@ export function Footer() {
     { label: t("footer.solutions"), href: "/solutions" },
     { label: t("footer.partners"), href: "/partners" },
     { label: t("footer.pricing"), href: "/pricing" },
-    { label: t("footer.demo"), href: "/demo" },
     { label: t("footer.example"), href: "/example-experience" },
   ];
 
