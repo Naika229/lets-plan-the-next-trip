@@ -3,7 +3,10 @@ import puppeteer from "puppeteer";
 import fs from "fs";
 
 (async () => {
-  const browser = await puppeteer.launch({ headless: true });
+  const browser = await puppeteer.launch({ 
+    headless: true,
+    args: ["--no-sandbox", "--disable-setuid-sandbox"]
+  });
   const url = "http://localhost:5000";
 
   const { lhr } = await lighthouse(url, {
