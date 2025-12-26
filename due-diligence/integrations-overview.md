@@ -60,30 +60,44 @@ Authorization: Bearer <partner_api_token>
 
 ---
 
-## Webhook Events
+## Webhooks
 
-The platform supports outbound webhooks for real-time event notifications.
+Webhooks allow partners to receive real-time notifications when key events occur.
 
-### Supported Events
+### Webhook Events (Preview)
 
-| Event | Trigger |
-|-------|---------|
-| `group.created` | New group created |
-| `group.updated` | Group details modified |
-| `experience.added` | Experience added to group |
-| `invitation.sent` | Invitation sent to participant |
-| `participant.joined` | Participant accepts invitation |
+#### Group Events
+| Event | Description |
+|-------|-------------|
+| `group.created` | A new group has been created |
+| `group.updated` | Group details have been updated |
 
-### Webhook Payload Format
+#### Experience Events
+| Event | Description |
+|-------|-------------|
+| `experience.added` | A new experience was added to a group |
+| `experience.updated` | Experience details were updated |
+
+#### Participant Events
+| Event | Description |
+|-------|-------------|
+| `participant.joined` | A participant joined a group |
+| `participant.responded` | A participant responded to an experience |
+
+---
+
+## Example Webhook Payloads
+
+### group.created
 
 ```json
 {
   "event": "group.created",
-  "timestamp": "2025-01-15T10:30:00Z",
+  "timestamp": "2025-01-01T12:00:00Z",
   "data": {
-    "groupId": "grp_abc123",
-    "partnerId": "ptn_xyz789",
-    "name": "Summer Adventure 2025"
+    "groupId": "grp_123",
+    "name": "Spring Trip",
+    "partnerId": "prt_001"
   }
 }
 ```
