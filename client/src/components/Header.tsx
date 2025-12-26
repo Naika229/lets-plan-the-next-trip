@@ -425,7 +425,7 @@ export function Header() {
                       key={item.href}
                       href={item.href} 
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center gap-2 py-2 text-sm hover-elevate rounded-md px-2"
+                      className="flex items-center gap-2 py-2 text-sm rounded-md px-2 active:bg-accent"
                       data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                     >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
@@ -443,7 +443,7 @@ export function Header() {
                       key={item.href}
                       href={item.href} 
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center gap-2 py-2 text-sm hover-elevate rounded-md px-2"
+                      className="flex items-center gap-2 py-2 text-sm rounded-md px-2 active:bg-accent"
                       data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                     >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
@@ -461,7 +461,7 @@ export function Header() {
                       key={item.href}
                       href={item.href} 
                       onClick={() => setMobileMenuOpen(false)}
-                      className="py-2 text-sm hover-elevate rounded-md px-2 block"
+                      className="py-2 text-sm rounded-md px-2 block active:bg-accent"
                       data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                     >
                       {item.label}
@@ -474,7 +474,7 @@ export function Header() {
                 <Link 
                   href="/pricing" 
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-2 text-sm font-medium hover-elevate rounded-md px-2"
+                  className="py-2 text-sm font-medium rounded-md px-2 active:bg-accent"
                   data-testid="mobile-nav-pricing"
                 >
                   {t("nav.pricing")}
