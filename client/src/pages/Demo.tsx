@@ -33,7 +33,7 @@ export function Demo() {
           
           <Button asChild size="lg" data-testid="button-hero-cta">
             <Link href="/plan">
-              {t("demo.hero.cta")}
+              {t("sharedJourneyDemoButton")}
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>
