@@ -233,6 +233,8 @@ function Router() {
       </Route>
       <Route path="/flyer/otero" component={OteroFlyer} />
       <Route path="/flyer/tweed" component={TweedFlyer} />
+      <Route path="/p/:partnerName" component={PartnerPage} />
+      <Route path="/p/:partnerName/:rest*" component={PartnerPage} />
       <Route path="/partner/:partnerName" component={PartnerPage} />
       <Route path="/partner/:partnerName/:rest*" component={PartnerPage} />
       <Route component={NotFound} />
