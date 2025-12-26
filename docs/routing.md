@@ -113,10 +113,12 @@ Standard error boundaries:
 
 ## Summary
 
-The routing system is designed to be:
+The routing system is:
 
-- Multi‑tenant  
-- Hierarchical  
-- Translation‑aware  
+- Clean  
 - Predictable  
+- Multi‑tenant  
 - Scalable  
+- Translation‑ready  
+
+It supports current features and future expansion into dashboards, marketplaces, and enterprise integrations.  
