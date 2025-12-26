@@ -318,11 +318,11 @@ export function Header() {
               size="sm" 
               variant="outline"
               className="hidden sm:flex"
-              data-testid="button-example-experience"
+              data-testid="button-try-demo"
             >
-              <Link href="/example-experience">
+              <Link href="/demo">
                 <Plane className="h-4 w-4 mr-1" />
-                {t("nav.exampleExperience")}
+                {t("sharedJourneyDemoButton")}
               </Link>
             </Button>
             <Button 
@@ -403,12 +403,12 @@ export function Header() {
                 </Button>
                 <Button asChild variant="outline" className="w-full">
                   <Link 
-                    href="/example-experience" 
+                    href="/demo" 
                     onClick={() => setMobileMenuOpen(false)}
-                    data-testid="mobile-nav-example-experience"
+                    data-testid="mobile-nav-try-demo"
                   >
                     <Plane className="h-4 w-4 mr-1" />
-                    {t("nav.exampleExperience")}
+                    {t("sharedJourneyDemoButton")}
                   </Link>
                 </Button>
               </div>
