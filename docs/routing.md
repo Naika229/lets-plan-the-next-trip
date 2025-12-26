@@ -73,13 +73,40 @@ See `integrations.md` for full API documentation.
 
 ---
 
-## Localization
+## Locale Handling
 
-All routes support language prefixes:
+Locale is determined by:
+
+- User preference  
+- Partner settings  
+- Browser defaults  
+
+Locale is **not** included in the URL.  
+All text is handled through translation keys.
+
+---
+
+## Authentication (Preview)
 
 ```
-/en/partner/:partnerId
-/es/partner/:partnerId
+/login
+/logout
+/signup
+/forgot-password
+```
+
+These will integrate with partner‑level SSO in future releases.
+
+---
+
+## Error Routes
+
+Standard error boundaries:
+
+```
+/404 — Not found
+/500 — Server error
+/403 — Forbidden
 ```
 
 ---
