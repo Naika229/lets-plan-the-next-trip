@@ -1,0 +1,58 @@
+name: Site Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npx eslint . --ext .js,.jsx --format stylish > lint-output.txt || true
+
+      - name: Generate route map
+        run: node scripts/route-map.js > route-map.txt
+
+      - name: Build application
+        run: npm run build
+
+      - name: Start server
+        run: npm start &
+        env:
+          NODE_ENV: production
+
+      - name: Wait for server
+        run: sleep 5
+
+      - name: Run Lighthouse audit
+        run: node scripts/lighthouse-audit.js
+
+      - name: Generate HTML report
+        run: node scripts/generate-html-report.js
+
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-report
+          path: |
+            audit-report.html
+            lighthouse-report.json
+            lint-output.txt
+            route-map.txt
