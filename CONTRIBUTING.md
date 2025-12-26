@@ -39,8 +39,16 @@ fix(routes): resolve navigation error on mobile
 docs(readme): update installation instructions
 ```
 
-### 4. Run pre-commit checks  
-Ensure all linting and formatting passes before committing:
+This ensures automated changelog generation works correctly.
+
+### 4. Run all checks before committing  
+The following run automatically via pre-commit hooks:
+
+- ESLint auto-fix  
+- Code formatting  
+- Basic static analysis  
+
+You may also run manually:
 ```bash
 npm run check
 ```
