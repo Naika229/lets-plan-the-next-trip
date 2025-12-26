@@ -55,57 +55,88 @@ Planned events include:
 }
 ```
 
----
-
-## Calendar Sync (Roadmap)
-
-Planned calendar integrations:
-
-- Google Calendar  
-- Outlook Calendar  
-- Apple Calendar  
-
-Experiences and group events will sync automatically.
+Partners can configure webhook URLs at the tenant level.
 
 ---
 
-## CRM Integration (Roadmap)
+## Calendar Integrations (Roadmap)
 
-Planned CRM integrations:
+### Phase 1 (Preview)
+- One-way sync to Google Calendar  
+- ICS export for partners and groups  
+
+### Phase 2 (Roadmap)
+- Two-way sync  
+- Availability management  
+- Calendar-based experience planning  
+
+---
+
+## CRM Integrations (Roadmap)
+
+Future CRM integrations may include:
 
 - HubSpot  
 - Salesforce  
-- Custom webhook-based CRM sync  
+- Zoho  
+- Microsoft Dynamics  
+
+Use cases:
+
+- Sync partner contacts  
+- Sync group participants  
+- Sync experience engagement  
 
 ---
 
-## Email/SMS Notifications (Roadmap)
+## Payment Integrations (Roadmap)
 
-Planned notification integrations:
+Planned payment gateway support:
 
-- SendGrid  
-- Twilio  
-- Custom SMTP  
+- Stripe  
+- PayPal  
+- Square  
+
+Use cases:
+
+- Paid experiences  
+- Deposits  
+- Refund flows  
 
 ---
 
-## Enterprise Integrations (Roadmap)
+## Enterprise Integrations (Future)
 
-- SSO (SAML, OIDC)  
+Enterprise-level features may include:
+
+- SSO (SAML / OAuth)  
+- SCIM provisioning  
 - Audit logs  
-- Custom data exports  
-- Zapier/Make connectors  
+- Advanced permissions  
+
+---
+
+## Security Considerations
+
+All integrations follow:
+
+- Tenant-level isolation  
+- Secure token handling  
+- HTTPS-only communication  
+- Event signing for webhooks  
+- Rate limiting (future)  
 
 ---
 
 ## Summary
 
-The integration layer is designed to be:
+The platform is designed to integrate seamlessly with partner systems through:
 
-- Simple  
-- Predictable  
-- Multi-tenant  
-- Expandable  
-- Enterprise-ready  
+- REST APIs  
+- Webhooks  
+- Calendar sync  
+- CRM connections  
+- Payment gateways  
+- Enterprise authentication  
 
-Full integration documentation will be available as features are released.
+This integration layer ensures the platform can scale across industries and support complex partner ecosystems.
