@@ -146,10 +146,15 @@ export function HomeSaaS() {
           </p>
           
           <div className="mt-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-            <a href="#section-partner-showcase">
-              <Button size="lg" data-testid="button-explore-partners">
-                {t("homeSaas.explorePartners")}
+            <Link href="/demo">
+              <Button size="lg" data-testid="button-try-demo">
+                {t("sharedJourneyDemoButton")}
                 <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+            <a href="#section-partner-showcase">
+              <Button size="lg" variant="outline" data-testid="button-explore-partners">
+                {t("homeSaas.explorePartners")}
               </Button>
             </a>
             <a href="#section-how-it-works">
