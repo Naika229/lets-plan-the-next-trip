@@ -211,20 +211,20 @@ export function RouteOptimizer({
             </div>
           ) : result ? (
             <Tabs defaultValue="comparison" className="w-full">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="comparison" data-testid="tab-comparison">
+              <TabsList className="w-full flex overflow-x-auto">
+                <TabsTrigger value="comparison" className="flex-1 text-xs sm:text-sm whitespace-nowrap" data-testid="tab-comparison">
                   {t("ai.optimize.after")}
                 </TabsTrigger>
-                <TabsTrigger value="suggestions" data-testid="tab-suggestions">
+                <TabsTrigger value="suggestions" className="flex-1 text-xs sm:text-sm whitespace-nowrap" data-testid="tab-suggestions">
                   {t("ai.optimize.suggestions")} ({result.suggestedAdditions.length})
                 </TabsTrigger>
-                <TabsTrigger value="alternatives" data-testid="tab-alternatives">
+                <TabsTrigger value="alternatives" className="flex-1 text-xs sm:text-sm whitespace-nowrap" data-testid="tab-alternatives">
                   {t("ai.optimize.alternatives")} ({result.alternativeRoutes.length})
                 </TabsTrigger>
               </TabsList>
 
               <TabsContent value="comparison" className="mt-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Card>
                     <CardHeader className="py-3">
                       <CardTitle className="text-sm flex items-center gap-2">
