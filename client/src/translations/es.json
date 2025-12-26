@@ -472,39 +472,6 @@
       "button": "Abrir experiencia de ejemplo"
     }
   },
-  "demo": {
-    "hero": {
-      "title": "Mira la plataforma en accion",
-      "subtitle": "Explora un ejemplo en vivo de nuestro motor de experiencias sincronizadas, bilingues y multiinquilino.",
-      "cta": "Abrir experiencia de ejemplo"
-    },
-    "videoSection": {
-      "badge": "Demo de la Plataforma",
-      "title": "Mira la Plataforma en Accion",
-      "subtitle": "Descubre como nuestra infraestructura impulsa las experiencias de los socios"
-    },
-    "what": {
-      "title": "Lo que experimentaras",
-      "point1": "Viajes compartidos con sincronizacion en tiempo real",
-      "point2": "Agrega participantes al instante",
-      "point3": "Rutas e itinerarios curados",
-      "point4": "Acceso multidispositivo sin necesidad de app",
-      "point5": "Soporte bilingue (EN/ES)",
-      "point6": "Capacidades de marca blanca y multiinquilino"
-    },
-    "orgs": {
-      "title": "Disenado para organizaciones",
-      "point1": "Aeropuertos: guia a los viajeros por terminales y escalas",
-      "point2": "Hoteles: ofrece una experiencia de concierge digital",
-      "point3": "Eventos: coordina asistentes con horarios compartidos",
-      "point4": "Escuelas: apoya programas estudiantiles y excursiones",
-      "point5": "Ciudades: promueve rutas y negocios locales"
-    },
-    "cta": {
-      "title": "Abrir la demostracion en vivo",
-      "button": "Abrir experiencia de ejemplo"
-    }
-  },
   "platform": {
     "hero": {
       "title": "Una plataforma de experiencias multiinquilino impulsada por IA",

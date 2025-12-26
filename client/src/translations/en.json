@@ -472,39 +472,6 @@
       "button": "Open Example Experience"
     }
   },
-  "demo": {
-    "hero": {
-      "title": "See the platform in action",
-      "subtitle": "Explore a live example of our synchronized, bilingual, multi-tenant experience engine.",
-      "cta": "Open Example Experience"
-    },
-    "videoSection": {
-      "badge": "Platform Demo",
-      "title": "Watch the Platform in Action",
-      "subtitle": "See how our infrastructure powers partner experiences"
-    },
-    "what": {
-      "title": "What you'll experience",
-      "point1": "Shared journeys with real-time sync",
-      "point2": "Add participants instantly",
-      "point3": "Curated routes and itineraries",
-      "point4": "Multi-device access with no app required",
-      "point5": "Bilingual support (EN/ES)",
-      "point6": "White-label and multi-tenant capabilities"
-    },
-    "orgs": {
-      "title": "Built for organizations",
-      "point1": "Airports: guide travelers through terminals and layovers",
-      "point2": "Hotels: offer a digital concierge experience",
-      "point3": "Events: coordinate attendees with shared schedules",
-      "point4": "Schools: support student programs and field trips",
-      "point5": "Cities: promote local routes and businesses"
-    },
-    "cta": {
-      "title": "Open the live demo",
-      "button": "Open Example Experience"
-    }
-  },
   "platform": {
     "hero": {
       "title": "A multi-tenant, AI-powered experience platform",
