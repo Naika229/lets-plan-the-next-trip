@@ -1,35 +1,48 @@
 import fs from "fs";
 import path from "path";
 
-const ROOT = "./client/src";
+const ROOT = "./src";
 
-function scan(dir, prefix = "", isLast = true) {
+function buildTree(dir) {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
-  const filtered = entries.filter(e => 
-    e.isDirectory() || 
-    e.name.endsWith(".jsx") || 
-    e.name.endsWith(".js") || 
-    e.name.endsWith(".tsx") || 
-    e.name.endsWith(".ts")
-  );
 
-  filtered.forEach((entry, index) => {
+  return entries.map(entry => {
     const fullPath = path.join(dir, entry.name);
-    const isLastItem = index === filtered.length - 1;
-    const connector = isLastItem ? "└── " : "├── ";
-    const extension = isLastItem ? "    " : "│   ";
-
-    console.log(`${prefix}${connector}${entry.name}`);
 
     if (entry.isDirectory()) {
-      scan(fullPath, prefix + extension, isLastItem);
+      return {
+        name: entry.name + "/",
+        children: buildTree(fullPath)
+      };
+    }
+
+    if (entry.isFile() && (entry.name.endsWith(".js") || entry.name.endsWith(".jsx"))) {
+      return { name: entry.name };
+    }
+
+    return null;
+  }).filter(Boolean);
+}
+
+function printTree(nodes, prefix = "") {
+  nodes.forEach((node, index) => {
+    const isLast = index === nodes.length - 1;
+    const connector = isLast ? "└── " : "├── ";
+
+    console.log(prefix + connector + node.name);
+
+    if (node.children) {
+      const nextPrefix = prefix + (isLast ? "    " : "│   ");
+      printTree(node.children, nextPrefix);
     }
   });
 }
 
-console.log("🌳 ROUTE TREE");
-console.log("─────────────");
-console.log(ROOT);
-scan(ROOT);
-console.log("─────────────");
-console.log("Route tree complete.");
+console.log("🌲 ROUTE TREE DIAGRAM");
+console.log("----------------------");
+
+const tree = buildTree(ROOT);
+printTree(tree);
+
+console.log("----------------------");
+console.log("Route tree generated.");
