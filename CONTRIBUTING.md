@@ -1,99 +1,100 @@
 # Contributing Guidelines
 
-Thank you for your interest in contributing to the platform.  
-This document outlines the standards, workflows, and expectations for anyone contributing code, documentation, or feedback.
+Thank you for your interest in contributing to this project.  
+This document outlines the standards and expectations for contributions, whether internal or external.
 
 ---
 
-## Contribution Workflow
+## Contribution Philosophy
+
+This platform is designed to be modular, scalable, and maintainable.  
+All contributions should align with:
+
+- Clean architecture principles  
+- Consistent naming conventions  
+- Multi-tenant compatibility  
+- Bilingual UX support  
+- Documentation-first development  
+
+---
+
+## How to Contribute
 
 ### 1. Fork the repository  
-Create your own fork before making changes.
+Create your own copy of the repo to work from.
 
 ### 2. Create a feature branch  
-Use descriptive names such as:  
-`feat/partner-dashboard`  
-`fix/route-mapping-error`
+Use descriptive branch names, such as:  
+`feature/partner-dashboard`  
+`fix/translation-keys`  
+`docs/api-update`
 
-### 3. Follow Conventional Commits  
-All commits must follow the format:
+### 3. Make your changes  
+Follow the coding standards outlined below.
 
-```
-<type>(<scope>): <description>
-```
-
-**Types:**
-- `feat` — new feature
-- `fix` — bug fix
-- `docs` — documentation only
-- `style` — formatting, no code change
-- `refactor` — code change without fix or feature
-- `perf` — performance improvement
-- `test` — adding or updating tests
-- `chore` — maintenance tasks
-
-**Examples:**
-```
-feat(dashboard): add partner analytics widget
-fix(routes): resolve navigation error on mobile
-docs(readme): update installation instructions
-```
-
-This ensures automated changelog generation works correctly.
-
-### 4. Run all checks before committing  
-The following run automatically via pre-commit hooks:
-
-- ESLint auto-fix  
-- Code formatting  
-- Basic static analysis  
-
-You may also run manually:
-```bash
-npm run check
-```
+### 4. Write or update documentation  
+Every feature or fix must include documentation updates.
 
 ### 5. Submit a pull request  
 Include:
-
-- Summary of changes  
+- Clear description of the change  
 - Screenshots (if UI-related)  
-- Any relevant context  
-- Reference to related issues  
+- Steps to test  
+- Any relevant issue links  
 
 ---
 
-## Code Standards
+## Coding Standards
 
-### Style  
-- Follow ESLint rules  
-- Use consistent naming conventions  
-- Keep components modular and reusable  
+### JavaScript / React
+- Use functional components  
+- Prefer hooks over class components  
+- Keep components small and modular  
+- Use descriptive variable and function names  
+- Follow established folder structure  
 
-### Testing  
-- Include tests for new features where applicable  
+### Translations
+- All user-facing text must use translation keys  
+- Keys must follow the naming pattern:  
+  `section.feature.action.label`
+
+### Routing
+- Routes must support multi-tenant patterns  
+- Avoid hard-coded tenant values  
+
+---
+
+## Testing
+
+- Include tests for new features  
 - Ensure existing tests pass  
-
-### Documentation  
-- Update `/docs` when adding new features  
-- Update `CHANGELOG.md` via automated scripts  
+- Validate multi-tenant behavior  
+- Validate bilingual behavior  
 
 ---
 
-## Security
+## Documentation Requirements
 
-Do not submit security vulnerabilities publicly.  
-Use the process described in `SECURITY.md`.
+Every contribution must include updates to:
 
----
-
-## Code of Conduct
-
-All contributors must follow the standards outlined in `CODE_OF_CONDUCT.md`.
+- `docs/` (if architectural or system-level)  
+- `due-diligence/` (if buyer-facing)  
+- `partner-onboarding/` (if partner-facing)  
 
 ---
 
-## Notes
+## Code Review Process
 
-These guidelines evolve as the platform grows.  
-Thank you for helping improve the system.
+All pull requests will be reviewed for:
+
+- Code quality  
+- Architectural alignment  
+- Translation compliance  
+- Multi-tenant compatibility  
+- Documentation completeness  
+
+---
+
+## Thank You
+
+Your contributions help strengthen the platform and support partners, buyers, and organizations using it.
