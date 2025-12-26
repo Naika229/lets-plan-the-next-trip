@@ -95,17 +95,14 @@ All responses follow a consistent structure:
 
 ---
 
-## Authentication (Preview)
+## Authentication (Future)
 
-```
-Authorization: Bearer <token>
-```
+Planned authentication methods:
 
-Authentication will support:
-
-- API keys for partners  
-- OAuth 2.0 for user flows  
-- SSO integration (roadmap)  
+- API keys  
+- OAuth  
+- Partner-level tokens  
+- SSO integration  
 
 ---
 
@@ -149,11 +146,11 @@ See `integrations.md` for webhook details.
 
 ## Summary
 
-This API preview demonstrates:
+This API teaser demonstrates:
 
-- Clean, RESTful design  
-- Multi-tenant compatibility  
-- Predictable patterns  
-- Expandable structure  
+- Clean, scalable endpoint patterns  
+- Multi-tenant awareness  
+- Predictable request/response structures  
+- Integration readiness for partners and buyers  
 
-Full API documentation will be available as the backend matures.
+A full API specification will be released in a future version.
