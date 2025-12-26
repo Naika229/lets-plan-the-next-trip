@@ -312,6 +312,7 @@ export function Plan() {
 
   // Weather data
   const [weatherData, setWeatherData] = useState<WeatherDay[]>([]);
+  const [weatherCoords, setWeatherCoords] = useState<{ lat: number; lon: number } | null>(null);
   const [isLoadingWeather, setIsLoadingWeather] = useState(false);
 
   // Fetch weather data when trip plan exists
@@ -321,7 +322,11 @@ export function Plan() {
       fetch(`/api/weather/${encodeURIComponent(tripPlan.preferences.destination)}`)
         .then(res => res.json())
         .then(data => {
-          if (Array.isArray(data)) {
+          if (data.forecast && Array.isArray(data.forecast)) {
+            setWeatherData(data.forecast);
+            setWeatherCoords(data.coordinates || null);
+          } else if (Array.isArray(data)) {
+            // Fallback for old response format
             setWeatherData(data);
           }
         })
@@ -1484,7 +1489,7 @@ export function Plan() {
           {isLoadingWeather ? (
             <WeatherWidgetSkeleton />
           ) : weatherData.length > 0 ? (
-            <WeatherWidget weather={weatherData} destination={tripPlan.preferences.destination} />
+            <WeatherWidget weather={weatherData} destination={tripPlan.preferences.destination} coordinates={weatherCoords} />
           ) : null}
         </div>
 

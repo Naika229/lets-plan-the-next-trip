@@ -15,6 +15,7 @@ const toCelsius = (fahrenheit: number) => Math.round((fahrenheit - 32) * 5/9);
 interface WeatherWidgetProps {
   weather: WeatherDay[];
   destination: string;
+  coordinates?: { lat: number; lon: number } | null;
 }
 
 const weatherIcons: Record<string, typeof Sun> = {
@@ -56,7 +57,7 @@ const getWeatherColor = (condition: string) => {
   return "text-gray-500";
 };
 
-export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
+export function WeatherWidget({ weather, destination, coordinates }: WeatherWidgetProps) {
   const [tempUnit, setTempUnit] = useState<TempUnit>("F");
   const { t } = useLanguage();
 
@@ -165,7 +166,10 @@ export function WeatherWidget({ weather, destination }: WeatherWidgetProps) {
 
         <div className="pt-2 border-t border-border">
           <a
-            href={`https://weather.com/weather/tenday/l/${encodeURIComponent(destination)}`}
+            href={coordinates 
+              ? `https://weather.com/weather/tenday/l/${coordinates.lat},${coordinates.lon}`
+              : `https://weather.com/weather/tenday/l/${encodeURIComponent(destination)}`
+            }
             target="_blank"
             rel="noopener noreferrer"
             data-testid="link-weather-com"

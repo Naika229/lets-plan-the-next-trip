@@ -1307,7 +1307,17 @@ export async function registerRoutes(
     try {
       const { city } = req.params;
       const weather = await fetchRealWeather(city, new Date().toISOString());
-      res.json(weather);
+      
+      // Get coordinates for Weather.com link
+      let coords = getPuertoRicoCoords(city);
+      if (!coords) {
+        coords = await getCoordinates(extractPrimaryLocation(city));
+      }
+      
+      res.json({
+        forecast: weather,
+        coordinates: coords ? { lat: coords.lat, lon: coords.lon } : null
+      });
     } catch (error) {
       console.error("Weather fetch error:", error);
       res.status(500).json({ error: "Failed to fetch weather" });
