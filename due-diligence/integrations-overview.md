@@ -102,6 +102,20 @@ Webhooks allow partners to receive real-time notifications when key events occur
 }
 ```
 
+### experience.added
+
+```json
+{
+  "event": "experience.added",
+  "timestamp": "2025-01-01T12:05:00Z",
+  "data": {
+    "experienceId": "exp_456",
+    "groupId": "grp_123",
+    "title": "Museum Tour"
+  }
+}
+```
+
 ---
 
 ## Partner Automation Flows
