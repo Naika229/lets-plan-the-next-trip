@@ -86,11 +86,94 @@ Example patterns:
 
 ---
 
-## Integration Points
+## Routing Rules
 
-- REST API (preview)  
+- No hard‑coded partner values  
+- All routes must be tenant‑aware  
+- All user‑facing text must use translation keys  
+
+---
+
+## API & Integration Layer (Preview)
+
+The platform includes a backend‑ready structure for:
+
+- REST API endpoints  
 - Webhook events  
-- Calendar sync (roadmap)  
-- CRM integration (roadmap)  
+- Authentication flows  
+- Partner automation  
 
-See `integrations.md` for endpoint details.
+Current preview endpoints include:
+
+- Partner info  
+- Group info  
+- Experience info  
+- Event triggers  
+
+See `api-teaser.md` for examples.
+
+---
+
+## Backend‑Ready Structure
+
+Even if the backend is not fully implemented, the architecture includes:
+
+- API folder structure  
+- Request/response patterns  
+- Webhook event definitions  
+- Integration placeholders  
+- Environment configuration patterns  
+
+This ensures smooth expansion into a full backend when needed.
+
+---
+
+## Engineering Infrastructure
+
+The platform includes:
+
+- CI pipeline  
+- Automated audits  
+- Semantic versioning  
+- Release automation  
+- Changelog generation  
+- Documentation structure  
+
+These systems ensure long‑term maintainability and acquisition readiness.
+
+---
+
+## Testing Strategy
+
+- Component‑level tests  
+- Routing tests  
+- Translation key validation  
+- Multi‑tenant behavior tests  
+- API contract tests (future)  
+
+---
+
+## Scalability Considerations
+
+The architecture supports:
+
+- Additional languages  
+- Additional partners  
+- Additional verticals  
+- Marketplace expansion  
+- Enterprise features (SSO, permissions, audit logs)  
+
+---
+
+## Summary
+
+This architecture is designed to be:
+
+- Flexible  
+- Scalable  
+- Multi‑tenant  
+- Multi‑language  
+- Integration‑ready  
+- Enterprise‑friendly  
+
+It provides a strong foundation for rapid expansion and acquisition‑level stability.
