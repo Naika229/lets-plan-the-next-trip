@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { partners } from "@shared/partners";
+import { ApiTeaserSection } from "@/components/ApiTeaserSection";
 
 interface PartnerData {
   id: string;
@@ -466,6 +467,8 @@ export function HomeSaaS() {
           </div>
         </div>
       </section>
+
+      <ApiTeaserSection />
 
       <section className="py-24 px-6 bg-primary text-primary-foreground">
         <div className="mx-auto max-w-3xl text-center">
