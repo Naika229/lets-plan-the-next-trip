@@ -1,58 +1,111 @@
-# Integrations
+# Integrations Overview
 
-This document provides an overview of the platform's integration capabilities.
+This document outlines the platform's integration capabilities, including API patterns, webhook events, calendar sync, CRM connections, and future enterprise integrations.
 
-## Current Integrations
+The platform is designed to integrate cleanly with partner systems while maintaining multi-tenant isolation and predictable data flows.
 
-### AI Integration
-- **OpenAI GPT-4o-mini**: Powers AI itinerary generation and recommendations
-- Endpoint: `POST /api/ai/generate-itinerary`
+---
 
-### Real-time Collaboration
-- **Socket.IO**: Enables real-time collaborative trip planning
-- Events: `join-trip`, `create-item`, `update-item`, `delete-item`, `reorder-item`
+## Integration Philosophy
 
-### External Data Sources
-- **OpenWeatherMap**: Weather forecasts for destinations
-- **YouTube Data API**: Curated video inspiration
-- **Currency Conversion**: Real-time exchange rates
+- Simple, predictable patterns  
+- Multi-tenant aware  
+- Clear request/response structures  
+- Expandable without breaking changes  
+- Secure by default  
+- Minimal setup required for partners  
 
-## API Endpoints (Preview)
+---
 
-### Partner Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/partner` | Retrieve partner configuration |
-| PUT | `/partner` | Update partner settings |
+## API Integrations (Preview)
 
-### Group Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/groups` | Create a new group |
-| GET | `/groups/:groupId` | Retrieve group details |
-| GET | `/groups` | List all groups for a partner |
+The platform includes a REST-style API with endpoints for:
 
-### Experience Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/groups/:groupId/experiences` | Add an experience |
-| GET | `/experiences/:experienceId` | Retrieve experience details |
+- Partner information  
+- Group information  
+- Experience information  
 
-## Webhook Events
+See `api-teaser.md` for endpoint examples and payloads.
 
-| Event | Description |
-|-------|-------------|
-| `group.created` | A new group has been created |
-| `group.updated` | Group details have been updated |
-| `experience.added` | A new experience was added |
-| `participant.joined` | A participant joined a group |
+---
 
-## Future Integrations
+## Webhook Events (Preview)
 
-- Calendar sync (Google, Outlook)
-- Email/SMS notifications (SendGrid, Twilio)
-- CRM integration (HubSpot, Salesforce)
-- Zapier/Make connector
-- OAuth 2.0 third-party authentication
+Webhook events notify partner systems when key actions occur.
 
-See [API Teaser](./api-teaser.md) for more details.
+Planned events include:
+
+- `group.created`  
+- `experience.created`  
+- `experience.updated`  
+- `participant.invited`  
+
+### Example Payload
+
+```json
+{
+  "event": "experience.created",
+  "timestamp": "2025-01-01T00:00:00Z",
+  "data": {
+    "experienceId": "exp_123",
+    "groupId": "grp_456",
+    "partnerId": "ptn_789",
+    "name": "City Walking Tour"
+  }
+}
+```
+
+---
+
+## Calendar Sync (Roadmap)
+
+Planned calendar integrations:
+
+- Google Calendar  
+- Outlook Calendar  
+- Apple Calendar  
+
+Experiences and group events will sync automatically.
+
+---
+
+## CRM Integration (Roadmap)
+
+Planned CRM integrations:
+
+- HubSpot  
+- Salesforce  
+- Custom webhook-based CRM sync  
+
+---
+
+## Email/SMS Notifications (Roadmap)
+
+Planned notification integrations:
+
+- SendGrid  
+- Twilio  
+- Custom SMTP  
+
+---
+
+## Enterprise Integrations (Roadmap)
+
+- SSO (SAML, OIDC)  
+- Audit logs  
+- Custom data exports  
+- Zapier/Make connectors  
+
+---
+
+## Summary
+
+The integration layer is designed to be:
+
+- Simple  
+- Predictable  
+- Multi-tenant  
+- Expandable  
+- Enterprise-ready  
+
+Full integration documentation will be available as features are released.
