@@ -119,16 +119,29 @@ Authentication will support:
 
 ---
 
-## Webhooks (Preview)
+## Webhook Events (Preview)
 
-Events available:
+The platform will support webhook events for:
 
-- `partner.created`  
-- `partner.updated`  
-- `group.created`  
-- `group.updated`  
-- `experience.created`  
-- `experience.updated`  
+- Group created  
+- Experience created  
+- Participant invited  
+- Experience updated  
+
+### Example Payload
+
+```json
+{
+  "event": "experience.created",
+  "timestamp": "2025-01-01T00:00:00Z",
+  "data": {
+    "experienceId": "exp_123",
+    "groupId": "grp_456",
+    "partnerId": "ptn_789",
+    "name": "City Walking Tour"
+  }
+}
+```
 
 See `integrations.md` for webhook details.
 
