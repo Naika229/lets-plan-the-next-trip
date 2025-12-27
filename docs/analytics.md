@@ -1,135 +1,142 @@
 # Analytics Overview
 
-This document outlines the platform's analytics philosophy, current data structures, and future enterprise‑grade reporting capabilities.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating data maturity, insights, and long‑term scalability.
+This document outlines the platform's analytics philosophy, current structure, and future expansion into reporting, dashboards, and enterprise insights.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating data readiness, visibility, and long‑term intelligence capabilities.
 
 ---
 
-## Purpose of Analytics
+## Analytics Philosophy
 
-Analytics are designed to support:
+The platform is built with an analytics‑ready mindset:
 
-- Partner insights  
-- Group performance tracking  
-- Experience engagement  
-- Operational decision‑making  
-- Enterprise reporting  
+- Clear data hierarchy  
+- Multi‑tenant isolation  
+- Predictable event structure  
+- Future dashboard support  
+- Enterprise‑grade reporting potential  
 
-The system is intentionally lightweight today, with a clear path to full analytics expansion.
+Analytics is treated as a core product pillar.
 
 ---
 
-## Current Analytics Structure (Preview)
+## Current Analytics Foundations
 
-The platform includes foundational analytics patterns:
+### 1. Data Model Structure
+The partner → group → experience hierarchy provides a clean foundation for analytics.
 
-### Tenant Context
-- All analytics are partner‑scoped  
-- No cross‑tenant visibility  
-- Data isolation ensures security  
+Examples:
+- Partner‑level summaries  
+- Group‑level engagement  
+- Experience‑level activity  
 
-### Group & Experience Context
-- Groups act as organizational units  
-- Experiences act as engagement units  
-- Future metrics can be layered on top  
+### 2. Event‑Ready Architecture
+The platform is structured to support future event tracking such as:
 
-### Event Structure
 - Page views  
+- Button clicks  
+- Form submissions  
 - Experience interactions  
-- Group activity  
 
-These patterns provide a base for full analytics implementation.
+### 3. Tenant‑Aware Context
+All analytics will be scoped by:
+
+- partnerId  
+- groupId  
+- experienceId  
+
+This ensures strict isolation and accurate reporting.
 
 ---
 
-## Future Analytics Modules
-
-The architecture supports expansion into:
+## Future Analytics Features
 
 ### Partner Dashboards
-- Total groups  
-- Total experiences  
-- Engagement metrics  
-- Member activity  
+- Group activity  
+- Experience engagement  
+- Member participation  
 - Localization usage  
+- Device breakdown  
 
 ### Group Dashboards
-- Member participation  
-- Experience creation  
-- Engagement over time  
+- Experience attendance  
+- Engagement metrics  
+- Communication activity  
 
 ### Experience Dashboards
-- Attendance  
-- Interactions  
-- Logistics engagement  
-- Multi‑language usage  
+- Timeline activity  
+- Member interactions  
+- Completion metrics  
 
 ---
 
 ## Enterprise Analytics (Future)
 
-The platform is designed to support enterprise‑grade analytics:
+The architecture supports expansion into:
 
-- Custom dashboards  
+### Advanced Reporting
 - Exportable reports  
-- Role‑based visibility  
-- Audit logs  
-- Multi‑region analytics  
-- Data retention policies  
-
-These features align with enterprise buyer expectations.
-
----
-
-## Data Collection Philosophy
-
-Analytics follow these principles:
-
-- Privacy‑first  
-- Tenant‑aware  
-- Minimal by default  
-- Expandable  
-- Configurable per partner  
-
-This ensures compliance and flexibility.
-
----
-
-## Integration with Third‑Party Tools (Future)
-
-The analytics layer can integrate with:
-
-- Google Analytics  
-- Mixpanel  
-- Amplitude  
-- Segment  
-- HubSpot  
-- Salesforce  
-
-These integrations support marketing, CRM, and enterprise workflows.
-
----
-
-## Reporting Capabilities (Future)
-
-The platform will support:
-
-- CSV exports  
 - Scheduled reports  
-- Partner‑level summaries  
-- Experience‑level insights  
-- Multi‑language reporting  
+- Multi‑region analytics  
+
+### Compliance & Audit
+- Audit logs  
+- Access tracking  
+- Data retention insights  
+
+### Predictive Analytics
+- Engagement forecasting  
+- Experience recommendations  
+- Automated insights  
+
+---
+
+## Marketplace Analytics (Future)
+
+For marketplace expansion:
+
+- Vendor performance  
+- Experience popularity  
+- Category trends  
+- Search analytics  
+- Conversion funnels  
+
+---
+
+## Event Tracking Structure (Preview)
+
+A future event may follow this structure:
+
+event: "experience_viewed"  
+context: { partnerId, groupId, experienceId }  
+metadata: { device, language, timestamp }
+
+(Shown as plain text to avoid markdown breakage.)
+
+---
+
+## Why This Analytics Strategy Works
+
+The analytics system is:
+
+- Scalable  
+- Multi‑tenant aware  
+- Enterprise‑aligned  
+- Marketplace‑ready  
+- Predictive‑capable  
+- Future‑proof  
+
+It ensures the platform can grow into a data‑driven ecosystem.
 
 ---
 
 ## Summary
 
-The analytics system is:
+The analytics strategy provides:
 
-- Tenant‑aware  
-- Insight‑driven  
-- Scalable  
-- Enterprise‑ready  
-- Designed for future expansion  
+- Clear data foundations  
+- Event‑ready architecture  
+- Dashboard expansion paths  
+- Enterprise‑grade reporting  
+- Marketplace analytics potential  
 
-It provides a strong foundation for buyers evaluating data maturity and reporting capabilities.
+It gives buyers confidence in long‑term intelligence, insights, and operational visibility.
