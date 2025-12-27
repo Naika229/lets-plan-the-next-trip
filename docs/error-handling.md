@@ -1,7 +1,7 @@
 # Error Handling Overview
 
-This document outlines the platform's error‑handling philosophy, current fallback behaviors, and future backend‑aligned enhancements.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, stability, and long‑term operational maturity.
+This document outlines the platform's error‑handling philosophy, current fallback behaviors, and future backend‑aligned error strategies.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, user trust, and long‑term maintainability.
 
 ---
 
@@ -9,12 +9,11 @@ It is designed for buyers, engineers, and due‑diligence teams evaluating relia
 
 The platform is built with a fail‑safe mindset:
 
-- No crashes  
-- No blank screens  
-- Clear fallback UI  
-- Theme‑aware error states  
-- Translation‑safe messages  
-- Predictable behavior  
+- Errors should never break the UI  
+- Errors should never expose internal details  
+- Errors should always fall back gracefully  
+- Errors should be theme‑safe and translation‑safe  
+- Errors should maintain user trust  
 
 Error handling is treated as a core product requirement.
 
@@ -22,116 +21,104 @@ Error handling is treated as a core product requirement.
 
 # Current Error Handling Features
 
-## 1. Route‑Level Error Handling
-The platform gracefully handles:
+## 1. Missing Partner
+If a partner is invalid or missing:
 
-- Invalid partner  
-- Invalid group  
-- Invalid experience  
-- Missing route params  
+- A friendly error message is shown  
+- Theme‑safe fallback colors are used  
+- A neutral placeholder logo is displayed  
+- Navigation remains stable  
 
-Fallback behavior:
+## 2. Missing Group
+If a group is invalid or missing:
 
-- Shows a friendly error message  
-- Uses partner theme when available  
-- Uses translation keys  
-- Provides a clear navigation path  
-
----
-
-## 2. Data‑Level Error Handling
-If partner, group, or experience data is missing:
-
-- UI renders safe defaults  
-- Components avoid null crashes  
-- Layout remains stable  
+- A clear, user‑friendly message is shown  
+- Layout remains intact  
 - Translation keys remain intact  
 
----
+## 3. Missing Experience
+If an experience is invalid or missing:
 
-## 3. Component‑Level Error Handling
-Components are designed to avoid:
+- A simple fallback message is shown  
+- No broken images or layout shifts  
+- Navigation remains predictable  
 
-- Undefined access  
-- Null pointer errors  
-- Missing props  
-- Layout shifts  
+## 4. Missing Images
+If an image fails to load:
 
-Patterns used:
+- A neutral placeholder image is shown  
+- No broken image icons appear  
+- Layout remains stable  
 
-- Optional chaining  
-- Null checks  
-- Defensive rendering  
+## 5. Missing Translation Keys
+If a translation key is missing:
 
----
+- The key name is displayed (safe fallback)  
+- No crashes occur  
+- No undefined text appears  
 
-## 4. Theme‑Aware Error States
-Error UI respects:
+## 6. Missing Theme Data
+If theme data is incomplete:
 
-- Partner colors  
-- Partner logos  
-- Light/dark variants  
-- Mobile‑first spacing  
-
-This maintains brand trust even during failures.
-
----
-
-## 5. Localization‑Safe Errors
-All error messages use translation keys:
-
-- No inline strings  
-- No untranslated text  
-- No language‑breaking layouts  
+- Safe fallback colors are used  
+- A neutral logo placeholder is shown  
+- Contrast remains accessible  
 
 ---
 
-# Error Scenarios Covered
+# Error Boundaries (Current)
 
-### Partner Errors
-- Partner not found  
-- Partner missing theme  
-- Partner missing language  
+The platform uses lightweight error boundaries to catch:
 
-### Group Errors
-- Group not found  
-- Group missing metadata  
+- Rendering errors  
+- Component failures  
+- Unexpected exceptions  
 
-### Experience Errors
-- Experience not found  
-- Experience missing fields  
-
-### UI Errors
-- Missing images  
-- Missing labels  
-- Missing translations  
+These boundaries prevent full‑screen crashes.
 
 ---
 
 # Future Error Handling Enhancements
 
 ## Backend Error Handling
+When backend APIs are introduced:
+
+- 400/404/500 error handling  
+- Retry logic  
+- Graceful offline mode  
 - API error messages  
-- Authentication errors  
-- Authorization errors  
-- Rate limit errors  
+- Authentication error flows  
 
 ## Marketplace Error Handling
 - Vendor not found  
 - Category not found  
 - Search errors  
-- Filter errors  
+- Listing errors  
+
+## Admin Error Handling
+- Permission errors  
+- Validation errors  
+- Save failures  
+- Upload failures  
 
 ## Enterprise Error Handling
-- Region‑specific errors  
-- Permission‑based errors  
-- SSO failures  
+- Region‑specific fallback behavior  
+- Brand‑specific fallback themes  
+- Compliance‑safe error messages  
 
-## Developer Tools
-- Error logs  
-- Debug overlays  
-- Error boundaries  
-- Monitoring integration  
+---
+
+# Error Logging (Future)
+
+The platform will support:
+
+- Client‑side error logging  
+- Backend error logging  
+- Partner‑segmented logs  
+- Vendor‑segmented logs  
+- Enterprise audit logs  
+
+This improves debugging and operational visibility.
 
 ---
 
@@ -139,11 +126,11 @@ All error messages use translation keys:
 
 Strong error handling improves:
 
-- Reliability  
 - User trust  
 - Partner confidence  
 - Marketplace stability  
-- Enterprise adoption  
+- Enterprise reliability  
+- Long‑term maintainability  
 
 It also reduces support overhead.
 
@@ -155,14 +142,14 @@ The error‑handling system is:
 
 - Predictable  
 - Scalable  
-- Multi‑tenant aware  
-- Theme‑driven  
+- Theme‑safe  
 - Translation‑safe  
-- Mobile‑first  
+- Multi‑tenant aware  
 - Backend‑ready  
-- Enterprise‑aligned  
+- Marketplace‑aligned  
+- Enterprise‑compatible  
 
-It ensures the platform remains stable even when data is missing or unexpected.
+It ensures the platform remains stable even when things go wrong.
 
 ---
 
@@ -170,10 +157,9 @@ It ensures the platform remains stable even when data is missing or unexpected.
 
 The error‑handling strategy provides:
 
-- Route‑safe fallbacks  
-- Data‑safe rendering  
-- Theme‑aware error UI  
-- Translation‑safe messages  
-- Backend, marketplace, and enterprise expansion paths  
+- Safe fallbacks  
+- Friendly messages  
+- Theme‑aware behavior  
+- Backend, marketplace, and enterprise error paths  
 
-It gives buyers confidence in reliability, stability, and long‑term operational maturity.
+It gives buyers confidence in reliability and operational maturity.
