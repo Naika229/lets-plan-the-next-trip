@@ -1,203 +1,201 @@
 # Product Roadmap
 
-This document outlines the platform's future development roadmap, including upcoming features, enterprise capabilities, and long‑term expansion paths.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating vision, scalability, and product maturity.
+This document outlines the platform's strategic roadmap across core features, marketplace expansion, enterprise capabilities, and backend integration.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating long‑term vision, scalability, and product evolution.
 
 ---
 
-## Roadmap Philosophy
+# Roadmap Philosophy
 
-The roadmap is built around:
+The roadmap is built around three pillars:
 
-- Multi‑tenant scalability  
-- Enterprise readiness  
-- Marketplace expansion  
-- Integration pathways  
-- Global usability  
-- Predictable, modular growth  
+1. **Core Platform Maturity**  
+2. **Marketplace Expansion**  
+3. **Enterprise‑Grade Capabilities**
 
-The goal is to expand without architectural rewrites.
+Each phase builds on the previous one without requiring architectural rewrites.
 
 ---
 
-# Phase 1 — Foundation (Current)
+# Phase 1 — Core Platform (Current)
+
+### Frontend Architecture
+- Partner → Group → Experience hierarchy  
+- Context‑driven state  
+- Theme‑aware components  
+- Translation‑safe UI  
+- Mobile‑first design  
 
 ### Core Features
-- Multi‑tenant routing  
-- Partner → Group → Experience hierarchy  
+- Partner theming  
+- Group pages  
+- Experience pages  
 - Localization system  
-- Theme and branding engine  
-- Mobile‑first UI  
-- Component library  
-- Error handling  
-- Manual QA  
-- Documentation  
+- Error‑safe navigation  
 
-### Outcomes
-- Stable, predictable platform  
-- Acquisition‑ready structure  
-- Clean engineering foundation  
+### Documentation
+- Architecture docs  
+- State management docs  
+- Theming docs  
+- Accessibility docs  
+- Performance docs  
+
+This phase establishes the foundation for all future expansion.
 
 ---
 
 # Phase 2 — Backend Integration (Future)
 
-### API Layer
-- REST API  
-- Authentication (API keys, OAuth)  
-- CRUD endpoints for partners, groups, experiences  
-- Pagination and metadata  
-
-### Webhooks
-- Event triggers  
-- Secret signing  
-- Replay protection  
-- Partner‑level secrets  
-
-### Data Sync
-- CRM sync  
-- Calendar sync  
-- Communication triggers  
-
-### Outcomes
-- Full backend support  
-- Enterprise interoperability  
-- Real‑time data flows  
-
----
-
-# Phase 3 — Admin & Partner Tools (Future)
-
-### Partner Dashboard
-- Group management  
-- Experience management  
-- Member insights  
-- Theme editor  
+### API Integration
+- Partner API  
+- Group API  
+- Experience API  
+- Authentication  
+- Role‑based access  
 
 ### Admin Tools
-- Role‑based access  
-- Audit logs  
-- Multi‑brand support  
+- Partner dashboard  
+- Group management  
+- Experience management  
 
-### Outcomes
-- Self‑serve partner onboarding  
-- Enterprise‑grade administration  
+### Data Management
+- Partner settings  
+- Group metadata  
+- Experience metadata  
+
+This phase transforms the platform from static to dynamic.
 
 ---
 
-# Phase 4 — Marketplace Expansion (Future)
+# Phase 3 — Marketplace Foundation (Future)
 
 ### Vendor System
-- Vendor onboarding  
 - Vendor profiles  
+- Vendor categories  
 - Vendor branding  
 
-### Experience Marketplace
+### Marketplace Experiences
+- Category‑based discovery  
 - Search and filters  
-- Categories  
+- Vendor‑linked experiences  
+
+### Marketplace UI
+- Vendor cards  
+- Category pages  
+- Search results  
+
+This phase introduces a multi‑sided ecosystem.
+
+---
+
+# Phase 4 — Marketplace Monetization (Future)
+
+### Revenue Streams
+- Vendor subscription tiers  
+- Listing fees  
+- Featured placement  
+- Transaction fees  
+
+### Vendor Tools
+- Vendor dashboards  
+- Experience submission  
+- Analytics  
+
+### Marketplace Enhancements
+- Reviews (optional)  
 - Ratings (optional)  
+- Saved experiences  
 
-### Payments
-- Stripe integration  
-- Vendor payouts  
-- Experience fees  
-
-### Outcomes
-- Multi‑industry marketplace  
-- New revenue streams  
+This phase unlocks scalable revenue.
 
 ---
 
-# Phase 5 — Analytics & Intelligence (Future)
+# Phase 5 — Enterprise Capabilities (Future)
 
-### Dashboards
-- Partner analytics  
-- Group analytics  
-- Experience analytics  
-
-### Predictive Insights
-- Engagement forecasting  
-- Experience recommendations  
-
-### Reporting
-- Exportable reports  
-- Scheduled reports  
-
-### Outcomes
-- Data‑driven decision making  
-- Enterprise‑grade visibility  
-
----
-
-# Phase 6 — Enterprise Features (Future)
-
-### Authentication
-- SSO (SAML, OAuth)  
-- SCIM provisioning  
+### Enterprise Features
+- Multi‑brand partners  
+- Region‑specific settings  
+- Role‑based access  
+- SSO integration  
 
 ### Compliance
 - SOC 2 alignment  
-- GDPR readiness  
-- HIPAA‑friendly architecture  
+- GDPR alignment  
+- Audit logs  
 
-### Infrastructure
-- Multi‑region hosting  
-- Autoscaling  
-- Load balancing  
+### Enterprise Admin Tools
+- Partner‑level dashboards  
+- Region‑level dashboards  
+- Access controls  
 
-### Outcomes
-- Enterprise adoption  
-- Global scalability  
+This phase positions the platform for large‑scale enterprise adoption.
 
 ---
 
-# Phase 7 — AI‑Powered Experiences (Future)
+# Phase 6 — Global Expansion (Future)
 
-### AI Assistants
-- Group coordination  
-- Experience planning  
-- Partner support  
+### Internationalization
+- Additional languages  
+- RTL support  
+- Region‑specific defaults  
 
-### AI Content Generation
-- Experience templates  
-- Group announcements  
-- Localization assistance  
+### Multi‑Region Hosting
+- US  
+- EU  
+- Asia  
 
-### AI Insights
-- Predictive analytics  
-- Automated recommendations  
+### Global Marketplace
+- Region‑specific vendors  
+- Region‑specific categories  
+- Localized search  
 
-### Outcomes
-- Intelligent, automated platform  
-- Differentiated market position  
+This phase enables worldwide scalability.
 
 ---
 
-## Why This Roadmap Works
+# Phase 7 — AI‑Powered Enhancements (Future)
+
+### AI Tools
+- AI‑assisted translations  
+- AI‑generated experience descriptions  
+- AI‑powered search  
+- AI‑powered recommendations  
+
+### Admin AI
+- Automated content suggestions  
+- Vendor quality checks  
+- Category classification  
+
+This phase adds intelligence across the platform.
+
+---
+
+# Why This Roadmap Works
 
 The roadmap is:
 
-- Realistic  
-- Modular  
-- Enterprise‑aligned  
-- Marketplace‑ready  
-- Integration‑friendly  
-- Global‑scalable  
-- Future‑proof  
+- Predictable  
+- Scalable  
+- Multi‑tenant aware  
+- Marketplace‑aligned  
+- Enterprise‑ready  
+- Global‑friendly  
+- Backend‑compatible  
 
-It shows buyers a clear path from today's stable foundation to a multi‑industry, enterprise‑grade ecosystem.
+It ensures the platform grows without architectural rewrites.
 
 ---
 
-## Summary
+# Summary
 
 The roadmap provides:
 
+- Core platform maturity  
 - Backend integration  
-- Admin tools  
-- Marketplace expansion  
-- Analytics and intelligence  
-- Enterprise features  
-- AI‑powered capabilities  
+- Marketplace foundation  
+- Monetization pathways  
+- Enterprise capabilities  
+- Global expansion  
+- AI‑powered enhancements  
 
-It gives buyers confidence in long‑term growth, scalability, and product vision.
+It gives buyers confidence in long‑term vision, scalability, and revenue potential.
