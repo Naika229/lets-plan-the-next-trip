@@ -1,146 +1,168 @@
 # Branding Overview
 
-This document outlines the platform's branding philosophy, current white‑label capabilities, and future enterprise‑grade enhancements.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating flexibility, partner customization, and long‑term scalability.
+This document outlines the platform's branding philosophy, current branding architecture, and future enhancements for multi‑brand, enterprise, and marketplace scalability.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating white‑label readiness, partner identity, and long‑term design consistency.
 
 ---
 
 # Branding Philosophy
 
-The platform is built with a white‑label‑first mindset:
+Branding is built around four principles:
 
-- Partner‑specific identity  
-- Theme‑driven UI  
-- Logo variants  
-- Translation‑safe text  
-- Mobile‑first layouts  
-- Marketplace‑ready branding  
+1. **Identity** — every partner has a unique visual presence  
+2. **Consistency** — branding is applied uniformly across the platform  
+3. **Scalability** — unlimited partners, unlimited brands  
+4. **Extensibility** — future marketplace and enterprise layers  
 
-Branding is treated as a core architectural layer, not a cosmetic add‑on.
+Branding is treated as a core part of the platform's multi‑tenant architecture.
 
 ---
 
-# Current Branding Features
+# Branding Structure
 
-## Partner Identity
 Each partner defines:
 
-- Name  
-- Logo (light)  
-- Logo (dark)  
-- Primary color  
-- Secondary color  
-- Accent color  
-- Default language  
+- `logoLight`  
+- `logoDark`  
+- `primaryColor`  
+- `secondaryColor`  
+- `accentColor`  
+- `defaultLanguage`  
 
-This enables instant white‑label deployments.
-
----
-
-## Theme‑Driven Branding
-Branding is applied through:
-
-- Global theme tokens  
-- Component‑level styling  
-- Logo switching  
-- Color‑aware UI elements  
-
-No inline colors or hard‑coded styles.
+These values drive the entire UI and user experience.
 
 ---
 
-## Logo Variants
-The platform supports:
+# Logo System
 
-- Light logo  
-- Dark logo  
-- Automatic switching based on theme  
-- Responsive scaling  
+Partners provide:
 
-This ensures consistent branding across devices.
+- Light‑mode logo  
+- Dark‑mode logo  
 
----
+The system automatically selects the correct logo based on:
 
-## Translation‑Safe Branding
-All partner‑visible text uses translation keys:
+- Theme  
+- Background color  
+- Accessibility contrast  
 
-- No inline strings  
-- No hard‑coded labels  
-- No language‑specific layouts  
-
-Branding remains consistent across languages.
+Fallback logos are used if assets are missing.
 
 ---
 
-# Branding in the UI
+# Color System
 
-Branding appears in:
+The platform uses a token‑based color system:
 
-- Headers  
+- `primaryColor` — main brand color  
+- `secondaryColor` — supporting color  
+- `accentColor` — highlight color  
+
+These tokens ensure:
+
+- Consistent branding  
+- Accessible contrast  
+- Theme‑safe components  
+
+---
+
+# Typography (Future)
+
+Typography will evolve into:
+
+- Brand‑specific font families  
+- Scalable type tokens  
+- Responsive type sizes  
+- Enterprise‑grade typography rules  
+
+---
+
+# Branding in Components
+
+All components are:
+
+- Theme‑aware  
+- Color‑token driven  
+- Logo‑safe  
+- Translation‑safe  
+
+No component contains hard‑coded branding.
+
+---
+
+# Branding in Pages
+
+Branding appears consistently across:
+
+- Partner pages  
+- Group pages  
+- Experience pages  
 - Navigation  
 - Buttons  
 - Cards  
-- Experience pages  
-- Group pages  
-- Marketplace components (future)  
+- Headers  
 
-All branding is theme‑aware and mobile‑optimized.
+This ensures a cohesive partner identity.
 
 ---
 
-# Multi‑Tenant Branding
+# Branding Error Handling
 
-Each partner receives:
+If branding data is missing:
 
-- Unique theme  
-- Unique logos  
-- Unique language defaults  
-- Unique metadata  
+- Safe fallback colors are used  
+- A neutral placeholder logo is shown  
+- Layout remains stable  
+- No crashes occur  
 
-This supports:
-
-- White‑label deployments  
-- Multi‑industry expansion  
-- Enterprise multi‑brand structures  
+This protects user trust.
 
 ---
 
 # Future Branding Enhancements
 
-## Partner Branding Tools
-- Admin theme editor  
-- Logo upload  
-- Color palette generator  
-- Real‑time preview  
+## Multi‑Brand Partners
+Partners will be able to define:
 
-## Marketplace Branding
-- Vendor branding  
-- Category color coding  
-- Vendor logo integration  
+- Multiple brands  
+- Brand‑specific themes  
+- Brand‑specific logos  
+- Brand‑specific languages  
 
 ## Enterprise Branding
-- Multi‑brand partners  
-- Region‑specific branding  
-- Role‑based branding overrides  
+Enterprises will be able to:
 
-## Dynamic Branding
-- Seasonal themes  
-- Event‑based themes  
-- Partner‑triggered theme switching  
+- Manage brand libraries  
+- Apply region‑specific branding  
+- Enforce compliance‑safe colors  
+
+## Marketplace Branding
+Vendors will be able to:
+
+- Upload logos  
+- Define brand colors  
+- Customize experience cards  
+
+## Advanced Branding Tokens
+- Typography tokens  
+- Spacing tokens  
+- Shadow tokens  
+- Border radius tokens  
+- Component‑level tokens  
 
 ---
 
 # Why Branding Matters
 
-Branding improves:
+Branding enables:
 
+- White‑label deployments  
 - Partner trust  
-- User engagement  
-- Marketplace differentiation  
-- Enterprise adoption  
-- Global scalability  
+- Marketplace vendor identity  
+- Enterprise brand governance  
+- Global consistency  
 
-It also reduces design and engineering overhead.
+It also increases platform adoption and perceived value.
 
 ---
 
@@ -150,14 +172,14 @@ The branding system is:
 
 - Predictable  
 - Scalable  
-- Multi‑tenant aware  
-- Theme‑driven  
+- Token‑driven  
+- Theme‑safe  
 - Translation‑safe  
-- Mobile‑first  
+- Multi‑tenant aware  
 - Marketplace‑ready  
 - Enterprise‑aligned  
 
-It ensures the platform can support unlimited partners with unique identities.
+It ensures the platform can support unlimited brands with zero UI rewrites.
 
 ---
 
@@ -166,9 +188,8 @@ It ensures the platform can support unlimited partners with unique identities.
 The branding strategy provides:
 
 - Partner‑specific identity  
-- Theme‑driven UI  
-- Logo variants  
-- White‑label flexibility  
-- Marketplace and enterprise branding paths  
+- Token‑based design system  
+- Theme‑safe, translation‑safe UI  
+- Marketplace and enterprise expansion paths  
 
-It gives buyers confidence in customization, scalability, and long‑term brand safety.
+It gives buyers confidence in white‑label readiness and long‑term scalability.
