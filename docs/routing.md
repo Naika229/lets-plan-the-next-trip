@@ -1,104 +1,185 @@
 # Routing Overview
 
-This document explains the platform's routing system, with a focus on multi‑tenant patterns, group flows, experience flows, and future expansion.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating scalability and architectural discipline.
+This document outlines the platform's routing philosophy, current route structure, and future enhancements for marketplace, admin, and enterprise scalability.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating predictability, maintainability, and multi‑tenant clarity.
 
 ---
 
-## Multi‑Tenant Routing
+# Routing Philosophy
 
-The platform uses a strict tenant‑aware routing structure.  
-Every route begins with a partner identifier.
+The routing system is built around four principles:
 
-### Core Pattern
-/:partnerId  
-/:partnerId/groups/:groupId  
-/:partnerId/groups/:groupId/experiences/:experienceId
+1. **Hierarchy** — Partner → Group → Experience  
+2. **Predictability** — clean, human‑readable URLs  
+3. **Isolation** — each partner is a fully separate tenant  
+4. **Extensibility** — marketplace and admin routes plug in cleanly  
 
-### Principles
-- No hard‑coded partner values  
-- Every route is tenant‑scoped  
-- Partners operate in isolated namespaces  
-- Supports dashboards, onboarding, and marketplace flows  
-- Easy to extend into enterprise and vertical‑specific modules  
+Routing is treated as a core architectural layer.
 
 ---
 
-## Group Routing
+# Core Route Structure
 
-Groups are the core organizational unit.
+The platform uses a simple, scalable hierarchy:
 
-### Group Routes
-/:partnerId/groups  
-/:partnerId/groups/:groupId  
-/:partnerId/groups/:groupId/settings  
-/:partnerId/groups/:groupId/members
+- `/:partnerId`  
+- `/:partnerId/groups/:groupId`  
+- `/:partnerId/groups/:groupId/experiences/:experienceId`  
 
-### Behavior
-- Groups belong to a partner  
-- Each group has its own experiences  
-- Permissions can be expanded in future enterprise tiers  
+This structure ensures:
 
----
-
-## Experience Routing
-
-Experiences live inside groups.
-
-### Experience Routes
-/:partnerId/groups/:groupId/experiences  
-/:partnerId/groups/:groupId/experiences/:experienceId  
-/:partnerId/groups/:groupId/experiences/:experienceId/details  
-/:partnerId/groups/:groupId/experiences/:experienceId/logistics
-
-### Behavior
-- Experiences inherit partner + group context  
-- Routing is predictable and hierarchical  
-- Supports future modules like payments, vendors, and itineraries  
+- Clean navigation  
+- Multi‑tenant isolation  
+- SEO‑friendly URLs (future SSR)  
+- Predictable data loading  
 
 ---
 
-## Localization Routing
+# Route Breakdown
 
-Localization is handled at the component level, not the URL level.
+## Partner Route
+`/:partnerId`
 
-### Principles
-- No language codes in URLs  
-- All text is translation‑key driven  
-- Language switching is UI‑based  
-- URLs remain clean and stable  
+Displays:
 
----
-
-## Future Routing Extensions
-
-The routing system is designed to support:
-
-### Partner Dashboards
-/:partnerId/dashboard  
-/:partnerId/analytics  
-/:partnerId/settings
-
-### Marketplace (Future)
-/marketplace  
-/marketplace/:experienceId  
-/marketplace/partners/:partnerId
-
-### Enterprise Features
-/:partnerId/admin  
-/:partnerId/audit  
-/:partnerId/permissions
+- Partner branding  
+- Partner theme  
+- Group list  
+- Language switching  
 
 ---
 
-## Summary
+## Group Route
+`/:partnerId/groups/:groupId`
+
+Displays:
+
+- Group image  
+- Group description  
+- Experience list  
+
+---
+
+## Experience Route
+`/:partnerId/groups/:groupId/experiences/:experienceId`
+
+Displays:
+
+- Experience image  
+- Experience description  
+- Experience details  
+
+---
+
+# Routing Behavior
+
+## Parameter‑Driven
+Routes are driven entirely by:
+
+- `partnerId`  
+- `groupId`  
+- `experienceId`  
+
+This ensures clean, deterministic data flow.
+
+---
+
+## Context‑Driven Loading
+Each route triggers:
+
+- PartnerContext  
+- GroupContext  
+- ExperienceContext  
+
+This keeps logic isolated and predictable.
+
+---
+
+## Error‑Safe Navigation
+If a route is invalid:
+
+- A friendly error message is shown  
+- Theme‑safe fallback UI is used  
+- Navigation remains stable  
+
+No crashes, no undefined behavior.
+
+---
+
+# Future Routing Enhancements
+
+## Marketplace Routes
+Supports:
+
+- Vendor pages  
+- Category pages  
+- Search and filters  
+
+---
+
+## Admin Routes
+Supports:
+
+- Partner management  
+- Group management  
+- Experience management  
+- Vendor management  
+
+---
+
+## Enterprise Routes
+Supports:
+
+- Multi‑brand partners  
+- Region‑specific behavior  
+
+---
+
+## Authentication Routes (Future)
+Supports:
+
+- JWT authentication  
+- Role‑based access  
+
+---
+
+# Why Routing Matters
+
+Strong routing improves:
+
+- User experience  
+- Partner clarity  
+- Marketplace navigation  
+- Admin workflows  
+- Enterprise scalability  
+
+It also reduces engineering complexity.
+
+---
+
+# Why This Routing System Works
 
 The routing system is:
 
-- Tenant‑aware  
-- Hierarchical  
 - Predictable  
 - Scalable  
-- Ready for enterprise and marketplace expansion  
+- Multi‑tenant aware  
+- Theme‑safe  
+- Translation‑safe  
+- Marketplace‑ready  
+- Enterprise‑aligned  
 
-It provides a strong architectural foundation for long‑term growth and acquisition readiness.
+It ensures the platform can grow without structural rewrites.
+
+---
+
+# Summary
+
+The routing strategy provides:
+
+- Clean Partner → Group → Experience hierarchy  
+- Predictable, parameter‑driven navigation  
+- Marketplace and admin expansion paths  
+- Backend‑ready structure  
+
+It gives buyers confidence in architectural clarity and long‑term scalability.
