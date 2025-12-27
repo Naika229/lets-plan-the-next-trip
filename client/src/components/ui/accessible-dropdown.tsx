@@ -101,37 +101,49 @@ export function AccessibleDropdown({
     <DropdownMenuPrimitive.Root open={open} onOpenChange={onOpenChange}>
       {/* 
         TRIGGER BUTTON
-        - Uses asChild to wrap custom trigger elements
+        - Uses a dedicated button element (not asChild) to prevent parent event interference
+        - Stops propagation to prevent Replit's tab rename behavior
         - Includes chevron indicator for dropdown affordance
         - Focus ring for keyboard navigation visibility
       */}
-      <DropdownMenuPrimitive.Trigger asChild>
-        <button
-          className={cn(
-            // Base styles
-            "inline-flex items-center justify-center gap-2",
-            "rounded-md px-3 py-2 text-sm font-medium",
-            // Theme-aware colors (inherits from CSS variables)
-            "bg-background text-foreground",
-            "border border-input",
-            // Hover state using elevation system
-            "hover-elevate active-elevate-2",
-            // Focus ring for keyboard navigation
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-            // Disabled state
-            "disabled:pointer-events-none disabled:opacity-50",
-            // Transition
-            "transition-colors duration-150",
-            triggerClassName
-          )}
-          data-testid={testId ? `${testId}-trigger` : "dropdown-trigger"}
-        >
-          {trigger}
-          <ChevronDown 
-            className="h-4 w-4 opacity-50 transition-transform duration-200 data-[state=open]:rotate-180" 
-            aria-hidden="true"
-          />
-        </button>
+      <DropdownMenuPrimitive.Trigger
+        type="button"
+        className={cn(
+          // Base styles
+          "inline-flex items-center justify-center gap-2",
+          "rounded-md px-3 py-2 text-sm font-medium",
+          // Theme-aware colors (inherits from CSS variables)
+          "bg-background text-foreground",
+          "border border-input",
+          // Hover state using elevation system
+          "hover-elevate active-elevate-2",
+          // Focus ring for keyboard navigation
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+          // Disabled state
+          "disabled:pointer-events-none disabled:opacity-50",
+          // Transition
+          "transition-colors duration-150",
+          triggerClassName
+        )}
+        data-testid={testId ? `${testId}-trigger` : "dropdown-trigger"}
+        onPointerDown={(e) => {
+          e.stopPropagation();
+        }}
+        onMouseDown={(e) => {
+          e.stopPropagation();
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+        }}
+        onKeyDown={(e) => {
+          e.stopPropagation();
+        }}
+      >
+        {trigger}
+        <ChevronDown 
+          className="h-4 w-4 opacity-50 transition-transform duration-200 data-[state=open]:rotate-180" 
+          aria-hidden="true"
+        />
       </DropdownMenuPrimitive.Trigger>
 
       {/* 
