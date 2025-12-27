@@ -1,141 +1,179 @@
 # Security Overview
 
-This document outlines the platform's security philosophy, current frontend‑safe practices, and future backend‑aligned enhancements.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating trust, compliance readiness, and long‑term operational maturity.
+This document outlines the platform's security philosophy, current frontend‑safe practices, and future backend, admin, and enterprise‑grade security enhancements.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating security posture, governance, and long‑term operational readiness.
 
 ---
 
 # Security Philosophy
 
-The platform is built with a security‑first mindset:
+The security layer is built around five principles:
 
-- No sensitive data stored  
-- No authentication required (current)  
-- No backend attack surface (current)  
-- Predictable, isolated tenant structure  
-- Future‑ready for enterprise security  
+1. **Defense‑in‑Depth** — multiple layers of protection  
+2. **Least Privilege** — minimal access, minimal exposure  
+3. **Isolation** — partners, vendors, and admins are fully separated  
+4. **Transparency** — predictable, documented behavior  
+5. **Scalability** — security grows with marketplace and enterprise features  
 
-Security is treated as a core architectural requirement.
-
----
-
-# Current Security Features
-
-## 1. Frontend‑Only Architecture
-Because the platform is currently frontend‑only:
-
-- No database  
-- No API keys  
-- No authentication tokens  
-- No server‑side vulnerabilities  
-
-This dramatically reduces the attack surface.
+Security is treated as a first‑class architectural requirement.
 
 ---
 
-## 2. Tenant Isolation
-Partner → Group → Experience hierarchy ensures:
+# Current Frontend Security Practices
 
-- No cross‑tenant data leakage  
-- No shared state between partners  
-- Predictable routing boundaries  
+Even without a backend, the platform follows strong security patterns:
 
----
+## No Inline HTML or Unsafe Rendering
+- No `dangerouslySetInnerHTML`  
+- No untrusted HTML injection  
+- No dynamic script execution  
 
-## 3. Safe Rendering Practices
-The UI avoids:
+## Strict Component Boundaries
+- No cross‑component data leakage  
+- No global mutable state  
+- No shared partner data  
 
-- Inline scripts  
-- Dangerous HTML injection  
-- Unescaped user input  
-- Dynamic script execution  
+## Safe Routing
+- Parameter‑driven routes  
+- No dynamic code execution  
+- No unsafe redirects  
 
-All content is controlled and predictable.
+## Safe Error Handling
+- No stack traces shown to users  
+- No internal details exposed  
+- Friendly, theme‑safe fallback messages  
 
----
-
-## 4. Secure Asset Loading
-- Local assets only  
-- No external script dependencies  
-- No remote code execution paths  
-
----
-
-## 5. Error‑Safe Behavior
-Errors never expose:
-
-- Internal state  
-- Sensitive data  
-- Stack traces  
-- System details  
+## Safe Image Handling
+- Fallback placeholders  
+- No broken image injection  
+- No external script loading  
 
 ---
 
-# Future Security Enhancements
+# Future Backend Security (Planned)
 
-## Backend Security (Future)
+When backend APIs are introduced, the platform will support:
+
+## Authentication
 - JWT authentication  
-- Role‑based access control  
-- API rate limiting  
-- Input validation  
+- Refresh tokens  
 - Secure session handling  
+- Multi‑factor authentication (future)  
 
-## Marketplace Security
-- Vendor verification  
-- Content moderation  
-- Safe image uploads  
-- Anti‑spam protections  
+## Authorization (RBAC)
+- Role‑based access  
+- Permission‑based access  
+- Feature‑level access  
+- Partner/vendor/enterprise segmentation  
 
-## Enterprise Security
-- SSO integration  
-- SCIM provisioning  
-- Audit logs  
-- IP allowlists  
-- Region‑specific compliance  
+## API Security
+- Input validation  
+- Rate limiting  
+- IP throttling  
+- SQL injection protection  
+- XSS protection  
+- CSRF protection  
 
 ## Data Security
-- Encrypted storage  
-- Encrypted transport  
-- Secure API endpoints  
-- Partner‑level data isolation  
-
-## Admin Security
-- Permission‑based dashboards  
-- Activity logs  
-- Multi‑factor authentication  
+- Encrypted data at rest  
+- Encrypted data in transit  
+- Partner‑segmented data stores  
+- Vendor‑segmented data stores  
 
 ---
 
-# Compliance Roadmap
+# Marketplace Security (Future)
 
-## Short‑Term
-- Secure coding practices  
-- Safe rendering  
-- Predictable routing  
+Marketplace features introduce:
 
-## Mid‑Term
-- Authentication  
-- Authorization  
-- Audit logging  
+## Vendor Verification
+- Identity verification  
+- Business validation  
+- Listing approval workflows  
 
-## Long‑Term
-- SOC 2 alignment  
-- GDPR alignment  
-- HIPAA‑friendly architecture (optional)  
+## Listing Security
+- Safe content validation  
+- Image scanning (future)  
+- Category‑safe metadata  
+
+## Search Security
+- Query sanitization  
+- Rate limiting  
+- Abuse prevention  
+
+---
+
+# Admin Security (Future)
+
+Admin tools will include:
+
+## Role‑Based Access
+- Admin  
+- Editor  
+- Viewer  
+- Custom roles  
+
+## Permission Controls
+- Feature‑level permissions  
+- Partner‑level permissions  
+- Vendor‑level permissions  
+- Enterprise‑level permissions  
+
+## Audit Logs
+- Login events  
+- Data changes  
+- Permission changes  
+- Brand/region updates  
+
+---
+
+# Enterprise Security (Future)
+
+Enterprise features introduce:
+
+## Compliance Controls
+- Region‑specific legal text  
+- Brand‑specific disclaimers  
+- Content visibility rules  
+
+## Governance
+- Enterprise admin roles  
+- Permission inheritance  
+- Audit trails  
+
+## Data Residency (Future)
+- Region‑specific data storage  
+- Compliance with local regulations  
+
+---
+
+# Frontend Security Hardening (Future)
+
+## CSP (Content Security Policy)
+- Prevent inline scripts  
+- Prevent external script injection  
+
+## SRI (Subresource Integrity)
+- Validate external assets  
+
+## Secure Build Pipeline
+- Dependency scanning  
+- Vulnerability alerts  
+- Automated patching  
 
 ---
 
 # Why Security Matters
 
-Security improves:
+Strong security improves:
 
 - Partner trust  
+- Vendor confidence  
 - Enterprise adoption  
-- Marketplace safety  
-- Global compliance  
-- Long‑term platform stability  
+- Marketplace integrity  
+- Long‑term platform defensibility  
 
-It also reduces operational and legal risk.
+It also reduces operational risk and support overhead.
 
 ---
 
@@ -146,11 +184,11 @@ The security system is:
 - Predictable  
 - Scalable  
 - Multi‑tenant aware  
-- Backend‑ready  
-- Marketplace‑aligned  
+- Marketplace‑ready  
+- Admin‑aligned  
 - Enterprise‑compatible  
 
-It ensures the platform remains safe as it grows into new industries and global markets.
+It ensures the platform can evolve into a secure, global SaaS ecosystem.
 
 ---
 
@@ -158,9 +196,9 @@ It ensures the platform remains safe as it grows into new industries and global 
 
 The security strategy provides:
 
-- Frontend‑safe architecture  
-- Tenant isolation  
-- Secure rendering  
-- Backend, marketplace, and enterprise security paths  
+- Strong frontend safety  
+- Clear backend security roadmap  
+- Marketplace and admin governance  
+- Enterprise‑grade compliance paths  
 
-It gives buyers confidence in trustworthiness, compliance readiness, and long‑term operational maturity.
+It gives buyers confidence in operational safety and long‑term platform maturity.
