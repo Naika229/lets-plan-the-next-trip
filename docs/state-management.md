@@ -1,157 +1,139 @@
 # State Management Overview
 
-This document outlines the platform's state management strategy, including context structure, derived state patterns, and future backend integration.  
+This document outlines the platform's state management philosophy, current patterns, and future backend‑ready enhancements.  
 It is designed for buyers, engineers, and due‑diligence teams evaluating predictability, maintainability, and long‑term scalability.
 
 ---
 
 ## State Management Philosophy
 
-The platform uses a lightweight, predictable state management approach built around:
+The platform uses a lightweight, predictable state architecture:
 
-- Clear data flow  
 - Minimal global state  
+- Context‑based tenant awareness  
 - Derived state instead of duplication  
-- Tenant‑aware initialization  
-- Future API integration  
-- Component‑level isolation  
+- UI‑only state kept local  
+- Translation‑safe and theme‑aware  
+- Backend‑ready structure  
 
-State is intentionally simple to reduce complexity and improve maintainability.
+The goal is to keep state simple, maintainable, and scalable.
 
 ---
 
 ## Types of State
 
-### 1. Local Component State
-Used for UI‑specific interactions.
+### 1. Local State
+Used for UI‑only interactions:
 
-Examples:
 - Form inputs  
 - Modal visibility  
 - Tab selection  
 - Temporary UI flags  
 
-### 2. Global Context State
-Used for cross‑page or cross‑component data.
+Local state ensures components remain isolated and predictable.
 
-Examples:
-- Partner context  
-- Group context  
-- Experience context  
-- Language settings  
-- Theme configuration  
+---
+
+### 2. Context State
+Used for tenant‑aware, app‑wide data:
+
+- PartnerContext  
+- GroupContext  
+- ExperienceContext  
+- LocalizationContext  
+- ThemeContext  
+
+Context ensures consistent behavior across pages and components.
+
+---
 
 ### 3. Derived State
-Computed from existing state rather than stored separately.
+Used to compute values instead of storing duplicates:
 
 Examples:
 - Filtered lists  
-- Active experience  
-- Partner‑inherited settings  
+- Computed labels  
+- Theme variants  
+- Language‑specific strings  
 
-Derived state reduces duplication and prevents inconsistencies.
+Derived state reduces bugs and improves maintainability.
 
 ---
 
-## Context Structure
-
-The platform uses multiple context providers:
+## Current Context Providers
 
 ### PartnerContext
-- partnerId  
-- partner configuration  
-- branding theme  
-- default language  
+- Loads partner theme  
+- Loads partner language  
+- Provides partner branding  
 
 ### GroupContext
-- groupId  
-- group details  
-- inherited partner context  
+- Loads group details  
+- Provides group‑level metadata  
 
 ### ExperienceContext
-- experienceId  
-- experience details  
-- inherited group + partner context  
+- Loads experience details  
+- Provides experience‑level metadata  
 
 ### LocalizationContext
-- current language  
-- translation function  
-- locale file loading  
+- Provides translation keys  
+- Handles language switching  
 
 ### ThemeContext
-- color palette  
-- typography (future)  
-- component variants  
-
-This structure ensures clean separation of concerns.
+- Provides theme colors  
+- Handles theme variants  
 
 ---
 
-## Initialization Flow
+## State Flow
 
-State initializes in a predictable order:
+1. Route parameters load  
+2. Context providers initialize  
+3. Derived state computes  
+4. Components render  
+5. UI updates based on user interaction  
 
-1. Partner context loads  
-2. Group context loads (if applicable)  
-3. Experience context loads (if applicable)  
-4. Localization initializes  
-5. Theme applies  
-6. UI renders  
-
-This ensures tenant isolation and consistent behavior.
+This creates a predictable, debuggable flow.
 
 ---
 
-## Routing & State
+## Why This State System Works
 
-Routing and state are tightly integrated:
-
-- URL defines partner, group, and experience  
-- Context providers read route params  
-- State updates automatically on navigation  
-- No cross‑tenant leakage  
-
-This creates a predictable, enterprise‑safe flow.
-
----
-
-## Future State Enhancements
-
-### API‑Driven State
-- Fetch partner, group, and experience data  
-- Cache responses  
-- Stale‑while‑revalidate patterns  
-
-### Authentication State
-- User sessions  
-- Role‑based access  
-- Permission‑aware UI  
-
-### Enterprise State
-- Admin dashboards  
-- Reporting data  
-- Audit logs  
-
-### Marketplace State
-- Vendor listings  
-- Experience catalogs  
-- Search filters  
-
----
-
-## Why This State Strategy Works
-
-The state management system is:
+The state system is:
 
 - Lightweight  
 - Predictable  
 - Multi‑tenant aware  
 - Translation‑safe  
-- Theme‑integrated  
+- Theme‑driven  
 - Backend‑ready  
 - Enterprise‑aligned  
 
-It ensures the platform remains maintainable as it grows into new industries and backend capabilities.
+It ensures the platform remains stable as it grows into new industries and backend capabilities.
+
+---
+
+## Future State Enhancements
+
+### Backend Integration
+- API‑driven context loading  
+- Cached responses  
+- Error‑aware state transitions  
+
+### Admin Tools
+- Partner settings state  
+- Group management state  
+- Experience management state  
+
+### Marketplace State
+- Vendor data  
+- Category filters  
+- Search results  
+
+### Enterprise State
+- Role‑based access  
+- Multi‑brand switching  
+- Region‑specific settings  
 
 ---
 
@@ -159,11 +141,10 @@ It ensures the platform remains maintainable as it grows into new industries and
 
 The state management strategy provides:
 
-- Clear data flow  
-- Minimal global state  
-- Strong tenant isolation  
-- Derived state patterns  
+- Clean local state  
+- Tenant‑aware context  
+- Derived state for clarity  
 - Backend‑ready architecture  
-- Enterprise‑grade scalability  
+- Enterprise and marketplace expansion paths  
 
-It gives buyers confidence in long‑term maintainability and engineering discipline.
+It gives buyers confidence in maintainability, predictability, and long‑term scalability.
