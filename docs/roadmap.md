@@ -1,7 +1,7 @@
 # Product Roadmap
 
-This document outlines the platform's strategic roadmap across core features, marketplace expansion, enterprise capabilities, and backend integration.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating long‑term vision, scalability, and product evolution.
+This document outlines the platform's short‑term, mid‑term, and long‑term roadmap.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating long‑term vision, scalability, and platform defensibility.
 
 ---
 
@@ -9,164 +9,122 @@ It is designed for buyers, engineers, and due‑diligence teams evaluating long�
 
 The roadmap is built around three pillars:
 
-1. **Core Platform Maturity**  
-2. **Marketplace Expansion**  
-3. **Enterprise‑Grade Capabilities**
+1. **Stability** — predictable, reliable, partner‑safe  
+2. **Scalability** — multi‑tenant, multi‑brand, multi‑marketplace  
+3. **Expansion** — backend, marketplace, enterprise, global growth  
 
-Each phase builds on the previous one without requiring architectural rewrites.
-
----
-
-# Phase 1 — Core Platform (Current)
-
-### Frontend Architecture
-- Partner → Group → Experience hierarchy  
-- Context‑driven state  
-- Theme‑aware components  
-- Translation‑safe UI  
-- Mobile‑first design  
-
-### Core Features
-- Partner theming  
-- Group pages  
-- Experience pages  
-- Localization system  
-- Error‑safe navigation  
-
-### Documentation
-- Architecture docs  
-- State management docs  
-- Theming docs  
-- Accessibility docs  
-- Performance docs  
-
-This phase establishes the foundation for all future expansion.
+The roadmap is intentionally modular so features can be delivered independently.
 
 ---
 
-# Phase 2 — Backend Integration (Future)
+# Short‑Term Roadmap (0–3 Months)
 
-### API Integration
+## Frontend Enhancements
+- Improved partner pages  
+- Enhanced group layouts  
+- Experience card upgrades  
+- Additional translation keys  
+- Theme token expansion  
+
+## Documentation
+- Full docs folder (current)  
+- API‑ready documentation  
+- Marketplace architecture docs  
+- Enterprise architecture docs  
+
+## Developer Experience
+- Repo cleanup  
+- Component library refinement  
+- Route mapping  
+- Error boundary improvements  
+
+---
+
+# Mid‑Term Roadmap (3–9 Months)
+
+## Backend Foundation
+- Authentication (JWT)  
 - Partner API  
 - Group API  
 - Experience API  
-- Authentication  
-- Role‑based access  
+- Admin API  
 
-### Admin Tools
+## Admin Tools
 - Partner dashboard  
 - Group management  
 - Experience management  
+- Theme editor  
+- Language defaults  
 
-### Data Management
-- Partner settings  
-- Group metadata  
-- Experience metadata  
-
-This phase transforms the platform from static to dynamic.
-
----
-
-# Phase 3 — Marketplace Foundation (Future)
-
-### Vendor System
-- Vendor profiles  
-- Vendor categories  
-- Vendor branding  
-
-### Marketplace Experiences
-- Category‑based discovery  
-- Search and filters  
-- Vendor‑linked experiences  
-
-### Marketplace UI
-- Vendor cards  
+## Marketplace MVP
+- Vendor entity  
+- Category entity  
+- Marketplace experience extensions  
+- Vendor pages  
 - Category pages  
-- Search results  
+- Search + filters  
 
-This phase introduces a multi‑sided ecosystem.
+## Analytics Foundation
+- Page‑level tracking  
+- Event‑level tracking  
+- Partner segmentation  
 
 ---
 
-# Phase 4 — Marketplace Monetization (Future)
+# Long‑Term Roadmap (9–24 Months)
 
-### Revenue Streams
-- Vendor subscription tiers  
-- Listing fees  
-- Featured placement  
-- Transaction fees  
-
-### Vendor Tools
+## Marketplace Expansion
 - Vendor dashboards  
-- Experience submission  
-- Analytics  
+- Category management  
+- Vendor analytics  
+- Search optimization  
+- Monetization (subscriptions, listings, featured placement)  
 
-### Marketplace Enhancements
-- Reviews (optional)  
-- Ratings (optional)  
-- Saved experiences  
-
-This phase unlocks scalable revenue.
-
----
-
-# Phase 5 — Enterprise Capabilities (Future)
-
-### Enterprise Features
+## Enterprise Features
 - Multi‑brand partners  
 - Region‑specific settings  
-- Role‑based access  
 - SSO integration  
-
-### Compliance
-- SOC 2 alignment  
-- GDPR alignment  
+- SCIM provisioning  
 - Audit logs  
+- Compliance alignment  
 
-### Enterprise Admin Tools
-- Partner‑level dashboards  
-- Region‑level dashboards  
-- Access controls  
-
-This phase positions the platform for large‑scale enterprise adoption.
-
----
-
-# Phase 6 — Global Expansion (Future)
-
-### Internationalization
+## Global Expansion
 - Additional languages  
 - RTL support  
-- Region‑specific defaults  
+- Region‑specific metadata  
+- Multi‑language SEO  
+- Global CDN routing  
 
-### Multi‑Region Hosting
-- US  
-- EU  
-- Asia  
-
-### Global Marketplace
-- Region‑specific vendors  
-- Region‑specific categories  
-- Localized search  
-
-This phase enables worldwide scalability.
+## Performance Enhancements
+- Code splitting  
+- Lazy loading  
+- Marketplace caching  
+- Edge‑optimized builds  
 
 ---
 
-# Phase 7 — AI‑Powered Enhancements (Future)
+# Vision Roadmap (24+ Months)
 
-### AI Tools
-- AI‑assisted translations  
+## AI‑Powered Features
 - AI‑generated experience descriptions  
-- AI‑powered search  
-- AI‑powered recommendations  
+- AI‑powered translations  
+- AI‑powered vendor onboarding  
+- AI‑powered search and recommendations  
 
-### Admin AI
-- Automated content suggestions  
-- Vendor quality checks  
-- Category classification  
+## Full Ecosystem
+- Partner → Vendor → User multi‑sided network  
+- Global marketplace  
+- Enterprise governance  
+- Multi‑brand, multi‑region deployments  
 
-This phase adds intelligence across the platform.
+## Platform Extensions
+- Events  
+- Travel  
+- Education  
+- Commerce  
+- Community  
+
+The architecture supports infinite vertical expansion.
 
 ---
 
@@ -175,14 +133,14 @@ This phase adds intelligence across the platform.
 The roadmap is:
 
 - Predictable  
+- Modular  
 - Scalable  
 - Multi‑tenant aware  
 - Marketplace‑aligned  
-- Enterprise‑ready  
-- Global‑friendly  
-- Backend‑compatible  
+- Enterprise‑compatible  
+- Global‑ready  
 
-It ensures the platform grows without architectural rewrites.
+It shows buyers exactly how the platform becomes a category‑defining SaaS ecosystem.
 
 ---
 
@@ -190,12 +148,9 @@ It ensures the platform grows without architectural rewrites.
 
 The roadmap provides:
 
-- Core platform maturity  
-- Backend integration  
-- Marketplace foundation  
-- Monetization pathways  
-- Enterprise capabilities  
-- Global expansion  
-- AI‑powered enhancements  
+- Short‑term stability  
+- Mid‑term backend + marketplace foundation  
+- Long‑term enterprise + global expansion  
+- Vision‑level AI and multi‑vertical growth  
 
-It gives buyers confidence in long‑term vision, scalability, and revenue potential.
+It gives buyers confidence in long‑term scalability, defensibility, and strategic direction.
