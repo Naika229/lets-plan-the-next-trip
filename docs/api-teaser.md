@@ -1,156 +1,125 @@
-# API Teaser
+# API Overview
 
-This document provides a preview of the platform's API structure.  
-It is designed to show buyers, partners, and engineers how integrations will work as the backend expands.
-
-The API is intentionally lightweight at this stage, focusing on predictable patterns, clean responses, and multi-tenant compatibility.
+This document provides a high‑level overview of the platform's API structure, patterns, and integration philosophy.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating integration readiness and long‑term scalability.
 
 ---
 
-## Design Principles
+## Purpose of the API
 
-- RESTful structure  
-- Predictable, consistent endpoints  
-- Multi-tenant aware  
-- Clear request/response patterns  
-- Expandable without breaking changes  
-- Ready for authentication and rate limiting  
+The API is designed to support:
 
----
+- Multi‑tenant integrations  
+- Partner‑level automation  
+- Group and experience management  
+- Webhook‑driven workflows  
+- Future enterprise features  
 
-## Base URL (Preview)
-
-```
-https://api.yourdomain.com/v1
-```
-
-All endpoints live under this root.
+The structure is intentionally clean and predictable, enabling rapid backend expansion.
 
 ---
 
-## Partner Endpoints
+## API Structure
 
-```
-GET    /partners
-GET    /partners/:partnerId
-POST   /partners
-PATCH  /partners/:partnerId
-DELETE /partners/:partnerId
-```
+The API follows REST‑style patterns with tenant‑aware routing.
 
----
+### Base Pattern
+/api/:partnerId  
+/api/:partnerId/groups  
+/api/:partnerId/groups/:groupId  
+/api/:partnerId/groups/:groupId/experiences  
+/api/:partnerId/groups/:groupId/experiences/:experienceId
 
-## Group Endpoints
-
-```
-GET    /groups
-GET    /groups/:groupId
-POST   /groups
-PATCH  /groups/:groupId
-DELETE /groups/:groupId
-```
+### Principles
+- Every request is tenant‑scoped  
+- No hard‑coded partner values  
+- Predictable, hierarchical structure  
+- Easy to extend into new modules  
 
 ---
 
-## Experience Endpoints
+## Request & Response Patterns
 
-```
-GET    /experiences
-GET    /experiences/:experienceId
-POST   /experiences
-PATCH  /experiences/:experienceId
-DELETE /experiences/:experienceId
-```
+### Requests
+- JSON‑based  
+- Include partner context  
+- Support future authentication headers  
+- Designed for consistency across endpoints  
 
----
-
-## Response Format
-
-All responses follow a consistent structure:
-
-```json
-{
-  "success": true,
-  "data": { ... },
-  "meta": {
-    "timestamp": "2025-01-01T00:00:00Z",
-    "version": "v1"
-  }
-}
-```
+### Responses
+- JSON‑based  
+- Include status, data, and metadata  
+- Error patterns follow a consistent structure  
 
 ---
 
-## Error Format
+## Authentication (Preview)
 
-```json
-{
-  "success": false,
-  "error": {
-    "code": "NOT_FOUND",
-    "message": "Resource not found"
-  }
-}
-```
-
----
-
-## Authentication (Future)
-
-Planned authentication methods:
+The API is designed to support:
 
 - API keys  
-- OAuth  
-- Partner-level tokens  
-- SSO integration  
+- OAuth flows  
+- Partner‑level tokens  
+- Webhook signing  
+
+Authentication is intentionally modular to support SMB and enterprise buyers.
 
 ---
 
-## Rate Limiting (Preview)
+## Webhooks (Preview)
 
-| Tier       | Requests/min |
-|------------|--------------|
-| Starter    | 60           |
-| Pro        | 300          |
-| Enterprise | 1000         |
+The platform includes a webhook event system designed for:
+
+- Partner automation  
+- Experience updates  
+- Group changes  
+- Future integrations (CRM, calendar, payments)
+
+### Webhook Principles
+- Tenant‑aware  
+- Event‑driven  
+- Consistent payload structure  
+- Ready for signing and verification  
 
 ---
 
-## Webhook Events (Preview)
+## Future API Modules
 
-The platform will support webhook events for:
+The API is structured to support expansion into:
 
-- Group created  
-- Experience created  
-- Participant invited  
-- Experience updated  
+### Calendar Integrations
+- Google Calendar  
+- ICS export  
+- Two‑way sync  
 
-### Example Payload
+### CRM Integrations
+- HubSpot  
+- Salesforce  
+- Zoho  
+- Microsoft Dynamics  
 
-```json
-{
-  "event": "experience.created",
-  "timestamp": "2025-01-01T00:00:00Z",
-  "data": {
-    "experienceId": "exp_123",
-    "groupId": "grp_456",
-    "partnerId": "ptn_789",
-    "name": "City Walking Tour"
-  }
-}
-```
+### Payments
+- Stripe  
+- PayPal  
+- Square  
 
-See `integrations.md` for webhook details.
+### Enterprise Features
+- SSO  
+- SCIM  
+- Audit logs  
+- Admin dashboards  
 
 ---
 
 ## Summary
 
-This API teaser demonstrates:
+The API is:
 
-- Clean, scalable endpoint patterns  
-- Multi-tenant awareness  
-- Predictable request/response structures  
-- Integration readiness for partners and buyers  
+- Multi‑tenant  
+- Predictable  
+- Integration‑ready  
+- Architecturally complete  
+- Designed for rapid backend expansion  
+- Suitable for SMB, enterprise, and marketplace use cases  
 
-A full API specification will be released in a future version.
+It provides a strong foundation for buyers evaluating long‑term integration potential.
