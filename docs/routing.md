@@ -1,159 +1,158 @@
 # Routing Overview
 
 This document outlines the platform's routing philosophy, current route structure, and future enhancements for marketplace, admin, and enterprise scalability.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating predictability, maintainability, and multi‑tenant clarity.
+It is designed for buyers, engineers, and due‑diligence teams evaluating clarity, predictability, and long‑term architectural maturity.
 
 ---
 
 # Routing Philosophy
 
-The routing system is built around four principles:
+The routing system is built around five principles:
 
 1. **Hierarchy** — Partner → Group → Experience  
 2. **Predictability** — clean, human‑readable URLs  
-3. **Isolation** — each partner is a fully separate tenant  
-4. **Extensibility** — marketplace and admin routes plug in cleanly  
+3. **Isolation** — each route loads only what it needs  
+4. **Scalability** — marketplace, admin, and enterprise routes plug in cleanly  
+5. **Stability** — no ambiguous or conflicting routes  
 
 Routing is treated as a core architectural layer.
 
 ---
 
-# Core Route Structure
+# Current Route Structure
 
-The platform uses a simple, scalable hierarchy:
+The platform uses a simple, predictable hierarchy:
 
-- `/:partnerId`  
-- `/:partnerId/groups/:groupId`  
-- `/:partnerId/groups/:groupId/experiences/:experienceId`  
+## Partner Page
+`/:partnerId`
+
+## Group Page
+`/:partnerId/groups/:groupId`
+
+## Experience Page
+`/:partnerId/groups/:groupId/experiences/:experienceId`
 
 This structure ensures:
 
 - Clean navigation  
-- Multi‑tenant isolation  
-- SEO‑friendly URLs (future SSR)  
 - Predictable data loading  
+- Multi‑tenant isolation  
 
 ---
 
-# Route Breakdown
+# Route Responsibilities
 
 ## Partner Route
-`/:partnerId`
-
-Displays:
-
-- Partner branding  
-- Partner theme  
-- Group list  
-- Language switching  
-
----
+- Loads partner data  
+- Applies branding  
+- Applies default language  
+- Displays partner groups  
 
 ## Group Route
-`/:partnerId/groups/:groupId`
-
-Displays:
-
-- Group image  
-- Group description  
-- Experience list  
-
----
+- Loads group data  
+- Validates partner → group relationship  
+- Displays group experiences  
 
 ## Experience Route
-`/:partnerId/groups/:groupId/experiences/:experienceId`
+- Loads experience data  
+- Validates group → experience relationship  
+- Displays experience details  
 
-Displays:
-
-- Experience image  
-- Experience description  
-- Experience details  
+Each route is responsible for its own domain.
 
 ---
 
-# Routing Behavior
+# Routing + Context Initialization
 
-## Parameter‑Driven
-Routes are driven entirely by:
+Routing drives context loading:
 
-- `partnerId`  
-- `groupId`  
-- `experienceId`  
+1. User navigates to a route  
+2. Route parameters are extracted  
+3. Contexts load partner/group/experience data  
+4. Theme + localization are applied  
+5. Page renders with deterministic UI  
 
-This ensures clean, deterministic data flow.
-
----
-
-## Context‑Driven Loading
-Each route triggers:
-
-- PartnerContext  
-- GroupContext  
-- ExperienceContext  
-
-This keeps logic isolated and predictable.
+This ensures predictable behavior.
 
 ---
 
-## Error‑Safe Navigation
+# Error‑Safe Routing
+
 If a route is invalid:
 
-- A friendly error message is shown  
-- Theme‑safe fallback UI is used  
-- Navigation remains stable  
+- A friendly "Not Found" message is shown  
+- No crashes occur  
+- No undefined values leak into UI  
+- Theme and language remain intact  
 
-No crashes, no undefined behavior.
+This protects user trust.
 
 ---
 
-# Future Routing Enhancements
+# Future Routing Extensions
 
 ## Marketplace Routes
-Supports:
 
-- Vendor pages  
-- Category pages  
-- Search and filters  
+### Vendor List
+`/:partnerId/vendors`
+
+### Vendor Detail
+`/:partnerId/vendors/:vendorId`
+
+### Category Page
+`/:partnerId/categories/:categoryId`
+
+### Marketplace Search
+`/:partnerId/search`
 
 ---
 
 ## Admin Routes
-Supports:
 
-- Partner management  
-- Group management  
-- Experience management  
-- Vendor management  
+### Admin Dashboard
+`/admin`
+
+### Partner Admin
+`/admin/partners/:partnerId`
+
+### Group Admin
+`/admin/partners/:partnerId/groups/:groupId`
+
+### Experience Admin
+`/admin/partners/:partnerId/groups/:groupId/experiences/:experienceId`
+
+### Vendor Admin
+`/admin/vendors/:vendorId`
 
 ---
 
 ## Enterprise Routes
-Supports:
 
-- Multi‑brand partners  
-- Region‑specific behavior  
+### Enterprise Dashboard
+`/enterprise`
+
+### Brand Management
+`/enterprise/brands/:brandId`
+
+### Region Management
+`/enterprise/regions/:regionId`
+
+These routes integrate cleanly with existing structure.
 
 ---
 
-## Authentication Routes (Future)
-Supports:
+# Routing Scalability
 
-- JWT authentication  
-- Role‑based access  
+The routing system supports:
 
----
+- Unlimited partners  
+- Unlimited groups  
+- Unlimited experiences  
+- Unlimited vendors  
+- Unlimited categories  
+- Unlimited brands and regions  
 
-# Why Routing Matters
-
-Strong routing improves:
-
-- User experience  
-- Partner clarity  
-- Marketplace navigation  
-- Admin workflows  
-- Enterprise scalability  
-
-It also reduces engineering complexity.
+All without structural rewrites.
 
 ---
 
@@ -167,9 +166,10 @@ The routing system is:
 - Theme‑safe  
 - Translation‑safe  
 - Marketplace‑ready  
-- Enterprise‑aligned  
+- Admin‑aligned  
+- Enterprise‑compatible  
 
-It ensures the platform can grow without structural rewrites.
+It ensures the platform can grow into a global, multi‑sided SaaS ecosystem.
 
 ---
 
@@ -178,8 +178,8 @@ It ensures the platform can grow without structural rewrites.
 The routing strategy provides:
 
 - Clean Partner → Group → Experience hierarchy  
-- Predictable, parameter‑driven navigation  
-- Marketplace and admin expansion paths  
+- Marketplace, admin, and enterprise expansion paths  
+- Predictable context initialization  
 - Backend‑ready structure  
 
-It gives buyers confidence in architectural clarity and long‑term scalability.
+It gives buyers confidence in long‑term scalability and architectural discipline.
