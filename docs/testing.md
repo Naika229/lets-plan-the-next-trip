@@ -1,151 +1,151 @@
 # Testing Overview
 
-This document outlines the platform's testing philosophy, current test‑ready architecture, and future automated testing strategy.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, maintainability, and long‑term engineering discipline.
+This document outlines the platform's testing philosophy, current testing approach, and future enhancements for backend, marketplace, and enterprise‑grade reliability.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating quality assurance, stability, and long‑term maintainability.
 
 ---
 
 # Testing Philosophy
 
-The platform is built with a test‑friendly mindset:
+The testing strategy is built around four principles:
 
-- Predictable routing  
-- Pure components  
-- Context‑driven state  
-- Minimal side effects  
-- Clear separation of concerns  
+1. **Predictability** — components and pages behave consistently  
+2. **Isolation** — each domain is tested independently  
+3. **Scalability** — tests grow with marketplace and enterprise features  
+4. **Confidence** — changes can be made without fear of regressions  
 
 Testing is treated as a core engineering requirement.
 
 ---
 
-# Current Testing Foundations
+# Current Testing Approach
 
-Even without a backend, the platform is architecturally prepared for:
+The current frontend‑only version of the platform uses:
 
-- Component testing  
-- Context testing  
-- Routing testing  
-- Theming testing  
-- Localization testing  
+## Manual Testing
+- Component behavior  
+- Page rendering  
+- Routing flows  
+- Theme switching  
+- Language switching  
+- Error fallback behavior  
 
-These foundations ensure future automated tests can be added without refactoring.
+## Visual Inspection
+- Mobile‑first layout  
+- Responsive grid behavior  
+- Image fallback behavior  
+- Theme contrast and readability  
 
----
+## Interaction Testing
+- Navigation  
+- Back button behavior  
+- Language switching  
+- Error states  
 
-# Test‑Ready Architecture
-
-## 1. Pure Components
-Most components are:
-
-- Stateless  
-- Deterministic  
-- Easy to mock  
-- Easy to snapshot  
-
-This makes them ideal for unit testing.
-
----
-
-## 2. Context Isolation
-Each context is:
-
-- Independent  
-- Mockable  
-- Predictable  
-- Easy to override in tests  
-
-This supports clean integration tests.
+This ensures a stable, predictable user experience.
 
 ---
 
-## 3. Predictable Routing
-The routing structure is:
+# Testing Priorities
 
-- Hierarchical  
-- Parameter‑driven  
-- Easy to simulate in tests  
+The platform prioritizes testing for:
 
-This enables route‑level test coverage.
+- Routing correctness  
+- Context loading behavior  
+- Theme and localization consistency  
+- Error handling  
+- Component rendering  
+- Mobile responsiveness  
 
----
-
-## 4. Translation‑Safe UI
-Because all text uses translation keys:
-
-- No inline strings  
-- No duplicated text  
-- No language‑specific logic  
-
-This makes UI tests stable across languages.
+These are the highest‑impact areas for user trust.
 
 ---
 
-## 5. Theme‑Aware Components
-Theme tokens ensure:
+# Future Automated Testing
 
-- No hard‑coded colors  
-- No inline styles  
-- Predictable visual behavior  
-
-This reduces visual regression risk.
-
----
-
-# Future Testing Strategy
+When backend and marketplace features are introduced, automated testing will include:
 
 ## Unit Tests
-- Components  
-- Hooks  
+- Component logic  
 - Utility functions  
-- Theme helpers  
-- Translation helpers  
+- Context behavior  
 
 ## Integration Tests
 - Partner → Group → Experience flows  
-- Context interactions  
-- Routing behavior  
-- Theme switching  
-- Language switching  
+- Theme + localization interactions  
+- Marketplace vendor/category flows  
 
-## End‑to‑End Tests (Future)
-- Partner onboarding  
-- Group navigation  
-- Experience browsing  
-- Marketplace flows  
-- Admin flows  
+## End‑to‑End Tests (E2E)
+- Full navigation flows  
+- Admin workflows  
+- Marketplace search  
+- Multi‑brand and multi‑region behavior  
 
-## Backend Testing (Future)
-- API contract tests  
-- Authentication tests  
-- Role‑based access tests  
-- Data validation tests  
-
-## Marketplace Testing (Future)
-- Vendor onboarding  
-- Category filtering  
-- Search behavior  
-- Experience linking  
-
-## Enterprise Testing (Future)
-- Multi‑brand flows  
-- Region‑specific behavior  
-- Permission‑based UI  
+## API Tests (Future)
+- Authentication  
+- CRUD operations  
+- Error handling  
+- Rate limiting  
 
 ---
 
 # Testing Tools (Future)
 
-The platform is compatible with:
+The platform will adopt:
 
-- Jest  
-- React Testing Library  
-- Cypress  
-- Playwright  
-- Vitest  
-- Storybook (visual testing)  
+- Jest (unit testing)  
+- React Testing Library (component testing)  
+- Playwright or Cypress (E2E testing)  
+- Postman/Newman (API testing)  
 
-Tools can be added without architectural changes.
+These tools provide full coverage across frontend and backend layers.
+
+---
+
+# Marketplace Testing (Future)
+
+Marketplace testing will include:
+
+- Vendor loading  
+- Category filtering  
+- Search behavior  
+- Listing rendering  
+- Price and metadata validation  
+
+---
+
+# Admin Testing (Future)
+
+Admin testing will include:
+
+- Form validation  
+- Permission‑based UI  
+- Save and update flows  
+- Image uploads  
+- Error handling  
+
+---
+
+# Enterprise Testing (Future)
+
+Enterprise testing will include:
+
+- Brand switching  
+- Region switching  
+- Compliance text rendering  
+- Permission inheritance  
+- Audit log behavior  
+
+---
+
+# Performance Testing (Future)
+
+The platform will support:
+
+- Load testing  
+- Stress testing  
+- Lighthouse performance audits  
+- Partner‑specific performance reports  
 
 ---
 
@@ -154,10 +154,10 @@ Tools can be added without architectural changes.
 Testing improves:
 
 - Reliability  
-- Developer confidence  
+- Developer velocity  
 - Partner trust  
 - Marketplace stability  
-- Enterprise readiness  
+- Enterprise adoption  
 
 It also reduces long‑term maintenance cost.
 
@@ -169,12 +169,10 @@ The testing system is:
 
 - Predictable  
 - Scalable  
+- Domain‑driven  
 - Multi‑tenant aware  
-- Theme‑safe  
-- Translation‑safe  
-- Backend‑ready  
-- Marketplace‑aligned  
-- Enterprise‑compatible  
+- Marketplace‑ready  
+- Enterprise‑aligned  
 
 It ensures the platform remains stable as it grows.
 
@@ -184,10 +182,9 @@ It ensures the platform remains stable as it grows.
 
 The testing strategy provides:
 
-- Test‑ready architecture  
-- Pure components  
-- Mockable contexts  
-- Predictable routing  
-- Backend, marketplace, and enterprise testing paths  
+- Manual testing foundations  
+- Automated testing roadmap  
+- Marketplace and admin testing paths  
+- Enterprise‑grade reliability  
 
-It gives buyers confidence in long‑term reliability and engineering maturity.
+It gives buyers confidence in quality, stability, and long‑term maintainability.
