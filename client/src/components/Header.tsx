@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePartner } from "@/contexts/PartnerContext";
+import { useMobileMenu } from "@/contexts/MobileMenuContext";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -21,7 +22,7 @@ export function Header() {
   const { language, setLanguage, t } = useLanguage();
   const { partner, isPartnerSite, getPartnerLink } = usePartner();
   const [location, setLocation] = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { isMobileMenuOpen: mobileMenuOpen, setMobileMenuOpen } = useMobileMenu();
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {

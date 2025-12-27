@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/lib/theme-context";
 import { CurrencyProvider } from "@/lib/currency-context";
 import { PartnerProvider } from "@/contexts/PartnerContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { MobileMenuProvider, useMobileMenu } from "@/contexts/MobileMenuContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
@@ -252,30 +253,45 @@ function ScrollToTop() {
   return null;
 }
 
+function MainLayout() {
+  const { isMobileMenuOpen } = useMobileMenu();
+  
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Header />
+      <main 
+        className="flex-1"
+        {...(isMobileMenuOpen ? { inert: "" } : {})}
+      >
+        <Router />
+      </main>
+      <div {...(isMobileMenuOpen ? { inert: "" } : {})}>
+        <Footer />
+      </div>
+    </div>
+  );
+}
+
 function AppContent() {
   usePageTracking();
   
   return (
-    <TooltipProvider>
-      <ScrollToTop />
-      <AppSEO />
-      <Switch>
-        <Route path="/flyer/otero" component={OteroFlyer} />
-        <Route path="/flyer/tweed" component={TweedFlyer} />
-        <Route>
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">
-              <Router />
-            </main>
-            <Footer />
-          </div>
-        </Route>
-      </Switch>
-      <Toaster />
-      <CookieConsent />
-      <LanguageSelectionModal />
-    </TooltipProvider>
+    <MobileMenuProvider>
+      <TooltipProvider>
+        <ScrollToTop />
+        <AppSEO />
+        <Switch>
+          <Route path="/flyer/otero" component={OteroFlyer} />
+          <Route path="/flyer/tweed" component={TweedFlyer} />
+          <Route>
+            <MainLayout />
+          </Route>
+        </Switch>
+        <Toaster />
+        <CookieConsent />
+        <LanguageSelectionModal />
+      </TooltipProvider>
+    </MobileMenuProvider>
   );
 }
 
