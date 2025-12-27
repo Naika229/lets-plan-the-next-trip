@@ -1,144 +1,169 @@
 # State Management Overview
 
-This document outlines how state is managed across the platform, including component‑level state, global context, multi‑tenant data flow, and future scalability.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating predictability, maintainability, and architectural discipline.
+This document outlines the platform's state management strategy, including context structure, derived state patterns, and future backend integration.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating predictability, maintainability, and long‑term scalability.
 
 ---
 
 ## State Management Philosophy
 
-The platform uses a predictable, modular state management approach designed to support:
+The platform uses a lightweight, predictable state management approach built around:
 
-- Multi‑tenant routing  
-- Group and experience flows  
-- Localization  
-- UI consistency  
-- Future backend integration  
+- Clear data flow  
+- Minimal global state  
+- Derived state instead of duplication  
+- Tenant‑aware initialization  
+- Future API integration  
+- Component‑level isolation  
 
-The goal is to keep state simple, transparent, and easy to extend.
+State is intentionally simple to reduce complexity and improve maintainability.
 
 ---
 
 ## Types of State
 
 ### 1. Local Component State
-Used for UI‑specific interactions such as:
+Used for UI‑specific interactions.
 
+Examples:
 - Form inputs  
 - Modal visibility  
-- Tabs and accordions  
+- Tab selection  
 - Temporary UI flags  
 
-Local state keeps components self‑contained and reusable.
-
----
-
 ### 2. Global Context State
-
-Global context is used for data that must be shared across the application.
+Used for cross‑page or cross‑component data.
 
 Examples:
 - Partner context  
 - Group context  
 - Experience context  
-- Localization (current language)  
-- User session (future)  
-
-Global context ensures consistent behavior across routes.
-
----
+- Language settings  
+- Theme configuration  
 
 ### 3. Derived State
-
-Derived state is computed from existing data rather than stored directly.
+Computed from existing state rather than stored separately.
 
 Examples:
-- Active partner name  
-- Active group title  
-- Experience summaries  
 - Filtered lists  
+- Active experience  
+- Partner‑inherited settings  
 
-This reduces duplication and prevents inconsistencies.
-
----
-
-## Multi‑Tenant State Flow
-
-State is always scoped by tenant.
-
-### Principles
-- Partner ID determines the namespace  
-- Group and experience data inherit partner context  
-- No cross‑tenant state sharing  
-- Routing drives state initialization  
-
-This ensures strict isolation and predictable behavior.
+Derived state reduces duplication and prevents inconsistencies.
 
 ---
 
-## Localization State
+## Context Structure
 
-Localization uses a simple, predictable pattern:
+The platform uses multiple context providers:
 
-- Current language stored in global context  
-- Components read translation keys  
-- No inline strings  
-- Language switching triggers re‑render  
+### PartnerContext
+- partnerId  
+- partner configuration  
+- branding theme  
+- default language  
 
-This supports global expansion and partner‑level defaults.
+### GroupContext
+- groupId  
+- group details  
+- inherited partner context  
+
+### ExperienceContext
+- experienceId  
+- experience details  
+- inherited group + partner context  
+
+### LocalizationContext
+- current language  
+- translation function  
+- locale file loading  
+
+### ThemeContext
+- color palette  
+- typography (future)  
+- component variants  
+
+This structure ensures clean separation of concerns.
+
+---
+
+## Initialization Flow
+
+State initializes in a predictable order:
+
+1. Partner context loads  
+2. Group context loads (if applicable)  
+3. Experience context loads (if applicable)  
+4. Localization initializes  
+5. Theme applies  
+6. UI renders  
+
+This ensures tenant isolation and consistent behavior.
+
+---
+
+## Routing & State
+
+Routing and state are tightly integrated:
+
+- URL defines partner, group, and experience  
+- Context providers read route params  
+- State updates automatically on navigation  
+- No cross‑tenant leakage  
+
+This creates a predictable, enterprise‑safe flow.
 
 ---
 
 ## Future State Enhancements
 
-The architecture supports expansion into:
+### API‑Driven State
+- Fetch partner, group, and experience data  
+- Cache responses  
+- Stale‑while‑revalidate patterns  
 
 ### Authentication State
-- User roles  
-- Permissions  
-- Session tokens  
-
-### API‑Driven State
-- Server‑side data fetching  
-- Caching  
-- Optimistic updates  
+- User sessions  
+- Role‑based access  
+- Permission‑aware UI  
 
 ### Enterprise State
 - Admin dashboards  
+- Reporting data  
 - Audit logs  
-- Multi‑region data  
 
 ### Marketplace State
 - Vendor listings  
+- Experience catalogs  
 - Search filters  
-- Discovery flows  
 
 ---
 
-## Why This Approach Works
+## Why This State Strategy Works
 
-The current state management strategy is:
+The state management system is:
 
-- Simple  
+- Lightweight  
 - Predictable  
-- Scalable  
-- Easy to onboard  
 - Multi‑tenant aware  
-- Ready for backend integration  
+- Translation‑safe  
+- Theme‑integrated  
+- Backend‑ready  
+- Enterprise‑aligned  
 
-It avoids unnecessary complexity while providing a strong foundation for future growth.
+It ensures the platform remains maintainable as it grows into new industries and backend capabilities.
 
 ---
 
 ## Summary
 
-The state management system is:
+The state management strategy provides:
 
-- Modular  
-- Context‑driven  
-- Translation‑safe  
-- Tenant‑aware  
-- Scalable  
-- Enterprise‑ready  
+- Clear data flow  
+- Minimal global state  
+- Strong tenant isolation  
+- Derived state patterns  
+- Backend‑ready architecture  
+- Enterprise‑grade scalability  
 
-It provides a clear, maintainable structure for buyers evaluating long‑term engineering quality.
+It gives buyers confidence in long‑term maintainability and engineering discipline.
