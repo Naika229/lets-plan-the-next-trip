@@ -275,6 +275,30 @@
     -webkit-user-select: none;
     user-select: none;
   }
+  
+  /* iOS Safari specific fixes to prevent unwanted UI behaviors */
+  /* Disable tap highlight that can trigger iOS behaviors */
+  button, a, [role="button"], [role="menuitem"], [data-radix-collection-item] {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Prevent iOS autofill and contact picker suggestions on buttons */
+  button {
+    autocomplete: off;
+  }
+  
+  /* Disable iOS Safari's data detector features on interactive elements */
+  header, nav, [role="navigation"] {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  
+  /* Prevent iOS from treating elements as potential contact fields */
+  [data-testid*="button"], [data-testid*="menu"], [data-testid*="toggle"] {
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
 }
 
 /**

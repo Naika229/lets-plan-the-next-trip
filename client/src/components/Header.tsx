@@ -138,6 +138,7 @@ export function Header() {
               </Button>
 
               <Button
+                type="button"
                 variant="ghost"
                 size="icon"
                 className="lg:hidden"
@@ -147,6 +148,8 @@ export function Header() {
                   setMobileMenuOpen(!mobileMenuOpen);
                 }}
                 aria-label="Toggle menu"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="partner-mobile-navigation"
                 data-testid="button-mobile-menu"
               >
                 {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -156,6 +159,7 @@ export function Header() {
 
           {mobileMenuOpen && (
             <nav 
+              id="partner-mobile-navigation"
               className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-[9998] shadow-lg" 
               role="navigation"
               onClick={(e) => e.stopPropagation()}
@@ -383,6 +387,7 @@ export function Header() {
             )}
 
             <Button
+              type="button"
               variant="ghost"
               size="icon"
               className="lg:hidden"
@@ -392,6 +397,8 @@ export function Header() {
                 setMobileMenuOpen(!mobileMenuOpen);
               }}
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
               data-testid="button-mobile-menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -402,6 +409,7 @@ export function Header() {
 
         {mobileMenuOpen && (
           <nav 
+            id="mobile-navigation"
             className="fixed left-0 right-0 top-16 bottom-0 border-t border-border py-4 lg:hidden bg-background z-[9998] overflow-y-auto shadow-lg isolate" 
             role="navigation" 
             aria-label="Mobile navigation"
