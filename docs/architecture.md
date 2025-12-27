@@ -1,87 +1,244 @@
 # Architecture Overview
 
-This document outlines the platform's architecture, including routing, component structure, multi-tenant logic, and backend readiness.
+This document outlines the platform's architectural philosophy, core structure, and long‑term scalability strategy.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating technical maturity, maintainability, and enterprise readiness.
+
+---
+
+## Architecture Philosophy
+
+The platform is architected around:
+
+- Multi‑tenant isolation  
+- Modular components  
+- Predictable routing  
+- Translation‑first UI  
+- Scalable data models  
+- Cloud‑agnostic deployment  
+- Future backend integration  
+
+The architecture is intentionally simple, extensible, and industry‑agnostic.
+
+---
+
+## High‑Level Architecture
+
+The platform is composed of:
+
+### 1. Frontend Application
+- Modular React components  
+- Tenant‑aware routing  
+- Localization system  
+- Theme and branding engine  
+- State management via context  
+
+### 2. Data Model (Frontend)
+- Partner  
+- Group  
+- Experience  
+- Future entities: User, Member, Vendor, Logistics  
+
+### 3. Configuration Layer
+- Partner configuration  
+- Environment variables  
+- Branding themes  
+- Localization files  
+
+### 4. Future Backend Layer
+- REST API  
+- Webhooks  
+- Authentication  
+- Integrations  
+- Analytics  
+
+The frontend is fully prepared for backend expansion without structural changes.
+
+---
+
+## Multi‑Tenant Architecture
+
+Tenant isolation is enforced through:
+
+- Partner‑aware routing  
+- Context inheritance  
+- Scoped data models  
+- No cross‑tenant relationships  
+
+Hierarchy:
+Partner → Group → Experience
+
+This ensures predictable behavior and enterprise‑grade safety.
+
+---
+
+## Routing Architecture
+
+Routing follows a clean, predictable pattern:
+
+- /:partnerId  
+- /:partnerId/groups  
+- /:partnerId/groups/:groupId  
+- /:partnerId/groups/:groupId/experiences  
+- /:partnerId/groups/:groupId/experiences/:experienceId  
+
+Benefits:
+- Easy onboarding  
+- Clear debugging  
+- Strong tenant isolation  
+- SEO‑friendly structure (future)  
 
 ---
 
 ## Component Architecture
 
-### Structure
-- Modular React components
-- Layout primitives
-- Translation-aware UI
-- Reusable logic blocks
+Components are organized into:
 
-### Principles
-- Separation of layout and logic
-- Minimal duplication
-- Strict naming conventions
-- Scalable across verticals
+- Layout components  
+- UI elements  
+- Data components  
+- Interaction components  
 
----
+Principles:
+- Reusable  
+- Predictable  
+- Translation‑safe  
+- Theme‑aware  
+- Mobile‑first  
 
-## Multi-Tenant Routing
-
-### Routing Pattern
-/:partnerId  
-/:partnerId/groups/:groupId  
-/:partnerId/groups/:groupId/experiences/:experienceId
-
-### Behavior
-- Each partner operates in an isolated namespace
-- No hard-coded partner values
-- Routes are tenant-aware and scalable
-- Supports dashboards, onboarding, and marketplace flows
+This ensures consistency across partners and industries.
 
 ---
 
-## Localization System
+## State Management Architecture
 
-### Structure
-- JSON-based locale files
-- English + Spanish
-- Centralized translation keys
-- No inline strings
+State is managed through:
 
-### Expansion
-- Easy to add new languages
-- Translation-first architecture
-- QA tooling planned
+- Local component state  
+- Global context  
+- Derived state  
+- Tenant‑aware initialization  
 
----
-
-## Integration Layer (Preview)
-
-### API
-- REST-style endpoint patterns
-- Multi-tenant aware
-- Request/response contracts defined
-
-### Webhooks
-- Event-driven architecture
-- Partner-level configuration
-- Payload structure documented
+Future expansion includes:
+- API‑driven state  
+- Authentication state  
+- Enterprise dashboards  
 
 ---
 
-## Backend Readiness
+## Localization Architecture
 
-Even without a full backend, the architecture includes:
-- API folder structure
-- Webhook event definitions
-- Authentication placeholders
-- Environment configuration patterns
+Localization is built into the core:
 
-This enables rapid backend expansion with minimal friction.
+- JSON locale files  
+- Translation keys  
+- Partner‑level defaults  
+- Instant language switching  
+
+This supports global expansion and multi‑language partners.
+
+---
+
+## Branding Architecture
+
+Branding is configuration‑driven:
+
+- Partner themes  
+- Dynamic logos  
+- Color systems  
+- Component‑level styling  
+
+No code duplication is required for partner customization.
+
+---
+
+## Integration Architecture (Future)
+
+The platform supports:
+
+- REST APIs  
+- Webhooks  
+- CRM integrations  
+- Calendar sync  
+- Payment processors  
+- Communication tools  
+
+All integrations will be tenant‑aware and versioned.
+
+---
+
+## Deployment Architecture
+
+The platform is cloud‑agnostic:
+
+- Vercel  
+- Netlify  
+- AWS  
+- Azure  
+- Google Cloud  
+
+Future enhancements:
+- CI/CD pipelines  
+- Multi‑region deployments  
+- Canary releases  
+
+---
+
+## Security Architecture
+
+Security is built into the structure:
+
+- Tenant isolation  
+- Environment‑based secrets  
+- Predictable routing  
+- Safe rendering  
+- Future authentication and SSO  
+
+Enterprise‑grade compliance is supported long‑term.
+
+---
+
+## Scalability Strategy
+
+The architecture scales through:
+
+- Modular components  
+- Route‑based code splitting (future)  
+- CDN distribution  
+- Multi‑region hosting (future)  
+- API autoscaling (future)  
+
+This ensures performance across industries and global regions.
+
+---
+
+## Why This Architecture Works
+
+The architecture is:
+
+- Simple  
+- Predictable  
+- Multi‑tenant aware  
+- Translation‑first  
+- Branding‑ready  
+- Integration‑friendly  
+- Enterprise‑aligned  
+- Marketplace‑capable  
+
+It provides a strong foundation for long‑term growth and acquisition‑level confidence.
 
 ---
 
 ## Summary
 
-The platform's architecture is:
-- Modular
-- Multi-tenant
-- Multi-language
-- Integration-ready
-- Scalable across industries
-- Designed for acquisition and long-term growth
+The architecture delivers:
+
+- Clear structure  
+- Strong tenant isolation  
+- Modular components  
+- Scalable routing  
+- Global‑ready localization  
+- Branding flexibility  
+- Integration pathways  
+- Enterprise‑grade expansion  
+
+It demonstrates engineering maturity and future‑proof design.
