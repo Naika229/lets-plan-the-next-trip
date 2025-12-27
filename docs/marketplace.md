@@ -1,7 +1,7 @@
 # Marketplace Overview
 
-This document outlines the platform's marketplace philosophy, future marketplace architecture, and how vendors, categories, and search integrate into the existing Partner → Group → Experience hierarchy.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating multi‑sided scalability, monetization potential, and long‑term defensibility.
+This document outlines the platform's marketplace philosophy, future marketplace architecture, and how vendors, categories, listings, and search integrate into the existing Partner → Group → Experience system.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating scalability, monetization potential, and long‑term marketplace maturity.
 
 ---
 
@@ -9,101 +9,116 @@ It is designed for buyers, engineers, and due‑diligence teams evaluating multi
 
 The marketplace layer is built around five principles:
 
-1. **Multi‑Sided** — partners, vendors, and users all benefit  
-2. **Extensible** — vendors and categories plug into existing structure  
-3. **Searchable** — fast, filterable, global search  
-4. **Monetizable** — listings, subscriptions, featured placement  
-5. **Scalable** — unlimited vendors, categories, and listings  
+1. **Multi‑Vendor** — unlimited vendors per partner  
+2. **Multi‑Category** — unlimited categories per vendor or partner  
+3. **Searchable** — fast, predictable search and filtering  
+4. **Monetizable** — future pricing, bookings, and transactions  
+5. **Extensible** — marketplace grows without rewriting core architecture  
 
-The marketplace transforms the platform from a directory into an ecosystem.
-
----
-
-# Marketplace Entities
-
-The marketplace introduces three major entities:
-
-1. **Vendor**  
-2. **Category**  
-3. **Marketplace‑Extended Experience**
-
-These integrate cleanly with the existing data model.
+Marketplace features transform the platform into a multi‑sided ecosystem.
 
 ---
 
-# Vendor Entity
+# Marketplace Entities (Future)
 
-Vendors represent businesses offering experiences.
+The marketplace introduces three primary entities:
 
-## Fields
-- `id`  
-- `name`  
-- `logo`  
-- `description`  
-- `categories`  
-- `location`  
-- `website` (future)  
-- `contact` (future)  
+## Vendor
+- `id`
+- `name`
+- `logo`
+- `description`
+- `categories`
+- `location`
 
-## Responsibilities
-- Provide listings  
-- Manage brand identity  
-- Connect to categories  
-- Appear in search results  
+## Category
+- `id`
+- `name`
+- `icon`
+- `color`
 
----
+## Listing (Marketplace‑Extended Experience)
+- `id`
+- `vendorId`
+- `categoryId`
+- `name`
+- `description`
+- `image`
+- `price` (future)
+- `tags`
+- `location`
+- `rating` (future)
 
-# Category Entity
-
-Categories organize marketplace content.
-
-## Fields
-- `id`  
-- `name`  
-- `icon`  
-- `color`  
-
-## Responsibilities
-- Group experiences  
-- Power search filters  
-- Improve discoverability  
+These entities extend the existing hierarchy without breaking it.
 
 ---
 
-# Marketplace‑Extended Experience
+# Marketplace Architecture
 
-Experiences gain marketplace‑specific fields:
+The marketplace plugs into the existing structure:
 
-- `vendorId`  
-- `categoryId`  
-- `price`  
-- `tags`  
-- `location`  
-- `rating` (future)  
-- `availability` (future)  
+```
+Partner
+   │
+   ├── Group → Experience (curated)
+   │
+   └── Marketplace
+          │
+          ├── Vendor → Listing
+          │
+          └── Category → Listing
+```
 
-This allows experiences to function as listings.
+This allows partners to offer both curated experiences **and** marketplace listings.
 
 ---
 
-# Marketplace Pages (Future)
+# Marketplace Routes (Future)
 
 ## Vendor List
-Displays all vendors available to the partner.
+`/:partnerId/vendors`
 
 ## Vendor Detail
-Displays vendor branding, description, and listings.
+`/:partnerId/vendors/:vendorId`
 
 ## Category Page
-Displays all experiences within a category.
+`/:partnerId/categories/:categoryId`
 
 ## Marketplace Search
-Supports:
+`/:partnerId/search`
+
+These routes integrate cleanly with existing partner routes.
+
+---
+
+# Marketplace Components (Future)
+
+## VendorCard
+- Vendor logo  
+- Vendor name  
+- Vendor description  
+
+## CategoryCard
+- Category icon  
+- Category name  
+- Category color  
+
+## ListingCard
+- Listing image  
+- Listing name  
+- Vendor name  
+- Price (future)  
+
+## SearchBar
 - Keyword search  
+- Category filtering  
+
+## FilterPanel
 - Category filters  
-- Vendor filters  
-- Price filters  
-- Location filters  
+- Price filters (future)  
+- Tag filters  
+
+All components are theme‑safe and translation‑safe.
 
 ---
 
@@ -113,65 +128,69 @@ New contexts will be added:
 
 - VendorContext  
 - CategoryContext  
+- ListingContext  
 - SearchContext  
 
-These plug in without affecting existing Partner/Group/Experience contexts.
+Each context manages its own domain.
 
 ---
 
-# Marketplace Admin Tools (Future)
+# Marketplace Data Loading (Future)
 
-Admins will be able to:
+Marketplace data will support:
 
-- Approve vendors  
-- Manage categories  
-- Edit listings  
-- Set pricing  
-- Feature listings  
-- Manage vendor subscriptions  
+- Pagination  
+- Caching  
+- Search indexing  
+- Vendor/category filtering  
+- Partner‑specific marketplace configuration  
+
+This ensures scalability.
 
 ---
 
 # Marketplace Monetization (Future)
 
-The marketplace enables multiple revenue streams:
+The marketplace enables:
 
+- Pricing  
+- Bookings  
+- Payments  
 - Vendor subscriptions  
-- Listing fees  
-- Featured placement  
-- Category sponsorship  
-- Transaction fees (future)  
+- Featured listings  
+- Commission models  
 
-This is a major valuation driver.
+These features dramatically increase platform value.
 
 ---
 
-# Marketplace Analytics (Future)
+# Marketplace Admin Tools (Future)
 
-Vendors and partners will be able to view:
+Admins will be able to manage:
 
-- Listing performance  
-- Search impressions  
-- Click‑through rates  
-- Conversion metrics  
-- Category performance  
+- Vendors  
+- Categories  
+- Listings  
+- Approvals  
+- Pricing  
+- Visibility rules  
 
-Analytics increase vendor retention and platform value.
+This supports operational control.
 
 ---
 
 # Why Marketplace Matters
 
-The marketplace enables:
+Marketplace features enable:
 
-- Multi‑sided growth  
-- Vendor onboarding  
+- Multi‑vendor ecosystems  
 - Category‑driven discovery  
-- Search‑driven engagement  
-- Monetization opportunities  
-- Enterprise‑grade scalability  
+- Search and filtering  
+- Monetization  
+- Partner‑specific marketplaces  
+- Vertical expansion into any industry  
 
-It transforms the platform into a revenue‑generating ecosystem.
+This dramatically increases platform defensibility and valuation.
 
 ---
 
@@ -184,10 +203,10 @@ The marketplace system is:
 - Multi‑tenant aware  
 - Theme‑safe  
 - Translation‑safe  
-- Backend‑ready  
-- Enterprise‑aligned  
+- Admin‑aligned  
+- Enterprise‑compatible  
 
-It ensures the platform can evolve into a global marketplace without structural rewrites.
+It ensures the platform can evolve into a global, multi‑sided marketplace without structural rewrites.
 
 ---
 
@@ -195,10 +214,9 @@ It ensures the platform can evolve into a global marketplace without structural 
 
 The marketplace strategy provides:
 
-- Vendor and category architecture  
-- Search and filter foundations  
-- Monetization paths  
-- Admin and enterprise expansion  
-- Backend‑ready structure  
+- Vendor, category, and listing architecture  
+- Search and filtering paths  
+- Monetization and admin expansion  
+- Enterprise‑grade scalability  
 
-It gives buyers confidence in multi‑sided scalability and long‑term revenue potential.
+It gives buyers confidence in long‑term marketplace potential and revenue growth.
