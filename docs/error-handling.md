@@ -1,141 +1,179 @@
 # Error Handling Overview
 
-This document outlines the platform's error handling philosophy, current patterns, and future enhancements.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, predictability, and user‑friendly behavior.
+This document outlines the platform's error‑handling philosophy, current fallback behaviors, and future backend‑aligned enhancements.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, stability, and long‑term operational maturity.
 
 ---
 
-## Error Handling Philosophy
+# Error Handling Philosophy
 
-The platform is built with a safety‑first, clarity‑first mindset:
+The platform is built with a fail‑safe mindset:
 
-- No cryptic errors  
-- No technical jargon shown to users  
-- Predictable fallback behavior  
+- No crashes  
+- No blank screens  
+- Clear fallback UI  
+- Theme‑aware error states  
 - Translation‑safe messages  
-- Tenant‑aware context  
-- Future backend compatibility  
+- Predictable behavior  
 
-Errors are treated as part of the user experience, not an afterthought.
-
----
-
-## Current Error Handling Features
-
-### User‑Friendly Error Messages
-- Clear, simple language  
-- Translation‑safe keys  
-- No sensitive information exposed  
-- Consistent formatting  
-
-### Missing Data Handling
-- Fallback to partner defaults  
-- Graceful UI degradation  
-- Safe rendering of empty states  
-
-### Routing Errors
-- Invalid partner → fallback screen  
-- Invalid group → safe redirect  
-- Invalid experience → user‑friendly message  
-
-### Component‑Level Safeguards
-- Defensive checks  
-- Null‑safe rendering  
-- Predictable component boundaries  
+Error handling is treated as a core product requirement.
 
 ---
 
-## Error Types & Behaviors
+# Current Error Handling Features
 
-### 1. UI Errors
-Handled with:
-- Fallback components  
-- Clear messaging  
-- No broken layouts  
+## 1. Route‑Level Error Handling
+The platform gracefully handles:
 
-### 2. Routing Errors
-Handled with:
-- Redirects  
-- Context resets  
-- Tenant‑aware fallbacks  
+- Invalid partner  
+- Invalid group  
+- Invalid experience  
+- Missing route params  
 
-### 3. Localization Errors
-Handled with:
-- English fallback  
-- Missing key logging  
-- Safe rendering  
+Fallback behavior:
 
-### 4. Theme Errors
-Handled with:
-- Default theme fallback  
-- Safe color defaults  
+- Shows a friendly error message  
+- Uses partner theme when available  
+- Uses translation keys  
+- Provides a clear navigation path  
 
 ---
 
-## Future Error Handling Enhancements
+## 2. Data‑Level Error Handling
+If partner, group, or experience data is missing:
 
-### Backend Error Handling
-- 400/404 → user‑friendly messages  
-- 401/403 → authentication flows  
-- 500 → retry options  
-- Structured error responses  
-
-### Logging & Monitoring
-- Error tracking  
-- Performance monitoring  
-- Partner‑level logs  
-- Alerting systems  
-
-### Enterprise Error Handling
-- Audit logs  
-- Compliance‑friendly error storage  
-- Region‑specific error reporting  
-
-### Marketplace Error Handling
-- Vendor‑level errors  
-- Experience‑level errors  
-- Search and filter error states  
+- UI renders safe defaults  
+- Components avoid null crashes  
+- Layout remains stable  
+- Translation keys remain intact  
 
 ---
 
-## Error Display Principles
+## 3. Component‑Level Error Handling
+Components are designed to avoid:
 
-Errors must be:
+- Undefined access  
+- Null pointer errors  
+- Missing props  
+- Layout shifts  
 
-- Clear  
-- Actionable  
-- Non‑technical  
-- Translated  
-- Consistent  
-- Non‑blocking  
+Patterns used:
 
-This ensures a smooth user experience even when something fails.
+- Optional chaining  
+- Null checks  
+- Defensive rendering  
 
 ---
 
-## Why This Error Handling System Works
+## 4. Theme‑Aware Error States
+Error UI respects:
 
-The error handling system is:
+- Partner colors  
+- Partner logos  
+- Light/dark variants  
+- Mobile‑first spacing  
+
+This maintains brand trust even during failures.
+
+---
+
+## 5. Localization‑Safe Errors
+All error messages use translation keys:
+
+- No inline strings  
+- No untranslated text  
+- No language‑breaking layouts  
+
+---
+
+# Error Scenarios Covered
+
+### Partner Errors
+- Partner not found  
+- Partner missing theme  
+- Partner missing language  
+
+### Group Errors
+- Group not found  
+- Group missing metadata  
+
+### Experience Errors
+- Experience not found  
+- Experience missing fields  
+
+### UI Errors
+- Missing images  
+- Missing labels  
+- Missing translations  
+
+---
+
+# Future Error Handling Enhancements
+
+## Backend Error Handling
+- API error messages  
+- Authentication errors  
+- Authorization errors  
+- Rate limit errors  
+
+## Marketplace Error Handling
+- Vendor not found  
+- Category not found  
+- Search errors  
+- Filter errors  
+
+## Enterprise Error Handling
+- Region‑specific errors  
+- Permission‑based errors  
+- SSO failures  
+
+## Developer Tools
+- Error logs  
+- Debug overlays  
+- Error boundaries  
+- Monitoring integration  
+
+---
+
+# Why Error Handling Matters
+
+Strong error handling improves:
+
+- Reliability  
+- User trust  
+- Partner confidence  
+- Marketplace stability  
+- Enterprise adoption  
+
+It also reduces support overhead.
+
+---
+
+# Why This Error System Works
+
+The error‑handling system is:
 
 - Predictable  
+- Scalable  
 - Multi‑tenant aware  
+- Theme‑driven  
 - Translation‑safe  
-- Mobile‑friendly  
+- Mobile‑first  
 - Backend‑ready  
 - Enterprise‑aligned  
 
-It ensures the platform behaves gracefully under all conditions.
+It ensures the platform remains stable even when data is missing or unexpected.
 
 ---
 
-## Summary
+# Summary
 
-The error handling strategy provides:
+The error‑handling strategy provides:
 
-- Clear user‑friendly messages  
-- Safe routing behavior  
-- Translation‑safe fallbacks  
-- Theme and layout protection  
-- Enterprise and backend expansion paths  
+- Route‑safe fallbacks  
+- Data‑safe rendering  
+- Theme‑aware error UI  
+- Translation‑safe messages  
+- Backend, marketplace, and enterprise expansion paths  
 
-It gives buyers confidence in reliability, stability, and operational maturity.
+It gives buyers confidence in reliability, stability, and long‑term operational maturity.
