@@ -1,204 +1,193 @@
 # Testing Overview
 
-This document outlines the platform's testing philosophy, current testing‑ready architecture, and future automated testing strategy.  
+This document outlines the platform's testing philosophy, current test‑ready architecture, and future automated testing strategy.  
 It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, maintainability, and long‑term engineering discipline.
 
 ---
 
-## Testing Philosophy
+# Testing Philosophy
 
 The platform is built with a test‑friendly mindset:
 
-- Predictable component behavior  
-- Minimal side effects  
-- Clean separation of concerns  
+- Predictable routing  
+- Pure components  
 - Context‑driven state  
-- Translation‑safe UI  
-- Theme‑aware rendering  
+- Minimal side effects  
+- Clear separation of concerns  
 
 Testing is treated as a core engineering requirement.
 
 ---
 
-## Why the Architecture Is Testing‑Ready
+# Current Testing Foundations
 
-### Component Isolation
-Components are:
+Even without a backend, the platform is architecturally prepared for:
 
-- Stateless where possible  
-- Pure in behavior  
+- Component testing  
+- Context testing  
+- Routing testing  
+- Theming testing  
+- Localization testing  
+
+These foundations ensure future automated tests can be added without refactoring.
+
+---
+
+# Test‑Ready Architecture
+
+## 1. Pure Components
+Most components are:
+
+- Stateless  
+- Deterministic  
 - Easy to mock  
 - Easy to snapshot  
 
-### Context‑Based State
-Context providers allow:
+This makes them ideal for unit testing.
 
-- Mocked partner data  
-- Mocked group data  
-- Mocked experience data  
-- Mocked themes  
-- Mocked translations  
+---
 
-### Predictable Routing
-The clean routing structure makes it easy to:
+## 2. Context Isolation
+Each context is:
 
-- Mock route params  
-- Test navigation flows  
-- Validate fallback behavior  
+- Independent  
+- Mockable  
+- Predictable  
+- Easy to override in tests  
 
-### Translation‑Key‑Driven UI
+This supports clean integration tests.
+
+---
+
+## 3. Predictable Routing
+The routing structure is:
+
+- Hierarchical  
+- Parameter‑driven  
+- Easy to simulate in tests  
+
+This enables route‑level test coverage.
+
+---
+
+## 4. Translation‑Safe UI
 Because all text uses translation keys:
 
 - No inline strings  
-- No unpredictable text  
-- Easy snapshot testing  
-- Easy localization testing  
+- No duplicated text  
+- No language‑specific logic  
+
+This makes UI tests stable across languages.
 
 ---
 
-## Current Testing Approach (Manual)
+## 5. Theme‑Aware Components
+Theme tokens ensure:
 
-### Manual UI Testing
-- Partner flows  
-- Group flows  
-- Experience flows  
-- Theme rendering  
-- Language switching  
-- Mobile responsiveness  
+- No hard‑coded colors  
+- No inline styles  
+- Predictable visual behavior  
 
-### Manual Error Testing
-- Invalid partner  
-- Invalid group  
-- Invalid experience  
-- Missing data  
-- Fallback UI  
-
-### Manual Performance Testing
-- Initial load  
-- Navigation speed  
-- Rendering stability  
+This reduces visual regression risk.
 
 ---
 
-## Future Automated Testing Strategy
+# Future Testing Strategy
 
-### Unit Tests
-- Component rendering  
-- Derived state logic  
+## Unit Tests
+- Components  
+- Hooks  
 - Utility functions  
-- Theme behavior  
+- Theme helpers  
+- Translation helpers  
 
-### Integration Tests
+## Integration Tests
 - Partner → Group → Experience flows  
-- Context initialization  
+- Context interactions  
 - Routing behavior  
-- Localization switching  
+- Theme switching  
+- Language switching  
 
-### UI Snapshot Tests
-- Component snapshots  
-- Theme variants  
-- Language variants  
+## End‑to‑End Tests (Future)
+- Partner onboarding  
+- Group navigation  
+- Experience browsing  
+- Marketplace flows  
+- Admin flows  
 
-### End‑to‑End Tests
-- Full navigation flows  
-- Error states  
-- Mobile responsiveness  
-- Marketplace flows (future)  
-
-### Localization Tests
-- Missing key detection  
-- Language fallback behavior  
-- RTL layout (future)  
-
----
-
-## Testing Tools (Future)
-
-### Unit & Integration
-- Jest  
-- React Testing Library  
-
-### End‑to‑End
-- Playwright  
-- Cypress  
-
-### Visual Regression
-- Chromatic  
-- Percy  
-
----
+## Backend Testing (Future)
+- API contract tests  
+- Authentication tests  
+- Role‑based access tests  
+- Data validation tests  
 
 ## Marketplace Testing (Future)
-
-### Vendor Testing
-- Vendor listings  
-- Vendor profiles  
-- Category filters  
-
-### Search Testing
-- Keyword search  
-- Filter combinations  
-- Pagination (future)  
-
-### Experience Testing
-- Experience cards  
-- Experience details  
-- Booking flows (future)  
-
----
+- Vendor onboarding  
+- Category filtering  
+- Search behavior  
+- Experience linking  
 
 ## Enterprise Testing (Future)
-
-### Role‑Based Access
-- Admin vs member  
-- Partner‑level permissions  
+- Multi‑brand flows  
 - Region‑specific behavior  
-
-### Multi‑Region Testing
-- Region‑specific defaults  
-- Region‑specific themes  
-- Region‑specific languages  
+- Permission‑based UI  
 
 ---
 
-## Why Testing Matters
+# Testing Tools (Future)
+
+The platform is compatible with:
+
+- Jest  
+- React Testing Library  
+- Cypress  
+- Playwright  
+- Vitest  
+- Storybook (visual testing)  
+
+Tools can be added without architectural changes.
+
+---
+
+# Why Testing Matters
 
 Testing improves:
 
 - Reliability  
-- Engineering velocity  
+- Developer confidence  
 - Partner trust  
 - Marketplace stability  
-- Enterprise adoption  
+- Enterprise readiness  
 
 It also reduces long‑term maintenance cost.
 
 ---
 
-## Why This Testing System Works
+# Why This Testing System Works
 
 The testing system is:
 
 - Predictable  
 - Scalable  
 - Multi‑tenant aware  
+- Theme‑safe  
 - Translation‑safe  
-- Theme‑driven  
 - Backend‑ready  
-- Enterprise‑aligned  
+- Marketplace‑aligned  
+- Enterprise‑compatible  
 
-It ensures the platform remains stable as it grows into new industries and global markets.
+It ensures the platform remains stable as it grows.
 
 ---
 
-## Summary
+# Summary
 
 The testing strategy provides:
 
-- Component isolation  
-- Context‑driven testability  
-- Snapshot‑friendly UI  
-- Automated testing pathways  
-- Marketplace and enterprise expansion  
+- Test‑ready architecture  
+- Pure components  
+- Mockable contexts  
+- Predictable routing  
+- Backend, marketplace, and enterprise testing paths  
 
-It gives buyers confidence in reliability, quality, and long‑term engineering maturity.
+It gives buyers confidence in long‑term reliability and engineering maturity.
