@@ -1,19 +1,20 @@
 # Localization Overview
 
-This document outlines the platform's localization system, translation‑first architecture, and future global expansion capabilities.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating international readiness, scalability, and translation safety.
+This document outlines the platform's localization system, including translation structure, language switching, and global scalability.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating international readiness, multi‑language support, and enterprise‑grade localization.
 
 ---
 
 ## Localization Philosophy
 
-The platform is built with a translation‑first mindset:
+The platform is built with a localization‑first mindset:
 
 - No inline text  
-- All text uses translation keys  
+- All UI strings use translation keys  
 - JSON‑based locale files  
+- Instant language switching  
 - Partner‑level language defaults  
-- Easy expansion into new languages  
+- Multi‑tenant isolation  
 
 Localization is treated as a core architectural requirement.
 
@@ -22,44 +23,35 @@ Localization is treated as a core architectural requirement.
 ## Current Localization Features
 
 ### Translation Keys
-All user‑facing text is stored in structured JSON files.
+All text in the UI is referenced through translation keys, ensuring:
 
-Benefits:
-- Consistent terminology  
-- Easy to update  
-- Translation‑safe UI  
+- Consistency  
+- Easy updates  
+- Multi‑language support  
 - No hard‑coded strings  
 
+### Locale Files
+Each language has its own JSON file containing:
+
+- UI labels  
+- Button text  
+- Form messages  
+- Error messages  
+- Navigation labels  
+
 ### Language Switching
-- Instant language switching  
-- UI re-renders automatically  
-- No page reload required  
+Users can switch languages instantly:
 
-### Partner‑Level Defaults
-Each partner can define:
-- Default language  
-- Supported languages (future)  
+- No page reload  
+- Context‑aware updates  
+- Partner‑level default language  
 
-### Error Handling
-- Missing keys fall back to English  
-- Missing keys logged for QA  
+### Fallback Behavior
+If a translation key is missing:
 
----
-
-## Locale File Structure
-
-Locale files follow a predictable structure:
-
-- partner  
-- group  
-- experience  
-- navigation  
-- buttons  
-- forms  
-- errors  
-- common  
-
-This ensures consistency across languages.
+- English is used as fallback  
+- No UI breakage  
+- Missing key can be logged (future)  
 
 ---
 
@@ -67,42 +59,67 @@ This ensures consistency across languages.
 
 Localization is tenant‑aware:
 
-- Each partner can have its own language settings  
+- Each partner can define a default language  
 - Groups and experiences inherit partner language  
-- No cross‑tenant language conflicts  
+- No cross‑tenant locale leakage  
+- Themes adapt to language direction (future)  
 
-This supports global organizations and multi‑region deployments.
+This supports global partners and multilingual organizations.
+
+---
+
+## Localization Structure
+
+### Folder Structure
+- /locales/en.json  
+- /locales/es.json  
+- /locales/fr.json (future)  
+- /locales/de.json (future)  
+
+### Key Structure
+Keys follow a predictable pattern:
+
+- navigation.*  
+- buttons.*  
+- forms.*  
+- errors.*  
+- experiences.*  
+- groups.*  
+- partner.*  
+
+This ensures clarity and scalability.
 
 ---
 
 ## Future Localization Enhancements
 
-The architecture supports expansion into:
-
 ### Additional Languages
-- Spanish  
 - French  
-- Portuguese  
 - German  
-- Arabic  
-- Mandarin  
-- Partner‑specific languages  
+- Portuguese  
+- Arabic (RTL support)  
+- Chinese  
+- Japanese  
 
-### Regional Formatting
-- Dates  
-- Times  
-- Numbers  
-- Currency  
+### RTL Support
+- Right‑to‑left layout  
+- Mirrored components  
+- RTL‑aware spacing  
 
-### Enterprise Features
-- Partner‑level translation overrides  
-- Custom terminology dictionaries  
-- Localization analytics  
+### Partner‑Level Localization Tools
+- Language selector  
+- Translation overrides  
+- Custom locale files  
+
+### Enterprise Localization
+- Region‑specific content  
+- Multi‑brand language settings  
+- Role‑based language defaults  
 
 ### Marketplace Localization
 - Vendor‑level translations  
 - Experience‑level translations  
-- Multi‑language search  
+- Category translations  
 
 ---
 
@@ -111,24 +128,38 @@ The architecture supports expansion into:
 Localization improves:
 
 - Global adoption  
-- Partner satisfaction  
+- Partner trust  
 - Accessibility  
-- Inclusivity  
-- Enterprise readiness  
+- User satisfaction  
+- Marketplace reach  
 
-It also reduces long‑term technical debt by enforcing consistent patterns early.
+It also reduces engineering overhead for international expansion.
+
+---
+
+## Why This Localization System Works
+
+The localization system is:
+
+- Predictable  
+- Scalable  
+- Translation‑safe  
+- Multi‑tenant aware  
+- Mobile‑friendly  
+- Enterprise‑aligned  
+
+It ensures the platform can support global partners and multilingual audiences.
 
 ---
 
 ## Summary
 
-The localization system is:
+The localization strategy provides:
 
-- Translation‑first  
-- Multi‑tenant aware  
-- Scalable  
-- Global‑ready  
-- Enterprise‑aligned  
-- Easy to extend  
+- Translation‑key‑driven UI  
+- JSON‑based locale files  
+- Instant language switching  
+- Tenant‑aware defaults  
+- Enterprise and marketplace expansion paths  
 
-It provides a strong foundation for buyers evaluating international readiness and long‑term scalability.
+It gives buyers confidence in global readiness and international scalability.
