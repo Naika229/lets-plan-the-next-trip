@@ -1,0 +1,129 @@
+
+Future routes plug in cleanly:
+
+- Marketplace  
+- Admin  
+- Enterprise  
+- Authentication  
+
+Routing drives data loading and context initialization.
+
+---
+
+# 2. State Layer (Contexts)
+
+The platform uses domain‑specific React Contexts:
+
+- PartnerContext  
+- GroupContext  
+- ExperienceContext  
+- ThemeContext  
+- LocalizationContext  
+
+Each context is responsible for its own domain and nothing else.
+
+This ensures:
+
+- Clean separation of concerns  
+- Predictable data flow  
+- Easy backend integration  
+
+---
+
+# 3. Branding Layer (Theme)
+
+Branding is driven by partner‑specific theme tokens:
+
+- Colors  
+- Logos  
+- Typography (future)  
+- Component tokens (future)  
+
+The ThemeContext applies branding globally.
+
+---
+
+# 4. Localization Layer (i18n)
+
+Localization is key‑driven and translation‑safe:
+
+- Translation keys  
+- Language dictionaries  
+- Partner‑default languages  
+- Language switching  
+
+The LocalizationContext provides translation functions.
+
+---
+
+# 5. Component Layer (UI System)
+
+Components are:
+
+- Reusable  
+- Theme‑safe  
+- Translation‑safe  
+- Mobile‑first  
+- Marketplace‑ready  
+- Enterprise‑aligned  
+
+The component system includes:
+
+- Layout components  
+- Navigation components  
+- Display components  
+- Card components  
+- Utility components  
+
+---
+
+# 6. Data Layer
+
+## Current
+- Static JSON files  
+- Loaded through contexts  
+- Predictable, deterministic behavior  
+
+## Future
+- API‑driven data  
+- Authentication  
+- CRUD operations  
+- Marketplace listings  
+- Admin tools  
+- Enterprise metadata  
+
+The data layer is designed to evolve without breaking the architecture.
+
+---
+
+# 7. Marketplace, Admin, and Enterprise Extensions
+
+These layers plug into the existing architecture without rewrites.
+
+## Marketplace
+- Vendors  
+- Categories  
+- Search  
+- Listings  
+- Monetization  
+
+## Admin
+- Partner management  
+- Group management  
+- Experience management  
+- Vendor/category management  
+- Role‑based access  
+
+## Enterprise
+- Multi‑brand  
+- Multi‑region  
+- Compliance  
+- Governance  
+- Audit logs  
+
+Each extension adds new contexts, routes, and components — but the core architecture remains unchanged.
+
+---
+
+# Architectural Diagram (Conceptual)
+
