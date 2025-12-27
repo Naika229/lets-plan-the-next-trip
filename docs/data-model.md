@@ -1,176 +1,234 @@
 # Data Model Overview
 
-This document outlines the platform's core data model, including partners, groups, experiences, and future expansion entities.  
+This document outlines the platform's conceptual data model, including partners, groups, experiences, and future entities.  
 It is designed for buyers, engineers, and due‑diligence teams evaluating structure, scalability, and backend readiness.
 
 ---
 
 ## Data Model Philosophy
 
-The data model is intentionally simple, predictable, and multi‑tenant aware.  
-It supports:
+The platform is built around a clean, hierarchical data model:
 
-- Partner isolation  
-- Group organization  
-- Experience management  
-- Future enterprise features  
-- Marketplace expansion  
-- Multi‑industry verticals  
+- Partner  
+- Group  
+- Experience  
 
-The model is designed to scale without structural changes.
+This structure is:
+
+- Multi‑tenant  
+- Predictable  
+- Backend‑aligned  
+- Marketplace‑ready  
+- Enterprise‑scalable  
+
+The goal is to support future backend APIs without requiring frontend rewrites.
 
 ---
 
-## Core Entities
+# Core Entities
 
-### 1. Partner
+## 1. Partner
 
-Represents an organization using the platform.
+Represents a tenant or organization.
 
-**Attributes**
+### Fields (Current)
 - id  
 - name  
-- logo (optional)  
-- default language  
-- createdAt  
-- updatedAt  
+- logo (light/dark)  
+- theme (colors, variants)  
+- defaultLanguage  
 
-**Relationships**
-- Has many groups  
-- Has many users (future)  
-- Has many API keys (future)  
+### Future Fields
+- contact information  
+- region  
+- partner settings  
+- admin users  
+- billing profile  
+
+### Relationships
+- Partner → Groups (1:N)  
+- Partner → Experiences (future shortcut)  
 
 ---
 
-### 2. Group
+## 2. Group
 
-Represents a team, class, cohort, trip, or community unit.
+Represents a collection of people, teams, or members within a partner.
 
-**Attributes**
+### Fields (Current)
 - id  
 - partnerId  
 - name  
 - description  
-- createdAt  
-- updatedAt  
 
-**Relationships**
-- Belongs to a partner  
-- Has many experiences  
-- Has many members (future)  
+### Future Fields
+- members  
+- tags  
+- schedule  
+- group settings  
+
+### Relationships
+- Group → Experiences (1:N)  
+- Group → Members (future)  
 
 ---
 
-### 3. Experience
+## 3. Experience
 
-Represents an event, activity, trip, lesson, or program.
+Represents an activity, event, or engagement within a group.
 
-**Attributes**
+### Fields (Current)
 - id  
 - groupId  
-- title  
+- name  
 - description  
-- startDate  
-- endDate  
-- createdAt  
-- updatedAt  
+- image  
+- category (future)  
 
-**Relationships**
-- Belongs to a group  
-- Inherits partner context  
-- Has logistics (future)  
-- Has attendees (future)  
+### Future Fields
+- schedule  
+- location  
+- vendorId  
+- price  
+- capacity  
+- experience settings  
 
----
-
-## Context Inheritance
-
-The model uses a hierarchical inheritance pattern:
-
-Partner → Group → Experience
-
-### Inheritance Rules
-- Experiences inherit group + partner context  
-- Groups inherit partner context  
-- No cross‑tenant relationships  
-- No orphaned entities  
-
-This ensures strict data isolation and predictable behavior.
+### Relationships
+- Experience → Vendor (future)  
+- Experience → Members (future participation)  
 
 ---
 
-## Multi‑Tenant Isolation
+# Future Entities
 
-Tenant isolation is enforced through:
+## 4. Member (Future)
+Represents an individual user or participant.
 
-- partnerId on all top‑level entities  
-- groupId linking experiences to groups  
-- routing patterns that mirror the data model  
-- future API middleware  
-
-This prevents cross‑partner access and supports enterprise security.
-
----
-
-## Future Entities
-
-The model is designed to expand into additional modules without breaking existing structure.
-
-### Planned Entities
-
-#### User
+### Fields
 - id  
-- partnerId  
+- groupId  
+- name  
+- email  
 - role  
-- permissions  
 
-#### Member
-- id  
-- groupId  
-- profile fields  
-
-#### Vendor (Marketplace)
-- id  
-- partnerId  
-- services  
-
-#### Logistics
-- id  
-- experienceId  
-- type  
-- details  
-
-#### AuditLog (Enterprise)
-- id  
-- partnerId  
-- action  
-- timestamp  
+### Relationships
+- Member → Groups  
+- Member → Experiences (attendance)  
 
 ---
 
-## Why This Model Works
+## 5. Vendor (Marketplace Future)
+Represents a provider of experiences.
+
+### Fields
+- id  
+- name  
+- logo  
+- description  
+- categories  
+
+### Relationships
+- Vendor → Experiences (1:N)  
+
+---
+
+## 6. Category (Marketplace Future)
+Represents a classification for experiences.
+
+### Fields
+- id  
+- name  
+- icon  
+
+### Relationships
+- Category → Experiences (1:N)  
+
+---
+
+# Data Flow Overview
+
+### 1. Partner Loads
+- Theme  
+- Localization  
+- Branding  
+
+### 2. Group Loads
+- Group details  
+- Group‑specific experiences  
+
+### 3. Experience Loads
+- Experience details  
+- Images  
+- Category (future)  
+
+This mirrors future API responses.
+
+---
+
+# Backend‑Ready Structure
+
+The data model aligns with future REST endpoints:
+
+- /partners  
+- /partners/:id/groups  
+- /groups/:id/experiences  
+- /experiences/:id  
+
+This ensures:
+
+- No routing rewrites  
+- No context rewrites  
+- No component rewrites  
+
+Backend integration becomes plug‑and‑play.
+
+---
+
+# Marketplace‑Ready Structure
+
+The model supports future marketplace features:
+
+- Vendors  
+- Categories  
+- Search  
+- Filters  
+- Ratings (optional)  
+
+---
+
+# Enterprise‑Ready Structure
+
+The model supports future enterprise features:
+
+- Multi‑brand partners  
+- Region‑specific settings  
+- Role‑based access  
+- SCIM provisioning  
+
+---
+
+## Why This Data Model Works
 
 The data model is:
 
-- Simple  
+- Clean  
 - Predictable  
 - Multi‑tenant aware  
-- Easy to extend  
-- Industry‑agnostic  
-- Enterprise‑friendly  
+- Backend‑aligned  
+- Marketplace‑capable  
+- Enterprise‑scalable  
 
-It supports travel, education, corporate, community, and marketplace use cases without structural changes.
+It ensures the platform can grow without structural changes.
 
 ---
 
 ## Summary
 
-The platform's data model provides:
+The data model provides:
 
-- Clear hierarchy  
-- Strong tenant isolation  
-- Scalable relationships  
-- Future‑proof structure  
-- Enterprise‑ready expansion paths  
+- Partner → Group → Experience hierarchy  
+- Backend‑ready structure  
+- Marketplace expansion paths  
+- Enterprise‑grade scalability  
 
-It gives buyers confidence in long‑term maintainability and backend readiness.
+It gives buyers confidence in long‑term technical stability and architectural intelligence.
