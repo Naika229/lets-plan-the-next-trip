@@ -1,7 +1,10 @@
+// ============================================================
+//  TYPECRIPT INTERFACES (Frontend + API Contract)
+// ============================================================
+
 // -----------------------------
 // Core Entities
 // -----------------------------
-
 export interface Partner {
   id: string
   name: string
@@ -33,7 +36,6 @@ export interface Experience {
 // -----------------------------
 // Marketplace Entities (Future)
 // -----------------------------
-
 export interface Vendor {
   id: string
   partnerId: string
@@ -68,7 +70,6 @@ export interface Listing {
 // -----------------------------
 // Admin Entities (Future)
 // -----------------------------
-
 export interface AdminUser {
   id: string
   email: string
@@ -91,7 +92,6 @@ export interface Permission {
 // -----------------------------
 // Enterprise Entities (Future)
 // -----------------------------
-
 export interface Brand {
   id: string
   name: string
@@ -115,3 +115,135 @@ export interface EnterpriseAdmin {
   email: string
   roleId: string
 }
+
+
+
+// ============================================================
+//  BACKEND-READY RELATIONAL SQL SCHEMA (Postgres/MySQL/Supabase)
+// ============================================================
+
+// -----------------------------
+// Core Tables
+// -----------------------------
+/*
+partners (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  description TEXT,
+  logo_light TEXT,
+  logo_dark TEXT,
+  primary_color TEXT,
+  secondary_color TEXT,
+  accent_color TEXT,
+  default_language TEXT NOT NULL
+);
+
+groups (
+  id TEXT PRIMARY KEY,
+  partner_id TEXT NOT NULL REFERENCES partners(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  description TEXT,
+  image TEXT
+);
+
+experiences (
+  id TEXT PRIMARY KEY,
+  group_id TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  description TEXT,
+  image TEXT
+);
+*/
+
+// -----------------------------
+// Marketplace Tables (Future)
+// -----------------------------
+/*
+vendors (
+  id TEXT PRIMARY KEY,
+  partner_id TEXT NOT NULL REFERENCES partners(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  logo TEXT,
+  description TEXT,
+  location TEXT
+);
+
+categories (
+  id TEXT PRIMARY KEY,
+  partner_id TEXT NOT NULL REFERENCES partners(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  icon TEXT,
+  color TEXT
+);
+
+listings (
+  id TEXT PRIMARY KEY,
+  vendor_id TEXT NOT NULL REFERENCES vendors(id) ON DELETE CASCADE,
+  category_id TEXT NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  description TEXT,
+  image TEXT,
+  price NUMERIC,
+  tags TEXT[],
+  location TEXT,
+  rating NUMERIC
+);
+*/
+
+// -----------------------------
+// Admin Tables (Future)
+// -----------------------------
+/*
+admin_users (
+  id TEXT PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  role_id TEXT NOT NULL REFERENCES roles(id),
+  partner_id TEXT REFERENCES partners(id)
+);
+
+roles (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL
+);
+
+permissions (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  description TEXT
+);
+
+role_permissions (
+  role_id TEXT REFERENCES roles(id) ON DELETE CASCADE,
+  permission_id TEXT REFERENCES permissions(id) ON DELETE CASCADE,
+  PRIMARY KEY (role_id, permission_id)
+);
+*/
+
+// -----------------------------
+// Enterprise Tables (Future)
+// -----------------------------
+/*
+brands (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  logo_light TEXT,
+  logo_dark TEXT,
+  theme JSONB,
+  default_language TEXT
+);
+
+regions (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  language TEXT NOT NULL,
+  timezone TEXT NOT NULL,
+  currency TEXT,
+  compliance_text TEXT
+);
+
+enterprise_admins (
+  id TEXT PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  role_id TEXT NOT NULL REFERENCES roles(id)
+);
+*/
