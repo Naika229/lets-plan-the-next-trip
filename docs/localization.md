@@ -1,158 +1,170 @@
 # Internationalization (i18n) Overview
 
 This document outlines the platform's internationalization philosophy, current localization system, and future global‑scale enhancements.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating multilingual readiness, global usability, and long‑term international expansion.
+It is designed for buyers, engineers, and due‑diligence teams evaluating global readiness, multi‑language support, and long‑term scalability.
 
 ---
 
-## Internationalization Philosophy
+# Internationalization Philosophy
 
 The platform is built with a global‑first mindset:
 
-- Translation‑key‑driven text  
+- Translation‑safe UI  
+- Partner‑specific default languages  
+- Clean translation keys  
 - No inline strings  
-- Partner‑specific language defaults  
-- Mobile‑friendly multilingual UI  
-- Theme‑aware localization  
-- Future multi‑region support  
+- Mobile‑friendly layouts  
+- Future region‑specific behavior  
 
 Internationalization is treated as a core architectural requirement.
 
 ---
 
-## Current Localization Features
+# Current Localization Features
 
-### Translation Keys
-All text is rendered using translation keys:
+## Translation Keys
+All text uses translation keys:
 
-- No hard‑coded strings  
-- No inline text  
-- Predictable naming patterns  
+- No inline strings  
+- No duplicated text  
+- No language‑specific layouts  
+- Easy to extend  
 
-This ensures consistency and scalability.
+This ensures consistency across languages.
 
-### Language Files
-Languages are stored in structured JSON files:
+---
 
-- `/locales/en.json`  
-- `/locales/es.json`  
-- Future languages can be added easily  
+## Language Switching
+The platform supports:
 
-### LocalizationContext
-Provides:
+- Manual language switching  
+- Partner‑default language loading  
+- Context‑driven language state  
+
+---
+
+## LocalizationContext
+Responsible for:
 
 - Current language  
 - Translation function  
 - Language switching  
-- Partner‑default language loading  
+- Fallback behavior  
 
-### Partner‑Level Language Defaults
-Each partner defines:
-
-- Default language  
-- Optional supported languages (future)  
-
-This enables global white‑label deployments.
+### Provides
+- `t()`  
+- `language`  
+- `setLanguage()`  
 
 ---
 
-## Translation‑Safe UI
+## Translation Files
+Each language has its own file:
 
-The UI is designed to avoid localization pitfalls:
+- `en.json`  
+- `es.json`  
+- Additional languages (future)  
 
-- No concatenated strings  
-- No dynamic text injection  
-- No layout‑breaking text  
-- Responsive spacing for long translations  
+Files are structured by domain:
 
----
-
-## Mobile‑First Localization
-
-The mobile experience supports:
-
-- Long labels  
-- Wrapped text  
-- Scalable typography  
-- RTL‑friendly layout (future)  
+- Partner  
+- Group  
+- Experience  
+- UI components  
 
 ---
 
-## Future Internationalization Enhancements
+# Translation‑Safe UI Patterns
 
-### Additional Languages
+The UI avoids:
+
+- Text embedded in images  
+- Hard‑coded labels  
+- Layouts that break with long translations  
+- Language‑specific spacing  
+
+This ensures global usability.
+
+---
+
+# Future Internationalization Enhancements
+
+## Additional Languages
 - French  
 - Portuguese  
 - German  
 - Arabic (RTL)  
+- Hindi  
 - Chinese  
 - Japanese  
 
-### RTL Support
-- Bidirectional layout  
+## RTL Support
+- Right‑to‑left layout  
 - Mirrored components  
-- RTL‑aware spacing  
+- RTL‑safe spacing  
 
-### Partner Language Settings
-- Multi‑language partners  
-- Language restrictions  
-- Language‑specific themes  
+## Region‑Specific Defaults
+- Region‑specific languages  
+- Region‑specific themes  
+- Region‑specific metadata  
 
-### Marketplace Localization
-- Vendor‑level translations  
+## Marketplace Localization
+- Vendor translations  
 - Category translations  
 - Search translations  
+- Region‑specific marketplace content  
 
-### Enterprise Localization
-- Region‑specific defaults  
-- Compliance‑aligned language rules  
-- Multi‑region hosting  
+## Enterprise Localization
+- Multi‑brand language defaults  
+- Region‑specific compliance text  
+- Role‑based language overrides  
 
-### Automated Translation Tools
-- AI‑assisted translation suggestions  
-- Missing key detection  
-- Translation quality checks  
+## AI‑Powered Localization (Future)
+- AI‑assisted translations  
+- AI‑generated descriptions  
+- AI‑powered language suggestions  
 
 ---
 
-## Why Internationalization Matters
+# Why Internationalization Matters
 
 Internationalization improves:
 
 - Global adoption  
-- Partner trust  
 - Marketplace reach  
+- Partner expansion  
 - Enterprise readiness  
-- Accessibility  
+- User inclusivity  
 
-It also reduces long‑term engineering overhead.
+It also reduces long‑term localization cost.
 
 ---
 
-## Why This i18n System Works
+# Why This i18n System Works
 
 The internationalization system is:
 
 - Predictable  
 - Scalable  
-- Translation‑safe  
 - Multi‑tenant aware  
+- Theme‑safe  
+- Translation‑safe  
 - Mobile‑first  
 - Marketplace‑ready  
 - Enterprise‑aligned  
 
-It ensures the platform can expand into any region or language without structural changes.
+It ensures the platform can scale globally without architectural rewrites.
 
 ---
 
-## Summary
+# Summary
 
 The internationalization strategy provides:
 
-- Translation‑key‑driven text  
-- Partner‑level language defaults  
-- Mobile‑friendly multilingual UI  
+- Translation‑safe UI  
+- Partner‑default languages  
+- Clean translation keys  
 - RTL and multi‑language expansion paths  
-- Enterprise and marketplace localization  
+- Marketplace and enterprise localization readiness  
 
-It gives buyers confidence in global scalability and long‑term international readiness.
+It gives buyers confidence in global scalability and long‑term international growth.
