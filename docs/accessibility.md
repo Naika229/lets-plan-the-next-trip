@@ -1,7 +1,7 @@
 # Accessibility Overview
 
 This document outlines the platform's accessibility philosophy, current practices, and future enhancements.  
-It is designed for buyers, engineers, designers, and due‑diligence teams evaluating inclusivity, compliance, and long‑term usability.
+It is designed for buyers, engineers, and due‑diligence teams evaluating inclusivity, compliance, and long‑term usability.
 
 ---
 
@@ -9,13 +9,14 @@ It is designed for buyers, engineers, designers, and due‑diligence teams evalu
 
 The platform is built with an accessibility‑first mindset:
 
-- Inclusive by default  
-- Mobile‑friendly  
-- Keyboard‑navigable  
-- Screen‑reader compatible  
-- Designed for WCAG alignment  
+- Inclusive design  
+- Keyboard‑friendly navigation  
+- Screen‑reader compatibility  
+- High‑contrast support  
+- Translation‑safe UI  
+- Mobile‑first interactions  
 
-Accessibility is treated as a core requirement, not an optional enhancement.
+Accessibility is treated as a core product requirement.
 
 ---
 
@@ -23,73 +24,73 @@ Accessibility is treated as a core requirement, not an optional enhancement.
 
 ### Keyboard Navigation
 - All interactive elements are keyboard‑accessible  
-- Clear focus states  
 - Logical tab order  
+- Visible focus states  
+- No keyboard traps  
 
 ### Screen Reader Support
 - Semantic HTML structure  
 - ARIA labels where appropriate  
-- Descriptive alt text for images (when applicable)  
+- Descriptive alt text for images  
+- Clear heading hierarchy  
 
 ### Color & Contrast
-- High‑contrast defaults  
-- Theme‑aware color system  
-- Avoids color‑only indicators  
+- High‑contrast color palette  
+- Accessible button states  
+- Theme system supports WCAG‑friendly colors  
 
-### Component Accessibility
-- Buttons, inputs, modals, and tabs follow accessibility best practices  
-- Translation‑safe text ensures clarity across languages  
+### Form Accessibility
+- Labeled inputs  
+- Clear error messages  
+- Translation‑safe instructions  
+- Predictable focus behavior  
 
 ---
 
-## Localization & Accessibility
+## Multi‑Tenant Accessibility
 
-Localization supports accessibility by:
+Accessibility is tenant‑aware:
 
-- Avoiding inline strings  
-- Ensuring consistent terminology  
-- Supporting screen readers in multiple languages  
-- Enabling partner‑level language defaults  
+- Partner themes maintain contrast requirements  
+- Localization ensures readable text in all languages  
+- Layouts adapt to different content lengths  
+
+This ensures accessibility across industries and global audiences.
+
+---
+
+## Mobile Accessibility
+
+The platform is optimized for mobile accessibility:
+
+- Large tap targets  
+- Responsive layouts  
+- Touch‑friendly components  
+- Mobile screen reader compatibility  
 
 ---
 
 ## Future Accessibility Enhancements
 
-The architecture supports expansion into:
+### Advanced Screen Reader Support
+- Live region updates  
+- Dynamic content announcements  
+- ARIA‑enhanced components  
 
-### WCAG 2.2 Alignment
-- Enhanced focus indicators  
-- Drag‑and‑drop alternatives  
-- Motion reduction settings  
+### Accessibility Testing Automation
+- Lighthouse accessibility audits  
+- Automated contrast checks  
+- Keyboard navigation tests  
 
-### Enterprise Requirements
-- Accessibility audits  
-- Compliance reports  
+### Enterprise Accessibility
+- WCAG 2.2 AA alignment  
+- Accessibility documentation  
 - Partner‑level accessibility settings  
 
-### Additional Features
-- Text resizing  
-- Dyslexia‑friendly modes  
-- High‑contrast themes  
-- Keyboard shortcuts  
-
----
-
-## Testing & QA
-
-Accessibility testing includes:
-
-- Keyboard‑only navigation checks  
-- Screen reader validation  
-- Contrast testing  
-- Mobile accessibility checks  
-- Component‑level accessibility reviews  
-
-Future automated testing will include:
-
-- Linting for accessibility violations  
-- Automated contrast checks  
-- ARIA validation  
+### Marketplace Accessibility
+- Accessible vendor listings  
+- Accessible experience cards  
+- Accessible search filters  
 
 ---
 
@@ -99,23 +100,37 @@ Accessibility improves:
 
 - Usability  
 - Inclusivity  
-- Compliance  
+- Global adoption  
+- Compliance readiness  
 - Partner trust  
-- Enterprise readiness  
 
-It also reduces long‑term technical debt by enforcing good design patterns early.
+It also reduces long‑term technical debt.
+
+---
+
+## Why This Accessibility System Works
+
+The accessibility system is:
+
+- Predictable  
+- Scalable  
+- Multi‑tenant aware  
+- Translation‑safe  
+- Mobile‑first  
+- Enterprise‑aligned  
+
+It ensures the platform is usable by all audiences across industries and regions.
 
 ---
 
 ## Summary
 
-The accessibility system is:
+The accessibility strategy provides:
 
-- Inclusive  
-- Scalable  
-- Standards‑aligned  
-- Multi‑language aware  
-- Enterprise‑friendly  
-- Designed for long‑term compliance  
+- Keyboard and screen‑reader support  
+- High‑contrast themes  
+- Accessible forms  
+- Mobile‑friendly interactions  
+- Enterprise and marketplace expansion paths  
 
-It provides a strong foundation for buyers evaluating usability, inclusivity, and regulatory readiness.
+It gives buyers confidence in inclusivity, compliance, and long‑term usability.
