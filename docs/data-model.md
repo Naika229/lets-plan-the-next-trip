@@ -103,6 +103,57 @@ Relationships are strictly enforced by loaders and contexts.
 
 ---
 
+# Core Entity Detail
+
+This section provides explicit, field‑level definitions for all core entities in the platform.  
+These definitions ensure clarity for engineers, buyers, and due‑diligence teams reviewing the data model.
+
+---
+
+## Partner (Core Tenant Entity)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| id | string | Unique identifier for the partner |
+| name | string | Public partner name |
+| description | string | Short partner description |
+| logoLight | string | Light‑mode logo asset |
+| logoDark | string | Dark‑mode logo asset |
+| primaryColor | string | Brand primary color token |
+| secondaryColor | string | Brand secondary color token |
+| accentColor | string | Brand accent color token |
+| defaultLanguage | string | ISO language code used as default |
+
+---
+
+## Group (Partner Sub‑Entity)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| id | string | Unique identifier for the group |
+| partnerId | string | Foreign key linking to Partner |
+| name | string | Group name |
+| description | string | Group description |
+| image | string | Group image asset |
+
+---
+
+## Experience (Leaf Entity)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| id | string | Unique identifier for the experience |
+| groupId | string | Foreign key linking to Group |
+| name | string | Experience name |
+| description | string | Experience description |
+| image | string | Experience image asset |
+
+---
+
+These definitions form the foundation of the Partner → Group → Experience hierarchy and ensure consistent, predictable data relationships across the platform.
+
+---
+
 # Marketplace Data Model (Future)
 
 The marketplace introduces three new entities:
