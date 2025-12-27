@@ -1,179 +1,87 @@
 # Architecture Overview
 
-This document provides a detailed look at the platform's architecture, including its modular structure, multi‑tenant routing, translation system, and integration‑ready backend foundation.
+This document outlines the platform's architecture, including routing, component structure, multi-tenant logic, and backend readiness.
 
 ---
 
-## Core Architectural Principles
+## Component Architecture
 
-The platform is built on the following principles:
+### Structure
+- Modular React components
+- Layout primitives
+- Translation-aware UI
+- Reusable logic blocks
 
-- **Multi‑tenant by design**  
-- **Modular and component‑driven**  
-- **Translation‑first** (English + Spanish)  
-- **API‑ready**  
-- **Separation of concerns**  
-- **Scalable folder and routing structure**  
-- **Predictable engineering patterns**  
-
----
-
-## Frontend Architecture
-
-### Component System
-- Built using modular, reusable components  
-- Organized by feature and domain  
-- Shared UI elements live in a central library  
-- Components are translation‑aware  
-
-### State Management
-- Local component state for UI  
-- Context or lightweight global state for shared flows  
-- API‑ready structure for future backend integration  
-
-### Styling
-- Consistent design tokens  
-- Reusable layout primitives  
-- Theme‑ready structure  
+### Principles
+- Separation of layout and logic
+- Minimal duplication
+- Strict naming conventions
+- Scalable across verticals
 
 ---
 
-## Multi‑Tenant Routing
+## Multi-Tenant Routing
 
-The routing system supports:
+### Routing Pattern
+/:partnerId  
+/:partnerId/groups/:groupId  
+/:partnerId/groups/:groupId/experiences/:experienceId
 
-- Partner‑specific URLs  
-- Group‑specific flows  
-- Experience‑specific pages  
-- Clean, predictable patterns  
-
-Example patterns:
-
-```
-/partner/:partnerId
-/groups/:groupId
-/experiences/:experienceId
-```
+### Behavior
+- Each partner operates in an isolated namespace
+- No hard-coded partner values
+- Routes are tenant-aware and scalable
+- Supports dashboards, onboarding, and marketplace flows
 
 ---
 
-## Translation System
+## Localization System
 
-- Locale-based key structure  
-- English and Spanish supported  
-- Expandable to additional languages  
-- Keys follow pattern: `section.feature.action.label`  
+### Structure
+- JSON-based locale files
+- English + Spanish
+- Centralized translation keys
+- No inline strings
 
----
-
-## Backend Architecture
-
-- Express.js API layer  
-- RESTful endpoint design  
-- Webhook event framework  
-- Multi-tenant data isolation  
-- Authentication and session management  
+### Expansion
+- Easy to add new languages
+- Translation-first architecture
+- QA tooling planned
 
 ---
 
-## Infrastructure
+## Integration Layer (Preview)
 
-- CI/CD pipeline with automated audits  
-- Pre-commit hooks for code quality  
-- Semantic versioning  
-- Automated changelog generation  
-- GitHub Actions release workflow  
+### API
+- REST-style endpoint patterns
+- Multi-tenant aware
+- Request/response contracts defined
 
----
-
-## Routing Rules
-
-- No hard‑coded partner values  
-- All routes must be tenant‑aware  
-- All user‑facing text must use translation keys  
+### Webhooks
+- Event-driven architecture
+- Partner-level configuration
+- Payload structure documented
 
 ---
 
-## API & Integration Layer (Preview)
+## Backend Readiness
 
-The platform includes a backend‑ready structure for:
+Even without a full backend, the architecture includes:
+- API folder structure
+- Webhook event definitions
+- Authentication placeholders
+- Environment configuration patterns
 
-- REST API endpoints  
-- Webhook events  
-- Authentication flows  
-- Partner automation  
-
-Current preview endpoints include:
-
-- Partner info  
-- Group info  
-- Experience info  
-- Event triggers  
-
-See `api-teaser.md` for examples.
-
----
-
-## Backend‑Ready Structure
-
-Even if the backend is not fully implemented, the architecture includes:
-
-- API folder structure  
-- Request/response patterns  
-- Webhook event definitions  
-- Integration placeholders  
-- Environment configuration patterns  
-
-This ensures smooth expansion into a full backend when needed.
-
----
-
-## Engineering Infrastructure
-
-The platform includes:
-
-- CI pipeline  
-- Automated audits  
-- Semantic versioning  
-- Release automation  
-- Changelog generation  
-- Documentation structure  
-
-These systems ensure long‑term maintainability and acquisition readiness.
-
----
-
-## Testing Strategy
-
-- Component‑level tests  
-- Routing tests  
-- Translation key validation  
-- Multi‑tenant behavior tests  
-- API contract tests (future)  
-
----
-
-## Scalability Considerations
-
-The architecture supports:
-
-- Additional languages  
-- Additional partners  
-- Additional verticals  
-- Marketplace expansion  
-- Enterprise features (SSO, permissions, audit logs)  
+This enables rapid backend expansion with minimal friction.
 
 ---
 
 ## Summary
 
-This architecture is designed to be:
-
-- Flexible  
-- Scalable  
-- Multi‑tenant  
-- Multi‑language  
-- Integration‑ready  
-- Enterprise‑friendly  
-
-It provides a strong foundation for rapid expansion and acquisition‑level stability.
+The platform's architecture is:
+- Modular
+- Multi-tenant
+- Multi-language
+- Integration-ready
+- Scalable across industries
+- Designed for acquisition and long-term growth
