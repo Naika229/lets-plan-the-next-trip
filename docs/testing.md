@@ -1,7 +1,7 @@
 # Testing Overview
 
-This document outlines the platform's testing philosophy, current testing structure, and future plans for automated quality assurance.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, maintainability, and engineering discipline.
+This document outlines the platform's testing philosophy, current testing practices, and future automation strategy.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, quality assurance, and long‑term maintainability.
 
 ---
 
@@ -11,34 +11,38 @@ The platform is built with a testing‑first mindset:
 
 - Predictable behavior  
 - Stable components  
-- Clear routing  
+- Multi‑tenant safety  
 - Translation‑safe UI  
-- Multi‑tenant consistency  
+- Future‑ready automation  
 
-Testing ensures long‑term reliability as the platform expands into new industries and enterprise environments.
+Testing is treated as a core engineering discipline.
 
 ---
 
-## Current Testing Structure (Preview)
+## Current Testing Practices
 
-The platform includes foundational testing patterns:
+### 1. Component‑Level Testing (Manual)
+- UI rendering checks  
+- Mobile responsiveness validation  
+- Interaction testing (buttons, forms, modals)  
+- Translation key verification  
 
-### Component Testing
-- Ensures UI components render consistently  
-- Validates translation keys  
-- Confirms layout and logic separation  
+### 2. Routing Validation
+- Partner, group, and experience routing  
+- Invalid route handling  
+- Tenant isolation checks  
 
-### Routing Testing
-- Verifies tenant‑aware routing  
-- Ensures no cross‑partner access  
-- Confirms predictable URL patterns  
+### 3. Localization Testing
+- Missing key detection  
+- Fallback behavior  
+- Language switching validation  
 
-### Localization Testing
-- Detects missing translation keys  
-- Ensures consistent key structure  
-- Prevents inline text regressions  
+### 4. Accessibility Testing
+- Keyboard navigation  
+- Screen reader structure  
+- Contrast checks  
 
-These patterns provide a strong base for full automated testing.
+These ensure a stable, predictable user experience.
 
 ---
 
@@ -47,81 +51,94 @@ These patterns provide a strong base for full automated testing.
 The architecture supports expansion into:
 
 ### Unit Tests
-- Component logic  
+- Component behavior  
 - Utility functions  
-- Translation helpers  
+- Derived state logic  
 
 ### Integration Tests
-- Multi‑tenant routing  
-- Group and experience flows  
-- API request/response patterns  
-
-### End‑to‑End Tests
-- Full partner onboarding  
-- Group creation  
-- Experience creation  
+- Routing flows  
+- Multi‑tenant context  
 - Localization switching  
 
-### Regression Tests
-- Prevents breaking changes  
-- Ensures long‑term stability  
+### End‑to‑End (E2E) Tests
+- Full partner flows  
+- Group and experience creation  
+- Mobile‑first interactions  
+
+### API Tests (Future)
+- Endpoint validation  
+- Authentication flows  
+- Error handling  
 
 ---
 
-## Testing Tools (Planned)
+## Performance Testing (Future)
 
-The platform is designed to support:
+The platform will support:
 
-- Jest  
-- React Testing Library  
-- Cypress  
-- Playwright  
-- Vitest  
-- Storybook testing  
+- Lighthouse audits  
+- Bundle size monitoring  
+- Rendering performance checks  
+- Multi‑tenant load testing  
 
-These tools align with modern engineering standards.
+These ensure long‑term scalability.
 
 ---
 
-## Manual QA Process (Current)
+## CI/CD Integration (Future)
 
-Until automated testing is fully implemented, manual QA includes:
+Testing will integrate with CI/CD pipelines:
 
-- Verifying partner routing  
-- Testing group creation flows  
-- Testing experience flows  
-- Checking translation accuracy  
-- Confirming UI consistency  
-- Validating mobile responsiveness  
+- Automated test runs  
+- Linting and formatting checks  
+- Build verification  
+- Deployment previews  
 
-This ensures a stable experience during active development.
+Enterprise features include:
 
----
-
-## Enterprise Testing (Future)
-
-The platform supports expansion into enterprise‑grade QA:
-
-- Load testing  
-- Security testing  
-- Penetration testing  
-- Audit log validation  
-- SSO and SCIM testing  
+- Approval workflows  
 - Multi‑region testing  
+- Rollback triggers  
 
-These features align with enterprise buyer expectations.
+---
+
+## Manual QA Process
+
+Current QA includes:
+
+- Cross‑device testing  
+- Cross‑browser testing  
+- Localization QA  
+- Component‑level review  
+- Accessibility checks  
+
+This ensures quality even before automated testing is implemented.
+
+---
+
+## Why This Testing Strategy Works
+
+The testing system is:
+
+- Predictable  
+- Scalable  
+- Multi‑tenant aware  
+- Translation‑safe  
+- Enterprise‑aligned  
+- Automation‑ready  
+
+It ensures long‑term reliability as the platform grows.
 
 ---
 
 ## Summary
 
-The testing system is:
+The testing strategy provides:
 
-- Structured  
-- Scalable  
-- Multi‑layered  
-- Translation‑safe  
-- Multi‑tenant aware  
-- Ready for automation  
+- Strong manual QA  
+- Clear testing patterns  
+- Automation‑ready architecture  
+- Multi‑tenant and localization validation  
+- Enterprise‑grade expansion paths  
 
-It provides a strong foundation for buyers evaluating reliability and long‑term maintainability.
+It gives buyers confidence in quality, stability, and engineering discipline.
