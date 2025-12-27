@@ -1,147 +1,122 @@
 # Enterprise Overview
 
-This document outlines the platform's enterprise philosophy, future enterprise architecture, and how multi‑brand, multi‑region, compliance, and governance layers integrate into the existing system.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating enterprise scalability, governance, and long‑term operational maturity.
+This document outlines the platform's enterprise philosophy, future enterprise architecture, and how brands, regions, compliance, and governance integrate into the existing system.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating enterprise readiness, global scalability, and long‑term operational maturity.
 
 ---
 
 # Enterprise Philosophy
 
-The enterprise layer is built around five principles:
+The enterprise layer is built around six principles:
 
-1. **Multi‑Brand** — enterprises may operate multiple brands under one umbrella  
-2. **Multi‑Region** — region‑specific languages, themes, and compliance  
-3. **Governance** — role‑based access, permissions, audit logs  
-4. **Compliance** — region‑safe content, legal text, and data handling  
-5. **Scalability** — unlimited brands, regions, and enterprise admins  
+1. **Multi‑Brand** — unlimited brands under one organization  
+2. **Multi‑Region** — region‑specific content, languages, and compliance  
+3. **Governance** — strict permission and audit controls  
+4. **Scalability** — enterprise features plug in without rewriting core architecture  
+5. **Compliance** — region‑aware legal and regulatory support  
+6. **Separation of Concerns** — enterprise logic never pollutes public UI  
 
-Enterprise features transform the platform into a global‑ready SaaS ecosystem.
+Enterprise features transform the platform into a global, organization‑scale SaaS ecosystem.
 
 ---
 
 # Enterprise Entities (Future)
 
-The enterprise system introduces:
+The enterprise layer introduces several new entities:
 
 ## Brand
-- `id`  
-- `name`  
-- `logoLight`  
-- `logoDark`  
-- `theme`  
-- `defaultLanguage`  
+- `id`
+- `name`
+- `logoLight`
+- `logoDark`
+- `theme`
+- `defaultLanguage`
 
 ## Region
-- `id`  
-- `name`  
-- `language`  
-- `timezone`  
-- `complianceText`  
+- `id`
+- `name`
+- `language`
+- `timezone`
+- `currency` (future)
+- `complianceText`
 
 ## EnterpriseAdmin
-- `id`  
-- `email`  
-- `role`  
-- `permissions`  
+- `id`
+- `email`
+- `role`
+- `permissions`
 
-These entities extend the Partner → Group → Experience hierarchy without breaking it.
-
----
-
-# Multi‑Brand Architecture
-
-Enterprises can define multiple brands under one partner:
-
-- Brand‑specific themes  
-- Brand‑specific logos  
-- Brand‑specific languages  
-- Brand‑specific metadata  
-- Brand‑specific experiences (optional)  
-
-This enables large organizations to manage multiple identities.
+These entities support global deployments.
 
 ---
 
-# Multi‑Region Architecture
-
-Regions allow enterprises to define:
-
-- Region‑specific languages  
-- Region‑specific compliance text  
-- Region‑specific metadata  
-- Region‑specific visibility rules  
-
-This supports global deployments.
-
----
-
-# Enterprise Governance
-
-Enterprise governance includes:
-
-## Role‑Based Access (RBAC)
-- Admin roles  
-- Editor roles  
-- Viewer roles  
-- Custom roles  
-
-## Permission System
-- Fine‑grained permissions  
-- Feature‑level access  
-- Region‑level access  
-- Brand‑level access  
-
-## Audit Logs
-- Login events  
-- Data changes  
-- Permission changes  
-- Brand/region updates  
-
-This ensures enterprise‑grade control.
-
----
-
-# Enterprise Admin Tools (Future)
+# Enterprise Responsibilities
 
 Enterprise admins will be able to manage:
 
 ## Brand Management
-- Create brands  
-- Edit brand themes  
-- Upload logos  
-- Set brand languages  
+- Brand creation  
+- Brand‑specific themes  
+- Brand‑specific logos  
+- Brand‑specific languages  
 
 ## Region Management
-- Create regions  
-- Set region languages  
-- Set compliance text  
-- Manage visibility rules  
-
-## User & Role Management
-- Invite enterprise admins  
-- Assign roles  
-- Manage permissions  
-- Remove access  
+- Region creation  
+- Region‑specific languages  
+- Region‑specific compliance text  
+- Region‑specific visibility rules  
 
 ## Compliance Management
-- Region‑specific legal text  
-- Brand‑specific disclaimers  
-- Content visibility rules  
+- Legal disclaimers  
+- Region‑specific policies  
+- Brand‑specific policies  
+- Audit logs  
+
+## Governance
+- Enterprise‑level roles  
+- Permission inheritance  
+- Access control across brands and regions  
 
 ---
 
-# Enterprise Routing (Future)
-
-## Brand Routes
-`/:partnerId/brands/:brandId`
-
-## Region Routes
-`/:partnerId/regions/:regionId`
+# Enterprise Routes (Future)
 
 ## Enterprise Dashboard
-`/:partnerId/enterprise`
+`/enterprise`
 
-These routes integrate cleanly with existing admin and partner routes.
+## Brand Management
+`/enterprise/brands/:brandId`
+
+## Region Management
+`/enterprise/regions/:regionId`
+
+These routes integrate cleanly with admin and marketplace layers.
+
+---
+
+# Enterprise Components (Future)
+
+## BrandSelector
+- Switch between brands  
+- Theme‑aware  
+- Permission‑aware  
+
+## RegionSelector
+- Switch between regions  
+- Language‑aware  
+- Compliance‑aware  
+
+## ComplianceBanner
+- Displays region‑specific legal text  
+- Theme‑safe  
+- Translation‑safe  
+
+## EnterpriseTables
+- Paginated  
+- Sortable  
+- Searchable  
+
+All components follow the same design rules as the core UI system.
 
 ---
 
@@ -154,34 +129,62 @@ New contexts will be added:
 - ComplianceContext  
 - EnterpriseAdminContext  
 
-These plug in without affecting existing contexts.
+Each context manages its own domain.
 
 ---
 
-# Enterprise Error Handling
+# Enterprise Data Loading (Future)
 
-Enterprise features include:
+Enterprise data will support:
 
-- Permission errors  
-- Region‑specific fallback behavior  
-- Brand‑specific fallback themes  
-- Compliance‑safe error messages  
+- Brand‑specific themes  
+- Region‑specific languages  
+- Region‑specific compliance text  
+- Permission inheritance  
+- Enterprise‑level caching  
 
-All with friendly, theme‑safe UI.
+This ensures global scalability.
 
 ---
 
-# Enterprise Analytics (Future)
+# Enterprise Governance (RBAC)
 
-Enterprises will be able to view:
+Enterprise roles define access:
 
-- Brand performance  
-- Region performance  
-- Experience engagement  
-- Vendor metrics  
-- Category performance  
+### Example Roles
+- **Enterprise Super Admin** — full access across all brands/regions  
+- **Brand Admin** — manages one brand  
+- **Region Admin** — manages one region  
+- **Compliance Manager** — manages legal text and policies  
+- **Viewer** — read‑only access  
 
-Analytics increase operational insight and platform value.
+Permissions are granular and extensible.
+
+---
+
+# Enterprise + Marketplace Integration
+
+Enterprise features extend marketplace capabilities:
+
+- Brand‑specific vendor visibility  
+- Region‑specific category visibility  
+- Region‑specific pricing (future)  
+- Region‑specific search filters  
+
+This supports global marketplaces.
+
+---
+
+# Enterprise + Admin Integration
+
+Enterprise features extend admin tools:
+
+- Brand‑aware admin dashboards  
+- Region‑aware admin dashboards  
+- Permission inheritance  
+- Enterprise‑level audit logs  
+
+This supports large organizations with complex structures.
 
 ---
 
@@ -190,12 +193,13 @@ Analytics increase operational insight and platform value.
 Enterprise features enable:
 
 - Multi‑brand deployments  
-- Global expansion  
-- Region‑specific compliance  
-- Governance and permissions  
-- Large‑scale operations  
+- Multi‑region deployments  
+- Compliance‑safe global expansion  
+- Governance and auditability  
+- Enterprise‑grade permissions  
+- Large‑scale organizational adoption  
 
-They dramatically increase platform defensibility and valuation.
+This dramatically increases platform defensibility and valuation.
 
 ---
 
@@ -205,13 +209,14 @@ The enterprise system is:
 
 - Predictable  
 - Scalable  
-- Secure  
 - Multi‑tenant aware  
+- Theme‑safe  
+- Translation‑safe  
 - Marketplace‑ready  
 - Admin‑aligned  
-- Compliance‑safe  
+- Compliance‑compatible  
 
-It ensures the platform can support global organizations without structural rewrites.
+It ensures the platform can evolve into a global, enterprise‑grade SaaS ecosystem.
 
 ---
 
@@ -219,10 +224,9 @@ It ensures the platform can support global organizations without structural rewr
 
 The enterprise strategy provides:
 
-- Multi‑brand and multi‑region architecture  
-- Governance and permissions  
-- Compliance and audit logs  
-- Marketplace and admin integration  
-- Backend‑ready structure  
+- Brand and region architecture  
+- Compliance and governance paths  
+- Marketplace and admin enterprise extensions  
+- Global‑ready scalability  
 
-It gives buyers confidence in global scalability and enterprise‑grade maturity.
+It gives buyers confidence in long‑term enterprise maturity and global expansion potential.
