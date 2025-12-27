@@ -1,150 +1,173 @@
-# UI Component System
+# UI Components Overview
 
-This document outlines the platform's UI component architecture, design principles, and scalability strategy.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating maintainability, consistency, and long‑term UI expansion.
+This document outlines the platform's UI component system, including structure, design principles, and long‑term scalability.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating consistency, maintainability, and enterprise‑grade UI readiness.
 
 ---
 
 ## Component Philosophy
 
-The UI is built on a modular, reusable component system designed to support:
+The component system is built around:
 
-- Multi‑tenant branding  
-- Multi‑language content  
-- Consistent layouts  
-- Rapid feature development  
-- Vertical‑specific customization  
+- Reusability  
+- Predictability  
+- Accessibility  
+- Translation‑safety  
+- Theme awareness  
+- Mobile‑first design  
 
-Components are intentionally small, predictable, and easy to extend.
+Components are designed to scale across partners, industries, and future modules.
 
 ---
 
 ## Component Categories
 
-### Layout Components
-These define the structure of pages and sections.
+### 1. Layout Components
+Used to structure pages and flows.
 
 Examples:
+- Page container  
 - Header  
 - Footer  
-- Sidebar  
-- PageContainer  
-- Section  
+- Section wrappers  
+- Grid and flex utilities  
 
-### UI Elements
-Reusable building blocks used across the platform.
+### 2. UI Elements
+Reusable building blocks.
 
 Examples:
-- Button  
-- Input  
-- Select  
-- Modal  
-- Card  
-- Badge  
+- Buttons  
+- Inputs  
+- Selects  
+- Tabs  
+- Modals  
+- Cards  
+- Badges  
 
-### Data Components
+### 3. Data Components
 Components that display structured information.
 
 Examples:
-- GroupList  
-- ExperienceList  
-- MemberList  
-- DetailPanels  
+- Partner details  
+- Group lists  
+- Experience summaries  
 
-### Interaction Components
-Components that handle user actions and workflows.
+### 4. Interaction Components
+Components that handle user actions.
 
 Examples:
-- Form components  
-- Stepper components  
-- Tabs  
-- Accordions  
+- Forms  
+- Search bars  
+- Filters  
+- Navigation elements  
 
 ---
 
 ## Design Principles
 
-### 1. Reusability
-Components are designed to be used across multiple partners, groups, and experiences.
+### Consistency
+All components follow shared patterns for:
 
-### 2. Separation of Concerns
-- Layout is separate from logic  
-- Logic is separate from translations  
-- Styles are consistent and theme‑aware  
-
-### 3. Predictable Naming
-All components follow a clear naming convention to reduce onboarding time.
-
-### 4. Accessibility
-The system is built with accessibility in mind:
-- Keyboard navigation  
-- Screen‑reader friendly structure  
-- Clear focus states  
-
-### 5. Mobile‑First
-All components are responsive and optimized for mobile usage.
-
----
-
-## Multi‑Tenant Branding
-
-The component system supports partner‑level customization:
-
-- Colors  
-- Logos  
+- Spacing  
 - Typography  
-- Layout variations  
+- Colors  
+- Interaction states  
 
-Branding is applied through configuration, not code duplication.
+### Accessibility
+Components support:
+
+- Keyboard navigation  
+- Screen readers  
+- Clear focus states  
+- High‑contrast themes  
+
+### Translation‑Safety
+- No inline text  
+- All labels use translation keys  
+- Locale‑aware formatting  
+
+### Theme Awareness
+Components automatically adapt to:
+
+- Partner colors  
+- Typography (future)  
+- Layout variations (future)  
 
 ---
 
-## Localization Support
+## Component Structure
 
-All components use translation keys instead of inline text.
+Each component follows a predictable structure:
 
-Benefits:
-- Easy language expansion  
-- Consistent terminology  
-- No hard‑coded strings  
-- UI updates automatically when language changes  
+- Clear props  
+- Minimal internal state  
+- Derived state where possible  
+- No business logic inside UI components  
+- Theme and localization integration  
+
+This ensures maintainability and scalability.
 
 ---
 
-## Component Lifecycle
+## Mobile‑First Design
 
-### Current State
-- Core components implemented  
+Components are optimized for mobile:
+
+- Responsive layouts  
+- Touch‑friendly interactions  
+- Adaptive spacing  
+- Lightweight rendering  
+
+This supports travel, education, community, and corporate use cases.
+
+---
+
+## Future Component Enhancements
+
+### Advanced Components
+- Calendars  
+- Timelines  
+- Data tables  
+- Charts  
+- Multi‑step forms  
+
+### Enterprise Components
+- Admin dashboards  
+- Permission‑aware UI  
+- Audit log viewers  
+
+### Marketplace Components
+- Vendor cards  
+- Experience tiles  
+- Category filters  
+- Search results  
+
+---
+
+## Why This Component System Works
+
+The UI component system is:
+
+- Modular  
+- Scalable  
+- Accessible  
 - Translation‑safe  
-- Multi‑tenant ready  
-- Mobile‑responsive  
+- Theme‑driven  
+- Multi‑tenant aware  
+- Enterprise‑aligned  
 
-### Future Enhancements
-- Theme variants  
-- Enterprise‑grade components  
-- Marketplace‑specific components  
-- Vertical‑specific UI modules  
-
----
-
-## Example Component Flow (Plain Text)
-
-GroupList → GroupCard → ExperienceList → ExperienceCard → ExperienceDetails
-
-This demonstrates how components compose into larger flows.
+It ensures consistent, high‑quality UI across partners, industries, and future product expansions.
 
 ---
 
 ## Summary
 
-The UI component system is:
+The component system provides:
 
-- Modular  
-- Reusable  
-- Translation‑safe  
-- Multi‑tenant ready  
-- Mobile‑first  
-- Enterprise‑friendly  
-- Designed for rapid expansion  
+- Reusable building blocks  
+- Predictable patterns  
+- Mobile‑first design  
+- Theme and localization integration  
+- Enterprise and marketplace expansion paths  
 
-It provides a strong foundation for buyers evaluating UI quality, maintainability, and long‑term scalability.
+It gives buyers confidence in long‑term maintainability and design maturity.
