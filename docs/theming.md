@@ -1,39 +1,50 @@
-# Theming Overview
+# Theme System Overview
 
-This document outlines the platform's theming philosophy, current theme system, and future enterprise‑grade enhancements.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating branding flexibility, multi‑tenant readiness, and long‑term scalability.
+This document outlines the platform's theming philosophy, current theme architecture, and future enhancements for multi‑brand, enterprise, and marketplace scalability.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating white‑label readiness, brand consistency, and multi‑tenant design maturity.
 
 ---
 
-# Theming Philosophy
+# Theme Philosophy
 
-The platform uses a theme‑driven architecture:
+The theme system is built around four principles:
 
-- Partner‑specific branding  
-- Automatic color application  
-- Logo variants  
-- Mobile‑first design  
-- Translation‑safe UI  
-- Marketplace‑ready styling  
+1. **Brand Identity** — each partner has a unique look  
+2. **Consistency** — components follow predictable design rules  
+3. **Scalability** — themes support unlimited partners and brands  
+4. **Extensibility** — future marketplace and enterprise layers  
 
-Theming is treated as a core architectural layer.
+The theme layer is a core part of the platform's multi‑tenant architecture.
 
 ---
 
 # Theme Structure
 
-Each partner defines a theme object:
+Each partner defines:
 
-### Example Theme Fields
 - `primaryColor`  
 - `secondaryColor`  
 - `accentColor`  
-- `backgroundColor`  
-- `textColor`  
 - `logoLight`  
 - `logoDark`  
+- `defaultLanguage`  
 
-Themes are lightweight, predictable, and easy to extend.
+These values drive the entire UI.
+
+---
+
+# Theme Tokens
+
+The platform uses a token‑based theme system:
+
+- Colors  
+- Backgrounds  
+- Borders  
+- Typography  
+- Spacing (future)  
+- Shadows (future)  
+
+Tokens ensure consistency across components.
 
 ---
 
@@ -43,101 +54,92 @@ The ThemeContext is responsible for:
 
 - Loading partner theme  
 - Providing theme tokens  
-- Selecting logo variants  
-- Applying theme to components  
+- Handling light/dark logo selection  
+- Supporting future brand variants  
 
 ### Provides
 - `theme`  
-- `logoLight`  
-- `logoDark`  
-- `tokens` (future)  
+- `colors`  
+- `logo`  
 
 ---
 
-# Theme Application
+# Theme‑Aware Components
 
-Themes are applied through:
+All components:
 
-### 1. Global Styles
-- Background color  
-- Text color  
-- Link color  
+- Use theme tokens  
+- Avoid hard‑coded colors  
+- Support partner branding  
+- Maintain accessibility contrast  
+- Render consistently across devices  
 
-### 2. Components
-- Buttons  
-- Cards  
-- Headers  
-- Tabs  
-- Experience pages  
-
-### 3. Images
-- Light/dark logo switching  
-- Theme‑aware image backgrounds  
+This ensures a polished, professional UI.
 
 ---
 
-# Theme‑Safe UI Patterns
+# Theme Error Handling
 
-The UI is designed to avoid theme conflicts:
+If theme data is missing:
 
-- No hard‑coded colors  
-- No inline styles  
-- No color‑only indicators  
-- Accessible contrast ratios  
-- Responsive spacing  
+- Safe fallback colors are used  
+- A neutral logo placeholder is shown  
+- Layout remains stable  
+- Translation keys remain intact  
 
----
-
-# Multi‑Tenant Theming
-
-Each partner receives:
-
-- Unique branding  
-- Unique color palette  
-- Unique logo set  
-- Unique language defaults  
-
-This enables white‑label deployments across industries.
+This prevents visual breakage.
 
 ---
 
-# Future Theming Enhancements
+# Future Theme Enhancements
 
-## Theme Tokens
-- Spacing  
-- Typography  
-- Shadows  
-- Border radius  
-- Component variants  
+## Multi‑Brand Partners
+Partners will be able to define:
 
-## Dynamic Themes
-- Partner‑editable themes  
-- Admin theme editor  
-- Real‑time preview  
+- Multiple brands  
+- Brand‑specific themes  
+- Brand‑specific logos  
+- Brand‑specific languages  
 
-## Marketplace Theming
-- Vendor branding  
-- Category color coding  
-- Theme‑aware search filters  
+## Enterprise Theme Controls
+Enterprises will be able to:
 
-## Enterprise Theming
-- Multi‑brand partners  
-- Region‑specific themes  
-- Role‑based theme overrides  
+- Manage brand libraries  
+- Apply region‑specific themes  
+- Enforce compliance‑safe colors  
+
+## Marketplace Theme Extensions
+Vendors will be able to:
+
+- Upload logos  
+- Define brand colors  
+- Customize experience cards  
+
+## Advanced Theme Tokens
+- Typography scale  
+- Spacing scale  
+- Shadow tokens  
+- Border radius tokens  
+- Component‑level tokens  
+
+## Dark Mode (Future)
+- Automatic dark mode  
+- Partner‑specific dark palettes  
+- Theme‑safe contrast rules  
 
 ---
 
 # Why Theming Matters
 
-Strong theming improves:
+Theming enables:
 
-- Brand trust  
-- Partner adoption  
-- Marketplace differentiation  
-- Enterprise white‑labeling  
-- Global scalability  
+- White‑label deployments  
+- Multi‑tenant scalability  
+- Enterprise branding  
+- Marketplace vendor identity  
+- Global consistency  
 
-It also reduces design and engineering overhead.
+It also increases partner trust and platform adoption.
 
 ---
 
@@ -147,24 +149,23 @@ The theme system is:
 
 - Predictable  
 - Scalable  
-- Multi‑tenant aware  
+- Token‑driven  
 - Translation‑safe  
-- Mobile‑first  
+- Multi‑tenant aware  
 - Marketplace‑ready  
 - Enterprise‑aligned  
 
-It ensures the platform can support unlimited partners with unique branding.
+It ensures the platform can support unlimited brands with zero UI rewrites.
 
 ---
 
 # Summary
 
-The theming strategy provides:
+The theme strategy provides:
 
 - Partner‑specific branding  
-- Theme‑aware components  
-- Logo variants  
-- Token‑based expansion  
-- Marketplace and enterprise theming paths  
+- Token‑based design system  
+- Theme‑safe components  
+- Marketplace and enterprise expansion paths  
 
-It gives buyers confidence in white‑label flexibility and long‑term scalability.
+It gives buyers confidence in white‑label readiness and long‑term scalability.
