@@ -1,7 +1,7 @@
 # Security Overview
 
 This document outlines the platform's security philosophy, current safeguards, and future enterprise‑grade enhancements.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating safety, isolation, and long‑term compliance readiness.
+It is designed for buyers, engineers, and due‑diligence teams evaluating safety, tenant isolation, and long‑term compliance readiness.
 
 ---
 
@@ -9,12 +9,12 @@ It is designed for buyers, engineers, and due‑diligence teams evaluating safet
 
 The platform is built with a security‑first mindset:
 
-- Tenant isolation  
-- Predictable routing  
+- Strict tenant isolation  
 - No sensitive data stored in the frontend  
-- Environment‑based configuration  
-- Safe rendering patterns  
-- Future authentication and API security  
+- Predictable routing  
+- Safe rendering  
+- Future backend‑aligned security  
+- Enterprise‑ready expansion paths  
 
 Security is treated as a core architectural requirement.
 
@@ -22,116 +22,121 @@ Security is treated as a core architectural requirement.
 
 ## Current Security Features
 
-### Tenant Isolation
-The partner → group → experience hierarchy ensures:
+### No Sensitive Data Stored
+The frontend stores:
 
-- No cross‑tenant data leakage  
-- Strict context boundaries  
-- Predictable routing behavior  
+- No passwords  
+- No tokens  
+- No personal data  
+- No partner secrets  
 
-### Safe Rendering
-- Null‑safe components  
-- Defensive checks  
-- No unsafe HTML injection  
-- Controlled component boundaries  
-
-### Environment‑Based Secrets
-- No secrets stored in the repository  
-- All sensitive values come from environment variables  
-- Cloud‑agnostic configuration  
-
-### Error Safety
-- No sensitive information exposed in errors  
-- User‑friendly fallback messages  
-- Translation‑safe error handling  
-
-### Localization Safety
-- No inline text  
-- No dynamic string injection  
-- Predictable translation keys  
+All future sensitive data will be handled by backend APIs.
 
 ---
 
-## Frontend Security Practices
+### Tenant Isolation
+The platform ensures:
 
-### No Direct Data Storage
-The platform avoids storing sensitive data in:
+- No cross‑tenant data leakage  
+- Partner‑specific themes  
+- Partner‑specific language defaults  
+- Context‑based isolation  
 
-- LocalStorage  
-- SessionStorage  
-- Cookies  
+This supports white‑label and enterprise deployments.
 
-This prevents common attack vectors.
+---
 
-### Predictable State Management
-- No hidden global state  
-- No duplicated sensitive data  
-- Derived state reduces risk of inconsistencies  
+### Safe Rendering
+- Null‑safe components  
+- No unsafe HTML injection  
+- Sanitized UI rendering  
+- Defensive checks for missing data  
 
-### Controlled Navigation
-- Route parameters validated  
-- Invalid routes handled safely  
-- No open redirects  
+---
+
+### Predictable Routing
+- Clean URL structure  
+- No dynamic code execution  
+- No unsafe route manipulation  
+
+---
+
+### Error‑Safe Behavior
+- No crashes  
+- No blank screens  
+- Theme‑aware fallback UI  
+- Translation‑safe error messages  
 
 ---
 
 ## Future Security Enhancements
 
-### Authentication
+### Authentication (Backend)
 - OAuth  
-- API keys  
-- SSO (SAML, OAuth)  
+- SSO  
+- JWT  
+- Multi‑factor authentication  
+
+### Authorization (Backend)
 - Role‑based access control  
+- Partner‑level permissions  
+- Group‑level permissions  
+- Experience‑level permissions  
 
 ### API Security
-- Token‑based authentication  
+- HTTPS enforcement  
 - Rate limiting  
-- IP allowlists  
-- Versioned endpoints  
+- Input validation  
+- IP allowlists (enterprise)  
 
-### Webhook Security
-- Secret signing  
-- Timestamp validation  
-- Replay protection  
-
-### Enterprise Security
-- SCIM provisioning  
-- Audit logs  
+### Data Security
+- Encrypted data at rest (backend)  
+- Encrypted data in transit  
 - Region‑specific data handling  
-- Compliance alignment (SOC 2, GDPR, HIPAA‑friendly architecture)  
 
----
+### Admin Security
+- Audit logs  
+- Access logs  
+- Admin activity tracking  
 
-## Marketplace Security (Future)
-
+### Marketplace Security
 - Vendor verification  
-- Secure payment flows  
-- Fraud detection  
-- Category‑level permissions  
+- Content moderation  
+- Category‑level restrictions  
 
 ---
 
-## Infrastructure Security (Future)
+## Compliance Roadmap (Future)
 
-- Multi‑region hosting  
-- Load balancing  
-- Autoscaling  
-- CDN distribution  
-- DDoS protection  
+### SOC 2 Alignment
+- Access controls  
+- Change management  
+- Monitoring  
+- Incident response  
+
+### GDPR Alignment
+- Data minimization  
+- Consent management  
+- Right‑to‑access workflows  
+
+### HIPAA‑Friendly Architecture (Optional)
+- PHI isolation  
+- Secure audit trails  
+- Encrypted storage  
 
 ---
 
 ## Why Security Matters
 
-Security improves:
+Strong security improves:
 
 - Partner trust  
 - Enterprise adoption  
-- Compliance readiness  
-- Data integrity  
-- Long‑term stability  
+- Marketplace safety  
+- Global compliance  
+- Long‑term platform stability  
 
-It also reduces risk and operational overhead.
+It also reduces legal and operational risk.
 
 ---
 
@@ -140,13 +145,13 @@ It also reduces risk and operational overhead.
 The security system is:
 
 - Predictable  
+- Scalable  
 - Multi‑tenant aware  
 - Backend‑ready  
 - Enterprise‑aligned  
-- Marketplace‑capable  
-- Cloud‑agnostic  
+- Compliance‑minded  
 
-It ensures the platform remains safe as it grows into new industries and backend capabilities.
+It ensures the platform remains safe as it grows into new industries and global markets.
 
 ---
 
@@ -156,8 +161,8 @@ The security strategy provides:
 
 - Tenant isolation  
 - Safe rendering  
-- Environment‑based configuration  
-- Future authentication and API security  
-- Enterprise and marketplace expansion paths  
+- No sensitive data storage  
+- Backend‑ready authentication and authorization  
+- Enterprise and compliance expansion paths  
 
-It gives buyers confidence in safety, compliance, and long‑term reliability.
+It gives buyers confidence in safety, trustworthiness, and long‑term operational maturity.
