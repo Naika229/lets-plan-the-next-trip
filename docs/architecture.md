@@ -1,7 +1,7 @@
 # Architecture Overview
 
-This document outlines the platform's architectural philosophy, core structure, and long‑term scalability strategy.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating technical maturity, maintainability, and enterprise readiness.
+This document outlines the platform's architectural design, including component structure, routing hierarchy, state management, and future backend integration.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating scalability, maintainability, and long‑term technical maturity.
 
 ---
 
@@ -10,14 +10,14 @@ It is designed for buyers, engineers, and due‑diligence teams evaluating techn
 The platform is architected around:
 
 - Multi‑tenant isolation  
-- Modular components  
 - Predictable routing  
-- Translation‑first UI  
-- Scalable data models  
-- Cloud‑agnostic deployment  
-- Future backend integration  
+- Component reusability  
+- Translation‑safe UI  
+- Theme‑driven design  
+- Backend‑ready structure  
+- Mobile‑first rendering  
 
-The architecture is intentionally simple, extensible, and industry‑agnostic.
+The goal is to support rapid expansion without architectural rewrites.
 
 ---
 
@@ -25,55 +25,58 @@ The architecture is intentionally simple, extensible, and industry‑agnostic.
 
 The platform is composed of:
 
-### 1. Frontend Application
-- Modular React components  
-- Tenant‑aware routing  
-- Localization system  
-- Theme and branding engine  
-- State management via context  
+### 1. Routing Layer
+Defines the partner → group → experience hierarchy.
 
-### 2. Data Model (Frontend)
-- Partner  
-- Group  
-- Experience  
-- Future entities: User, Member, Vendor, Logistics  
+### 2. Context Layer
+Provides tenant‑aware state:
 
-### 3. Configuration Layer
-- Partner configuration  
-- Environment variables  
-- Branding themes  
-- Localization files  
+- PartnerContext  
+- GroupContext  
+- ExperienceContext  
+- LocalizationContext  
+- ThemeContext  
 
-### 4. Future Backend Layer
-- REST API  
-- Webhooks  
-- Authentication  
-- Integrations  
-- Analytics  
+### 3. Component Layer
+Reusable UI components:
 
-The frontend is fully prepared for backend expansion without structural changes.
+- Layout components  
+- UI elements  
+- Data components  
+- Interaction components  
+
+### 4. Page Layer
+Pages that assemble components and contexts:
+
+- Partner pages  
+- Group pages  
+- Experience pages  
+
+### 5. Localization Layer
+Translation‑key‑driven text rendering.
+
+### 6. Theme Layer
+Partner‑specific branding and color systems.
 
 ---
 
 ## Multi‑Tenant Architecture
 
-Tenant isolation is enforced through:
+The platform is designed for strict tenant isolation:
 
-- Partner‑aware routing  
-- Context inheritance  
-- Scoped data models  
-- No cross‑tenant relationships  
+- Each partner has its own theme  
+- Each partner has its own default language  
+- Groups inherit partner context  
+- Experiences inherit group context  
+- No cross‑tenant data leakage  
 
-Hierarchy:
-Partner → Group → Experience
-
-This ensures predictable behavior and enterprise‑grade safety.
+This supports white‑label deployments across industries.
 
 ---
 
 ## Routing Architecture
 
-Routing follows a clean, predictable pattern:
+Routing follows a clean, hierarchical pattern:
 
 - /:partnerId  
 - /:partnerId/groups  
@@ -82,132 +85,106 @@ Routing follows a clean, predictable pattern:
 - /:partnerId/groups/:groupId/experiences/:experienceId  
 
 Benefits:
-- Easy onboarding  
-- Clear debugging  
-- Strong tenant isolation  
-- SEO‑friendly structure (future)  
+
+- Predictable  
+- Debuggable  
+- SEO‑friendly (future)  
+- Backend‑aligned  
+
+---
+
+## State Architecture
+
+State is intentionally lightweight:
+
+### Local State
+UI‑only interactions.
+
+### Context State
+Tenant‑aware data:
+
+- Partner  
+- Group  
+- Experience  
+- Localization  
+- Theme  
+
+### Derived State
+Computed values to avoid duplication.
+
+This ensures maintainability and prevents inconsistencies.
 
 ---
 
 ## Component Architecture
 
-Components are organized into:
+Components follow strict boundaries:
 
-- Layout components  
-- UI elements  
-- Data components  
-- Interaction components  
-
-Principles:
-- Reusable  
-- Predictable  
-- Translation‑safe  
+- No business logic  
+- Minimal internal state  
 - Theme‑aware  
+- Translation‑safe  
 - Mobile‑first  
 
-This ensures consistency across partners and industries.
+This ensures reusability and scalability.
 
 ---
 
-## State Management Architecture
+## Data Flow
 
-State is managed through:
+Data flows in a predictable direction:
 
-- Local component state  
-- Global context  
-- Derived state  
-- Tenant‑aware initialization  
+1. Route parameters load  
+2. Context providers initialize  
+3. Derived state computes  
+4. Components render  
+5. UI updates based on user interaction  
 
-Future expansion includes:
-- API‑driven state  
-- Authentication state  
-- Enterprise dashboards  
+This creates a stable, debuggable system.
 
 ---
 
-## Localization Architecture
+## Backend‑Ready Architecture
 
-Localization is built into the core:
+The frontend is prepared for future backend integration:
 
-- JSON locale files  
-- Translation keys  
-- Partner‑level defaults  
-- Instant language switching  
+- REST‑aligned routing  
+- Context structure matches API responses  
+- Event‑ready architecture  
+- Error handling prepared for HTTP codes  
+- Environment‑based configuration  
 
-This supports global expansion and multi‑language partners.
-
----
-
-## Branding Architecture
-
-Branding is configuration‑driven:
-
-- Partner themes  
-- Dynamic logos  
-- Color systems  
-- Component‑level styling  
-
-No code duplication is required for partner customization.
+This allows backend features to be added without rewrites.
 
 ---
 
-## Integration Architecture (Future)
+## Future Architectural Enhancements
 
-The platform supports:
+### API Layer
+- CRUD endpoints  
+- Authentication  
+- Pagination  
+- Metadata  
 
-- REST APIs  
-- Webhooks  
-- CRM integrations  
-- Calendar sync  
-- Payment processors  
-- Communication tools  
+### Webhooks
+- Event triggers  
+- Secret signing  
+- Replay protection  
 
-All integrations will be tenant‑aware and versioned.
+### Admin Architecture
+- Role‑based access  
+- Multi‑brand support  
+- Audit logs  
 
----
+### Marketplace Architecture
+- Vendor system  
+- Experience catalog  
+- Search and filters  
 
-## Deployment Architecture
-
-The platform is cloud‑agnostic:
-
-- Vercel  
-- Netlify  
-- AWS  
-- Azure  
-- Google Cloud  
-
-Future enhancements:
-- CI/CD pipelines  
-- Multi‑region deployments  
-- Canary releases  
-
----
-
-## Security Architecture
-
-Security is built into the structure:
-
-- Tenant isolation  
-- Environment‑based secrets  
-- Predictable routing  
-- Safe rendering  
-- Future authentication and SSO  
-
-Enterprise‑grade compliance is supported long‑term.
-
----
-
-## Scalability Strategy
-
-The architecture scales through:
-
-- Modular components  
-- Route‑based code splitting (future)  
-- CDN distribution  
-- Multi‑region hosting (future)  
-- API autoscaling (future)  
-
-This ensures performance across industries and global regions.
+### Enterprise Architecture
+- SSO  
+- SCIM  
+- Multi‑region hosting  
 
 ---
 
@@ -215,30 +192,27 @@ This ensures performance across industries and global regions.
 
 The architecture is:
 
-- Simple  
 - Predictable  
+- Scalable  
 - Multi‑tenant aware  
-- Translation‑first  
-- Branding‑ready  
-- Integration‑friendly  
+- Translation‑safe  
+- Theme‑driven  
+- Backend‑ready  
 - Enterprise‑aligned  
 - Marketplace‑capable  
 
-It provides a strong foundation for long‑term growth and acquisition‑level confidence.
+It ensures the platform can grow into new industries, new markets, and new product lines without structural changes.
 
 ---
 
 ## Summary
 
-The architecture delivers:
+The architecture provides:
 
-- Clear structure  
-- Strong tenant isolation  
-- Modular components  
-- Scalable routing  
-- Global‑ready localization  
-- Branding flexibility  
-- Integration pathways  
-- Enterprise‑grade expansion  
+- Clean routing  
+- Tenant‑aware context  
+- Reusable components  
+- Translation and theme integration  
+- Backend and enterprise expansion paths  
 
-It demonstrates engineering maturity and future‑proof design.
+It gives buyers confidence in long‑term scalability, maintainability, and technical excellence.
