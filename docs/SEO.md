@@ -1,144 +1,179 @@
 # SEO Overview
 
-This document outlines the platform's SEO philosophy, current technical foundations, and future enhancements for public‑facing pages, marketplace listings, and vendor profiles.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating discoverability, indexability, and long‑term growth potential.
+This document outlines the platform's SEO philosophy, current technical foundations, and future enhancements for public‑facing discoverability.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating long‑term growth potential, marketplace visibility, and global reach.
 
 ---
 
-## SEO Philosophy
+# SEO Philosophy
 
 The platform is built with an SEO‑ready mindset:
 
-- Clean routing  
+- Clean URL structure  
 - Semantic HTML  
 - Fast performance  
 - Mobile‑first design  
-- Predictable metadata structure  
-- Future indexable pages  
+- Translation‑safe content  
+- Future SSR/ISR compatibility  
 
-Even though the current platform is primarily tenant‑based and private, the architecture supports future public SEO expansion.
+Even though the current platform is partner‑only, the architecture supports future public pages and marketplace indexing.
 
 ---
 
-## Current SEO Foundations
+# Current SEO Foundations
 
-### Clean URL Structure
-Routes follow a predictable, index‑friendly pattern:
+## Clean Routing
+The routing structure is:
 
-- /:partnerId  
-- /:partnerId/groups/:groupId  
-- /:partnerId/groups/:groupId/experiences/:experienceId  
+- Human‑readable  
+- Hierarchical  
+- Predictable  
 
-This structure aligns with future public pages.
+Examples:
 
-### Semantic HTML
-Components use:
+- `/:partnerId`  
+- `/:partnerId/groups/:groupId`  
+- `/:partnerId/groups/:groupId/experiences/:experienceId`  
+
+This mirrors future public marketplace URLs.
+
+---
+
+## Semantic HTML
+The platform uses:
 
 - Proper headings  
 - Semantic containers  
 - Accessible labels  
 - Descriptive alt text  
 
-This improves both accessibility and SEO.
+This improves both SEO and accessibility.
 
-### Mobile‑First Performance
-The platform is optimized for:
+---
 
-- Fast load times  
-- Responsive layouts  
-- Minimal layout shifts  
+## Performance‑Optimized
+SEO benefits from:
 
-Google heavily rewards mobile‑first performance.
+- Fast initial load  
+- Lightweight bundles  
+- Mobile‑first rendering  
+- CDN‑friendly architecture  
 
-### Metadata Structure (Future‑Ready)
-The platform is prepared for:
+Performance is a ranking factor.
 
+---
+
+## Translation‑Safe Content
+All text uses translation keys:
+
+- No inline strings  
+- No duplicated content  
+- No language‑breaking layouts  
+
+This supports future multi‑language SEO.
+
+---
+
+# Future SEO Enhancements
+
+## Public Marketplace Pages
+- Vendor pages  
+- Category pages  
+- Experience pages  
+- Search results  
+
+These pages will be indexable.
+
+---
+
+## SSR / ISR Support
+- Server‑side rendering  
+- Incremental static regeneration  
+- SEO‑friendly metadata  
+- Pre‑rendered marketplace content  
+
+This dramatically improves discoverability.
+
+---
+
+## Metadata System
 - Dynamic titles  
 - Dynamic descriptions  
 - OpenGraph tags  
-- Social sharing previews  
+- Twitter cards  
+- Partner‑specific metadata  
+
+Metadata will be theme‑aware and translation‑safe.
 
 ---
 
-## Future SEO Enhancements
+## Sitemap Generation
+- Partner pages  
+- Group pages  
+- Experience pages  
+- Marketplace pages  
 
-### Public Experience Pages
-- Indexable experience details  
-- Category‑based navigation  
-- Vendor‑level pages  
+Sitemaps improve crawlability.
 
-### Marketplace SEO
-- Searchable listings  
-- Category pages  
-- Vendor profiles  
-- Rich snippets  
+---
 
-### Dynamic Metadata
-- Title templates  
-- Description templates  
-- Partner‑level overrides  
-
-### Structured Data (Schema.org)
+## Structured Data (Schema.org)
 - Experiences  
 - Events  
-- Organizations  
 - Vendors  
+- Categories  
 
-### Image Optimization
-- CDN‑served images  
-- WebP/AVIF support  
-- Responsive image sets  
-
-### Sitemap Generation
-- Automatic sitemaps  
-- Partner‑level sitemaps  
-- Marketplace sitemaps  
-
-### Robots Control
-- robots.txt  
-- Partner‑level indexing rules  
-- No‑index for private pages  
+Structured data improves search visibility.
 
 ---
 
-## Why SEO Matters (Even Now)
+## Multi‑Language SEO
+- `hreflang` tags  
+- Language‑specific metadata  
+- Region‑specific indexing  
+
+This supports global expansion.
+
+---
+
+# Why SEO Matters
 
 SEO improves:
 
-- Discoverability  
 - Marketplace visibility  
 - Vendor acquisition  
-- Experience bookings  
-- Partner trust  
+- Partner growth  
+- Global reach  
+- Organic traffic  
 
-It also future‑proofs the platform for public expansion.
+It also reduces long‑term marketing cost.
 
 ---
 
-## Why This SEO System Works
+# Why This SEO System Works
 
 The SEO system is:
 
-- Clean  
 - Predictable  
-- Semantic  
+- Scalable  
+- Multi‑tenant aware  
+- Translation‑safe  
 - Mobile‑first  
-- Performance‑optimized  
 - Marketplace‑ready  
 - Enterprise‑aligned  
 
-It ensures the platform can grow into a public‑facing ecosystem without architectural changes.
+It ensures the platform can become discoverable at global scale.
 
 ---
 
-## Summary
+# Summary
 
 The SEO strategy provides:
 
 - Clean routing  
 - Semantic HTML  
-- Mobile‑first performance  
-- Metadata and structured data pathways  
-- Marketplace and public‑page expansion  
+- Performance‑optimized architecture  
+- SSR/ISR expansion paths  
+- Marketplace and global SEO readiness  
 
-It gives buyers confidence in discoverability, growth potential, and long‑term scalability.
+It gives buyers confidence in long‑term discoverability and growth potential.
