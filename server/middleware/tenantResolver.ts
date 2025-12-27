@@ -326,4 +326,66 @@ export function getTenantId(req: Request): string | null {
   return req.tenantId || req.partnerId || null;
 }
 
+/**
+ * Tenant Scoping Helper for Storage Operations
+ * 
+ * Validates that a resource's partnerId matches the request's tenant context.
+ * Use this when reading/updating resources to enforce tenant isolation.
+ * 
+ * @param req - Express request with tenant context
+ * @param resourcePartnerId - The partnerId of the resource being accessed
+ * @returns true if access is allowed, false if denied
+ */
+export function validateTenantAccess(req: Request, resourcePartnerId: string | null | undefined): boolean {
+  // If no tenant context required (platform-wide access), allow
+  if (!req.tenantId) {
+    return true;
+  }
+  
+  // If resource has no partnerId (platform-wide resource), allow
+  if (!resourcePartnerId) {
+    return true;
+  }
+  
+  // Strict tenant match required
+  return req.tenantId === resourcePartnerId;
+}
+
+/**
+ * Build Tenant-Scoped Query Filter
+ * 
+ * Returns a partnerId filter object for use in storage queries.
+ * Ensures all queries are scoped to the current tenant.
+ * 
+ * @param req - Express request with tenant context
+ * @returns Object with partnerId filter, or empty object if no tenant context
+ */
+export function getTenantFilter(req: Request): { partnerId?: string } {
+  if (req.tenantId) {
+    return { partnerId: req.tenantId };
+  }
+  return {};
+}
+
+/**
+ * Enforce Tenant Scoping on Resource
+ * 
+ * Middleware that validates a resource's partnerId against request tenant.
+ * Use as middleware after loading a resource to check access.
+ */
+export function enforceTenantScope(getResourcePartnerId: (req: Request) => string | null | undefined) {
+  return (req: Request, res: Response, next: NextFunction) => {
+    const resourcePartnerId = getResourcePartnerId(req);
+    
+    if (!validateTenantAccess(req, resourcePartnerId)) {
+      return res.status(403).json({
+        error: "Access denied",
+        message: "This resource belongs to a different partner",
+      });
+    }
+    
+    next();
+  };
+}
+
 export default tenantResolver;

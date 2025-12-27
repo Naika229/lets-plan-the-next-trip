@@ -114,7 +114,8 @@ export async function authenticateJWT(
  * - viewer: Read-only access (analytics, viewing)
  */
 const roleHierarchy: Record<PartnerRole, number> = {
-  owner: 3,
+  owner: 4,
+  admin: 3,
   editor: 2,
   viewer: 1,
 };

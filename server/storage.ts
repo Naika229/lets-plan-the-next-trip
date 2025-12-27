@@ -11,10 +11,12 @@ import { eq, desc, and } from "drizzle-orm";
 import { randomBytes } from "crypto";
 
 export interface IStorage {
-  getSavedTrip(id: string): Promise<SavedTrip | undefined>;
-  getSavedTripsByUser(userId: string): Promise<SavedTrip[]>;
+  // Tenant-scoped trip operations
+  getSavedTrip(id: string, partnerId?: string): Promise<SavedTrip | undefined>;
+  getSavedTripsByUser(userId: string, partnerId?: string): Promise<SavedTrip[]>;
   createSavedTrip(trip: InsertSavedTrip): Promise<SavedTrip>;
-  deleteSavedTrip(id: string): Promise<void>;
+  deleteSavedTrip(id: string, partnerId?: string): Promise<void>;
+  // Inquiries (platform-wide, not tenant-scoped)
   createInquiry(inquiry: InsertInquiry): Promise<Inquiry>;
   getAllInquiries(): Promise<Inquiry[]>;
   updateInquiryStatus(id: string, status: string): Promise<Inquiry | undefined>;
@@ -44,12 +46,29 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
-  async getSavedTrip(id: string): Promise<SavedTrip | undefined> {
+  // Tenant-scoped trip retrieval
+  async getSavedTrip(id: string, partnerId?: string): Promise<SavedTrip | undefined> {
+    if (partnerId) {
+      // Tenant-scoped query: must match both id and partnerId
+      const [trip] = await db.select().from(savedTrips)
+        .where(and(eq(savedTrips.id, id), eq(savedTrips.partnerId, partnerId)));
+      return trip || undefined;
+    }
+    // Platform-wide query (admin access or no tenant context)
     const [trip] = await db.select().from(savedTrips).where(eq(savedTrips.id, id));
     return trip || undefined;
   }
 
-  async getSavedTripsByUser(userId: string): Promise<SavedTrip[]> {
+  async getSavedTripsByUser(userId: string, partnerId?: string): Promise<SavedTrip[]> {
+    if (partnerId) {
+      // Tenant-scoped query
+      return await db
+        .select()
+        .from(savedTrips)
+        .where(and(eq(savedTrips.userId, userId), eq(savedTrips.partnerId, partnerId)))
+        .orderBy(desc(savedTrips.createdAt));
+    }
+    // Platform-wide query
     return await db
       .select()
       .from(savedTrips)
@@ -62,8 +81,13 @@ export class DatabaseStorage implements IStorage {
     return trip;
   }
 
-  async deleteSavedTrip(id: string): Promise<void> {
-    await db.delete(savedTrips).where(eq(savedTrips.id, id));
+  async deleteSavedTrip(id: string, partnerId?: string): Promise<void> {
+    if (partnerId) {
+      // Tenant-scoped delete: must match both id and partnerId
+      await db.delete(savedTrips).where(and(eq(savedTrips.id, id), eq(savedTrips.partnerId, partnerId)));
+    } else {
+      await db.delete(savedTrips).where(eq(savedTrips.id, id));
+    }
   }
 
   async createInquiry(insertInquiry: InsertInquiry): Promise<Inquiry> {

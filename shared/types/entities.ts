@@ -103,6 +103,7 @@ export interface Brand {
 
 export interface Region {
   id: string
+  brandId: string // Tenant isolation: region belongs to a brand
   name: string
   language: string
   timezone: string
@@ -112,8 +113,23 @@ export interface Region {
 
 export interface EnterpriseAdmin {
   id: string
+  brandId: string // Tenant isolation: admin scoped to brand
   email: string
   roleId: string
+}
+
+// -----------------------------
+// Partner User (for tenant-scoped authentication)
+// -----------------------------
+export interface PartnerUser {
+  id: string
+  partnerId: string // Tenant isolation: user belongs to partner
+  email: string
+  passwordHash: string
+  displayName: string
+  role: 'owner' | 'admin' | 'member' | 'viewer'
+  createdAt: string
+  lastLoginAt?: string
 }
 
 
@@ -234,6 +250,7 @@ brands (
 
 regions (
   id TEXT PRIMARY KEY,
+  brand_id TEXT NOT NULL REFERENCES brands(id) ON DELETE CASCADE,
   name TEXT NOT NULL,
   language TEXT NOT NULL,
   timezone TEXT NOT NULL,
@@ -243,7 +260,22 @@ regions (
 
 enterprise_admins (
   id TEXT PRIMARY KEY,
-  email TEXT UNIQUE NOT NULL,
-  role_id TEXT NOT NULL REFERENCES roles(id)
+  brand_id TEXT NOT NULL REFERENCES brands(id) ON DELETE CASCADE,
+  email TEXT NOT NULL,
+  role_id TEXT NOT NULL REFERENCES roles(id),
+  UNIQUE(brand_id, email) -- Tenant-scoped email uniqueness
+);
+
+-- Partner Users table for tenant-scoped authentication
+partner_users (
+  id TEXT PRIMARY KEY,
+  partner_id TEXT NOT NULL REFERENCES partners(id) ON DELETE CASCADE,
+  email TEXT NOT NULL,
+  password_hash TEXT NOT NULL,
+  display_name TEXT NOT NULL,
+  role TEXT NOT NULL CHECK (role IN ('owner', 'admin', 'member', 'viewer')),
+  created_at TIMESTAMP DEFAULT NOW(),
+  last_login_at TIMESTAMP,
+  UNIQUE(partner_id, email) -- Tenant-scoped email uniqueness
 );
 */

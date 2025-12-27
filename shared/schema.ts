@@ -175,6 +175,7 @@ export type InsertClaimedTrip = z.infer<typeof insertClaimedTripSchema>;
 // Collaborative trips table for real-time planning
 export const collabTrips = pgTable("collab_trips", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  partnerId: varchar("partner_id"), // Tenant isolation: trip belongs to a partner (null = platform-wide)
   title: text("title").notNull(),
   destination: text("destination"),
   startDate: text("start_date"),
@@ -260,6 +261,7 @@ export const tripItemContentSchema = z.union([
 // Trip edits audit log table
 export const tripEdits = pgTable("trip_edits", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  partnerId: varchar("partner_id"), // Tenant isolation: denormalized for query efficiency
   itemId: varchar("item_id").references(() => tripItems.id),
   tripId: varchar("trip_id").references(() => collabTrips.id).notNull(),
   userId: varchar("user_id"),
@@ -280,6 +282,7 @@ export type InsertTripEdit = z.infer<typeof insertTripEditSchema>;
 // Collaborative trip members with roles
 export const collabTripMembers = pgTable("collab_trip_members", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  partnerId: varchar("partner_id"), // Tenant isolation: denormalized for query efficiency
   tripId: varchar("trip_id").references(() => collabTrips.id).notNull(),
   userId: varchar("user_id"),
   email: text("email"),
@@ -301,6 +304,7 @@ export type InsertCollabTripMember = z.infer<typeof insertCollabTripMemberSchema
 // Invite tokens for secure role-based sharing
 export const tripInviteTokens = pgTable("trip_invite_tokens", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  partnerId: varchar("partner_id"), // Tenant isolation: denormalized for query efficiency
   tripId: varchar("trip_id").references(() => collabTrips.id).notNull(),
   token: text("token").notNull().unique(), // Unique invite code
   role: text("role").notNull().default("traveler"), // Role granted when used: "admin", "traveler", "viewer"
@@ -328,9 +332,34 @@ export * from "./models/auth";
 // Import users from auth for foreign key reference
 import { users } from "./models/auth";
 
+// Partner users table for tenant-scoped authentication
+export const partnerUsers = pgTable("partner_users", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  partnerId: varchar("partner_id").notNull(), // Tenant isolation: user belongs to partner
+  email: text("email").notNull(),
+  passwordHash: text("password_hash").notNull(),
+  displayName: text("display_name").notNull(),
+  role: text("role").notNull().default("member"), // "owner", "admin", "member", "viewer"
+  createdAt: timestamp("created_at").defaultNow(),
+  lastLoginAt: timestamp("last_login_at"),
+}, (table) => ({
+  // Tenant-scoped email uniqueness: same email can exist across different partners
+  uniquePartnerEmail: sql`CREATE UNIQUE INDEX IF NOT EXISTS partner_users_partner_email_idx ON partner_users(partner_id, email)`,
+}));
+
+export const insertPartnerUserSchema = createInsertSchema(partnerUsers).omit({
+  id: true,
+  createdAt: true,
+  lastLoginAt: true,
+});
+
+export type PartnerUser = typeof partnerUsers.$inferSelect;
+export type InsertPartnerUser = z.infer<typeof insertPartnerUserSchema>;
+
 // Saved trips table
 export const savedTrips = pgTable("saved_trips", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  partnerId: varchar("partner_id"), // Tenant isolation: trip belongs to a partner (null = platform-wide)
   userId: varchar("user_id").references(() => users.id),
   destination: text("destination").notNull(),
   departureCity: text("departure_city").notNull(),
