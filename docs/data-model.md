@@ -5,6 +5,12 @@ It is designed for buyers, engineers, and due‑diligence teams evaluating data 
 
 ---
 
+## Source of Truth
+
+All entity definitions are typed in [`shared/types/entities.ts`](../shared/types/entities.ts) for frontend, backend, and API alignment.
+
+---
+
 # Data Model Philosophy
 
 The data model is built around five principles:

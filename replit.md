@@ -35,6 +35,7 @@ TripPlanner is an AI-powered platform designed for destination discovery and tri
 
 ### Shared (`shared/`)
 - **Schema**: TypeScript types, Zod validation schemas, and Drizzle ORM table definitions for consistent data models across client and server.
+- **Entity Types**: All entity definitions are typed in `shared/types/entities.ts` for frontend, backend, and API alignment.
 - **Partner Configuration**: Centralized configuration for partner details, branding, and subdomain handling.
 
 ### Key Features
