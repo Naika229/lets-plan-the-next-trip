@@ -1,156 +1,141 @@
 # Error Handling Overview
 
-This document outlines the platform's error‑handling philosophy, current patterns, and future enterprise‑grade enhancements.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, predictability, and long‑term maintainability.
+This document outlines the platform's error handling philosophy, current patterns, and future enhancements.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, predictability, and user‑friendly behavior.
 
 ---
 
 ## Error Handling Philosophy
 
-The platform uses a predictable, user‑friendly error‑handling strategy designed to support:
+The platform is built with a safety‑first, clarity‑first mindset:
 
-- Multi‑tenant routing  
-- API and webhook expansion  
-- Localization  
-- UI consistency  
-- Enterprise‑grade reliability  
+- No cryptic errors  
+- No technical jargon shown to users  
+- Predictable fallback behavior  
+- Translation‑safe messages  
+- Tenant‑aware context  
+- Future backend compatibility  
 
 Errors are treated as part of the user experience, not an afterthought.
 
 ---
 
-## Types of Errors
+## Current Error Handling Features
+
+### User‑Friendly Error Messages
+- Clear, simple language  
+- Translation‑safe keys  
+- No sensitive information exposed  
+- Consistent formatting  
+
+### Missing Data Handling
+- Fallback to partner defaults  
+- Graceful UI degradation  
+- Safe rendering of empty states  
+
+### Routing Errors
+- Invalid partner → fallback screen  
+- Invalid group → safe redirect  
+- Invalid experience → user‑friendly message  
+
+### Component‑Level Safeguards
+- Defensive checks  
+- Null‑safe rendering  
+- Predictable component boundaries  
+
+---
+
+## Error Types & Behaviors
 
 ### 1. UI Errors
-Errors that occur within the frontend.
-
-Examples:
-- Missing data  
-- Invalid inputs  
-- Component rendering issues  
-- Network failures (future)  
+Handled with:
+- Fallback components  
+- Clear messaging  
+- No broken layouts  
 
 ### 2. Routing Errors
-Errors related to navigation and tenant context.
-
-Examples:
-- Invalid partner ID  
-- Invalid group ID  
-- Invalid experience ID  
-- Missing route parameters  
+Handled with:
+- Redirects  
+- Context resets  
+- Tenant‑aware fallbacks  
 
 ### 3. Localization Errors
-Errors related to translation keys.
+Handled with:
+- English fallback  
+- Missing key logging  
+- Safe rendering  
 
-Examples:
-- Missing translation key  
-- Invalid locale file  
-- Unsupported language  
-
-### 4. Future API Errors
-Errors returned from backend endpoints.
-
-Examples:
-- 400 Bad Request  
-- 401 Unauthorized  
-- 403 Forbidden  
-- 404 Not Found  
-- 500 Internal Server Error  
-
----
-
-## Current Error Handling Patterns
-
-### UI Error Boundaries
-- Prevent full‑page crashes  
-- Display fallback UI  
-- Log errors for debugging  
-
-### Routing Validation
-- Ensures partner, group, and experience IDs are valid  
-- Redirects to safe fallback pages  
-- Prevents cross‑tenant access  
-
-### Localization Safeguards
-- Detects missing keys  
-- Falls back to English  
-- Logs missing translations for QA  
-
-### Form Validation
-- Inline error messages  
-- Clear instructions  
-- Translation‑safe error text  
-
----
-
-## Error Display Principles
-
-Errors follow these principles:
-
-- Clear  
-- Human‑readable  
-- Translation‑safe  
-- Non‑technical for end users  
-- Technical details hidden unless in dev mode  
+### 4. Theme Errors
+Handled with:
+- Default theme fallback  
+- Safe color defaults  
 
 ---
 
 ## Future Error Handling Enhancements
 
-The architecture supports expansion into:
+### Backend Error Handling
+- 400/404 → user‑friendly messages  
+- 401/403 → authentication flows  
+- 500 → retry options  
+- Structured error responses  
 
-### API‑Driven Error Handling
-- Standardized error objects  
-- Consistent status codes  
-- Metadata for debugging  
+### Logging & Monitoring
+- Error tracking  
+- Performance monitoring  
+- Partner‑level logs  
+- Alerting systems  
 
-### Enterprise Features
-- Error logging dashboards  
-- Alerting and monitoring  
+### Enterprise Error Handling
 - Audit logs  
-- Multi‑region error tracking  
+- Compliance‑friendly error storage  
+- Region‑specific error reporting  
 
-### Developer Tools
-- Error overlays  
-- Stack trace mapping  
-- Automated error reporting  
-
----
-
-## Example Error Structure (Plain Text)
-
-status: "error"  
-message: "Group not found"  
-code: "GROUP_NOT_FOUND"  
-context: { partnerId, groupId }
-
-(Shown as plain text to avoid markdown breakage.)
+### Marketplace Error Handling
+- Vendor‑level errors  
+- Experience‑level errors  
+- Search and filter error states  
 
 ---
 
-## Why This Approach Works
+## Error Display Principles
 
-The error‑handling system is:
+Errors must be:
+
+- Clear  
+- Actionable  
+- Non‑technical  
+- Translated  
+- Consistent  
+- Non‑blocking  
+
+This ensures a smooth user experience even when something fails.
+
+---
+
+## Why This Error Handling System Works
+
+The error handling system is:
 
 - Predictable  
-- User‑friendly  
-- Translation‑safe  
 - Multi‑tenant aware  
-- Scalable  
+- Translation‑safe  
+- Mobile‑friendly  
+- Backend‑ready  
 - Enterprise‑aligned  
 
-It ensures reliability as the platform grows into new industries and backend capabilities.
+It ensures the platform behaves gracefully under all conditions.
 
 ---
 
 ## Summary
 
-The error‑handling system provides:
+The error handling strategy provides:
 
-- Clear patterns  
-- Strong safeguards  
-- Consistent user experience  
-- Future‑ready expansion  
-- Enterprise‑grade reliability  
+- Clear user‑friendly messages  
+- Safe routing behavior  
+- Translation‑safe fallbacks  
+- Theme and layout protection  
+- Enterprise and backend expansion paths  
 
-It gives buyers confidence in long‑term stability and maintainability.
+It gives buyers confidence in reliability, stability, and operational maturity.
