@@ -1,233 +1,182 @@
-# Partner System Documentation
+# Partners Overview
 
-## Overview
+This document outlines the platform's partner model, current partner capabilities, and future multi‑brand, enterprise‑grade partner enhancements.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating multi‑tenant architecture, scalability, and operational clarity.
 
-Partners are businesses (hotels, resorts, tour operators) that use TripPlanner as a white-label solution. Each partner gets a customized version of the platform with their branding.
+---
 
-## Partner Features
+# Partner Philosophy
 
-### White-Label Branding
+Partners are the top‑level tenants in the platform:
 
-- Custom colors (primary, secondary, accent)
-- Logo and favicon
-- Welcome text (English and Spanish)
-- Custom domain support
-- Background images
+- Each partner has its own identity  
+- Each partner has its own theme  
+- Each partner has its own language defaults  
+- Each partner has its own groups and experiences  
+- Each partner is fully isolated from other partners  
 
-### Subdomain System
+This is the foundation of the platform's multi‑tenant architecture.
 
-Partners can access their branded experience via:
-- Subdomain: `partner.planthenexttrip.com`
-- Custom domain: `partner-custom-domain.com`
+---
 
-### Dashboard Access
+# Partner Entity
 
-Partners have access to:
-- Analytics dashboard
-- QR code management
-- Team member management
-- Branding customization
-- Billing and subscription
+## Fields
+- `id`  
+- `name`  
+- `logoLight`  
+- `logoDark`  
+- `primaryColor`  
+- `secondaryColor`  
+- `accentColor`  
+- `defaultLanguage`  
+- `groups` (array)  
 
-## Partner Data Model
+Partners own everything beneath them.
 
-```typescript
-interface Partner {
-  id: string;
-  name: string;
-  email: string;
-  subdomain: string;
-  customDomain?: string;
-  role: "owner" | "admin" | "editor" | "viewer";
-  branding: PartnerBranding;
-  isActive: boolean;
-  createdAt: Date;
-  lastLoginAt?: Date;
-  subscriptionTier?: "starter" | "pro" | "enterprise";
-  trialEndsAt?: Date;
-}
+---
 
-interface PartnerBranding {
-  primaryColor?: string;
-  secondaryColor?: string;
-  accentColor?: string;
-  logoUrl?: string;
-  faviconUrl?: string;
-  backgroundImageUrl?: string;
-  welcomeText?: string;
-  welcomeTextEs?: string;
-}
-```
+# Partner Responsibilities
 
-## Subscription Tiers
+Partners define:
 
-### Starter ($29/month)
-- 3 categories
-- 5 QR codes
-- 2 team members
-- 30-day analytics
+- Branding  
+- Language defaults  
+- Group structure  
+- Experience hierarchy  
+- Marketplace visibility (future)  
+- Admin permissions (future)  
 
-### Pro ($79/month)
-- 10 categories
-- 25 QR codes
-- 10 team members
-- 90-day analytics
-- Priority support
+Partners are the root of all tenant‑specific behavior.
 
-### Enterprise ($199/month)
-- Unlimited categories
-- Unlimited QR codes
-- Unlimited team members
-- 365-day analytics
-- Priority support
-- Custom integrations
+---
 
-## Trial System
+# Partner Pages
 
-### Trial Configuration
-- 14-day free trial
-- Starter plan limits during trial
-- Automatic expiration
-- Conversion tracking
+The partner page provides:
 
-### Trial States
-- `active`: Trial in progress
-- `expired`: Trial ended without conversion
-- `converted`: Upgraded to paid plan
+- Partner branding  
+- Partner logo  
+- Partner theme  
+- Group list  
+- Language switching  
+- Mobile‑first layout  
 
-## Team Roles
+This is the entry point for all partner‑specific navigation.
 
-| Role | Permissions |
-|------|-------------|
-| owner | Full access, billing, delete partner |
-| admin | Manage team, branding, analytics |
-| editor | Create/edit content, QR codes |
-| viewer | View analytics only |
+---
 
-## Partner API
+# Partner Isolation
 
-### Get Partner
+Each partner is fully isolated:
 
-```javascript
-GET /api/partner
-// Uses subdomain/custom domain from hostname
-// Or ?partnerId=xxx query param
+- No shared state  
+- No shared data  
+- No cross‑tenant leakage  
+- No theme collisions  
+- No language collisions  
 
-Response:
-{
-  "id": "partner-1",
-  "name": "Paradise Resort",
-  "subdomain": "paradise",
-  "branding": { ... }
-}
-```
+This is essential for enterprise and marketplace scalability.
 
-### Update Branding
+---
 
-```javascript
-PUT /api/partner/:partnerId/branding
-Authorization: Bearer <token>
+# Partner Context
 
-{
-  "primaryColor": "#FF5A5F",
-  "secondaryColor": "#00A699",
-  "welcomeText": "Welcome to Paradise"
-}
-```
+The PartnerContext is responsible for:
 
-### Create Partner (Admin)
+- Loading partner data  
+- Providing partner theme  
+- Providing partner language defaults  
+- Handling partner‑level fallbacks  
 
-```javascript
-POST /api/partner/create
-Authorization: Bearer <admin_token>
+### Provides
+- `partner`  
+- `theme`  
+- `defaultLanguage`  
 
-{
-  "name": "New Resort",
-  "email": "owner@resort.com",
-  "subdomain": "newresort",
-  "subscriptionTier": "starter"
-}
-```
+---
 
-## QR Code System
+# Partner Error Handling
 
-Partners can create QR codes that:
-- Link to their branded landing page
-- Track scans with analytics
-- Display custom labels
-- Support multiple locations
+If a partner is invalid or missing:
 
-### QR Code Flow
+- A friendly error message is shown  
+- Theme‑safe fallback UI is used  
+- Translation keys remain intact  
 
-1. Partner creates QR code in dashboard
-2. QR code links to: `https://partner.planthenexttrip.com/qr/:codeId`
-3. Scan is recorded with metadata (device, location, time)
-4. User is redirected to partner's landing page
-5. Analytics are updated in real-time
+This prevents crashes and maintains trust.
 
-## Custom Domains
+---
 
-### Setup Process
+# Future Partner Enhancements
 
-1. Partner purchases custom domain
-2. Partner adds CNAME record pointing to `custom.planthenexttrip.com`
-3. Partner registers domain in dashboard
-4. SSL certificate is provisioned automatically
-5. Domain is verified and activated
+## Multi‑Brand Partners
+- Multiple brands under one partner  
+- Brand‑specific themes  
+- Brand‑specific languages  
+- Brand‑specific metadata  
 
-### DNS Configuration
+## Region‑Specific Partners
+- Region‑specific defaults  
+- Region‑specific themes  
+- Region‑specific compliance text  
 
-```
-Type: CNAME
-Name: www
-Value: custom.planthenexttrip.com
-TTL: 3600
-```
+## Partner Admin Tools
+- Branding editor  
+- Theme editor  
+- Language settings  
+- Group and experience management  
 
-## Analytics
+## Partner Analytics
+- Engagement metrics  
+- Group performance  
+- Experience performance  
+- Device breakdown  
 
-Partners have access to:
+## Marketplace Integration
+- Partner‑specific vendor visibility  
+- Partner‑specific categories  
+- Partner‑specific search defaults  
 
-### Metrics
-- Page views and unique visitors
-- QR code scans
-- Session duration
-- Bounce rate
-- Conversion rate
+---
 
-### Breakdowns
-- Device type (mobile, desktop, tablet)
-- Traffic source (direct, referral, social)
-- Geographic location
-- Time of day
+# Why Partners Matter
 
-### Reports
-- Daily/weekly/monthly trends
-- Top performing QR codes
-- Visitor engagement
+Partners enable:
 
-## Onboarding Flow
+- Multi‑tenant architecture  
+- White‑label deployments  
+- Enterprise scalability  
+- Marketplace expansion  
+- Global growth  
 
-1. **Account Creation**: Email, password, company name
-2. **Branding Setup**: Logo, colors, welcome text
-3. **First QR Code**: Create initial QR code
-4. **Team Invite**: Add team members (optional)
-5. **Launch**: Activate partner page
+They are the backbone of the platform.
 
-## Best Practices
+---
 
-### Branding
-- Use high-contrast colors for accessibility
-- Keep logos under 500KB
-- Test branding in both light and dark modes
+# Why This Partner System Works
 
-### QR Codes
-- Place in high-visibility locations
-- Use descriptive labels
-- Monitor scan analytics
+The partner system is:
 
-### Security
-- Use strong passwords
-- Enable 2FA (when available)
-- Regularly review team access
-- Monitor for suspicious activity
+- Predictable  
+- Scalable  
+- Theme‑driven  
+- Translation‑safe  
+- Multi‑tenant aware  
+- Marketplace‑ready  
+- Enterprise‑aligned  
+
+It ensures the platform can support unlimited partners with unique identities and configurations.
+
+---
+
+# Summary
+
+The partner strategy provides:
+
+- Clean tenant boundaries  
+- Theme and language defaults  
+- Group and experience hierarchy  
+- Marketplace and enterprise expansion paths  
+
+It gives buyers confidence in multi‑tenant scalability and long‑term platform maturity.
