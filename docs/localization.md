@@ -1,165 +1,158 @@
-# Localization Overview
+# Internationalization (i18n) Overview
 
-This document outlines the platform's localization system, including translation structure, language switching, and global scalability.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating international readiness, multi‑language support, and enterprise‑grade localization.
+This document outlines the platform's internationalization philosophy, current localization system, and future global‑scale enhancements.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating multilingual readiness, global usability, and long‑term international expansion.
 
 ---
 
-## Localization Philosophy
+## Internationalization Philosophy
 
-The platform is built with a localization‑first mindset:
+The platform is built with a global‑first mindset:
 
-- No inline text  
-- All UI strings use translation keys  
-- JSON‑based locale files  
-- Instant language switching  
-- Partner‑level language defaults  
-- Multi‑tenant isolation  
+- Translation‑key‑driven text  
+- No inline strings  
+- Partner‑specific language defaults  
+- Mobile‑friendly multilingual UI  
+- Theme‑aware localization  
+- Future multi‑region support  
 
-Localization is treated as a core architectural requirement.
+Internationalization is treated as a core architectural requirement.
 
 ---
 
 ## Current Localization Features
 
 ### Translation Keys
-All text in the UI is referenced through translation keys, ensuring:
+All text is rendered using translation keys:
 
-- Consistency  
-- Easy updates  
-- Multi‑language support  
 - No hard‑coded strings  
+- No inline text  
+- Predictable naming patterns  
 
-### Locale Files
-Each language has its own JSON file containing:
+This ensures consistency and scalability.
 
-- UI labels  
-- Button text  
-- Form messages  
-- Error messages  
-- Navigation labels  
+### Language Files
+Languages are stored in structured JSON files:
 
-### Language Switching
-Users can switch languages instantly:
+- `/locales/en.json`  
+- `/locales/es.json`  
+- Future languages can be added easily  
 
-- No page reload  
-- Context‑aware updates  
-- Partner‑level default language  
+### LocalizationContext
+Provides:
 
-### Fallback Behavior
-If a translation key is missing:
+- Current language  
+- Translation function  
+- Language switching  
+- Partner‑default language loading  
 
-- English is used as fallback  
-- No UI breakage  
-- Missing key can be logged (future)  
+### Partner‑Level Language Defaults
+Each partner defines:
 
----
+- Default language  
+- Optional supported languages (future)  
 
-## Multi‑Tenant Localization
-
-Localization is tenant‑aware:
-
-- Each partner can define a default language  
-- Groups and experiences inherit partner language  
-- No cross‑tenant locale leakage  
-- Themes adapt to language direction (future)  
-
-This supports global partners and multilingual organizations.
+This enables global white‑label deployments.
 
 ---
 
-## Localization Structure
+## Translation‑Safe UI
 
-### Folder Structure
-- /locales/en.json  
-- /locales/es.json  
-- /locales/fr.json (future)  
-- /locales/de.json (future)  
+The UI is designed to avoid localization pitfalls:
 
-### Key Structure
-Keys follow a predictable pattern:
-
-- navigation.*  
-- buttons.*  
-- forms.*  
-- errors.*  
-- experiences.*  
-- groups.*  
-- partner.*  
-
-This ensures clarity and scalability.
+- No concatenated strings  
+- No dynamic text injection  
+- No layout‑breaking text  
+- Responsive spacing for long translations  
 
 ---
 
-## Future Localization Enhancements
+## Mobile‑First Localization
+
+The mobile experience supports:
+
+- Long labels  
+- Wrapped text  
+- Scalable typography  
+- RTL‑friendly layout (future)  
+
+---
+
+## Future Internationalization Enhancements
 
 ### Additional Languages
 - French  
-- German  
 - Portuguese  
-- Arabic (RTL support)  
+- German  
+- Arabic (RTL)  
 - Chinese  
 - Japanese  
 
 ### RTL Support
-- Right‑to‑left layout  
+- Bidirectional layout  
 - Mirrored components  
 - RTL‑aware spacing  
 
-### Partner‑Level Localization Tools
-- Language selector  
-- Translation overrides  
-- Custom locale files  
-
-### Enterprise Localization
-- Region‑specific content  
-- Multi‑brand language settings  
-- Role‑based language defaults  
+### Partner Language Settings
+- Multi‑language partners  
+- Language restrictions  
+- Language‑specific themes  
 
 ### Marketplace Localization
 - Vendor‑level translations  
-- Experience‑level translations  
 - Category translations  
+- Search translations  
+
+### Enterprise Localization
+- Region‑specific defaults  
+- Compliance‑aligned language rules  
+- Multi‑region hosting  
+
+### Automated Translation Tools
+- AI‑assisted translation suggestions  
+- Missing key detection  
+- Translation quality checks  
 
 ---
 
-## Why Localization Matters
+## Why Internationalization Matters
 
-Localization improves:
+Internationalization improves:
 
 - Global adoption  
 - Partner trust  
-- Accessibility  
-- User satisfaction  
 - Marketplace reach  
+- Enterprise readiness  
+- Accessibility  
 
-It also reduces engineering overhead for international expansion.
+It also reduces long‑term engineering overhead.
 
 ---
 
-## Why This Localization System Works
+## Why This i18n System Works
 
-The localization system is:
+The internationalization system is:
 
 - Predictable  
 - Scalable  
 - Translation‑safe  
 - Multi‑tenant aware  
-- Mobile‑friendly  
+- Mobile‑first  
+- Marketplace‑ready  
 - Enterprise‑aligned  
 
-It ensures the platform can support global partners and multilingual audiences.
+It ensures the platform can expand into any region or language without structural changes.
 
 ---
 
 ## Summary
 
-The localization strategy provides:
+The internationalization strategy provides:
 
-- Translation‑key‑driven UI  
-- JSON‑based locale files  
-- Instant language switching  
-- Tenant‑aware defaults  
-- Enterprise and marketplace expansion paths  
+- Translation‑key‑driven text  
+- Partner‑level language defaults  
+- Mobile‑friendly multilingual UI  
+- RTL and multi‑language expansion paths  
+- Enterprise and marketplace localization  
 
-It gives buyers confidence in global readiness and international scalability.
+It gives buyers confidence in global scalability and long‑term international readiness.
