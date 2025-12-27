@@ -1,18 +1,19 @@
 # State Management Overview
 
-This document outlines the platform's state‑management philosophy, current context‑driven architecture, and future enhancements for backend, marketplace, and enterprise scalability.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating predictability, maintainability, and long‑term architectural maturity.
+This document outlines the platform's state management philosophy, current context‑driven architecture, and future enhancements for marketplace, admin, and enterprise scalability.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating data flow, predictability, and long‑term maintainability.
 
 ---
 
-# State‑Management Philosophy
+# State Management Philosophy
 
-The state layer is built around four principles:
+The state layer is built around five principles:
 
-1. **Isolation** — each domain manages its own state  
-2. **Predictability** — no hidden mutations, no side effects  
-3. **Simplicity** — minimal global state, clear boundaries  
-4. **Extensibility** — backend, marketplace, and enterprise layers plug in cleanly  
+1. **Domain Isolation** — each domain manages its own state  
+2. **Predictability** — no hidden mutations or global side effects  
+3. **Scalability** — marketplace, admin, and enterprise state plug in cleanly  
+4. **Simplicity** — contexts over complex state libraries  
+5. **Backend‑Ready** — easy transition from static JSON to API data  
 
 State management is treated as a core architectural layer.
 
@@ -32,62 +33,101 @@ Each context is responsible for its own domain and nothing else.
 
 ---
 
-# Why Context‑Driven State?
+# Why Context‑Driven State Works
 
 Context provides:
 
-- Clean separation of concerns  
+- Clear separation of concerns  
 - Predictable data flow  
-- Easy testing  
-- Easy mocking  
-- Easy backend integration  
-- Zero prop‑drilling  
+- Easy debugging  
+- Minimal boilerplate  
+- Backend‑ready structure  
 
-It also aligns perfectly with the routing hierarchy.
-
----
-
-# Context Responsibilities
-
-## PartnerContext
-- Loads partner data  
-- Provides theme tokens  
-- Provides default language  
-- Handles partner‑level fallbacks  
-
-## GroupContext
-- Loads group data  
-- Provides group metadata  
-- Provides experience list  
-- Handles missing groups  
-
-## ExperienceContext
-- Loads experience data  
-- Provides experience metadata  
-- Handles missing experiences  
-
-## ThemeContext
-- Provides theme tokens  
-- Handles logo selection  
-- Supports future brand variants  
-
-## LocalizationContext
-- Provides translation function  
-- Handles language switching  
-- Supports partner defaults  
+It also avoids unnecessary complexity from global state libraries.
 
 ---
 
-# Data Flow
+# PartnerContext
 
-The state layer follows a clean, predictable flow:
+## Responsibilities
+- Load partner data  
+- Apply branding  
+- Apply default language  
+- Provide partner metadata  
 
-1. **Routing** determines the partner, group, and experience  
-2. **Contexts** load the relevant data  
-3. **Theme + Localization** apply partner identity  
-4. **Components** render deterministic UI  
+## Provides
+- `partner`  
+- `setPartner`  
+- `theme` (derived)  
+- `defaultLanguage`  
 
-This ensures stability and scalability.
+---
+
+# GroupContext
+
+## Responsibilities
+- Load group data  
+- Validate partner → group relationship  
+- Provide group metadata  
+
+## Provides
+- `group`  
+- `setGroup`  
+- `experiences`  
+
+---
+
+# ExperienceContext
+
+## Responsibilities
+- Load experience data  
+- Validate group → experience relationship  
+- Provide experience metadata  
+
+## Provides
+- `experience`  
+- `setExperience`  
+
+---
+
+# ThemeContext
+
+## Responsibilities
+- Apply partner theme  
+- Provide color tokens  
+- Provide logo variants  
+
+## Provides
+- `theme`  
+- `setTheme`  
+
+---
+
+# LocalizationContext
+
+## Responsibilities
+- Manage current language  
+- Provide translation function  
+- Apply partner default language  
+
+## Provides
+- `language`  
+- `setLanguage`  
+- `t(key)`  
+
+---
+
+# Context Initialization Flow
+
+1. User navigates to a route  
+2. Route parameters are extracted  
+3. PartnerContext loads partner  
+4. GroupContext loads group (if applicable)  
+5. ExperienceContext loads experience (if applicable)  
+6. Theme + localization are applied  
+7. Page renders with deterministic UI  
+
+This ensures predictable behavior.
 
 ---
 
@@ -96,63 +136,64 @@ This ensures stability and scalability.
 If data is missing:
 
 - Safe fallbacks are used  
-- Friendly messages are shown  
-- No crashes occur  
 - No undefined values leak into UI  
-- Theme and translation remain intact  
+- No crashes occur  
+- A friendly error message is shown  
 
 This protects user trust.
 
 ---
 
-# Future State‑Management Enhancements
-
-## Backend Integration
-Contexts will evolve into:
-
-- API‑driven loaders  
-- Async data fetching  
-- Error + retry logic  
-- Loading states  
-- Authentication‑aware state  
+# Future State Extensions
 
 ## Marketplace State
-New contexts will be added:
-
 - VendorContext  
 - CategoryContext  
 - SearchContext  
-
-These plug in without affecting existing structure.
+- ListingContext  
 
 ## Admin State
-Admin tools introduce:
-
 - AdminContext  
 - RoleContext  
 - PermissionContext  
+- AuditContext  
 
 ## Enterprise State
-Enterprise features introduce:
-
 - BrandContext  
 - RegionContext  
 - ComplianceContext  
+- EnterpriseAdminContext  
+
+Each extension plugs in cleanly without modifying existing contexts.
+
+---
+
+# Backend‑Ready State Evolution
+
+When backend APIs are introduced:
+
+- Loaders become API calls  
+- Contexts handle async data  
+- Error states become richer  
+- Caching and pagination are added  
+- Authentication state is introduced  
+
+The architecture is already prepared for this transition.
 
 ---
 
 # Why This State System Works
 
-The state‑management system is:
+The state system is:
 
 - Predictable  
 - Scalable  
-- Domain‑driven  
+- Multi‑tenant aware  
 - Theme‑safe  
 - Translation‑safe  
-- Multi‑tenant aware  
 - Marketplace‑ready  
-- Enterprise‑aligned  
+- Admin‑aligned  
+- Enterprise‑compatible  
 
 It ensures the platform can grow without state rewrites.
 
@@ -160,12 +201,11 @@ It ensures the platform can grow without state rewrites.
 
 # Summary
 
-The state‑management strategy provides:
+The state management strategy provides:
 
-- Clean domain isolation  
+- Clean, domain‑specific contexts  
 - Predictable data flow  
-- Theme + localization integration  
-- Marketplace and enterprise expansion paths  
+- Marketplace and admin state paths  
 - Backend‑ready architecture  
 
-It gives buyers confidence in long‑term maintainability and architectural discipline.
+It gives buyers confidence in long‑term maintainability and scalability.
