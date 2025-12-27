@@ -1,18 +1,19 @@
 # Testing Overview
 
-This document outlines the platform's testing philosophy, current testing approach, and future enhancements for backend, marketplace, and enterprise‑grade reliability.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating quality assurance, stability, and long‑term maintainability.
+This document outlines the platform's testing philosophy, current testing approach, and future enhancements for backend, marketplace, admin, and enterprise environments.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, regression safety, and long‑term engineering discipline.
 
 ---
 
 # Testing Philosophy
 
-The testing strategy is built around four principles:
+The testing strategy is built around five principles:
 
-1. **Predictability** — components and pages behave consistently  
-2. **Isolation** — each domain is tested independently  
-3. **Scalability** — tests grow with marketplace and enterprise features  
-4. **Confidence** — changes can be made without fear of regressions  
+1. **Stability** — prevent regressions as the platform grows  
+2. **Predictability** — deterministic, repeatable tests  
+3. **Isolation** — each domain is tested independently  
+4. **Scalability** — marketplace, admin, and enterprise tests plug in cleanly  
+5. **Confidence** — testing supports rapid iteration and safe deployment  
 
 Testing is treated as a core engineering requirement.
 
@@ -20,132 +21,149 @@ Testing is treated as a core engineering requirement.
 
 # Current Testing Approach
 
-The current frontend‑only version of the platform uses:
+Because the platform is currently frontend‑only, testing focuses on:
 
-## Manual Testing
 - Component behavior  
-- Page rendering  
-- Routing flows  
-- Theme switching  
-- Language switching  
-- Error fallback behavior  
-
-## Visual Inspection
-- Mobile‑first layout  
-- Responsive grid behavior  
-- Image fallback behavior  
-- Theme contrast and readability  
-
-## Interaction Testing
-- Navigation  
-- Back button behavior  
-- Language switching  
-- Error states  
-
-This ensures a stable, predictable user experience.
-
----
-
-# Testing Priorities
-
-The platform prioritizes testing for:
-
-- Routing correctness  
-- Context loading behavior  
-- Theme and localization consistency  
-- Error handling  
-- Component rendering  
-- Mobile responsiveness  
-
-These are the highest‑impact areas for user trust.
-
----
-
-# Future Automated Testing
-
-When backend and marketplace features are introduced, automated testing will include:
-
-## Unit Tests
-- Component logic  
-- Utility functions  
 - Context behavior  
+- Routing behavior  
+- Data loading  
+- Error states  
+- Theme and localization behavior  
 
-## Integration Tests
-- Partner → Group → Experience flows  
-- Theme + localization interactions  
-- Marketplace vendor/category flows  
+Tests are structured to be lightweight and deterministic.
 
-## End‑to‑End Tests (E2E)
-- Full navigation flows  
-- Admin workflows  
+---
+
+# Test Categories
+
+The platform supports five major test categories:
+
+1. **Unit Tests**  
+2. **Component Tests**  
+3. **Context Tests**  
+4. **Routing Tests**  
+5. **Integration Tests (Future)**
+
+Each category is isolated and predictable.
+
+---
+
+# 1. Unit Tests
+
+Unit tests cover:
+
+- Utility functions  
+- Loaders  
+- Fallback helpers  
+- Image helpers  
+- String helpers  
+
+These tests ensure core logic remains stable.
+
+---
+
+# 2. Component Tests
+
+Component tests validate:
+
+- Rendering  
+- Theme behavior  
+- Translation behavior  
+- Props and state  
+- Error and loading states  
+
+All components are tested in isolation.
+
+---
+
+# 3. Context Tests
+
+Context tests validate:
+
+- PartnerContext  
+- GroupContext  
+- ExperienceContext  
+- ThemeContext  
+- LocalizationContext  
+
+Tests ensure:
+
+- Correct data loading  
+- Safe fallbacks  
+- Predictable state transitions  
+
+---
+
+# 4. Routing Tests
+
+Routing tests validate:
+
+- Partner → Group → Experience navigation  
+- Invalid route handling  
+- Error pages  
+- URL parameter extraction  
+
+These tests ensure navigation remains stable.
+
+---
+
+# 5. Integration Tests (Future)
+
+When backend APIs are introduced, integration tests will cover:
+
+- API requests  
+- Authentication flows  
 - Marketplace search  
-- Multi‑brand and multi‑region behavior  
+- Admin workflows  
+- Enterprise brand/region resolution  
 
-## API Tests (Future)
-- Authentication  
-- CRUD operations  
+Integration tests ensure end‑to‑end reliability.
+
+---
+
+# Future Testing Enhancements
+
+## Marketplace Testing
+- Vendor loading  
+- Category filtering  
+- Listing rendering  
+- Search behavior  
+
+## Admin Testing
+- Form validation  
+- Permission enforcement  
+- Table sorting and filtering  
+- Audit logging  
+
+## Enterprise Testing
+- Brand/region switching  
+- Compliance text rendering  
+- Permission inheritance  
+
+## Backend Testing
+- API mocks  
 - Error handling  
-- Rate limiting  
+- Pagination  
+- Authentication  
+
+## CI/CD Integration
+- Automated test runs  
+- Pull request checks  
+- Deployment gates  
 
 ---
 
 # Testing Tools (Future)
 
-The platform will adopt:
-
-- Jest (unit testing)  
-- React Testing Library (component testing)  
-- Playwright or Cypress (E2E testing)  
-- Postman/Newman (API testing)  
-
-These tools provide full coverage across frontend and backend layers.
-
----
-
-# Marketplace Testing (Future)
-
-Marketplace testing will include:
-
-- Vendor loading  
-- Category filtering  
-- Search behavior  
-- Listing rendering  
-- Price and metadata validation  
-
----
-
-# Admin Testing (Future)
-
-Admin testing will include:
-
-- Form validation  
-- Permission‑based UI  
-- Save and update flows  
-- Image uploads  
-- Error handling  
-
----
-
-# Enterprise Testing (Future)
-
-Enterprise testing will include:
-
-- Brand switching  
-- Region switching  
-- Compliance text rendering  
-- Permission inheritance  
-- Audit log behavior  
-
----
-
-# Performance Testing (Future)
-
 The platform will support:
 
-- Load testing  
-- Stress testing  
-- Lighthouse performance audits  
-- Partner‑specific performance reports  
+- Jest  
+- React Testing Library  
+- Playwright or Cypress (future)  
+- Mock Service Worker (MSW) for API mocks  
+- Lighthouse for accessibility and performance  
+
+These tools ensure comprehensive coverage.
 
 ---
 
@@ -169,10 +187,12 @@ The testing system is:
 
 - Predictable  
 - Scalable  
-- Domain‑driven  
+- Theme‑safe  
+- Translation‑safe  
 - Multi‑tenant aware  
 - Marketplace‑ready  
-- Enterprise‑aligned  
+- Admin‑aligned  
+- Enterprise‑compatible  
 
 It ensures the platform remains stable as it grows.
 
@@ -182,9 +202,9 @@ It ensures the platform remains stable as it grows.
 
 The testing strategy provides:
 
-- Manual testing foundations  
-- Automated testing roadmap  
-- Marketplace and admin testing paths  
-- Enterprise‑grade reliability  
+- Unit, component, context, and routing coverage  
+- Marketplace, admin, and enterprise testing paths  
+- Backend‑ready testing architecture  
+- CI/CD‑ready structure  
 
-It gives buyers confidence in quality, stability, and long‑term maintainability.
+It gives buyers confidence in long‑term reliability and engineering discipline.
