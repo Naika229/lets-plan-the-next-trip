@@ -1,118 +1,137 @@
 # Testing Overview
 
-This document outlines the platform's testing philosophy, current testing practices, and future automation strategy.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, quality assurance, and long‑term maintainability.
+This document outlines the platform's testing philosophy, current manual QA process, and future automated testing strategy.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, predictability, and long‑term quality assurance.
 
 ---
 
 ## Testing Philosophy
 
-The platform is built with a testing‑first mindset:
+The platform is built with a quality‑first mindset:
 
 - Predictable behavior  
-- Stable components  
-- Multi‑tenant safety  
+- Clear component boundaries  
+- Tenant‑aware flows  
 - Translation‑safe UI  
-- Future‑ready automation  
+- Mobile‑first interactions  
+- Future automated testing  
 
-Testing is treated as a core engineering discipline.
+Testing is treated as a core part of engineering discipline.
 
 ---
 
-## Current Testing Practices
+## Current Testing Approach
 
-### 1. Component‑Level Testing (Manual)
-- UI rendering checks  
-- Mobile responsiveness validation  
-- Interaction testing (buttons, forms, modals)  
-- Translation key verification  
+### Manual QA
+The platform undergoes structured manual testing for:
 
-### 2. Routing Validation
-- Partner, group, and experience routing  
-- Invalid route handling  
-- Tenant isolation checks  
+- Routing flows  
+- Partner → Group → Experience hierarchy  
+- Localization switching  
+- Theme application  
+- Component rendering  
+- Error handling  
+- Mobile responsiveness  
+
+### Visual Consistency Checks
+- Layout alignment  
+- Spacing and typography  
+- Theme color accuracy  
+- Logo rendering  
+
+### Interaction Testing
+- Buttons  
+- Forms  
+- Tabs  
+- Navigation  
+- Modals  
+
+### Tenant Isolation Testing
+- Partner‑specific themes  
+- Partner‑specific language defaults  
+- No cross‑tenant data leakage  
+
+---
+
+## Testing Structure
+
+### 1. Page‑Level Testing
+Each page is tested for:
+
+- Correct rendering  
+- Correct context loading  
+- Correct routing behavior  
+- Correct fallback behavior  
+
+### 2. Component‑Level Testing
+Components are tested for:
+
+- Props handling  
+- State behavior  
+- Accessibility  
+- Mobile responsiveness  
 
 ### 3. Localization Testing
-- Missing key detection  
+- Translation key coverage  
 - Fallback behavior  
-- Language switching validation  
+- Language switching  
 
-### 4. Accessibility Testing
-- Keyboard navigation  
-- Screen reader structure  
-- Contrast checks  
-
-These ensure a stable, predictable user experience.
+### 4. Error Handling Testing
+- Missing data  
+- Invalid routes  
+- UI fallback states  
 
 ---
 
 ## Future Automated Testing
 
-The architecture supports expansion into:
-
 ### Unit Tests
-- Component behavior  
+- Component logic  
+- Derived state  
 - Utility functions  
-- Derived state logic  
 
 ### Integration Tests
 - Routing flows  
-- Multi‑tenant context  
+- Context initialization  
 - Localization switching  
+- Theme application  
 
-### End‑to‑End (E2E) Tests
+### End‑to‑End Tests
 - Full partner flows  
-- Group and experience creation  
-- Mobile‑first interactions  
+- Group and experience navigation  
+- Mobile device simulation  
 
-### API Tests (Future)
-- Endpoint validation  
-- Authentication flows  
-- Error handling  
-
----
-
-## Performance Testing (Future)
-
-The platform will support:
-
-- Lighthouse audits  
-- Bundle size monitoring  
-- Rendering performance checks  
-- Multi‑tenant load testing  
-
-These ensure long‑term scalability.
+### Accessibility Tests
+- Keyboard navigation  
+- Screen reader compatibility  
+- Contrast checks  
 
 ---
 
-## CI/CD Integration (Future)
+## Testing Tools (Future)
 
-Testing will integrate with CI/CD pipelines:
-
-- Automated test runs  
-- Linting and formatting checks  
-- Build verification  
-- Deployment previews  
-
-Enterprise features include:
-
-- Approval workflows  
-- Multi‑region testing  
-- Rollback triggers  
+- Jest  
+- React Testing Library  
+- Cypress  
+- Playwright  
+- Lighthouse accessibility audits  
 
 ---
 
-## Manual QA Process
+## Enterprise Testing (Future)
 
-Current QA includes:
+- Regression test suites  
+- Load testing  
+- Multi‑region performance tests  
+- Compliance‑aligned QA workflows  
 
-- Cross‑device testing  
-- Cross‑browser testing  
-- Localization QA  
-- Component‑level review  
-- Accessibility checks  
+---
 
-This ensures quality even before automated testing is implemented.
+## Marketplace Testing (Future)
+
+- Vendor onboarding flows  
+- Experience catalog behavior  
+- Search and filter accuracy  
 
 ---
 
@@ -124,10 +143,11 @@ The testing system is:
 - Scalable  
 - Multi‑tenant aware  
 - Translation‑safe  
+- Mobile‑first  
 - Enterprise‑aligned  
 - Automation‑ready  
 
-It ensures long‑term reliability as the platform grows.
+It ensures the platform remains stable as it grows into new industries and backend capabilities.
 
 ---
 
@@ -135,10 +155,11 @@ It ensures long‑term reliability as the platform grows.
 
 The testing strategy provides:
 
-- Strong manual QA  
-- Clear testing patterns  
-- Automation‑ready architecture  
-- Multi‑tenant and localization validation  
-- Enterprise‑grade expansion paths  
+- Structured manual QA  
+- Component and page‑level validation  
+- Tenant‑aware testing  
+- Localization and theme checks  
+- Automated testing pathways  
+- Enterprise and marketplace expansion  
 
-It gives buyers confidence in quality, stability, and engineering discipline.
+It gives buyers confidence in reliability, quality, and long‑term maintainability.
