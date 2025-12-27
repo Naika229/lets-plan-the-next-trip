@@ -20,32 +20,41 @@ export interface IStorage {
   createInquiry(inquiry: InsertInquiry): Promise<Inquiry>;
   getAllInquiries(): Promise<Inquiry[]>;
   updateInquiryStatus(id: string, status: string): Promise<Inquiry | undefined>;
-  // Trip invites with role
-  createTripInvite(tripId: string, email: string, role: string): Promise<TripInvite>;
-  getTripInviteByToken(token: string): Promise<TripInvite | undefined>;
-  acceptTripInvite(token: string, userId: string): Promise<TripTraveler | undefined>;
-  getTripInvitesByTrip(tripId: string): Promise<TripInvite[]>;
-  // Trip travelers
-  getTripTravelers(tripId: string): Promise<TripTraveler[]>;
-  addTripTraveler(traveler: InsertTripTraveler): Promise<TripTraveler>;
-  updateTravelerRole(tripId: string, travelerId: string, role: string): Promise<TripTraveler | undefined>;
-  // Trip days with dates
-  createTripDay(day: InsertTripDay): Promise<TripDay>;
-  getTripDays(tripId: string): Promise<TripDay[]>;
-  getTripDayById(dayId: string): Promise<TripDay | undefined>;
-  updateTripDayTowns(dayId: string, towns: any[]): Promise<TripDay | undefined>;
+  // Trip invites with role (tenant-scoped via trip relationship)
+  createTripInvite(tripId: string, email: string, role: string, partnerId?: string): Promise<TripInvite | null>;
+  getTripInviteByToken(token: string, partnerId?: string): Promise<TripInvite | undefined>;
+  acceptTripInvite(token: string, userId: string, partnerId?: string): Promise<TripTraveler | undefined>;
+  getTripInvitesByTrip(tripId: string, partnerId?: string): Promise<TripInvite[]>;
+  // Trip travelers (tenant-scoped via trip relationship)
+  getTripTravelers(tripId: string, partnerId?: string): Promise<TripTraveler[]>;
+  addTripTraveler(traveler: InsertTripTraveler, partnerId?: string): Promise<TripTraveler | null>;
+  updateTravelerRole(tripId: string, travelerId: string, role: string, partnerId?: string): Promise<TripTraveler | undefined>;
+  // Trip days with dates (tenant-scoped via trip relationship)
+  createTripDay(day: InsertTripDay, partnerId?: string): Promise<TripDay | null>;
+  getTripDays(tripId: string, partnerId?: string): Promise<TripDay[]>;
+  getTripDayById(dayId: string, partnerId?: string): Promise<TripDay | undefined>;
+  updateTripDayTowns(dayId: string, towns: any[], partnerId?: string): Promise<TripDay | undefined>;
   calculateTripLength(startDate: string, endDate: string): number;
-  generateTripDays(tripId: string, startDate: string, endDate: string): Promise<TripDay[]>;
-  // Authorization helpers
-  canViewTrip(tripId: string, userId: string): Promise<boolean>;
-  canEditTrip(tripId: string, userId: string): Promise<boolean>;
+  generateTripDays(tripId: string, startDate: string, endDate: string, partnerId?: string): Promise<TripDay[]>;
+  // Authorization helpers (tenant-aware)
+  canViewTrip(tripId: string, userId: string, partnerId?: string): Promise<boolean>;
+  canEditTrip(tripId: string, userId: string, partnerId?: string): Promise<boolean>;
   // Claimed trips for cross-device access
   createClaimedTrip(email: string, tripData: any, destination: string, startDate: string, endDate: string): Promise<{ id: string; accessToken: string }>;
   getClaimedTrip(id: string, accessToken: string): Promise<ClaimedTrip | undefined>;
   updateClaimedTrip(id: string, accessToken: string, tripData: any): Promise<ClaimedTrip | undefined>;
+  // Tenant validation helper
+  validateTripTenant(tripId: string, partnerId?: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
+  // Tenant validation helper - checks if trip belongs to the specified tenant
+  async validateTripTenant(tripId: string, partnerId?: string): Promise<boolean> {
+    if (!partnerId) return true; // No tenant context = allow (platform-wide access)
+    const trip = await this.getSavedTrip(tripId, partnerId);
+    return trip !== undefined;
+  }
+
   // Tenant-scoped trip retrieval
   async getSavedTrip(id: string, partnerId?: string): Promise<SavedTrip | undefined> {
     if (partnerId) {
@@ -111,8 +120,13 @@ export class DatabaseStorage implements IStorage {
     return inquiry || undefined;
   }
 
-  // Trip invite methods with role persistence
-  async createTripInvite(tripId: string, email: string, role: string): Promise<TripInvite> {
+  // Trip invite methods with role persistence (tenant-scoped via trip relationship)
+  async createTripInvite(tripId: string, email: string, role: string, partnerId?: string): Promise<TripInvite | null> {
+    // Validate tenant access to trip
+    if (partnerId && !(await this.validateTripTenant(tripId, partnerId))) {
+      return null; // Trip doesn't belong to this tenant
+    }
+    
     const token = randomBytes(32).toString('hex');
     const expiresAt = new Date();
     expiresAt.setDate(expiresAt.getDate() + 7); // 7 days expiry
@@ -127,13 +141,19 @@ export class DatabaseStorage implements IStorage {
     return invite;
   }
 
-  async getTripInviteByToken(token: string): Promise<TripInvite | undefined> {
+  async getTripInviteByToken(token: string, partnerId?: string): Promise<TripInvite | undefined> {
     const [invite] = await db.select().from(tripInvites).where(eq(tripInvites.token, token));
-    return invite || undefined;
+    if (!invite) return undefined;
+    
+    // Validate tenant access to the trip this invite belongs to
+    if (partnerId && !(await this.validateTripTenant(invite.tripId, partnerId))) {
+      return undefined; // Trip doesn't belong to this tenant
+    }
+    return invite;
   }
 
-  async acceptTripInvite(token: string, userId: string): Promise<TripTraveler | undefined> {
-    const invite = await this.getTripInviteByToken(token);
+  async acceptTripInvite(token: string, userId: string, partnerId?: string): Promise<TripTraveler | undefined> {
+    const invite = await this.getTripInviteByToken(token, partnerId);
     if (!invite || invite.acceptedAt) return undefined;
     
     // Mark invite as accepted
@@ -153,25 +173,45 @@ export class DatabaseStorage implements IStorage {
     return traveler;
   }
 
-  async getTripInvitesByTrip(tripId: string): Promise<TripInvite[]> {
+  async getTripInvitesByTrip(tripId: string, partnerId?: string): Promise<TripInvite[]> {
+    // Validate tenant access to trip
+    if (partnerId && !(await this.validateTripTenant(tripId, partnerId))) {
+      return []; // Trip doesn't belong to this tenant
+    }
+    
     return await db.select().from(tripInvites)
       .where(eq(tripInvites.tripId, tripId))
       .orderBy(desc(tripInvites.createdAt));
   }
 
-  // Trip traveler methods
-  async getTripTravelers(tripId: string): Promise<TripTraveler[]> {
+  // Trip traveler methods (tenant-scoped via trip relationship)
+  async getTripTravelers(tripId: string, partnerId?: string): Promise<TripTraveler[]> {
+    // Validate tenant access to trip
+    if (partnerId && !(await this.validateTripTenant(tripId, partnerId))) {
+      return []; // Trip doesn't belong to this tenant
+    }
+    
     return await db.select().from(tripTravelers)
       .where(eq(tripTravelers.tripId, tripId))
       .orderBy(tripTravelers.invitedAt);
   }
 
-  async addTripTraveler(traveler: InsertTripTraveler): Promise<TripTraveler> {
+  async addTripTraveler(traveler: InsertTripTraveler, partnerId?: string): Promise<TripTraveler | null> {
+    // Validate tenant access to trip
+    if (partnerId && !(await this.validateTripTenant(traveler.tripId, partnerId))) {
+      return null; // Trip doesn't belong to this tenant
+    }
+    
     const [newTraveler] = await db.insert(tripTravelers).values(traveler).returning();
     return newTraveler;
   }
 
-  async updateTravelerRole(tripId: string, travelerId: string, role: string): Promise<TripTraveler | undefined> {
+  async updateTravelerRole(tripId: string, travelerId: string, role: string, partnerId?: string): Promise<TripTraveler | undefined> {
+    // Validate tenant access to trip
+    if (partnerId && !(await this.validateTripTenant(tripId, partnerId))) {
+      return undefined; // Trip doesn't belong to this tenant
+    }
+    
     const [traveler] = await db.update(tripTravelers)
       .set({ role })
       .where(and(eq(tripTravelers.tripId, tripId), eq(tripTravelers.id, travelerId)))
@@ -179,24 +219,43 @@ export class DatabaseStorage implements IStorage {
     return traveler || undefined;
   }
 
-  // Trip day methods with date calculation
-  async createTripDay(day: InsertTripDay): Promise<TripDay> {
+  // Trip day methods with date calculation (tenant-scoped via trip relationship)
+  async createTripDay(day: InsertTripDay, partnerId?: string): Promise<TripDay | null> {
+    // Validate tenant access to trip
+    if (partnerId && !(await this.validateTripTenant(day.tripId, partnerId))) {
+      return null; // Trip doesn't belong to this tenant
+    }
+    
     const [newDay] = await db.insert(tripDays).values(day).returning();
     return newDay;
   }
 
-  async getTripDays(tripId: string): Promise<TripDay[]> {
+  async getTripDays(tripId: string, partnerId?: string): Promise<TripDay[]> {
+    // Validate tenant access to trip
+    if (partnerId && !(await this.validateTripTenant(tripId, partnerId))) {
+      return []; // Trip doesn't belong to this tenant
+    }
+    
     return await db.select().from(tripDays)
       .where(eq(tripDays.tripId, tripId))
       .orderBy(tripDays.dayIndex);
   }
 
-  async updateTripDayTowns(dayId: string, towns: any[]): Promise<TripDay | undefined> {
-    const [day] = await db.update(tripDays)
+  async updateTripDayTowns(dayId: string, towns: any[], partnerId?: string): Promise<TripDay | undefined> {
+    // First get the day to find its tripId for tenant validation
+    const day = await this.getTripDayById(dayId);
+    if (!day) return undefined;
+    
+    // Validate tenant access to trip
+    if (partnerId && !(await this.validateTripTenant(day.tripId, partnerId))) {
+      return undefined; // Trip doesn't belong to this tenant
+    }
+    
+    const [updatedDay] = await db.update(tripDays)
       .set({ towns })
       .where(eq(tripDays.id, dayId))
       .returning();
-    return day || undefined;
+    return updatedDay || undefined;
   }
 
   calculateTripLength(startDate: string, endDate: string): number {
@@ -207,9 +266,14 @@ export class DatabaseStorage implements IStorage {
     return diffDays + 1; // Include both start and end days
   }
 
-  async generateTripDays(tripId: string, startDate: string, endDate: string): Promise<TripDay[]> {
+  async generateTripDays(tripId: string, startDate: string, endDate: string, partnerId?: string): Promise<TripDay[]> {
+    // Validate tenant access to trip
+    if (partnerId && !(await this.validateTripTenant(tripId, partnerId))) {
+      return []; // Trip doesn't belong to this tenant
+    }
+    
     // Check if days already exist for this trip (idempotent)
-    const existingDays = await this.getTripDays(tripId);
+    const existingDays = await this.getTripDays(tripId, partnerId);
     if (existingDays.length > 0) {
       return existingDays;
     }
@@ -228,39 +292,45 @@ export class DatabaseStorage implements IStorage {
         dayIndex: i,
         date: dateStr,
         towns: [],
-      });
-      days.push(day);
+      }, partnerId);
+      if (day) days.push(day);
     }
     
     return days;
   }
   
-  // Check if user can view trip
-  async canViewTrip(tripId: string, userId: string): Promise<boolean> {
-    const trip = await this.getSavedTrip(tripId);
+  // Check if user can view trip (tenant-aware)
+  async canViewTrip(tripId: string, userId: string, partnerId?: string): Promise<boolean> {
+    const trip = await this.getSavedTrip(tripId, partnerId);
     if (!trip) return false;
     if (trip.userId === userId) return true;
     
     // Check if user is a traveler
-    const travelers = await this.getTripTravelers(tripId);
+    const travelers = await this.getTripTravelers(tripId, partnerId);
     return travelers.some(t => t.userId === userId);
   }
   
-  // Check if user can edit trip
-  async canEditTrip(tripId: string, userId: string): Promise<boolean> {
-    const trip = await this.getSavedTrip(tripId);
+  // Check if user can edit trip (tenant-aware)
+  async canEditTrip(tripId: string, userId: string, partnerId?: string): Promise<boolean> {
+    const trip = await this.getSavedTrip(tripId, partnerId);
     if (!trip) return false;
     if (trip.userId === userId) return true;
     
     // Check if user is an editor or owner
-    const travelers = await this.getTripTravelers(tripId);
+    const travelers = await this.getTripTravelers(tripId, partnerId);
     return travelers.some(t => t.userId === userId && (t.role === 'editor' || t.role === 'owner'));
   }
   
-  // Get trip day by ID with trip info
-  async getTripDayById(dayId: string): Promise<TripDay | undefined> {
+  // Get trip day by ID with tenant validation
+  async getTripDayById(dayId: string, partnerId?: string): Promise<TripDay | undefined> {
     const [day] = await db.select().from(tripDays).where(eq(tripDays.id, dayId));
-    return day || undefined;
+    if (!day) return undefined;
+    
+    // Validate tenant access to the trip this day belongs to
+    if (partnerId && !(await this.validateTripTenant(day.tripId, partnerId))) {
+      return undefined; // Trip doesn't belong to this tenant
+    }
+    return day;
   }
 
   // Claimed trips for cross-device access
