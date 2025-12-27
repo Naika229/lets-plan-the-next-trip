@@ -1,146 +1,169 @@
 # Performance Overview
 
-This document outlines the platform's performance strategy, current optimizations, and future enhancements.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating speed, efficiency, and long‑term scalability.
+This document outlines the platform's performance philosophy, current optimization techniques, and future enhancements for global scalability.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating speed, stability, and long‑term performance maturity.
 
 ---
 
-## Performance Philosophy
+# Performance Philosophy
 
 The platform is built with a performance‑first mindset:
 
 - Fast initial load  
-- Lightweight components  
-- Mobile‑first rendering  
-- Predictable routing  
-- Translation‑safe UI  
-- Cloud‑agnostic deployment  
+- Smooth navigation  
+- Mobile‑optimized rendering  
+- Predictable component behavior  
+- CDN‑friendly architecture  
+- Future SSR/ISR compatibility  
 
 Performance is treated as a core product requirement.
 
 ---
 
-## Current Performance Optimizations
+# Current Performance Features
 
-### Lightweight Component Architecture
-- Minimal dependencies  
-- Reusable components  
-- Predictable rendering  
-- No unnecessary re-renders  
+## Lightweight Frontend Architecture
+The platform uses:
 
-### Efficient State Management
-- Derived state instead of duplication  
-- Context boundaries prevent over-rendering  
-- Local state for UI‑only interactions  
+- Static hosting  
+- Minimal JavaScript  
+- No heavy frameworks  
+- No runtime dependencies  
 
-### Optimized Routing
-- Clean URL structure  
-- Fast route resolution  
-- Tenant‑aware context loading  
-
-### Mobile‑First Rendering
-- Responsive layouts  
-- Touch‑friendly components  
-- Optimized spacing and typography  
-
-### Localization Performance
-- JSON locale files  
-- Fast key lookup  
-- Instant language switching  
+This ensures fast load times across devices.
 
 ---
 
-## Build Performance
+## Optimized Build Output
+The build process includes:
 
-The build process is optimized for:
-
-- Small bundle size  
-- Tree‑shaking  
 - Minification  
+- Tree‑shaking  
 - Dead‑code elimination  
+- Bundling optimizations  
 
-This ensures fast load times across devices and regions.
+This reduces bundle size and improves performance.
 
 ---
 
-## Future Performance Enhancements
+## Mobile‑First Rendering
+The UI is optimized for mobile:
 
-### Code Splitting
-- Route‑based splitting  
+- Responsive layouts  
+- Minimal layout shifts  
+- Efficient image usage  
+- Touch‑friendly components  
+
+Mobile performance is a top priority.
+
+---
+
+## Predictable Component Behavior
+Components are:
+
+- Stateless where possible  
+- Pure in behavior  
+- Memo‑friendly  
+- Easy to render efficiently  
+
+This reduces unnecessary re‑renders.
+
+---
+
+## Image Optimization
+Images are:
+
+- Pre‑optimized  
+- Cached by the browser  
+- Lazy‑load‑friendly (future)  
+
+---
+
+# Performance‑Safe UI Patterns
+
+The UI avoids:
+
+- Heavy animations  
+- Large blocking scripts  
+- Inline styles  
+- Layout‑breaking translations  
+- Excessive re‑renders  
+
+---
+
+# Future Performance Enhancements
+
+## Code Splitting
+- Route‑level splitting  
 - Component‑level splitting  
-- Lazy loading for heavy modules  
+- Marketplace‑specific bundles  
 
-### Caching Strategies
-- Static asset caching  
-- CDN distribution  
-- Stale‑while‑revalidate patterns  
+## Lazy Loading
+- Images  
+- Marketplace components  
+- Admin tools  
 
-### API Performance (Future)
-- Response caching  
-- Pagination  
-- Query optimization  
+## CDN‑Level Optimization
+- Global edge caching  
+- Region‑specific routing  
+- Asset compression  
 
-### Enterprise Performance
-- Multi‑region hosting  
-- Load balancing  
-- Autoscaling  
+## SSR / ISR Compatibility
+- Server‑side rendering (future)  
+- Incremental static regeneration (future)  
+- SEO‑friendly public pages  
 
-### Marketplace Performance
-- Search optimization  
-- Category caching  
-- Vendor page preloading  
+## Marketplace Performance
+- Search caching  
+- Vendor caching  
+- Category prefetching  
 
----
-
-## Performance Monitoring (Future)
-
-The platform supports expansion into:
-
-- Lighthouse audits  
-- Real‑user monitoring  
-- Error tracking  
-- Performance dashboards  
-- Partner‑level analytics  
+## Enterprise Performance
+- Region‑specific builds  
+- Multi‑brand theme caching  
+- Role‑based UI preloading  
 
 ---
 
-## Why Performance Matters
+# Why Performance Matters
 
-Performance improves:
+Strong performance improves:
 
-- User satisfaction  
+- User engagement  
+- Partner trust  
+- Marketplace conversions  
 - Mobile usability  
 - Global adoption  
-- SEO readiness (future)  
-- Enterprise trust  
 
-It also reduces infrastructure costs long‑term.
+It also reduces infrastructure cost.
 
 ---
 
-## Why This Performance Strategy Works
+# Why This Performance System Works
 
 The performance system is:
 
-- Lightweight  
+- Predictable  
 - Scalable  
 - Multi‑tenant aware  
 - Mobile‑first  
+- CDN‑friendly  
 - Backend‑ready  
-- Enterprise‑aligned  
+- Marketplace‑aligned  
+- Enterprise‑compatible  
 
 It ensures the platform remains fast as it grows into new industries and global markets.
 
 ---
 
-## Summary
+# Summary
 
 The performance strategy provides:
 
-- Fast load times  
-- Efficient rendering  
-- Predictable routing  
-- Mobile‑first optimization  
-- Enterprise and marketplace expansion paths  
+- Fast initial load  
+- Mobile‑optimized rendering  
+- Efficient components  
+- CDN‑ready architecture  
+- Backend, marketplace, and enterprise expansion paths  
 
-It gives buyers confidence in speed, scalability, and long‑term reliability.
+It gives buyers confidence in speed, stability, and long‑term scalability.
