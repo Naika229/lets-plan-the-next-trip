@@ -1,121 +1,160 @@
 # Integrations Overview
 
-This document outlines the platform's current and future integrations, including API patterns, webhook events, and planned third‑party systems.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating integration readiness and long‑term scalability.
-
----
-
-## Current Integration Capabilities (Preview)
-
-The platform includes foundational integration structures that support rapid expansion.
-
-### Included Today
-- REST‑style API folder structure  
-- Webhook event definitions  
-- Request/response patterns  
-- Tenant‑aware routing  
-- Authentication placeholders  
-- Environment configuration patterns  
-
-These provide a clear blueprint for full backend implementation.
-
----
-
-## Webhooks (Preview)
-
-Webhooks enable partners to receive real‑time updates.
-
-### Event Types
-- Group created  
-- Group updated  
-- Experience created  
-- Experience updated  
-
-### Principles
-- Tenant‑aware  
-- Consistent payload structure  
-- Designed for signing and verification  
-- Expandable into CRM, calendar, and payment events  
-
----
-
-## API Integrations (Planned)
-
-The API is structured to support a wide range of integrations.
-
-### Calendar
-- Google Calendar  
-- ICS export  
-- Two‑way sync  
-
-### CRM
-- HubSpot  
-- Salesforce  
-- Zoho  
-- Microsoft Dynamics  
-
-### Payments
-- Stripe  
-- PayPal  
-- Square  
-
-### Communication
-- Email providers  
-- SMS gateways  
-- Push notification services  
-
----
-
-## Enterprise Integrations (Future)
-
-The architecture supports enterprise‑grade features.
-
-### Planned Modules
-- SSO (SAML, OAuth)  
-- SCIM user provisioning  
-- Audit logs  
-- Admin dashboards  
-- Role‑based permissions  
-
-These features align with enterprise buyer expectations.
-
----
-
-## Marketplace Integrations (Future)
-
-The platform is designed to support a marketplace ecosystem.
-
-### Potential Modules
-- Vendor listings  
-- Experience discovery  
-- Partner storefronts  
-- Commission‑based revenue  
+This document outlines the platform's integration strategy, current structure, and future expansion into enterprise‑grade systems.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating interoperability, automation, and ecosystem readiness.
 
 ---
 
 ## Integration Philosophy
 
-The integration layer is built on:
+The platform is designed to integrate seamlessly with:
 
-- Predictable patterns  
+- CRMs  
+- Calendars  
+- Payment processors  
+- Communication tools  
+- Marketing platforms  
+- Enterprise systems  
+
+Integrations are treated as first‑class citizens, not optional add‑ons.
+
+---
+
+## Current Integration Structure (Preview)
+
+The platform includes foundational integration patterns:
+
+### API Structure (Preview)
+- REST‑style endpoints  
+- Predictable naming  
 - Tenant‑aware routing  
-- Consistent payloads  
-- Modular expansion  
-- Documentation‑first development  
+- JSON request/response patterns  
 
-This ensures long‑term maintainability and buyer confidence.
+### Webhook Structure (Preview)
+- Event‑based triggers  
+- Partner‑level secrets  
+- Signing and verification (future)  
+- Replay protection (future)  
+
+These patterns provide a strong base for full integration development.
+
+---
+
+## Planned Integrations
+
+### Calendar Integrations
+- Google Calendar  
+- ICS export  
+- Two‑way sync  
+
+### CRM Integrations
+- HubSpot  
+- Salesforce  
+- Zoho  
+- Microsoft Dynamics  
+
+### Payment Integrations
+- Stripe  
+- PayPal  
+- Square  
+
+### Communication Integrations
+- Email  
+- SMS  
+- Push notifications  
+
+---
+
+## Enterprise Integrations (Future)
+
+The platform is designed to support enterprise‑grade integrations:
+
+- SSO (SAML, OAuth)  
+- SCIM user provisioning  
+- Audit logs  
+- Multi‑region data sync  
+- Admin dashboards  
+
+These features align with enterprise buyer expectations.
+
+---
+
+## Integration Use Cases
+
+### Travel
+- Vendor payments  
+- Itinerary sync  
+- Group communication  
+
+### Education
+- Rosters from SIS systems  
+- Calendar sync for classes  
+- Parent communication tools  
+
+### Corporate
+- HR system sync  
+- SSO for employees  
+- Budget approval workflows  
+
+### Community
+- Member management  
+- Event reminders  
+- Donation processing  
+
+---
+
+## Integration Architecture
+
+### Principles
+- Modular  
+- Extensible  
+- Tenant‑aware  
+- Secure  
+- Versioned  
+
+### Patterns
+- Clear endpoint structure  
+- Webhook‑driven automation  
+- Partner‑level configuration  
+- Environment‑based secrets  
+
+---
+
+## Future Integration Marketplace
+
+The architecture supports a full marketplace ecosystem:
+
+- Vendor listings  
+- Installable integrations  
+- Partner‑level configuration  
+- Usage analytics  
+- Revenue‑sharing models  
+
+---
+
+## Why This Integration Strategy Works
+
+The integration system is:
+
+- Scalable  
+- Secure  
+- Multi‑tenant aware  
+- Enterprise‑aligned  
+- Marketplace‑ready  
+- Industry‑agnostic  
+
+It ensures the platform can plug into any ecosystem a buyer already uses.
 
 ---
 
 ## Summary
 
-The platform's integration system is:
+The integration strategy provides:
 
-- API‑ready  
-- Webhook‑driven  
-- Multi‑tenant  
-- Scalable  
-- Enterprise‑friendly  
-- Designed for rapid expansion  
+- API readiness  
+- Webhook structure  
+- CRM, calendar, payment, and communication integrations  
+- Enterprise‑grade expansion  
+- Marketplace potential  
 
-It provides a strong foundation for buyers evaluating long‑term integration potential.
+It gives buyers confidence in long‑term interoperability and automation.
