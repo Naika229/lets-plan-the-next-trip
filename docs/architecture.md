@@ -1,171 +1,194 @@
 # Architecture Overview
 
-This document outlines the platform's architectural philosophy, core layers, and future backend‑aligned evolution.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating scalability, maintainability, and long‑term technical maturity.
+This document outlines the platform's architectural philosophy, current frontend architecture, and future backend‑aligned evolution.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating scalability, maintainability, and long‑term platform maturity.
 
 ---
 
-## Architecture Philosophy
+# Architectural Philosophy
 
-The platform is built with a modern, scalable architecture:
+The platform is built on five core principles:
 
-- Clear separation of concerns  
-- Predictable routing  
-- Context‑driven state  
-- Component‑driven UI  
-- Theme‑aware rendering  
-- Translation‑safe text  
-- Backend‑ready structure  
+1. **Simplicity** — predictable, readable, maintainable  
+2. **Scalability** — multi‑tenant, multi‑brand, multi‑marketplace  
+3. **Separation of Concerns** — clean boundaries between domains  
+4. **Extensibility** — future backend, marketplace, and enterprise layers  
+5. **Performance** — lightweight, mobile‑first, CDN‑friendly  
 
-Architecture is treated as a strategic foundation, not an afterthought.
+Architecture is treated as a strategic asset.
 
 ---
 
 # High‑Level Architecture
 
-The platform is organized into four primary layers:
+The platform is composed of five major layers:
 
 1. **Routing Layer**  
-2. **Context Layer (State Management)**  
-3. **UI Component Layer**  
-4. **Data & Configuration Layer**
+2. **State Layer (Contexts)**  
+3. **Theming Layer**  
+4. **Localization Layer**  
+5. **UI Component Layer**
 
-Each layer is independent, predictable, and scalable.
+Each layer is isolated, predictable, and easy to extend.
 
 ---
 
-## 1. Routing Layer
+# Routing Layer
 
-Responsible for:
-
-- URL structure  
-- Partner → Group → Experience hierarchy  
-- Route parameters  
-- Navigation flow  
-
-Routes follow a clean pattern:
+The routing structure mirrors the data model:
 
 - `/:partnerId`  
 - `/:partnerId/groups/:groupId`  
 - `/:partnerId/groups/:groupId/experiences/:experienceId`  
 
-This mirrors future backend endpoints.
+This provides:
+
+- Clean hierarchy  
+- Predictable navigation  
+- Multi‑tenant isolation  
+- SEO‑friendly structure (future SSR)  
 
 ---
 
-## 2. Context Layer
+# State Layer (Contexts)
 
-Responsible for:
+The platform uses context providers for:
 
-- Partner data  
-- Group data  
-- Experience data  
-- Theme data  
-- Localization data  
+- Partner  
+- Group  
+- Experience  
+- Theme  
+- Localization  
 
-Contexts provide:
+Each context:
 
-- Tenant isolation  
-- Derived state  
-- Predictable loading  
-- Clean separation from UI components  
-
-This layer is backend‑ready.
+- Loads domain‑specific data  
+- Provides derived values  
+- Avoids prop‑drilling  
+- Supports future backend APIs  
 
 ---
 
-## 3. UI Component Layer
+# Theming Layer
 
-Responsible for:
+The theme system provides:
 
-- Reusable components  
-- Theme‑aware styling  
-- Translation‑safe labels  
-- Mobile‑first layouts  
-- Accessibility patterns  
+- Partner‑specific branding  
+- Logo variants  
+- Color tokens  
+- Theme‑aware components  
+
+This enables white‑label deployments across industries.
+
+---
+
+# Localization Layer
+
+The localization system provides:
+
+- Translation keys  
+- Language switching  
+- Partner‑default languages  
+- Future multi‑language SEO  
+
+This supports global expansion.
+
+---
+
+# UI Component Layer
 
 Components are:
 
 - Stateless where possible  
-- Pure in behavior  
-- Easy to test  
-- Easy to extend  
+- Theme‑aware  
+- Translation‑safe  
+- Mobile‑first  
+- Marketplace‑ready  
+
+This ensures consistency and maintainability.
 
 ---
 
-## 4. Data & Configuration Layer
+# Data Flow
 
-Responsible for:
+### 1. Routing determines the partner, group, and experience  
+### 2. Contexts load the relevant data  
+### 3. Theme and localization apply partner identity  
+### 4. Components render predictable UI  
 
-- Partner configuration  
-- Group configuration  
-- Experience configuration  
-- Theme definitions  
-- Localization files  
-
-This layer will evolve into:
-
-- API responses  
-- Admin‑managed data  
-- Vendor‑managed marketplace data  
+This creates a clean, deterministic flow.
 
 ---
 
-# Architectural Strengths
+# Multi‑Tenant Architecture
 
-### Separation of Concerns
-Each layer has a clear purpose and minimal overlap.
+The platform supports:
 
-### Predictable Data Flow
-Partner → Group → Experience  
-Context → Components → UI
+- Unlimited partners  
+- Unique themes per partner  
+- Unique languages per partner  
+- Unique groups and experiences per partner  
 
-### Multi‑Tenant Awareness
-All layers respect tenant boundaries.
-
-### Translation‑Safe
-No inline strings.  
-All text uses translation keys.
-
-### Theme‑Driven
-Colors, spacing, and logos adapt automatically.
-
-### Mobile‑First
-Layouts and components are optimized for mobile devices.
+This is the foundation for enterprise and marketplace expansion.
 
 ---
 
-# Future Architectural Enhancements
+# Marketplace Architecture (Future)
 
-## Backend Integration
-- REST API endpoints  
+The architecture is prepared for:
+
+- Vendor entities  
+- Category entities  
+- Marketplace experience extensions  
+- Search and filters  
+- Vendor dashboards  
+- Monetization layers  
+
+These features plug into the existing structure without rewrites.
+
+---
+
+# Backend Architecture (Future)
+
+The platform is backend‑ready for:
+
 - Authentication  
 - Role‑based access  
+- API‑driven data  
 - Partner settings  
-- Experience management  
+- Vendor onboarding  
+- Marketplace search  
+- Analytics  
 
-## Marketplace Architecture
-- Vendor data  
-- Category data  
-- Search indexing  
-- Marketplace caching  
+Backend integration will follow the same domain boundaries as the frontend.
 
-## Enterprise Architecture
+---
+
+# Enterprise Architecture (Future)
+
+Enterprise‑grade features include:
+
 - Multi‑brand partners  
 - Region‑specific settings  
-- Compliance‑aligned data flows  
+- SSO integration  
+- SCIM provisioning  
+- Audit logs  
+- Compliance alignment  
 
-## Performance Architecture
-- Code splitting  
-- Lazy loading  
-- CDN‑served assets  
-- Caching strategies  
+The architecture is designed to support these without structural changes.
 
-## Admin Architecture
-- Partner dashboards  
-- Vendor dashboards  
-- Experience moderation  
-- Analytics pipelines  
+---
+
+# Deployment Architecture
+
+The platform is:
+
+- Static  
+- CDN‑friendly  
+- Portable  
+- Zero‑config  
+
+Future backend services will integrate via API gateways.
 
 ---
 
@@ -176,14 +199,13 @@ The architecture is:
 - Predictable  
 - Scalable  
 - Multi‑tenant aware  
-- Translation‑safe  
 - Theme‑driven  
+- Translation‑safe  
 - Mobile‑first  
-- Backend‑ready  
 - Marketplace‑aligned  
 - Enterprise‑compatible  
 
-It ensures the platform can grow without structural rewrites.
+It ensures the platform can grow without rewrites.
 
 ---
 
@@ -191,10 +213,10 @@ It ensures the platform can grow without structural rewrites.
 
 The architecture provides:
 
-- Clean separation of concerns  
-- Predictable routing  
+- Clean routing  
 - Context‑driven state  
-- Component‑driven UI  
-- Backend, marketplace, and enterprise expansion paths  
+- Theme and localization layers  
+- Marketplace and enterprise expansion paths  
+- Backend‑ready structure  
 
-It gives buyers confidence in long‑term scalability, maintainability, and technical maturity.
+It gives buyers confidence in long‑term scalability and technical maturity.
