@@ -141,7 +141,11 @@ export function Header() {
                 variant="ghost"
                 size="icon"
                 className="lg:hidden"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setMobileMenuOpen(!mobileMenuOpen);
+                }}
                 aria-label="Toggle menu"
                 data-testid="button-mobile-menu"
               >
@@ -151,7 +155,11 @@ export function Header() {
           </div>
 
           {mobileMenuOpen && (
-            <nav className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-50 shadow-lg" role="navigation">
+            <nav 
+              className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-50 shadow-lg" 
+              role="navigation"
+              onClick={(e) => e.stopPropagation()}
+            >
               <div className="flex flex-col gap-3 px-4">
                 <Button asChild variant="default" className="w-full">
                   <Link 
@@ -378,7 +386,11 @@ export function Header() {
               variant="ghost"
               size="icon"
               className="lg:hidden"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setMobileMenuOpen(!mobileMenuOpen);
+              }}
               aria-label="Toggle menu"
               data-testid="button-mobile-menu"
             >
@@ -389,7 +401,12 @@ export function Header() {
         </div>
 
         {mobileMenuOpen && (
-          <nav className="fixed left-0 right-0 top-16 bottom-0 border-t border-border py-4 lg:hidden bg-background z-50 overflow-y-auto shadow-lg overscroll-contain touch-pan-y" role="navigation" aria-label="Mobile navigation">
+          <nav 
+            className="fixed left-0 right-0 top-16 bottom-0 border-t border-border py-4 lg:hidden bg-background z-50 overflow-y-auto shadow-lg" 
+            role="navigation" 
+            aria-label="Mobile navigation"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex flex-col gap-2">
               <div className="px-4 py-2 flex flex-col gap-2">
                 <Button asChild variant="default" className="w-full">
