@@ -156,7 +156,7 @@ export function Header() {
 
           {mobileMenuOpen && (
             <nav 
-              className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-50 shadow-lg" 
+              className="absolute left-0 right-0 top-16 border-t border-border py-4 lg:hidden bg-background z-[9998] shadow-lg" 
               role="navigation"
               onClick={(e) => e.stopPropagation()}
             >
@@ -402,7 +402,7 @@ export function Header() {
 
         {mobileMenuOpen && (
           <nav 
-            className="fixed left-0 right-0 top-16 bottom-0 border-t border-border py-4 lg:hidden bg-background z-50 overflow-y-auto shadow-lg" 
+            className="fixed left-0 right-0 top-16 bottom-0 border-t border-border py-4 lg:hidden bg-background z-[9998] overflow-y-auto shadow-lg" 
             role="navigation" 
             aria-label="Mobile navigation"
             onClick={(e) => e.stopPropagation()}
