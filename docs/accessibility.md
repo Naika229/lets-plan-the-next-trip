@@ -1,109 +1,94 @@
 # Accessibility Overview
 
-This document outlines the platform's accessibility philosophy, current accessibility‑safe practices, and future enhancements for enterprise, marketplace, and global compliance.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating inclusivity, usability, and long‑term accessibility maturity.
+This document outlines the platform's accessibility philosophy, current accessibility practices, and future enhancements for marketplace, admin, and enterprise environments.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating inclusivity, compliance, and long‑term usability.
 
 ---
 
 # Accessibility Philosophy
 
-The accessibility layer is built around four principles:
+The accessibility strategy is built around five principles:
 
-1. **Inclusivity** — the platform should be usable by everyone  
-2. **Clarity** — content must be readable, navigable, and predictable  
-3. **Compliance** — WCAG‑aligned design and behavior  
-4. **Scalability** — accessibility grows with marketplace and enterprise features  
+1. **Inclusivity** — the platform must be usable by everyone  
+2. **Compliance** — aligned with WCAG 2.1 AA standards  
+3. **Consistency** — predictable, accessible patterns across all components  
+4. **Scalability** — accessibility extends to marketplace, admin, and enterprise features  
+5. **Responsibility** — accessibility is a core engineering requirement, not an afterthought  
 
-Accessibility is treated as a core product requirement.
+Accessibility is treated as a first‑class design and engineering priority.
 
 ---
 
 # Current Accessibility Features
 
-## Color Contrast
-- Theme colors are selected for readability  
-- No low‑contrast text  
-- Accessible fallback colors  
-
-## Typography
-- Readable font sizes  
-- Consistent spacing  
-- Mobile‑first readability  
+## Semantic HTML
+- Proper use of headings  
+- Proper use of lists  
+- Proper use of landmarks (header, main, footer)  
 
 ## Keyboard Navigation
-- All interactive elements are keyboard‑reachable  
-- No hidden traps  
-- Predictable focus order  
+- All interactive elements are keyboard‑accessible  
+- Focus states are visible and theme‑safe  
 
-## Alt Text & Images
-- All images include alt text  
-- Fallback alt text for missing images  
-- No decorative images without purpose  
+## Color Contrast
+- Partner themes maintain accessible contrast  
+- Fallback colors ensure readability  
 
-## Error Messages
-- Clear, readable, theme‑safe  
-- No ambiguous or cryptic text  
+## Alt Text
+- All images use alt text  
+- Placeholder images include descriptive alt text  
 
-## Language Awareness
-- Localization system supports screen readers  
-- Language attributes are consistent  
-
----
-
-# Component‑Level Accessibility
-
-All components follow accessibility rules:
-
-- Buttons use semantic `<button>` elements  
-- Headings follow proper hierarchy  
-- Links use semantic `<a>` elements  
-- Cards are keyboard‑navigable  
-- Images include alt attributes  
-- No interactive `<div>` elements  
-
-This ensures predictable behavior across devices and assistive technologies.
+## Safe Components
+- No inaccessible custom controls  
+- No non‑semantic clickable elements  
+- No keyboard traps  
 
 ---
 
-# Page‑Level Accessibility
+# Accessible Routing
 
-Pages follow:
+Routing supports:
 
-- Proper heading structure  
-- Logical reading order  
-- Clear sectioning  
-- Consistent navigation patterns  
+- Predictable URL structure  
+- Screen‑reader‑friendly page transitions  
+- Focus management (future)  
 
-This improves usability for all users.
+---
+
+# Localization + Accessibility
+
+Localization supports:
+
+- Screen‑reader‑friendly language switching  
+- Partner‑default language for clarity  
+- Translation keys that avoid ambiguous phrasing  
 
 ---
 
 # Future Accessibility Enhancements
 
-## WCAG 2.2 Alignment
-- Focus appearance improvements  
-- Drag‑and‑drop alternatives  
-- Accessible authentication patterns  
-
-## Screen Reader Enhancements
+## ARIA Support
 - ARIA labels  
 - ARIA roles  
-- Live region updates  
+- ARIA live regions  
+
+## Focus Management
+- Automatic focus on page load  
+- Focus trapping in modals (future admin)  
+
+## Form Accessibility (Future Admin)
+- Label associations  
+- Error message associations  
+- Required field indicators  
 
 ## Marketplace Accessibility
 - Accessible vendor cards  
 - Accessible category filters  
 - Accessible search results  
 
-## Admin Accessibility
-- Accessible forms  
-- Accessible tables  
-- Accessible dashboards  
-
 ## Enterprise Accessibility
-- Region‑specific accessibility requirements  
-- Compliance‑safe content  
-- Accessible brand variants  
+- Accessible brand/region selectors  
+- Accessible compliance banners  
 
 ---
 
@@ -112,9 +97,10 @@ This improves usability for all users.
 The platform will support:
 
 - Automated accessibility scans  
-- Manual accessibility audits  
-- Partner‑specific accessibility reports  
-- Enterprise‑level compliance dashboards  
+- Manual screen reader testing  
+- Keyboard‑only navigation audits  
+- Color contrast audits  
+- Lighthouse accessibility scoring  
 
 ---
 
@@ -122,13 +108,13 @@ The platform will support:
 
 Accessibility improves:
 
-- Usability for all users  
+- Usability  
+- Inclusivity  
 - Partner trust  
 - Enterprise adoption  
-- Marketplace conversion  
-- Global reach  
+- Compliance readiness  
 
-It also reduces legal and compliance risk.
+It also reduces legal and operational risk.
 
 ---
 
@@ -142,7 +128,8 @@ The accessibility system is:
 - Translation‑safe  
 - Multi‑tenant aware  
 - Marketplace‑ready  
-- Enterprise‑aligned  
+- Admin‑aligned  
+- Enterprise‑compatible  
 
 It ensures the platform remains inclusive as it grows.
 
@@ -152,9 +139,9 @@ It ensures the platform remains inclusive as it grows.
 
 The accessibility strategy provides:
 
-- WCAG‑aligned foundations  
+- Semantic, keyboard‑safe UI  
 - Accessible components and pages  
 - Marketplace and admin accessibility paths  
-- Enterprise‑grade compliance readiness  
+- Enterprise‑grade inclusivity  
 
-It gives buyers confidence in inclusivity, usability, and long‑term platform maturity.
+It gives buyers confidence in usability, compliance, and long‑term maturity.
