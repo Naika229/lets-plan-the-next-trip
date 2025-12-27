@@ -1,7 +1,7 @@
 # Security Overview
 
 This document outlines the platform's security philosophy, current safeguards, and future enterprise‑grade enhancements.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating trust, compliance, and long‑term security posture.
+It is designed for buyers, engineers, and due‑diligence teams evaluating safety, isolation, and long‑term compliance readiness.
 
 ---
 
@@ -10,127 +10,143 @@ It is designed for buyers, engineers, and due‑diligence teams evaluating trust
 The platform is built with a security‑first mindset:
 
 - Tenant isolation  
-- Secure configuration  
-- No hard‑coded secrets  
 - Predictable routing  
-- Future‑ready authentication  
-- Enterprise‑aligned practices  
+- No sensitive data stored in the frontend  
+- Environment‑based configuration  
+- Safe rendering patterns  
+- Future authentication and API security  
 
 Security is treated as a core architectural requirement.
 
 ---
 
-## Current Security Safeguards
+## Current Security Features
 
-### 1. Multi‑Tenant Isolation
-- Partner‑aware routing  
-- No cross‑tenant access  
-- Context inheritance prevents data leakage  
-- Predictable URL patterns reduce attack surface  
+### Tenant Isolation
+The partner → group → experience hierarchy ensures:
 
-### 2. Environment‑Based Configuration
-- No secrets in the repo  
-- Environment variables control configuration  
-- Secure deployment patterns  
+- No cross‑tenant data leakage  
+- Strict context boundaries  
+- Predictable routing behavior  
 
-### 3. Translation‑Safe UI
-- No inline strings  
-- Prevents injection via UI text  
-- Locale files validated for structure  
+### Safe Rendering
+- Null‑safe components  
+- Defensive checks  
+- No unsafe HTML injection  
+- Controlled component boundaries  
 
-### 4. Component Safety
-- Controlled inputs  
-- Predictable component behavior  
-- No unsafe HTML rendering  
+### Environment‑Based Secrets
+- No secrets stored in the repository  
+- All sensitive values come from environment variables  
+- Cloud‑agnostic configuration  
+
+### Error Safety
+- No sensitive information exposed in errors  
+- User‑friendly fallback messages  
+- Translation‑safe error handling  
+
+### Localization Safety
+- No inline text  
+- No dynamic string injection  
+- Predictable translation keys  
+
+---
+
+## Frontend Security Practices
+
+### No Direct Data Storage
+The platform avoids storing sensitive data in:
+
+- LocalStorage  
+- SessionStorage  
+- Cookies  
+
+This prevents common attack vectors.
+
+### Predictable State Management
+- No hidden global state  
+- No duplicated sensitive data  
+- Derived state reduces risk of inconsistencies  
+
+### Controlled Navigation
+- Route parameters validated  
+- Invalid routes handled safely  
+- No open redirects  
 
 ---
 
 ## Future Security Enhancements
 
-The architecture supports expansion into:
-
-### Authentication & Identity
+### Authentication
 - OAuth  
 - API keys  
 - SSO (SAML, OAuth)  
-- SCIM provisioning  
 - Role‑based access control  
 
 ### API Security
 - Token‑based authentication  
 - Rate limiting  
 - IP allowlists  
-- Request validation  
-- Signed webhooks  
+- Versioned endpoints  
 
-### Data Security
-- Encrypted storage  
-- Encrypted transport  
-- Multi‑region redundancy  
-- Data retention policies  
-
-### Enterprise Compliance
-- SOC 2 alignment  
-- GDPR readiness  
-- HIPAA‑friendly architecture  
-- Audit logs  
-
----
-
-## Webhook Security (Future)
-
-Webhook system will support:
-
+### Webhook Security
 - Secret signing  
 - Timestamp validation  
 - Replay protection  
-- Partner‑level secrets  
-- Event versioning  
+
+### Enterprise Security
+- SCIM provisioning  
+- Audit logs  
+- Region‑specific data handling  
+- Compliance alignment (SOC 2, GDPR, HIPAA‑friendly architecture)  
 
 ---
 
-## Frontend Security Practices
+## Marketplace Security (Future)
 
-### Input Validation
-- Sanitized inputs  
-- Controlled form components  
-- No direct DOM manipulation  
-
-### Safe Rendering
-- No raw HTML injection  
-- Strict component boundaries  
-- Predictable rendering patterns  
-
-### Error Handling
-- No sensitive data in errors  
-- User‑friendly messages  
-- Technical details hidden in production  
+- Vendor verification  
+- Secure payment flows  
+- Fraud detection  
+- Category‑level permissions  
 
 ---
 
-## Deployment Security
+## Infrastructure Security (Future)
 
-The deployment system supports:
-
-- Environment‑specific secrets  
-- CI/CD‑friendly patterns  
-- Cloud‑agnostic security  
-- Secure build processes  
+- Multi‑region hosting  
+- Load balancing  
+- Autoscaling  
+- CDN distribution  
+- DDoS protection  
 
 ---
 
-## Why This Security Strategy Works
+## Why Security Matters
+
+Security improves:
+
+- Partner trust  
+- Enterprise adoption  
+- Compliance readiness  
+- Data integrity  
+- Long‑term stability  
+
+It also reduces risk and operational overhead.
+
+---
+
+## Why This Security System Works
 
 The security system is:
 
 - Predictable  
 - Multi‑tenant aware  
+- Backend‑ready  
 - Enterprise‑aligned  
-- Scalable  
-- Configurable  
-- Future‑ready  
+- Marketplace‑capable  
+- Cloud‑agnostic  
 
-It ensures the platform can safely expand into backend, integrations, enterprise clients, and global deployments.
+It ensures the platform remains safe as it grows into new industries and backend capabilities.
 
 ---
 
@@ -138,10 +154,10 @@ It ensures the platform can safely expand into backend, integrations, enterprise
 
 The security strategy provides:
 
-- Strong tenant isolation  
-- Secure configuration  
-- Predictable routing  
-- Future‑ready authentication  
-- Enterprise‑grade expansion paths  
+- Tenant isolation  
+- Safe rendering  
+- Environment‑based configuration  
+- Future authentication and API security  
+- Enterprise and marketplace expansion paths  
 
-It gives buyers confidence in long‑term trust, compliance, and operational safety.
+It gives buyers confidence in safety, compliance, and long‑term reliability.
