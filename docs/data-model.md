@@ -1,234 +1,216 @@
 # Data Model Overview
 
-This document outlines the platform's conceptual data model, including partners, groups, experiences, and future entities.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating structure, scalability, and backend readiness.
+This document outlines the platform's current frontend data model and its future backend‑aligned evolution.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating structure, scalability, and long‑term maintainability.
 
 ---
 
-## Data Model Philosophy
+# Data Model Philosophy
 
-The platform is built around a clean, hierarchical data model:
+The platform uses a clean, hierarchical data model:
 
-- Partner  
-- Group  
-- Experience  
+- Partner → Group → Experience  
+- Predictable relationships  
+- No duplication  
+- Derived values where possible  
+- Multi‑tenant isolation  
+- Backend‑ready structure  
 
-This structure is:
-
-- Multi‑tenant  
-- Predictable  
-- Backend‑aligned  
-- Marketplace‑ready  
-- Enterprise‑scalable  
-
-The goal is to support future backend APIs without requiring frontend rewrites.
+The model is intentionally simple, scalable, and extensible.
 
 ---
 
 # Core Entities
 
-## 1. Partner
+The platform currently supports three primary entities:
 
-Represents a tenant or organization.
+1. **Partner**  
+2. **Group**  
+3. **Experience**
 
-### Fields (Current)
-- id  
-- name  
-- logo (light/dark)  
-- theme (colors, variants)  
-- defaultLanguage  
-
-### Future Fields
-- contact information  
-- region  
-- partner settings  
-- admin users  
-- billing profile  
-
-### Relationships
-- Partner → Groups (1:N)  
-- Partner → Experiences (future shortcut)  
+Each entity is isolated, theme‑aware, and translation‑safe.
 
 ---
 
-## 2. Group
+## Partner
 
-Represents a collection of people, teams, or members within a partner.
-
-### Fields (Current)
-- id  
-- partnerId  
-- name  
-- description  
-
-### Future Fields
-- members  
-- tags  
-- schedule  
-- group settings  
-
-### Relationships
-- Group → Experiences (1:N)  
-- Group → Members (future)  
-
----
-
-## 3. Experience
-
-Represents an activity, event, or engagement within a group.
-
-### Fields (Current)
-- id  
-- groupId  
-- name  
-- description  
-- image  
-- category (future)  
-
-### Future Fields
-- schedule  
-- location  
-- vendorId  
-- price  
-- capacity  
-- experience settings  
-
-### Relationships
-- Experience → Vendor (future)  
-- Experience → Members (future participation)  
-
----
-
-# Future Entities
-
-## 4. Member (Future)
-Represents an individual user or participant.
+Represents a tenant in the system.
 
 ### Fields
-- id  
-- groupId  
-- name  
-- email  
-- role  
+- `id`  
+- `name`  
+- `primaryColor`  
+- `secondaryColor`  
+- `accentColor`  
+- `logoLight`  
+- `logoDark`  
+- `defaultLanguage`  
 
-### Relationships
-- Member → Groups  
-- Member → Experiences (attendance)  
+### Responsibilities
+- Defines branding  
+- Defines language defaults  
+- Owns groups  
+- Provides theme context  
 
 ---
 
-## 5. Vendor (Marketplace Future)
-Represents a provider of experiences.
+## Group
+
+Represents a collection of experiences within a partner.
 
 ### Fields
-- id  
-- name  
-- logo  
-- description  
-- categories  
+- `id`  
+- `partnerId`  
+- `name`  
+- `description` (optional)  
+- `image` (optional)  
 
-### Relationships
-- Vendor → Experiences (1:N)  
+### Responsibilities
+- Organizes experiences  
+- Inherits partner theme  
+- Inherits partner language  
 
 ---
 
-## 6. Category (Marketplace Future)
-Represents a classification for experiences.
+## Experience
+
+Represents an activity, event, or offering.
 
 ### Fields
-- id  
-- name  
-- icon  
+- `id`  
+- `groupId`  
+- `partnerId`  
+- `name`  
+- `description`  
+- `image`  
+- `category` (future)  
+- `vendorId` (marketplace future)  
 
-### Relationships
-- Category → Experiences (1:N)  
+### Responsibilities
+- Displays experience details  
+- Inherits group + partner context  
+- Supports future marketplace expansion  
 
 ---
 
-# Data Flow Overview
+# Relationships
 
-### 1. Partner Loads
+### Partner → Group
+- One partner can have many groups  
+- Groups inherit partner theme and language  
+
+### Group → Experience
+- One group can have many experiences  
+- Experiences inherit group metadata  
+
+### Partner → Experience
+- Indirect relationship  
+- Enables partner‑level filtering  
+
+---
+
+# Derived Data
+
+The platform uses derived values to avoid duplication:
+
+- Theme variants  
+- Language strings  
+- Filtered lists  
+- Category labels (future)  
+- Vendor labels (future)  
+
+Derived data improves maintainability and reduces bugs.
+
+---
+
+# Future Data Model Enhancements
+
+## Marketplace Entities
+
+### Vendor
+- `id`  
+- `name`  
+- `logo`  
+- `description`  
+- `categories`  
+
+### Category
+- `id`  
+- `name`  
+- `icon`  
+
+### Marketplace Experience Extensions
+- `vendorId`  
+- `categoryId`  
+- `price` (optional)  
+- `location` (optional)  
+
+---
+
+## Enterprise Entities
+
+### Brand
+- `id`  
+- `partnerId`  
+- `name`  
+- `theme`  
+- `region`  
+
+### Role
+- `id`  
+- `name`  
+- `permissions`  
+
+### User (Backend Future)
+- `id`  
+- `email`  
+- `roleId`  
+- `partnerId`  
+
+---
+
+## Admin Entities
+
+### Partner Settings
 - Theme  
-- Localization  
-- Branding  
+- Languages  
+- Marketplace access  
 
-### 2. Group Loads
-- Group details  
-- Group‑specific experiences  
+### Group Settings
+- Visibility  
+- Metadata  
 
-### 3. Experience Loads
-- Experience details  
-- Images  
-- Category (future)  
-
-This mirrors future API responses.
+### Experience Settings
+- Moderation  
+- Vendor linking  
 
 ---
 
-# Backend‑Ready Structure
-
-The data model aligns with future REST endpoints:
-
-- /partners  
-- /partners/:id/groups  
-- /groups/:id/experiences  
-- /experiences/:id  
-
-This ensures:
-
-- No routing rewrites  
-- No context rewrites  
-- No component rewrites  
-
-Backend integration becomes plug‑and‑play.
-
----
-
-# Marketplace‑Ready Structure
-
-The model supports future marketplace features:
-
-- Vendors  
-- Categories  
-- Search  
-- Filters  
-- Ratings (optional)  
-
----
-
-# Enterprise‑Ready Structure
-
-The model supports future enterprise features:
-
-- Multi‑brand partners  
-- Region‑specific settings  
-- Role‑based access  
-- SCIM provisioning  
-
----
-
-## Why This Data Model Works
+# Why This Data Model Works
 
 The data model is:
 
-- Clean  
 - Predictable  
+- Scalable  
 - Multi‑tenant aware  
-- Backend‑aligned  
-- Marketplace‑capable  
-- Enterprise‑scalable  
+- Theme‑driven  
+- Translation‑safe  
+- Backend‑ready  
+- Marketplace‑aligned  
+- Enterprise‑compatible  
 
-It ensures the platform can grow without structural changes.
+It ensures the platform can grow without structural rewrites.
 
 ---
 
-## Summary
+# Summary
 
 The data model provides:
 
-- Partner → Group → Experience hierarchy  
+- Clean partner → group → experience hierarchy  
+- Predictable relationships  
+- Derived values for clarity  
+- Marketplace and enterprise expansion paths  
 - Backend‑ready structure  
-- Marketplace expansion paths  
-- Enterprise‑grade scalability  
 
-It gives buyers confidence in long‑term technical stability and architectural intelligence.
+It gives buyers confidence in long‑term scalability and technical maturity.
