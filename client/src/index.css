@@ -261,6 +261,20 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
   }
+  
+  /* Prevent iOS Safari image selection/callout UI */
+  img {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  
+  /* Prevent text selection on interactive elements */
+  button, a, [role="button"], [role="menuitem"] {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
 }
 
 /**
