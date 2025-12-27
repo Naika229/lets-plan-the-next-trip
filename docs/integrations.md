@@ -1,142 +1,121 @@
 # Integrations Overview
 
-This document outlines the platform's integration capabilities, including API patterns, webhook events, calendar sync, CRM connections, and future enterprise integrations.
-
-The platform is designed to integrate cleanly with partner systems while maintaining multi-tenant isolation and predictable data flows.
-
----
-
-## Integration Philosophy
-
-- Simple, predictable patterns  
-- Multi-tenant aware  
-- Clear request/response structures  
-- Expandable without breaking changes  
-- Secure by default  
-- Minimal setup required for partners  
+This document outlines the platform's current and future integrations, including API patterns, webhook events, and planned third‑party systems.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating integration readiness and long‑term scalability.
 
 ---
 
-## API Integrations (Preview)
+## Current Integration Capabilities (Preview)
 
-The platform includes a REST-style API with endpoints for:
+The platform includes foundational integration structures that support rapid expansion.
 
-- Partner information  
-- Group information  
-- Experience information  
+### Included Today
+- REST‑style API folder structure  
+- Webhook event definitions  
+- Request/response patterns  
+- Tenant‑aware routing  
+- Authentication placeholders  
+- Environment configuration patterns  
 
-See `api-teaser.md` for endpoint examples and payloads.
-
----
-
-## Webhook Events (Preview)
-
-Webhook events notify partner systems when key actions occur.
-
-Planned events include:
-
-- `group.created`  
-- `experience.created`  
-- `experience.updated`  
-- `participant.invited`  
-
-### Example Payload
-
-```json
-{
-  "event": "experience.created",
-  "timestamp": "2025-01-01T00:00:00Z",
-  "data": {
-    "experienceId": "exp_123",
-    "groupId": "grp_456",
-    "partnerId": "ptn_789",
-    "name": "City Walking Tour"
-  }
-}
-```
-
-Partners can configure webhook URLs at the tenant level.
+These provide a clear blueprint for full backend implementation.
 
 ---
 
-## Calendar Integrations (Roadmap)
+## Webhooks (Preview)
 
-### Phase 1 (Preview)
-- One-way sync to Google Calendar  
-- ICS export for partners and groups  
+Webhooks enable partners to receive real‑time updates.
 
-### Phase 2 (Roadmap)
-- Two-way sync  
-- Availability management  
-- Calendar-based experience planning  
+### Event Types
+- Group created  
+- Group updated  
+- Experience created  
+- Experience updated  
+
+### Principles
+- Tenant‑aware  
+- Consistent payload structure  
+- Designed for signing and verification  
+- Expandable into CRM, calendar, and payment events  
 
 ---
 
-## CRM Integrations (Roadmap)
+## API Integrations (Planned)
 
-Future CRM integrations may include:
+The API is structured to support a wide range of integrations.
 
+### Calendar
+- Google Calendar  
+- ICS export  
+- Two‑way sync  
+
+### CRM
 - HubSpot  
 - Salesforce  
 - Zoho  
 - Microsoft Dynamics  
 
-Use cases:
-
-- Sync partner contacts  
-- Sync group participants  
-- Sync experience engagement  
-
----
-
-## Payment Integrations (Roadmap)
-
-Planned payment gateway support:
-
+### Payments
 - Stripe  
 - PayPal  
 - Square  
 
-Use cases:
-
-- Paid experiences  
-- Deposits  
-- Refund flows  
+### Communication
+- Email providers  
+- SMS gateways  
+- Push notification services  
 
 ---
 
 ## Enterprise Integrations (Future)
 
-Enterprise-level features may include:
+The architecture supports enterprise‑grade features.
 
-- SSO (SAML / OAuth)  
-- SCIM provisioning  
+### Planned Modules
+- SSO (SAML, OAuth)  
+- SCIM user provisioning  
 - Audit logs  
-- Advanced permissions  
+- Admin dashboards  
+- Role‑based permissions  
+
+These features align with enterprise buyer expectations.
 
 ---
 
-## Security Considerations
+## Marketplace Integrations (Future)
 
-All integrations follow:
+The platform is designed to support a marketplace ecosystem.
 
-- Tenant-level isolation  
-- Secure token handling  
-- HTTPS-only communication  
-- Event signing for webhooks  
-- Rate limiting (future)  
+### Potential Modules
+- Vendor listings  
+- Experience discovery  
+- Partner storefronts  
+- Commission‑based revenue  
+
+---
+
+## Integration Philosophy
+
+The integration layer is built on:
+
+- Predictable patterns  
+- Tenant‑aware routing  
+- Consistent payloads  
+- Modular expansion  
+- Documentation‑first development  
+
+This ensures long‑term maintainability and buyer confidence.
 
 ---
 
 ## Summary
 
-The platform is designed to integrate seamlessly with partner systems through:
+The platform's integration system is:
 
-- REST APIs  
-- Webhooks  
-- Calendar sync  
-- CRM connections  
-- Payment gateways  
-- Enterprise authentication  
+- API‑ready  
+- Webhook‑driven  
+- Multi‑tenant  
+- Scalable  
+- Enterprise‑friendly  
+- Designed for rapid expansion  
 
-This integration layer ensures the platform can scale across industries and support complex partner ecosystems.
+It provides a strong foundation for buyers evaluating long‑term integration potential.
