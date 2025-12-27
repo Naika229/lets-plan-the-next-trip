@@ -1,113 +1,93 @@
 # Routing Overview
 
-This document outlines the platform's routing structure, including partner‑level, group‑level, and experience‑level routes.  
-All routes follow a clean, predictable, multi‑tenant pattern.
+This document explains the platform's routing system, with a focus on multi‑tenant patterns, group flows, experience flows, and future expansion.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating scalability and architectural discipline.
 
 ---
 
-## Routing Principles
+## Multi‑Tenant Routing
 
-- All routes must be **tenant‑aware**  
+The platform uses a strict tenant‑aware routing structure.  
+Every route begins with a partner identifier.
+
+### Core Pattern
+/:partnerId  
+/:partnerId/groups/:groupId  
+/:partnerId/groups/:groupId/experiences/:experienceId
+
+### Principles
 - No hard‑coded partner values  
-- All user‑facing text must use translation keys  
-- Routes should remain clean, predictable, and scalable  
-- URL structure should reflect the hierarchy of the platform  
+- Every route is tenant‑scoped  
+- Partners operate in isolated namespaces  
+- Supports dashboards, onboarding, and marketplace flows  
+- Easy to extend into enterprise and vertical‑specific modules  
 
 ---
 
-## Core Route Structure
+## Group Routing
 
-The platform uses a nested, multi‑tenant routing pattern:
+Groups are the core organizational unit.
 
-```
-/partner/:partnerId
-/partner/:partnerId/groups
-/partner/:partnerId/groups/:groupId
-/partner/:partnerId/groups/:groupId/experiences
-/partner/:partnerId/groups/:groupId/experiences/:experienceId
-```
+### Group Routes
+/:partnerId/groups  
+/:partnerId/groups/:groupId  
+/:partnerId/groups/:groupId/settings  
+/:partnerId/groups/:groupId/members
 
----
-
-## Route Levels
-
-### Partner Level
-- `/partner/:partnerId` — Partner landing page  
-- `/partner/:partnerId/dashboard` — Partner dashboard  
-- `/partner/:partnerId/settings` — Partner settings  
-
-### Group Level
-- `/partner/:partnerId/groups` — List of groups  
-- `/partner/:partnerId/groups/:groupId` — Group detail page  
-
-### Experience Level
-- `/partner/:partnerId/groups/:groupId/experiences` — List of experiences  
-- `/partner/:partnerId/groups/:groupId/experiences/:experienceId` — Experience detail page  
+### Behavior
+- Groups belong to a partner  
+- Each group has its own experiences  
+- Permissions can be expanded in future enterprise tiers  
 
 ---
 
-## Public Routes
+## Experience Routing
 
-- `/` — Home page  
-- `/explore` — Public exploration page  
-- `/login` — Authentication  
-- `/signup` — Registration  
+Experiences live inside groups.
 
----
+### Experience Routes
+/:partnerId/groups/:groupId/experiences  
+/:partnerId/groups/:groupId/experiences/:experienceId  
+/:partnerId/groups/:groupId/experiences/:experienceId/details  
+/:partnerId/groups/:groupId/experiences/:experienceId/logistics
 
-## Admin Routes
-
-- `/admin` — Admin dashboard  
-- `/admin/partners` — Partner management  
-- `/admin/analytics` — Platform analytics  
-
----
-
-## API Routes
-
-- `/api/partners/:partnerId` — Partner data  
-- `/api/groups/:groupId` — Group data  
-- `/api/experiences/:experienceId` — Experience data  
-
-See `integrations.md` for full API documentation.
+### Behavior
+- Experiences inherit partner + group context  
+- Routing is predictable and hierarchical  
+- Supports future modules like payments, vendors, and itineraries  
 
 ---
 
-## Locale Handling
+## Localization Routing
 
-Locale is determined by:
+Localization is handled at the component level, not the URL level.
 
-- User preference  
-- Partner settings  
-- Browser defaults  
-
-Locale is **not** included in the URL.  
-All text is handled through translation keys.
-
----
-
-## Authentication (Preview)
-
-```
-/login
-/logout
-/signup
-/forgot-password
-```
-
-These will integrate with partner‑level SSO in future releases.
+### Principles
+- No language codes in URLs  
+- All text is translation‑key driven  
+- Language switching is UI‑based  
+- URLs remain clean and stable  
 
 ---
 
-## Error Routes
+## Future Routing Extensions
 
-Standard error boundaries:
+The routing system is designed to support:
 
-```
-/404 — Not found
-/500 — Server error
-/403 — Forbidden
-```
+### Partner Dashboards
+/:partnerId/dashboard  
+/:partnerId/analytics  
+/:partnerId/settings
+
+### Marketplace (Future)
+/marketplace  
+/marketplace/:experienceId  
+/marketplace/partners/:partnerId
+
+### Enterprise Features
+/:partnerId/admin  
+/:partnerId/audit  
+/:partnerId/permissions
 
 ---
 
@@ -115,10 +95,10 @@ Standard error boundaries:
 
 The routing system is:
 
-- Clean  
+- Tenant‑aware  
+- Hierarchical  
 - Predictable  
-- Multi‑tenant  
 - Scalable  
-- Translation‑ready  
+- Ready for enterprise and marketplace expansion  
 
-It supports current features and future expansion into dashboards, marketplaces, and enterprise integrations.  
+It provides a strong architectural foundation for long‑term growth and acquisition readiness.
