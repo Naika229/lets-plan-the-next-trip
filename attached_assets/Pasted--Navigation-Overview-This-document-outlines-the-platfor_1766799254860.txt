@@ -1,0 +1,186 @@
+# Navigation Overview
+
+This document outlines the platform’s navigation structure, routing hierarchy, and UX principles behind partner → group → experience flows.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating clarity, scalability, and multi‑tenant navigation maturity.
+
+---
+
+## Navigation Philosophy
+
+The platform uses a navigation system built around:
+
+- Predictable hierarchy  
+- Tenant‑aware routing  
+- Mobile‑first usability  
+- Translation‑safe labels  
+- Theme‑aware components  
+- Backend‑aligned structure  
+
+Navigation is treated as a core part of the user experience.
+
+---
+
+## High‑Level Navigation Structure
+
+The platform follows a clean, hierarchical pattern:
+
+1. **Partner Level**  
+   - Branding  
+   - Language defaults  
+   - Theme  
+   - Groups list  
+
+2. **Group Level**  
+   - Group details  
+   - Experiences list  
+
+3. **Experience Level**  
+   - Experience details  
+   - Image  
+   - Description  
+   - Category (future)  
+
+This mirrors the future backend data model.
+
+---
+
+## Routing Structure
+
+Routes follow a predictable pattern:
+
+- `/:partnerId`  
+- `/:partnerId/groups`  
+- `/:partnerId/groups/:groupId`  
+- `/:partnerId/groups/:groupId/experiences`  
+- `/:partnerId/groups/:groupId/experiences/:experienceId`  
+
+### Benefits
+- Easy debugging  
+- SEO‑friendly (future)  
+- Backend‑aligned  
+- Multi‑tenant safe  
+
+---
+
+## Navigation Components
+
+### Header
+- Partner branding  
+- Theme‑aware colors  
+- Optional back button  
+- Optional language switcher  
+
+### Tabs (Optional)
+- Group tabs  
+- Experience tabs  
+- Theme‑aware styling  
+
+### Cards
+- Partner cards  
+- Group cards  
+- Experience cards  
+
+### Buttons
+- Clear labels  
+- Translation‑safe  
+- Theme‑aware  
+
+---
+
+## Mobile‑First Navigation
+
+Navigation is optimized for mobile:
+
+- Large tap targets  
+- Sticky headers (future)  
+- Scroll‑friendly layouts  
+- Responsive spacing  
+- Predictable back behavior  
+
+---
+
+## Localization‑Aware Navigation
+
+Navigation labels are:
+
+- Translation‑key‑driven  
+- Language‑switching safe  
+- Partner‑default aware  
+
+No inline text is used.
+
+---
+
+## Error‑Safe Navigation
+
+Navigation gracefully handles:
+
+- Invalid partner  
+- Invalid group  
+- Invalid experience  
+
+Fallbacks include:
+
+- Safe redirects  
+- User‑friendly messages  
+- Theme‑aware error screens  
+
+---
+
+## Future Navigation Enhancements
+
+### Breadcrumbs
+- Partner → Group → Experience  
+- Mobile‑friendly  
+- Theme‑aware  
+
+### Search Navigation
+- Search bar  
+- Category filters  
+- Vendor filters (marketplace)  
+
+### Admin Navigation
+- Partner dashboard  
+- Group management  
+- Experience management  
+
+### Marketplace Navigation
+- Vendor pages  
+- Category pages  
+- Experience catalog  
+
+### Enterprise Navigation
+- Multi‑brand switching  
+- Role‑based menus  
+- Region‑specific navigation  
+
+---
+
+## Why This Navigation System Works
+
+The navigation system is:
+
+- Predictable  
+- Scalable  
+- Multi‑tenant aware  
+- Mobile‑first  
+- Translation‑safe  
+- Theme‑driven  
+- Backend‑aligned  
+- Marketplace‑ready  
+
+It ensures users always know where they are and where they can go next.
+
+---
+
+## Summary
+
+The navigation strategy provides:
+
+- Clear hierarchy  
+- Tenant‑aware routing  
+- Mobile‑first usability  
+- Translation‑safe labels  
+- Enterprise and marketplace expansion paths  
+
+It gives buyers confidence in clarity, usability, and long‑term scalability.
