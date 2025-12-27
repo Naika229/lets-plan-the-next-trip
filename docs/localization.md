@@ -1,98 +1,122 @@
 # Localization Overview
 
-This document explains the platform's localization system, including translation keys, language structure, and expansion strategy.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating global readiness and multi‑language scalability.
+This document outlines the platform's localization system, translation‑first architecture, and future global expansion capabilities.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating international readiness, scalability, and translation safety.
 
 ---
 
-## Purpose of Localization
+## Localization Philosophy
 
-The platform is built with a translation‑first architecture to support:
+The platform is built with a translation‑first mindset:
 
-- Multi‑language partners  
-- International groups and experiences  
-- Global expansion  
-- Enterprise requirements  
-
-All user‑facing text is driven by translation keys, not inline strings.
-
----
-
-## Supported Languages
-
-The platform currently supports:
-
-- English  
-- Spanish  
-
-Additional languages can be added without architectural changes.
-
----
-
-## Localization Structure
-
-### Key Principles
+- No inline text  
 - All text uses translation keys  
-- No inline strings in components  
 - JSON‑based locale files  
-- Centralized language management  
-- Predictable naming conventions  
+- Partner‑level language defaults  
+- Easy expansion into new languages  
 
-### Example Key Structure
-app.header.title  
-groups.list.empty  
-experiences.details.description  
-
-(Shown as plain text to avoid markdown breakage.)
+Localization is treated as a core architectural requirement.
 
 ---
 
-## Adding New Languages
+## Current Localization Features
 
-The system is designed for easy expansion.
+### Translation Keys
+All user‑facing text is stored in structured JSON files.
 
-### Steps
-1. Create a new locale file  
-2. Copy the existing key structure  
-3. Add translations for each key  
-4. Register the language in the config  
-5. UI automatically adapts  
+Benefits:
+- Consistent terminology  
+- Easy to update  
+- Translation‑safe UI  
+- No hard‑coded strings  
 
-No routing or component changes are required.
+### Language Switching
+- Instant language switching  
+- UI re-renders automatically  
+- No page reload required  
 
----
+### Partner‑Level Defaults
+Each partner can define:
+- Default language  
+- Supported languages (future)  
 
-## Language Switching
-
-### Behavior
-- Language switching is UI‑based  
-- URLs remain clean (no /en or /es prefixes)  
-- Components re‑render with the selected locale  
-- User preference can be stored in future versions  
-
----
-
-## Quality Assurance
-
-The localization system supports:
-
-- Key consistency checks  
-- Missing translation detection  
-- Future automated QA tooling  
-
-This ensures accuracy as languages scale.
+### Error Handling
+- Missing keys fall back to English  
+- Missing keys logged for QA  
 
 ---
 
-## Future Localization Features
+## Locale File Structure
+
+Locale files follow a predictable structure:
+
+- partner  
+- group  
+- experience  
+- navigation  
+- buttons  
+- forms  
+- errors  
+- common  
+
+This ensures consistency across languages.
+
+---
+
+## Multi‑Tenant Localization
+
+Localization is tenant‑aware:
+
+- Each partner can have its own language settings  
+- Groups and experiences inherit partner language  
+- No cross‑tenant language conflicts  
+
+This supports global organizations and multi‑region deployments.
+
+---
+
+## Future Localization Enhancements
 
 The architecture supports expansion into:
 
-- Right‑to‑left languages  
-- Region‑specific variants  
-- Partner‑level language defaults  
-- Automatic translation suggestions  
-- Enterprise localization workflows  
+### Additional Languages
+- Spanish  
+- French  
+- Portuguese  
+- German  
+- Arabic  
+- Mandarin  
+- Partner‑specific languages  
+
+### Regional Formatting
+- Dates  
+- Times  
+- Numbers  
+- Currency  
+
+### Enterprise Features
+- Partner‑level translation overrides  
+- Custom terminology dictionaries  
+- Localization analytics  
+
+### Marketplace Localization
+- Vendor‑level translations  
+- Experience‑level translations  
+- Multi‑language search  
+
+---
+
+## Why Localization Matters
+
+Localization improves:
+
+- Global adoption  
+- Partner satisfaction  
+- Accessibility  
+- Inclusivity  
+- Enterprise readiness  
+
+It also reduces long‑term technical debt by enforcing consistent patterns early.
 
 ---
 
@@ -101,10 +125,10 @@ The architecture supports expansion into:
 The localization system is:
 
 - Translation‑first  
-- Multi‑language  
+- Multi‑tenant aware  
 - Scalable  
+- Global‑ready  
+- Enterprise‑aligned  
 - Easy to extend  
-- Enterprise‑friendly  
-- Designed for global expansion  
 
-It provides a strong foundation for buyers evaluating international readiness.
+It provides a strong foundation for buyers evaluating international readiness and long‑term scalability.
