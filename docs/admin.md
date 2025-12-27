@@ -1,7 +1,7 @@
 # Admin Overview
 
 This document outlines the platform's admin philosophy, future admin architecture, and how partner, group, experience, vendor, and category management will integrate into the existing system.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating operational readiness, governance, and enterprise scalability.
+It is designed for buyers, engineers, and due‑diligence teams evaluating governance, operational control, and enterprise‑grade maturity.
 
 ---
 
@@ -9,38 +9,38 @@ It is designed for buyers, engineers, and due‑diligence teams evaluating opera
 
 The admin layer is built around five principles:
 
-1. **Control** — partners and vendors can manage their own data  
-2. **Governance** — role‑based access and permissions  
-3. **Scalability** — unlimited partners, vendors, and admins  
-4. **Security** — authentication, authorization, audit logs  
-5. **Extensibility** — marketplace and enterprise features plug in cleanly  
+1. **Governance** — partners, vendors, and content must be managed safely  
+2. **Permissions** — role‑based access ensures the right people control the right data  
+3. **Auditability** — changes must be trackable and transparent  
+4. **Scalability** — admin tools grow with marketplace and enterprise features  
+5. **Separation of Concerns** — admin logic never pollutes the public UI  
 
-Admin tools transform the platform into a fully operational SaaS product.
+Admin features transform the platform into a fully operational SaaS product.
 
 ---
 
 # Admin Entities (Future)
 
-The admin system introduces:
+The admin layer introduces several new entities:
 
 ## AdminUser
-- `id`  
-- `email`  
-- `role`  
-- `permissions`  
-- `partnerId` (optional)  
+- `id`
+- `email`
+- `role`
+- `permissions`
+- `partnerId` (optional)
 
-## Role (RBAC)
-- `id`  
-- `name`  
-- `permissions`  
+## Role
+- `id`
+- `name`
+- `permissions`
 
 ## Permission
-- `id`  
-- `name`  
-- `description`  
+- `id`
+- `name`
+- `description`
 
-These enable enterprise‑grade governance.
+These entities support granular access control.
 
 ---
 
@@ -50,76 +50,76 @@ Admins will be able to manage:
 
 ## Partner Management
 - Branding  
-- Theme settings  
 - Language defaults  
+- Theme tokens  
 - Partner metadata  
 
 ## Group Management
-- Create groups  
-- Edit group metadata  
+- Create/edit/delete groups  
 - Upload group images  
-- Reorder groups  
-- Set visibility  
+- Manage group descriptions  
 
 ## Experience Management
-- Create experiences  
-- Edit descriptions  
-- Upload images  
-- Assign categories  
-- Link vendors  
-- Set pricing  
+- Create/edit/delete experiences  
+- Upload experience images  
+- Manage experience metadata  
 
-## Marketplace Management
-- Approve vendors  
-- Manage categories  
-- Feature listings  
-- Edit vendor profiles  
+## Marketplace Management (Future)
+- Vendors  
+- Categories  
+- Listings  
+- Approvals  
+- Visibility rules  
 
 ## User & Role Management
-- Invite admins  
+- Invite admin users  
 - Assign roles  
-- Manage permissions  
-- Remove access  
+- Assign permissions  
+- Revoke access  
 
 ---
 
-# Admin Pages (Future)
+# Admin Routes (Future)
 
 ## Admin Dashboard
-Provides:
-
-- Overview metrics  
-- Quick actions  
-- Partner‑level insights  
+`/admin`
 
 ## Partner Admin
-Manage:
-
-- Branding  
-- Theme  
-- Language  
-- Groups  
-
-## Group Admin
-Manage:
-
-- Group metadata  
-- Group image  
-- Experience ordering  
-
-## Experience Admin
-Manage:
-
-- Experience details  
-- Images  
-- Vendor/category linking  
+`/admin/partners/:partnerId`
 
 ## Vendor Admin
-Manage:
+`/admin/vendors/:vendorId`
 
-- Vendor profile  
-- Listings  
-- Categories  
+These routes integrate cleanly with the existing architecture.
+
+---
+
+# Admin Components (Future)
+
+## Form Components
+- Text fields  
+- Text areas  
+- Image uploaders  
+- Dropdowns  
+- Toggles  
+
+## Table Components
+- Paginated tables  
+- Sortable columns  
+- Searchable lists  
+
+## Admin Cards
+- Partner cards  
+- Group cards  
+- Experience cards  
+- Vendor cards  
+
+## Permission Controls
+- Role selectors  
+- Permission checklists  
+- Access indicators  
+
+All components are theme‑safe and translation‑safe.
 
 ---
 
@@ -130,61 +130,77 @@ New contexts will be added:
 - AdminContext  
 - RoleContext  
 - PermissionContext  
+- AuditContext  
 
-These integrate cleanly with existing contexts.
-
----
-
-# Admin Authentication (Future)
-
-The admin system will support:
-
-- JWT authentication  
-- Role‑based access  
-- Permission‑based UI  
-- Secure session handling  
+Each context manages its own domain.
 
 ---
 
-# Admin Error Handling
+# Admin Workflows (Future)
 
-Admin tools will include:
+## Content Creation
+- Create partner/group/experience/vendor/category  
+- Upload images  
+- Save metadata  
 
-- Validation errors  
-- Save failures  
-- Upload errors  
-- Permission errors  
-- Conflict errors  
+## Content Approval
+- Approve vendors  
+- Approve listings  
+- Approve updates  
 
-All with friendly, theme‑safe messages.
+## Content Visibility
+- Publish/unpublish  
+- Feature/unfeature  
+- Region‑specific visibility (enterprise)  
 
----
-
-# Admin Analytics (Future)
-
-Admins will be able to view:
-
-- Partner performance  
-- Group engagement  
-- Experience views  
-- Vendor metrics  
-- Category performance  
-
-Analytics increase operational insight and platform value.
+## Audit Logging
+- Track changes  
+- Track user actions  
+- Track permission updates  
 
 ---
 
-# Why Admin Tools Matter
+# Admin Permissions (RBAC)
+
+Roles define access:
+
+### Example Roles
+- **Super Admin** — full access  
+- **Partner Admin** — manages one partner  
+- **Content Manager** — manages groups/experiences  
+- **Marketplace Manager** — manages vendors/categories/listings  
+- **Viewer** — read‑only access  
+
+Permissions are granular and extensible.
+
+---
+
+# Admin + Enterprise Integration
+
+Enterprise features extend admin capabilities:
+
+- Brand management  
+- Region management  
+- Compliance text  
+- Permission inheritance  
+- Enterprise‑level audit logs  
+
+This supports large organizations with complex structures.
+
+---
+
+# Why Admin Matters
 
 Admin tools enable:
 
-- Partner autonomy  
-- Vendor onboarding  
-- Marketplace governance  
-- Enterprise compliance  
-- Operational scalability  
+- Operational control  
+- Governance  
+- Content quality  
+- Marketplace integrity  
+- Enterprise adoption  
+- Multi‑tenant management  
 
-They transform the platform into a true SaaS product.
+They also dramatically increase platform defensibility and valuation.
 
 ---
 
@@ -194,12 +210,13 @@ The admin system is:
 
 - Predictable  
 - Scalable  
-- Secure  
 - Multi‑tenant aware  
+- Theme‑safe  
+- Translation‑safe  
 - Marketplace‑ready  
 - Enterprise‑aligned  
 
-It ensures the platform can support real‑world operations at scale.
+It ensures the platform can evolve into a fully operational SaaS ecosystem.
 
 ---
 
@@ -207,9 +224,9 @@ It ensures the platform can support real‑world operations at scale.
 
 The admin strategy provides:
 
-- Partner, group, experience, vendor, and category management  
-- Role‑based access and permissions  
-- Marketplace and enterprise governance  
-- Backend‑ready architecture  
+- Role‑based access control  
+- Partner/group/experience management  
+- Marketplace and enterprise admin paths  
+- Governance and auditability  
 
-It gives buyers confidence in operational readiness and long‑term scalability.
+It gives buyers confidence in operational maturity and long‑term scalability.
