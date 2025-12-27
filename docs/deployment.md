@@ -1,48 +1,49 @@
 # Deployment Overview
 
-This document outlines the platform's deployment philosophy, current deployment approach, and future enhancements for backend, marketplace, and enterprise‑grade environments.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating portability, reliability, and long‑term operational readiness.
+This document outlines the platform's deployment philosophy, current deployment approach, and future enhancements for backend, marketplace, admin, and enterprise environments.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating operational readiness, hosting flexibility, and long‑term scalability.
 
 ---
 
 # Deployment Philosophy
 
-The deployment strategy is built around four principles:
+The deployment strategy is built around five principles:
 
 1. **Simplicity** — easy to deploy, easy to maintain  
-2. **Portability** — deployable on any static host or CDN  
-3. **Scalability** — ready for backend and global expansion  
-4. **Predictability** — consistent builds across environments  
+2. **Portability** — deployable on any modern hosting provider  
+3. **Scalability** — ready for CDN, caching, and backend expansion  
+4. **Security** — safe defaults, no exposed secrets  
+5. **Future‑Proofing** — backend‑ready, multi‑tenant‑ready, global‑ready  
 
-Deployment is treated as a core engineering requirement.
+Deployment is treated as a core operational requirement.
 
 ---
 
 # Current Deployment Model
 
-The platform is a **static React application**, which means:
+The platform is currently a **static frontend application**, which means:
 
-- No backend required  
-- No server dependencies  
+- No server required  
+- No backend dependencies  
 - No database required  
-- Fully client‑side rendering (CSR)  
-- Deployable anywhere static files can be hosted  
+- Fully CDN‑cacheable  
+- Extremely fast global performance  
 
-This makes the platform extremely portable.
+This makes deployment simple and reliable.
 
 ---
 
-# Supported Deployment Targets
+# Supported Hosting Environments
 
 The platform can be deployed to:
 
-- Netlify  
 - Vercel  
+- Netlify  
 - GitHub Pages  
 - Cloudflare Pages  
 - AWS S3 + CloudFront  
 - Azure Static Web Apps  
-- Google Cloud Storage  
+- Google Firebase Hosting  
 
 Any static hosting provider works.
 
@@ -52,92 +53,112 @@ Any static hosting provider works.
 
 The build process includes:
 
-- Production bundling  
+- Bundling  
 - Minification  
 - Tree‑shaking  
 - Asset optimization  
-- Environment‑safe output  
+- Static route generation  
 
-The result is a lightweight, fast, production‑ready build.
+The output is a lightweight, production‑ready bundle.
 
 ---
 
-# Environment Configuration
+# Environment Configuration (Future)
 
-Current environment variables (future‑ready):
+When backend APIs are introduced, the platform will support:
 
-- `REACT_APP_API_URL` (future backend)  
-- `REACT_APP_ENVIRONMENT` (dev/staging/prod)  
-- `REACT_APP_FEATURE_FLAGS` (future)  
+- Environment variables  
+- API base URLs  
+- Authentication configuration  
+- Marketplace configuration  
+- Admin configuration  
+- Enterprise configuration  
 
-These variables allow the platform to scale into backend and enterprise environments.
+Environment variables will be injected at build time.
+
+---
+
+# CDN Optimization
+
+Static deployments benefit from:
+
+- Global edge caching  
+- Instant cache invalidation  
+- Optimized asset delivery  
+- Zero‑latency routing  
+
+This ensures fast performance worldwide.
 
 ---
 
 # Deployment Steps (Generic)
 
-1. Run production build  
-2. Upload build output to hosting provider  
-3. Configure routing fallback (`index.html`)  
-4. Configure asset caching  
-5. Configure environment variables (future)  
+1. Build the project  
+2. Upload the build output to a static host  
+3. Configure routing rules (if needed)  
+4. Configure CDN caching  
+5. Test partner/group/experience routes  
+6. Publish  
 
-This process is identical across providers.
+Deployment takes minutes.
 
 ---
 
 # Routing Configuration
 
-Because the platform uses client‑side routing:
+Because the platform uses client‑side routing, hosts must support:
 
-- All routes must fallback to `index.html`  
-- No server‑side routing is required  
-- No rewrites are needed beyond a single fallback rule  
+- SPA fallback  
+- Redirect all routes to `index.html`  
 
-This ensures predictable navigation.
+Examples:
 
----
+### Vercel
+Automatic SPA fallback.
 
-# Caching Strategy
+### Netlify
+Add a `_redirects` file with `/* /index.html 200`.
 
-Static assets can be cached aggressively:
-
-- Long‑term caching for JS/CSS  
-- Immutable asset caching  
-- CDN‑level caching  
-
-This improves global performance.
+### Cloudflare Pages
+Automatic SPA fallback.
 
 ---
 
 # Future Deployment Enhancements
 
-## Backend Deployment (Future)
-- API hosting  
-- Authentication services  
-- Database hosting  
-- Serverless functions  
+## Backend Deployment
+- API gateway  
+- Authentication service  
+- Database cluster  
+- Load balancing  
+- Autoscaling  
 
 ## Marketplace Deployment
-- Vendor asset hosting  
-- Category metadata hosting  
+- Vendor asset storage  
 - Search indexing  
+- Category caching  
+
+## Admin Deployment
+- Secure admin subdomain  
+- Role‑based access enforcement  
+- Audit logging  
 
 ## Enterprise Deployment
-- Region‑specific builds  
-- Brand‑specific builds  
-- Compliance‑safe deployments  
+- Brand‑specific domains  
+- Region‑specific deployments  
+- Compliance‑aware hosting  
 
-## CI/CD Pipeline
-- Automated builds  
-- Automated tests  
-- Automated deployments  
-- Environment‑specific workflows  
+---
 
-## Edge Deployment (Future)
-- Region‑aware routing  
-- Faster global delivery  
-- Edge‑cached assets  
+# Deployment + Multi‑Tenant Strategy
+
+Partners can be deployed:
+
+- On a single shared domain  
+- On partner‑specific subdomains  
+- On brand‑specific domains (enterprise)  
+
+This supports flexible hosting models.
 
 ---
 
@@ -145,13 +166,13 @@ This improves global performance.
 
 Strong deployment practices improve:
 
+- Performance  
 - Reliability  
+- Global reach  
 - Partner trust  
-- Marketplace performance  
 - Enterprise adoption  
-- Global scalability  
 
-It also reduces operational overhead.
+They also reduce operational overhead.
 
 ---
 
@@ -160,13 +181,13 @@ It also reduces operational overhead.
 The deployment system is:
 
 - Predictable  
-- Portable  
-- Lightweight  
+- Scalable  
 - Multi‑tenant aware  
 - Marketplace‑ready  
-- Enterprise‑aligned  
+- Admin‑aligned  
+- Enterprise‑compatible  
 
-It ensures the platform can scale into any environment without structural rewrites.
+It ensures the platform can grow into a global SaaS ecosystem without deployment friction.
 
 ---
 
@@ -174,9 +195,10 @@ It ensures the platform can scale into any environment without structural rewrit
 
 The deployment strategy provides:
 
-- Static hosting readiness  
-- Predictable build process  
-- Backend and enterprise expansion paths  
-- Global‑ready deployment architecture  
+- Simple static hosting  
+- CDN‑optimized performance  
+- Backend‑ready deployment paths  
+- Marketplace and admin deployment extensions  
+- Enterprise‑grade scalability  
 
-It gives buyers confidence in operational maturity and long‑term scalability.
+It gives buyers confidence in operational readiness and long‑term maintainability.
