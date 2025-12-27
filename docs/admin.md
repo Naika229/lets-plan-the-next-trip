@@ -1,176 +1,190 @@
 # Admin Overview
 
-This document outlines the platform's admin philosophy, current architectural readiness, and future backend‑aligned admin capabilities.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating operational control, governance, and enterprise‑grade scalability.
+This document outlines the platform's admin philosophy, future admin architecture, and how partner, group, experience, vendor, and category management will integrate into the existing system.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating operational readiness, governance, and enterprise scalability.
 
 ---
 
 # Admin Philosophy
 
-The admin system is built around three principles:
+The admin layer is built around five principles:
 
-1. **Partner Control**  
-2. **Vendor Management**  
-3. **Enterprise Governance**
+1. **Control** — partners and vendors can manage their own data  
+2. **Governance** — role‑based access and permissions  
+3. **Scalability** — unlimited partners, vendors, and admins  
+4. **Security** — authentication, authorization, audit logs  
+5. **Extensibility** — marketplace and enterprise features plug in cleanly  
 
-Admin tools are treated as a core part of the platform's long‑term evolution.
+Admin tools transform the platform into a fully operational SaaS product.
 
 ---
 
-# Current Admin Foundations
+# Admin Entities (Future)
 
-Even without a backend, the platform is architecturally prepared for:
+The admin system introduces:
 
-- Partner settings  
-- Group management  
-- Experience management  
-- Theme editing  
+## AdminUser
+- `id`  
+- `email`  
+- `role`  
+- `permissions`  
+- `partnerId` (optional)  
+
+## Role (RBAC)
+- `id`  
+- `name`  
+- `permissions`  
+
+## Permission
+- `id`  
+- `name`  
+- `description`  
+
+These enable enterprise‑grade governance.
+
+---
+
+# Admin Responsibilities
+
+Admins will be able to manage:
+
+## Partner Management
+- Branding  
+- Theme settings  
 - Language defaults  
-
-These capabilities will be activated once backend APIs are introduced.
-
----
-
-# Future Admin Features
-
-## Partner Dashboard
-Partners will be able to:
-
-- Edit branding  
-- Manage groups  
-- Manage experiences  
-- Set default language  
-- Configure theme tokens  
-- Upload logos  
-
-This enables full white‑label control.
-
----
+- Partner metadata  
 
 ## Group Management
-Admins will be able to:
-
 - Create groups  
 - Edit group metadata  
 - Upload group images  
-- Set visibility  
 - Reorder groups  
-
----
+- Set visibility  
 
 ## Experience Management
-Admins will be able to:
-
 - Create experiences  
 - Edit descriptions  
 - Upload images  
 - Assign categories  
-- Link vendors (marketplace)  
-- Set pricing (future)  
+- Link vendors  
+- Set pricing  
+
+## Marketplace Management
+- Approve vendors  
+- Manage categories  
+- Feature listings  
+- Edit vendor profiles  
+
+## User & Role Management
+- Invite admins  
+- Assign roles  
+- Manage permissions  
+- Remove access  
 
 ---
 
-# Marketplace Admin Tools (Future)
+# Admin Pages (Future)
 
-## Vendor Dashboard
-Vendors will be able to:
+## Admin Dashboard
+Provides:
 
-- Manage their experiences  
-- Upload images  
-- Edit descriptions  
-- View analytics  
-- Track performance  
+- Overview metrics  
+- Quick actions  
+- Partner‑level insights  
 
-## Category Management
-Admins will be able to:
+## Partner Admin
+Manage:
 
-- Create categories  
-- Assign icons  
-- Assign colors  
-- Reorder categories  
+- Branding  
+- Theme  
+- Language  
+- Groups  
 
-## Moderation Tools
-Platform admins will be able to:
+## Group Admin
+Manage:
 
-- Approve vendor submissions  
-- Review content  
-- Flag inappropriate listings  
-- Remove or suspend vendors  
+- Group metadata  
+- Group image  
+- Experience ordering  
 
----
+## Experience Admin
+Manage:
 
-# Enterprise Admin Tools (Future)
+- Experience details  
+- Images  
+- Vendor/category linking  
 
-## Multi‑Brand Management
-Enterprise partners will be able to:
+## Vendor Admin
+Manage:
 
-- Manage multiple brands  
-- Assign themes per brand  
-- Assign regions per brand  
-
-## Role‑Based Access Control (RBAC)
-Admins will be able to:
-
-- Create roles  
-- Assign permissions  
-- Manage users  
-- Control access to features  
-
-## Region‑Specific Settings
-Enterprises will be able to:
-
-- Set region defaults  
-- Configure languages  
-- Apply compliance rules  
+- Vendor profile  
+- Listings  
+- Categories  
 
 ---
 
-# Admin Security (Future)
+# Admin Contexts (Future)
 
-Admin tools will support:
+New contexts will be added:
 
-- Authentication  
-- Multi‑factor authentication  
-- SSO integration  
-- Audit logs  
-- IP allowlists  
-- Activity tracking  
+- AdminContext  
+- RoleContext  
+- PermissionContext  
 
-These features align with enterprise expectations.
+These integrate cleanly with existing contexts.
 
 ---
 
-# Admin UI (Future)
+# Admin Authentication (Future)
 
-The admin interface will include:
+The admin system will support:
 
-- Dashboard overview  
-- Partner settings  
-- Group management  
-- Experience management  
-- Vendor tools  
-- Category tools  
-- Analytics (future)  
+- JWT authentication  
+- Role‑based access  
+- Permission‑based UI  
+- Secure session handling  
 
-All admin UI will be:
+---
 
-- Theme‑aware  
-- Translation‑safe  
-- Mobile‑friendly  
+# Admin Error Handling
+
+Admin tools will include:
+
+- Validation errors  
+- Save failures  
+- Upload errors  
+- Permission errors  
+- Conflict errors  
+
+All with friendly, theme‑safe messages.
+
+---
+
+# Admin Analytics (Future)
+
+Admins will be able to view:
+
+- Partner performance  
+- Group engagement  
+- Experience views  
+- Vendor metrics  
+- Category performance  
+
+Analytics increase operational insight and platform value.
 
 ---
 
 # Why Admin Tools Matter
 
-Admin tools improve:
+Admin tools enable:
 
 - Partner autonomy  
 - Vendor onboarding  
-- Marketplace quality  
-- Enterprise governance  
+- Marketplace governance  
+- Enterprise compliance  
 - Operational scalability  
 
-They also reduce support overhead.
+They transform the platform into a true SaaS product.
 
 ---
 
@@ -180,14 +194,12 @@ The admin system is:
 
 - Predictable  
 - Scalable  
+- Secure  
 - Multi‑tenant aware  
-- Theme‑driven  
-- Translation‑safe  
-- Backend‑ready  
-- Marketplace‑aligned  
-- Enterprise‑compatible  
+- Marketplace‑ready  
+- Enterprise‑aligned  
 
-It ensures the platform can support partners, vendors, and enterprises at scale.
+It ensures the platform can support real‑world operations at scale.
 
 ---
 
@@ -195,10 +207,9 @@ It ensures the platform can support partners, vendors, and enterprises at scale.
 
 The admin strategy provides:
 
-- Partner dashboards  
-- Group and experience management  
-- Vendor and category tools  
-- Enterprise governance  
+- Partner, group, experience, vendor, and category management  
+- Role‑based access and permissions  
+- Marketplace and enterprise governance  
 - Backend‑ready architecture  
 
-It gives buyers confidence in operational control and long‑term scalability.
+It gives buyers confidence in operational readiness and long‑term scalability.

@@ -1,0 +1,135 @@
+# Enterprise Overview
+
+This document outlines the platform’s enterprise philosophy, future enterprise architecture, and how multi‑brand, multi‑region, compliance, and governance layers integrate into the existing system.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating enterprise scalability, governance, and long‑term operational maturity.
+
+---
+
+# Enterprise Philosophy
+
+The enterprise layer is built around five principles:
+
+1. **Multi‑Brand** — enterprises may operate multiple brands under one umbrella  
+2. **Multi‑Region** — region‑specific languages, themes, and compliance  
+3. **Governance** — role‑based access, permissions, audit logs  
+4. **Compliance** — region‑safe content, legal text, and data handling  
+5. **Scalability** — unlimited brands, regions, and enterprise admins  
+
+Enterprise features transform the platform into a global‑ready SaaS ecosystem.
+
+---
+
+# Enterprise Entities (Future)
+
+The enterprise system introduces:
+
+## Brand
+- `id`  
+- `name`  
+- `logoLight`  
+- `logoDark`  
+- `theme`  
+- `defaultLanguage`  
+
+## Region
+- `id`  
+- `name`  
+- `language`  
+- `timezone`  
+- `complianceText`  
+
+## EnterpriseAdmin
+- `id`  
+- `email`  
+- `role`  
+- `permissions`  
+
+These entities extend the Partner → Group → Experience hierarchy without breaking it.
+
+---
+
+# Multi‑Brand Architecture
+
+Enterprises can define multiple brands under one partner:
+
+- Brand‑specific themes  
+- Brand‑specific logos  
+- Brand‑specific languages  
+- Brand‑specific metadata  
+- Brand‑specific experiences (optional)  
+
+This enables large organizations to manage multiple identities.
+
+---
+
+# Multi‑Region Architecture
+
+Regions allow enterprises to define:
+
+- Region‑specific languages  
+- Region‑specific compliance text  
+- Region‑specific metadata  
+- Region‑specific visibility rules  
+
+This supports global deployments.
+
+---
+
+# Enterprise Governance
+
+Enterprise governance includes:
+
+## Role‑Based Access (RBAC)
+- Admin roles  
+- Editor roles  
+- Viewer roles  
+- Custom roles  
+
+## Permission System
+- Fine‑grained permissions  
+- Feature‑level access  
+- Region‑level access  
+- Brand‑level access  
+
+## Audit Logs
+- Login events  
+- Data changes  
+- Permission changes  
+- Brand/region updates  
+
+This ensures enterprise‑grade control.
+
+---
+
+# Enterprise Admin Tools (Future)
+
+Enterprise admins will be able to manage:
+
+## Brand Management
+- Create brands  
+- Edit brand themes  
+- Upload logos  
+- Set brand languages  
+
+## Region Management
+- Create regions  
+- Set region languages  
+- Set compliance text  
+- Manage visibility rules  
+
+## User & Role Management
+- Invite enterprise admins  
+- Assign roles  
+- Manage permissions  
+- Remove access  
+
+## Compliance Management
+- Region‑specific legal text  
+- Brand‑specific disclaimers  
+- Content visibility rules  
+
+---
+
+# Enterprise Routing (Future)
+
+## Brand Routes
