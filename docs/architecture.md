@@ -1,19 +1,20 @@
 # Architecture Overview
 
-This document outlines the platform's architectural philosophy, current frontend architecture, and future backend‑aligned evolution.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating scalability, maintainability, and long‑term platform maturity.
+This document outlines the platform's architectural philosophy, current frontend architecture, and future backend, marketplace, and enterprise extensions.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating scalability, maintainability, and long‑term technical maturity.
 
 ---
 
 # Architectural Philosophy
 
-The platform is built on five core principles:
+The architecture is built around six principles:
 
-1. **Simplicity** — predictable, readable, maintainable  
-2. **Scalability** — multi‑tenant, multi‑brand, multi‑marketplace  
-3. **Separation of Concerns** — clean boundaries between domains  
-4. **Extensibility** — future backend, marketplace, and enterprise layers  
-5. **Performance** — lightweight, mobile‑first, CDN‑friendly  
+1. **Simplicity** — easy to understand, easy to extend  
+2. **Hierarchy** — Partner → Group → Experience  
+3. **Isolation** — each domain manages its own data and UI  
+4. **Scalability** — marketplace, admin, and enterprise layers plug in cleanly  
+5. **Predictability** — consistent patterns across the entire codebase  
+6. **Future‑Proofing** — backend‑ready, multi‑tenant‑ready, global‑ready  
 
 Architecture is treated as a strategic asset.
 
@@ -21,174 +22,185 @@ Architecture is treated as a strategic asset.
 
 # High‑Level Architecture
 
-The platform is composed of five major layers:
+The platform is composed of seven major layers:
 
 1. **Routing Layer**  
 2. **State Layer (Contexts)**  
-3. **Theming Layer**  
-4. **Localization Layer**  
-5. **UI Component Layer**
+3. **Branding Layer (Theme)**  
+4. **Localization Layer (i18n)**  
+5. **Component Layer (UI System)**  
+6. **Data Layer (Static JSON → Future API)**  
+7. **Marketplace/Admin/Enterprise Extensions (Future)**  
 
-Each layer is isolated, predictable, and easy to extend.
+Each layer is isolated and predictable.
 
 ---
 
-# Routing Layer
+# 1. Routing Layer
 
-The routing structure mirrors the data model:
+The routing system defines the core hierarchy:
 
 - `/:partnerId`  
 - `/:partnerId/groups/:groupId`  
 - `/:partnerId/groups/:groupId/experiences/:experienceId`  
 
-This provides:
+Future routes plug in cleanly:
 
-- Clean hierarchy  
-- Predictable navigation  
-- Multi‑tenant isolation  
-- SEO‑friendly structure (future SSR)  
+- Marketplace  
+- Admin  
+- Enterprise  
+- Authentication  
 
----
-
-# State Layer (Contexts)
-
-The platform uses context providers for:
-
-- Partner  
-- Group  
-- Experience  
-- Theme  
-- Localization  
-
-Each context:
-
-- Loads domain‑specific data  
-- Provides derived values  
-- Avoids prop‑drilling  
-- Supports future backend APIs  
+Routing drives data loading and context initialization.
 
 ---
 
-# Theming Layer
+# 2. State Layer (Contexts)
 
-The theme system provides:
+The platform uses domain‑specific React Contexts:
 
-- Partner‑specific branding  
-- Logo variants  
-- Color tokens  
-- Theme‑aware components  
+- PartnerContext  
+- GroupContext  
+- ExperienceContext  
+- ThemeContext  
+- LocalizationContext  
 
-This enables white‑label deployments across industries.
+Each context is responsible for its own domain and nothing else.
+
+This ensures:
+
+- Clean separation of concerns  
+- Predictable data flow  
+- Easy backend integration  
 
 ---
 
-# Localization Layer
+# 3. Branding Layer (Theme)
 
-The localization system provides:
+Branding is driven by partner‑specific theme tokens:
+
+- Colors  
+- Logos  
+- Typography (future)  
+- Component tokens (future)  
+
+The ThemeContext applies branding globally.
+
+---
+
+# 4. Localization Layer (i18n)
+
+Localization is key‑driven and translation‑safe:
 
 - Translation keys  
-- Language switching  
+- Language dictionaries  
 - Partner‑default languages  
-- Future multi‑language SEO  
+- Language switching  
 
-This supports global expansion.
+The LocalizationContext provides translation functions.
 
 ---
 
-# UI Component Layer
+# 5. Component Layer (UI System)
 
 Components are:
 
-- Stateless where possible  
-- Theme‑aware  
+- Reusable  
+- Theme‑safe  
 - Translation‑safe  
 - Mobile‑first  
 - Marketplace‑ready  
+- Enterprise‑aligned  
 
-This ensures consistency and maintainability.
+The component system includes:
 
----
-
-# Data Flow
-
-### 1. Routing determines the partner, group, and experience  
-### 2. Contexts load the relevant data  
-### 3. Theme and localization apply partner identity  
-### 4. Components render predictable UI  
-
-This creates a clean, deterministic flow.
+- Layout components  
+- Navigation components  
+- Display components  
+- Card components  
+- Utility components  
 
 ---
 
-# Multi‑Tenant Architecture
+# 6. Data Layer
 
-The platform supports:
+## Current
+- Static JSON files  
+- Loaded through contexts  
+- Predictable, deterministic behavior  
 
-- Unlimited partners  
-- Unique themes per partner  
-- Unique languages per partner  
-- Unique groups and experiences per partner  
-
-This is the foundation for enterprise and marketplace expansion.
-
----
-
-# Marketplace Architecture (Future)
-
-The architecture is prepared for:
-
-- Vendor entities  
-- Category entities  
-- Marketplace experience extensions  
-- Search and filters  
-- Vendor dashboards  
-- Monetization layers  
-
-These features plug into the existing structure without rewrites.
-
----
-
-# Backend Architecture (Future)
-
-The platform is backend‑ready for:
-
-- Authentication  
-- Role‑based access  
+## Future
 - API‑driven data  
-- Partner settings  
-- Vendor onboarding  
-- Marketplace search  
-- Analytics  
+- Authentication  
+- CRUD operations  
+- Marketplace listings  
+- Admin tools  
+- Enterprise metadata  
 
-Backend integration will follow the same domain boundaries as the frontend.
+The data layer is designed to evolve without breaking the architecture.
 
 ---
 
-# Enterprise Architecture (Future)
+# 7. Marketplace, Admin, and Enterprise Extensions
 
-Enterprise‑grade features include:
+These layers plug into the existing architecture without rewrites.
 
-- Multi‑brand partners  
-- Region‑specific settings  
-- SSO integration  
-- SCIM provisioning  
+## Marketplace
+- Vendors  
+- Categories  
+- Search  
+- Listings  
+- Monetization  
+
+## Admin
+- Partner management  
+- Group management  
+- Experience management  
+- Vendor/category management  
+- Role‑based access  
+
+## Enterprise
+- Multi‑brand  
+- Multi‑region  
+- Compliance  
+- Governance  
 - Audit logs  
-- Compliance alignment  
 
-The architecture is designed to support these without structural changes.
+Each extension adds new contexts, routes, and components — but the core architecture remains unchanged.
 
 ---
 
-# Deployment Architecture
+# Architectural Diagram (Conceptual)
 
-The platform is:
+```
+┌─────────────────────────────────────────────────────────────┐
+│                      Routing Layer                          │
+│   /:partnerId → /groups/:groupId → /experiences/:experienceId│
+└─────────────────────────────────────────────────────────────┘
+                              │
+┌─────────────────────────────────────────────────────────────┐
+│                      State Layer                            │
+│  PartnerContext │ GroupContext │ ExperienceContext          │
+│  ThemeContext   │ LocalizationContext                       │
+└─────────────────────────────────────────────────────────────┘
+                              │
+┌─────────────────────────────────────────────────────────────┐
+│                   Component Layer                           │
+│  Layout │ Navigation │ Display │ Cards │ Utilities          │
+└─────────────────────────────────────────────────────────────┘
+                              │
+┌─────────────────────────────────────────────────────────────┐
+│                     Data Layer                              │
+│  Static JSON (current) → API (future)                       │
+└─────────────────────────────────────────────────────────────┘
+                              │
+┌─────────────────────────────────────────────────────────────┐
+│                  Extensions (Future)                        │
+│  Marketplace │ Admin │ Enterprise                           │
+└─────────────────────────────────────────────────────────────┘
+```
 
-- Static  
-- CDN‑friendly  
-- Portable  
-- Zero‑config  
-
-Future backend services will integrate via API gateways.
+This layered approach ensures clarity and scalability.
 
 ---
 
@@ -199,13 +211,14 @@ The architecture is:
 - Predictable  
 - Scalable  
 - Multi‑tenant aware  
-- Theme‑driven  
+- Theme‑safe  
 - Translation‑safe  
-- Mobile‑first  
-- Marketplace‑aligned  
+- Marketplace‑ready  
+- Admin‑aligned  
 - Enterprise‑compatible  
+- Backend‑ready  
 
-It ensures the platform can grow without rewrites.
+It ensures the platform can grow into a global, multi‑sided SaaS ecosystem without structural rewrites.
 
 ---
 
@@ -213,10 +226,10 @@ It ensures the platform can grow without rewrites.
 
 The architecture provides:
 
-- Clean routing  
-- Context‑driven state  
-- Theme and localization layers  
-- Marketplace and enterprise expansion paths  
-- Backend‑ready structure  
+- Clean, layered structure  
+- Predictable data flow  
+- Theme + localization integration  
+- Marketplace, admin, and enterprise expansion paths  
+- Backend‑ready foundations  
 
-It gives buyers confidence in long‑term scalability and technical maturity.
+It gives buyers confidence in long‑term scalability, maintainability, and technical maturity.
