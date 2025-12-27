@@ -1,150 +1,212 @@
 # State Management Overview
 
-This document outlines the platform's state management philosophy, current patterns, and future backend‑ready enhancements.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating predictability, maintainability, and long‑term scalability.
+This document outlines the platform's state management philosophy, current context‑driven architecture, and future backend‑aligned evolution.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating predictability, scalability, and long‑term maintainability.
 
 ---
 
-## State Management Philosophy
+# State Management Philosophy
 
-The platform uses a lightweight, predictable state architecture:
+The platform uses a clean, predictable state management approach:
 
+- Context‑driven  
 - Minimal global state  
-- Context‑based tenant awareness  
-- Derived state instead of duplication  
-- UI‑only state kept local  
-- Translation‑safe and theme‑aware  
-- Backend‑ready structure  
+- Derived values instead of duplication  
+- Tenant‑aware  
+- Theme‑aware  
+- Translation‑safe  
+- Backend‑ready  
 
-The goal is to keep state simple, maintainable, and scalable.
-
----
-
-## Types of State
-
-### 1. Local State
-Used for UI‑only interactions:
-
-- Form inputs  
-- Modal visibility  
-- Tab selection  
-- Temporary UI flags  
-
-Local state ensures components remain isolated and predictable.
+State is treated as a strategic architectural layer.
 
 ---
 
-### 2. Context State
-Used for tenant‑aware, app‑wide data:
+# Core State Providers
 
-- PartnerContext  
-- GroupContext  
-- ExperienceContext  
-- LocalizationContext  
-- ThemeContext  
+The platform uses multiple context providers, each responsible for a specific domain:
 
-Context ensures consistent behavior across pages and components.
+1. **PartnerContext**  
+2. **GroupContext**  
+3. **ExperienceContext**  
+4. **ThemeContext**  
+5. **LocalizationContext**
+
+Each provider is isolated, predictable, and easy to mock for testing.
 
 ---
 
-### 3. Derived State
-Used to compute values instead of storing duplicates:
+## PartnerContext
 
-Examples:
-- Filtered lists  
-- Computed labels  
+Responsible for:
+
+- Partner data  
+- Partner theme  
+- Partner default language  
+- Partner‑level derived values  
+
+### Provides
+- `partner`  
+- `theme`  
+- `defaultLanguage`  
+
+---
+
+## GroupContext
+
+Responsible for:
+
+- Group data  
+- Group metadata  
+- Group‑level derived values  
+
+### Provides
+- `group`  
+- `groups`  
+- `filteredExperiences` (future)  
+
+---
+
+## ExperienceContext
+
+Responsible for:
+
+- Experience data  
+- Experience metadata  
+- Experience‑level derived values  
+
+### Provides
+- `experience`  
+- `experiences`  
+- `category` (future)  
+- `vendor` (future)  
+
+---
+
+## ThemeContext
+
+Responsible for:
+
+- Partner theme  
+- Derived theme values  
+- Logo variants  
+- Theme tokens  
+
+### Provides
+- `theme`  
+- `logoLight`  
+- `logoDark`  
+- `derivedTokens`  
+
+---
+
+## LocalizationContext
+
+Responsible for:
+
+- Current language  
+- Translation function  
+- Language switching  
+- Partner‑default language loading  
+
+### Provides
+- `t()`  
+- `language`  
+- `setLanguage()`  
+
+---
+
+# Why Context Works
+
+Context is ideal for this platform because:
+
+- It mirrors the partner → group → experience hierarchy  
+- It isolates tenant‑specific data  
+- It avoids prop‑drilling  
+- It keeps components clean and stateless  
+- It scales into backend APIs  
+- It supports marketplace and enterprise expansion  
+
+---
+
+# Derived State
+
+The platform uses derived state to avoid duplication:
+
+- Filtered experiences  
 - Theme variants  
-- Language‑specific strings  
+- Language fallbacks  
+- Category labels (future)  
+- Vendor labels (future)  
 
-Derived state reduces bugs and improves maintainability.
-
----
-
-## Current Context Providers
-
-### PartnerContext
-- Loads partner theme  
-- Loads partner language  
-- Provides partner branding  
-
-### GroupContext
-- Loads group details  
-- Provides group‑level metadata  
-
-### ExperienceContext
-- Loads experience details  
-- Provides experience‑level metadata  
-
-### LocalizationContext
-- Provides translation keys  
-- Handles language switching  
-
-### ThemeContext
-- Provides theme colors  
-- Handles theme variants  
+Derived state improves maintainability and reduces bugs.
 
 ---
 
-## State Flow
+# State Flow
 
-1. Route parameters load  
-2. Context providers initialize  
-3. Derived state computes  
-4. Components render  
-5. UI updates based on user interaction  
+### High‑Level Flow
+1. PartnerContext loads partner data  
+2. GroupContext loads groups for that partner  
+3. ExperienceContext loads experiences for that group  
+4. ThemeContext applies partner branding  
+5. LocalizationContext applies partner language  
 
-This creates a predictable, debuggable flow.
+### UI Layer
+Components consume context values and render predictable, theme‑aware, translation‑safe UI.
 
 ---
 
-## Why This State System Works
+# Future State Management Enhancements
+
+## Backend Integration
+- API‑driven partner data  
+- API‑driven groups  
+- API‑driven experiences  
+- Authentication state  
+- Role‑based access state  
+
+## Marketplace State
+- Vendor data  
+- Category data  
+- Search filters  
+- Pagination  
+
+## Enterprise State
+- Multi‑brand partners  
+- Region‑specific settings  
+- Role‑based permissions  
+
+## Performance Enhancements
+- Memoized selectors  
+- Context splitting  
+- Lazy‑loaded state  
+
+---
+
+# Why This State System Works
 
 The state system is:
 
-- Lightweight  
 - Predictable  
+- Scalable  
 - Multi‑tenant aware  
-- Translation‑safe  
 - Theme‑driven  
+- Translation‑safe  
 - Backend‑ready  
-- Enterprise‑aligned  
+- Marketplace‑aligned  
+- Enterprise‑compatible  
 
-It ensures the platform remains stable as it grows into new industries and backend capabilities.
-
----
-
-## Future State Enhancements
-
-### Backend Integration
-- API‑driven context loading  
-- Cached responses  
-- Error‑aware state transitions  
-
-### Admin Tools
-- Partner settings state  
-- Group management state  
-- Experience management state  
-
-### Marketplace State
-- Vendor data  
-- Category filters  
-- Search results  
-
-### Enterprise State
-- Role‑based access  
-- Multi‑brand switching  
-- Region‑specific settings  
+It ensures the platform can grow without introducing state complexity.
 
 ---
 
-## Summary
+# Summary
 
 The state management strategy provides:
 
-- Clean local state  
-- Tenant‑aware context  
-- Derived state for clarity  
-- Backend‑ready architecture  
-- Enterprise and marketplace expansion paths  
+- Clean context‑driven architecture  
+- Predictable data flow  
+- Derived values for clarity  
+- Backend, marketplace, and enterprise expansion paths  
 
-It gives buyers confidence in maintainability, predictability, and long‑term scalability.
+It gives buyers confidence in long‑term maintainability and technical maturity.
