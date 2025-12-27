@@ -1,134 +1,133 @@
 # Security Overview
 
-This document outlines the platform's security philosophy, current safeguards, and future enterprise‑grade enhancements.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating safety, tenant isolation, and long‑term compliance readiness.
+This document outlines the platform's security philosophy, current frontend‑safe practices, and future backend‑aligned enhancements.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating trust, compliance readiness, and long‑term operational maturity.
 
 ---
 
-## Security Philosophy
+# Security Philosophy
 
 The platform is built with a security‑first mindset:
 
-- Strict tenant isolation  
-- No sensitive data stored in the frontend  
-- Predictable routing  
-- Safe rendering  
-- Future backend‑aligned security  
-- Enterprise‑ready expansion paths  
+- No sensitive data stored  
+- No authentication required (current)  
+- No backend attack surface (current)  
+- Predictable, isolated tenant structure  
+- Future‑ready for enterprise security  
 
 Security is treated as a core architectural requirement.
 
 ---
 
-## Current Security Features
+# Current Security Features
 
-### No Sensitive Data Stored
-The frontend stores:
+## 1. Frontend‑Only Architecture
+Because the platform is currently frontend‑only:
 
-- No passwords  
-- No tokens  
-- No personal data  
-- No partner secrets  
+- No database  
+- No API keys  
+- No authentication tokens  
+- No server‑side vulnerabilities  
 
-All future sensitive data will be handled by backend APIs.
+This dramatically reduces the attack surface.
 
 ---
 
-### Tenant Isolation
-The platform ensures:
+## 2. Tenant Isolation
+Partner → Group → Experience hierarchy ensures:
 
 - No cross‑tenant data leakage  
-- Partner‑specific themes  
-- Partner‑specific language defaults  
-- Context‑based isolation  
-
-This supports white‑label and enterprise deployments.
+- No shared state between partners  
+- Predictable routing boundaries  
 
 ---
 
-### Safe Rendering
-- Null‑safe components  
-- No unsafe HTML injection  
-- Sanitized UI rendering  
-- Defensive checks for missing data  
+## 3. Safe Rendering Practices
+The UI avoids:
+
+- Inline scripts  
+- Dangerous HTML injection  
+- Unescaped user input  
+- Dynamic script execution  
+
+All content is controlled and predictable.
 
 ---
 
-### Predictable Routing
-- Clean URL structure  
-- No dynamic code execution  
-- No unsafe route manipulation  
+## 4. Secure Asset Loading
+- Local assets only  
+- No external script dependencies  
+- No remote code execution paths  
 
 ---
 
-### Error‑Safe Behavior
-- No crashes  
-- No blank screens  
-- Theme‑aware fallback UI  
-- Translation‑safe error messages  
+## 5. Error‑Safe Behavior
+Errors never expose:
+
+- Internal state  
+- Sensitive data  
+- Stack traces  
+- System details  
 
 ---
 
-## Future Security Enhancements
+# Future Security Enhancements
 
-### Authentication (Backend)
-- OAuth  
-- SSO  
-- JWT  
-- Multi‑factor authentication  
-
-### Authorization (Backend)
+## Backend Security (Future)
+- JWT authentication  
 - Role‑based access control  
-- Partner‑level permissions  
-- Group‑level permissions  
-- Experience‑level permissions  
-
-### API Security
-- HTTPS enforcement  
-- Rate limiting  
+- API rate limiting  
 - Input validation  
-- IP allowlists (enterprise)  
+- Secure session handling  
 
-### Data Security
-- Encrypted data at rest (backend)  
-- Encrypted data in transit  
-- Region‑specific data handling  
-
-### Admin Security
-- Audit logs  
-- Access logs  
-- Admin activity tracking  
-
-### Marketplace Security
+## Marketplace Security
 - Vendor verification  
 - Content moderation  
-- Category‑level restrictions  
+- Safe image uploads  
+- Anti‑spam protections  
 
----
+## Enterprise Security
+- SSO integration  
+- SCIM provisioning  
+- Audit logs  
+- IP allowlists  
+- Region‑specific compliance  
 
-## Compliance Roadmap (Future)
-
-### SOC 2 Alignment
-- Access controls  
-- Change management  
-- Monitoring  
-- Incident response  
-
-### GDPR Alignment
-- Data minimization  
-- Consent management  
-- Right‑to‑access workflows  
-
-### HIPAA‑Friendly Architecture (Optional)
-- PHI isolation  
-- Secure audit trails  
+## Data Security
 - Encrypted storage  
+- Encrypted transport  
+- Secure API endpoints  
+- Partner‑level data isolation  
+
+## Admin Security
+- Permission‑based dashboards  
+- Activity logs  
+- Multi‑factor authentication  
 
 ---
 
-## Why Security Matters
+# Compliance Roadmap
 
-Strong security improves:
+## Short‑Term
+- Secure coding practices  
+- Safe rendering  
+- Predictable routing  
+
+## Mid‑Term
+- Authentication  
+- Authorization  
+- Audit logging  
+
+## Long‑Term
+- SOC 2 alignment  
+- GDPR alignment  
+- HIPAA‑friendly architecture (optional)  
+
+---
+
+# Why Security Matters
+
+Security improves:
 
 - Partner trust  
 - Enterprise adoption  
@@ -136,11 +135,11 @@ Strong security improves:
 - Global compliance  
 - Long‑term platform stability  
 
-It also reduces legal and operational risk.
+It also reduces operational and legal risk.
 
 ---
 
-## Why This Security System Works
+# Why This Security System Works
 
 The security system is:
 
@@ -148,21 +147,20 @@ The security system is:
 - Scalable  
 - Multi‑tenant aware  
 - Backend‑ready  
-- Enterprise‑aligned  
-- Compliance‑minded  
+- Marketplace‑aligned  
+- Enterprise‑compatible  
 
 It ensures the platform remains safe as it grows into new industries and global markets.
 
 ---
 
-## Summary
+# Summary
 
 The security strategy provides:
 
+- Frontend‑safe architecture  
 - Tenant isolation  
-- Safe rendering  
-- No sensitive data storage  
-- Backend‑ready authentication and authorization  
-- Enterprise and compliance expansion paths  
+- Secure rendering  
+- Backend, marketplace, and enterprise security paths  
 
-It gives buyers confidence in safety, trustworthiness, and long‑term operational maturity.
+It gives buyers confidence in trustworthiness, compliance readiness, and long‑term operational maturity.
