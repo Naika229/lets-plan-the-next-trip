@@ -48,12 +48,7 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { AccessibleDropdown, type DropdownItem } from "@/components/ui/accessible-dropdown";
 import { type TripPreferences, type TripPlan, type ItineraryDay, type Activity as SchemaActivity, type WeatherDay } from "@shared/schema";
 import { formatTime12Hour } from "@/lib/formatTime";
 import { RouteOptimizer } from "@/components/RouteOptimizer";
@@ -1430,29 +1425,22 @@ export function Plan() {
                 <Check className="h-3 w-3 mr-1" />
                 {isCollabConnected ? t("plan.synced") : t("plan.autoSaved")}
               </Badge>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm" data-testid="button-share">
-                    <Share2 className="h-4 w-4 mr-1" />
+              <AccessibleDropdown
+                trigger={
+                  <span className="flex items-center gap-1">
+                    <Share2 className="h-4 w-4" />
                     {t("plan.share")}
-                    <ChevronDown className="h-4 w-4 ml-1" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem onClick={handleShareEmail} data-testid="share-email">
-                    <Mail className="h-4 w-4 mr-2" />
-                    {t("plan.shareViaEmail")}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={handleShareText} data-testid="share-text">
-                    <MessageSquare className="h-4 w-4 mr-2" />
-                    {t("plan.shareViaText")}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={handleShareCopy} data-testid="share-copy">
-                    <Copy className="h-4 w-4 mr-2" />
-                    {t("plan.copyToClipboard")}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                  </span>
+                }
+                items={[
+                  { id: "email", label: t("plan.shareViaEmail"), icon: <Mail className="h-4 w-4" />, onClick: handleShareEmail },
+                  { id: "text", label: t("plan.shareViaText"), icon: <MessageSquare className="h-4 w-4" />, onClick: handleShareText },
+                  { id: "copy", label: t("plan.copyToClipboard"), icon: <Copy className="h-4 w-4" />, onClick: handleShareCopy },
+                ]}
+                align="end"
+                data-testid="share-dropdown"
+                triggerClassName="px-3 py-1.5 text-sm"
+              />
               <Button variant="outline" size="sm" onClick={handleDownload} data-testid="button-download">
                 <Download className="h-4 w-4 mr-1" />
                 {t("plan.download")}
@@ -1590,53 +1578,17 @@ export function Plan() {
                       <Edit className="h-4 w-4" />
                     </Button>
                   )}
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={(e) => e.stopPropagation()}
-                        data-testid={`day-options-${day.day}`}
-                      >
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleAddDayBefore(day.day);
-                        }}
-                        data-testid={`add-day-before-${day.day}`}
-                      >
-                        <Plus className="h-4 w-4 mr-2" />
-                        {t("plan.addDayBefore")}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleAddDayAfter(day.day);
-                        }}
-                        data-testid={`add-day-after-${day.day}`}
-                      >
-                        <Plus className="h-4 w-4 mr-2" />
-                        {t("plan.addDayAfter")}
-                      </DropdownMenuItem>
-                      {tripPlan.itinerary.length > 2 && (
-                        <DropdownMenuItem
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleDeleteDay(day.day);
-                          }}
-                          className="text-destructive"
-                          data-testid={`delete-day-${day.day}`}
-                        >
-                          <Trash2 className="h-4 w-4 mr-2" />
-                          {t("plan.deleteDay")}
-                        </DropdownMenuItem>
-                      )}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <AccessibleDropdown
+                    trigger={<Edit className="h-4 w-4" />}
+                    items={[
+                      { id: "add-before", label: t("plan.addDayBefore"), icon: <Plus className="h-4 w-4" />, onClick: () => handleAddDayBefore(day.day) },
+                      { id: "add-after", label: t("plan.addDayAfter"), icon: <Plus className="h-4 w-4" />, onClick: () => handleAddDayAfter(day.day) },
+                      ...(tripPlan.itinerary.length > 2 ? [{ id: "delete", label: t("plan.deleteDay"), icon: <Trash2 className="h-4 w-4" />, onClick: () => handleDeleteDay(day.day), destructive: true }] : []),
+                    ]}
+                    align="end"
+                    data-testid={`day-options-${day.day}`}
+                    triggerClassName="p-2"
+                  />
                   {expandedDays.has(day.day) ? (
                     <ChevronUp className="h-5 w-5 text-muted-foreground" />
                   ) : (
@@ -1701,46 +1653,42 @@ export function Plan() {
 
                   {/* Add Activity Dropdown */}
                   <div className="pt-3 flex flex-wrap gap-2">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="outline" size="sm" data-testid={`add-activity-day-${day.day}`}>
-                          <Plus className="h-4 w-4 mr-1" />
+                    <AccessibleDropdown
+                      trigger={
+                        <span className="flex items-center gap-1">
+                          <Plus className="h-4 w-4" />
                           {t("plan.addActivity")}
-                          <ChevronDown className="h-4 w-4 ml-1" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="start">
-                        {[
-                          { label: t("plan.beach"), type: "activity" },
-                          { label: t("plan.food"), type: "food" },
-                          { label: t("plan.shopping"), type: "activity" },
-                          { label: t("plan.accommodation"), type: "activity" },
-                          { label: t("plan.attraction"), type: "sightseeing" },
-                          { label: t("plan.nightlife"), type: "activity" },
-                          { label: t("plan.adventure"), type: "activity" },
-                        ].map((item) => (
-                          <DropdownMenuItem
-                            key={item.label}
-                            onClick={() => {
-                              setSelectedDay(day.day);
-                              setCustomActivity({
-                                title: "",
-                                location: tripPlan.preferences.destination,
-                                time: "10:00",
-                                duration: "1-2 hours",
-                                type: item.type as SchemaActivity["type"],
-                                description: "",
-                              });
-                              setShowAddDialog(true);
-                            }}
-                            data-testid={`add-${item.label.toLowerCase()}-day-${day.day}`}
-                          >
-                            <Plus className="h-4 w-4 mr-2" />
-                            {item.label}
-                          </DropdownMenuItem>
-                        ))}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                        </span>
+                      }
+                      items={[
+                        { label: t("plan.beach"), type: "activity" },
+                        { label: t("plan.food"), type: "food" },
+                        { label: t("plan.shopping"), type: "activity" },
+                        { label: t("plan.accommodation"), type: "activity" },
+                        { label: t("plan.attraction"), type: "sightseeing" },
+                        { label: t("plan.nightlife"), type: "activity" },
+                        { label: t("plan.adventure"), type: "activity" },
+                      ].map((item) => ({
+                        id: item.label,
+                        label: item.label,
+                        icon: <Plus className="h-4 w-4" />,
+                        onClick: () => {
+                          setSelectedDay(day.day);
+                          setCustomActivity({
+                            title: "",
+                            location: tripPlan.preferences.destination,
+                            time: "10:00",
+                            duration: "1-2 hours",
+                            type: item.type as SchemaActivity["type"],
+                            description: "",
+                          });
+                          setShowAddDialog(true);
+                        },
+                      }))}
+                      align="start"
+                      data-testid={`add-activity-day-${day.day}`}
+                      triggerClassName="px-3 py-1.5 text-sm"
+                    />
                   </div>
 
                   {/* Daily Notes */}

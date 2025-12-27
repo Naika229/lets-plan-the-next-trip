@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,7 +14,7 @@ import {
   UserPlus,
   Trash2,
 } from "lucide-react";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { AccessibleDropdown, type DropdownItem } from "@/components/ui/accessible-dropdown";
 import {
   Dialog,
   DialogContent,
@@ -38,6 +38,60 @@ interface TripSummaryProps {
   onEmailShare?: () => void;
   onSmsShare?: () => void;
   onUpdateTravelers?: (travelers: Traveler[]) => void;
+}
+
+function ShareDropdown({ 
+  onShare, 
+  onEmailShare, 
+  onSmsShare 
+}: { 
+  onShare?: () => void; 
+  onEmailShare?: () => void; 
+  onSmsShare?: () => void;
+}) {
+  const items: DropdownItem[] = useMemo(() => {
+    const result: DropdownItem[] = [];
+    if (onShare) {
+      result.push({ 
+        id: "copy", 
+        label: "Copy to Clipboard", 
+        icon: <Share2 className="h-4 w-4" />, 
+        onClick: onShare 
+      });
+    }
+    if (onEmailShare) {
+      result.push({ 
+        id: "email", 
+        label: "Share via Email", 
+        icon: <Mail className="h-4 w-4" />, 
+        onClick: onEmailShare 
+      });
+    }
+    if (onSmsShare) {
+      result.push({ 
+        id: "sms", 
+        label: "Share via Text", 
+        icon: <MessageCircle className="h-4 w-4" />, 
+        onClick: onSmsShare 
+      });
+    }
+    return result;
+  }, [onShare, onEmailShare, onSmsShare]);
+
+  return (
+    <AccessibleDropdown
+      trigger={
+        <span className="flex items-center gap-2">
+          <Share2 className="h-4 w-4" />
+          Share
+        </span>
+      }
+      items={items}
+      align="end"
+      data-testid="share-dropdown"
+      triggerClassName="px-3 py-1.5 text-sm"
+    />
+  );
 }
 
 export function TripSummary({ tripPlan, travelers = [], onDownloadPDF, onShare, onEmailShare, onSmsShare, onUpdateTravelers }: TripSummaryProps) {
@@ -102,34 +156,11 @@ export function TripSummary({ tripPlan, travelers = [], onDownloadPDF, onShare, 
                   Download
                 </Button>
               )}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm" data-testid="button-share">
-                    <Share2 className="mr-2 h-4 w-4" />
-                    Share
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  {onShare && (
-                    <DropdownMenuItem onClick={onShare} data-testid="button-share-copy">
-                      <Share2 className="mr-2 h-4 w-4" />
-                      Copy to Clipboard
-                    </DropdownMenuItem>
-                  )}
-                  {onEmailShare && (
-                    <DropdownMenuItem onClick={onEmailShare} data-testid="button-share-email">
-                      <Mail className="mr-2 h-4 w-4" />
-                      Share via Email
-                    </DropdownMenuItem>
-                  )}
-                  {onSmsShare && (
-                    <DropdownMenuItem onClick={onSmsShare} data-testid="button-share-sms">
-                      <MessageCircle className="mr-2 h-4 w-4" />
-                      Share via Text
-                    </DropdownMenuItem>
-                  )}
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <ShareDropdown 
+                onShare={onShare} 
+                onEmailShare={onEmailShare} 
+                onSmsShare={onSmsShare} 
+              />
             </div>
           </div>
         </CardHeader>

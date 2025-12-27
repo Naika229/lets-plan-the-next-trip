@@ -145,17 +145,22 @@ export function AccessibleDropdown({
           align={align}
           side={side}
           sideOffset={4}
+          collisionPadding={8}
           className={cn(
-            // Positioning & sizing
-            "z-50 overflow-hidden rounded-md",
+            // Positioning & sizing - z-[9999] ensures it's above sticky headers, modals, etc.
+            "z-[9999] overflow-hidden rounded-md",
             // Theme-aware background and border
             "bg-popover text-popover-foreground",
-            "border border-border shadow-md",
-            // Max height with scroll
+            "border border-border shadow-lg",
+            // Max height with scroll - uses available height to prevent overflow
             "max-h-[var(--radix-dropdown-menu-content-available-height)]",
             "overflow-y-auto",
             // Padding
             "p-1",
+            // Mobile-friendly: ensure minimum touch-friendly width
+            "min-w-[160px] sm:min-w-[180px]",
+            // Prevent content from going off-screen on mobile
+            "max-w-[calc(100vw-16px)]",
             // Animations
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
@@ -194,9 +199,10 @@ export function AccessibleDropdown({
                   disabled={item.disabled}
                   onSelect={item.onClick}
                   className={cn(
-                    // Base layout
+                    // Base layout - min-h-[44px] for touch-friendly tap targets on mobile
                     "relative flex cursor-pointer select-none items-center gap-2",
-                    "rounded-sm px-2 py-1.5 text-sm",
+                    "rounded-sm px-3 py-2.5 sm:px-2 sm:py-1.5 text-sm",
+                    "min-h-[44px] sm:min-h-0",
                     // Focus/hover states (keyboard and mouse)
                     "outline-none transition-colors",
                     usePrimaryColors
