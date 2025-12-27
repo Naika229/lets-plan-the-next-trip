@@ -1,141 +1,181 @@
 # Testing Overview
 
-This document outlines the platform's testing philosophy, current manual QA process, and future automated testing strategy.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, predictability, and long‑term quality assurance.
+This document outlines the platform's testing philosophy, current testing‑ready architecture, and future automated testing strategy.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating reliability, maintainability, and long‑term engineering discipline.
 
 ---
 
 ## Testing Philosophy
 
-The platform is built with a quality‑first mindset:
+The platform is built with a test‑friendly mindset:
 
-- Predictable behavior  
-- Clear component boundaries  
-- Tenant‑aware flows  
+- Predictable component behavior  
+- Minimal side effects  
+- Clean separation of concerns  
+- Context‑driven state  
 - Translation‑safe UI  
-- Mobile‑first interactions  
-- Future automated testing  
+- Theme‑aware rendering  
 
-Testing is treated as a core part of engineering discipline.
-
----
-
-## Current Testing Approach
-
-### Manual QA
-The platform undergoes structured manual testing for:
-
-- Routing flows  
-- Partner → Group → Experience hierarchy  
-- Localization switching  
-- Theme application  
-- Component rendering  
-- Error handling  
-- Mobile responsiveness  
-
-### Visual Consistency Checks
-- Layout alignment  
-- Spacing and typography  
-- Theme color accuracy  
-- Logo rendering  
-
-### Interaction Testing
-- Buttons  
-- Forms  
-- Tabs  
-- Navigation  
-- Modals  
-
-### Tenant Isolation Testing
-- Partner‑specific themes  
-- Partner‑specific language defaults  
-- No cross‑tenant data leakage  
+Testing is treated as a core engineering requirement.
 
 ---
 
-## Testing Structure
+## Why the Architecture Is Testing‑Ready
 
-### 1. Page‑Level Testing
-Each page is tested for:
+### Component Isolation
+Components are:
 
-- Correct rendering  
-- Correct context loading  
-- Correct routing behavior  
-- Correct fallback behavior  
+- Stateless where possible  
+- Pure in behavior  
+- Easy to mock  
+- Easy to snapshot  
 
-### 2. Component‑Level Testing
-Components are tested for:
+### Context‑Based State
+Context providers allow:
 
-- Props handling  
-- State behavior  
-- Accessibility  
-- Mobile responsiveness  
+- Mocked partner data  
+- Mocked group data  
+- Mocked experience data  
+- Mocked themes  
+- Mocked translations  
 
-### 3. Localization Testing
-- Translation key coverage  
-- Fallback behavior  
+### Predictable Routing
+The clean routing structure makes it easy to:
+
+- Mock route params  
+- Test navigation flows  
+- Validate fallback behavior  
+
+### Translation‑Key‑Driven UI
+Because all text uses translation keys:
+
+- No inline strings  
+- No unpredictable text  
+- Easy snapshot testing  
+- Easy localization testing  
+
+---
+
+## Current Testing Approach (Manual)
+
+### Manual UI Testing
+- Partner flows  
+- Group flows  
+- Experience flows  
+- Theme rendering  
 - Language switching  
+- Mobile responsiveness  
 
-### 4. Error Handling Testing
+### Manual Error Testing
+- Invalid partner  
+- Invalid group  
+- Invalid experience  
 - Missing data  
-- Invalid routes  
-- UI fallback states  
+- Fallback UI  
+
+### Manual Performance Testing
+- Initial load  
+- Navigation speed  
+- Rendering stability  
 
 ---
 
-## Future Automated Testing
+## Future Automated Testing Strategy
 
 ### Unit Tests
-- Component logic  
-- Derived state  
+- Component rendering  
+- Derived state logic  
 - Utility functions  
+- Theme behavior  
 
 ### Integration Tests
-- Routing flows  
+- Partner → Group → Experience flows  
 - Context initialization  
+- Routing behavior  
 - Localization switching  
-- Theme application  
+
+### UI Snapshot Tests
+- Component snapshots  
+- Theme variants  
+- Language variants  
 
 ### End‑to‑End Tests
-- Full partner flows  
-- Group and experience navigation  
-- Mobile device simulation  
+- Full navigation flows  
+- Error states  
+- Mobile responsiveness  
+- Marketplace flows (future)  
 
-### Accessibility Tests
-- Keyboard navigation  
-- Screen reader compatibility  
-- Contrast checks  
+### Localization Tests
+- Missing key detection  
+- Language fallback behavior  
+- RTL layout (future)  
 
 ---
 
 ## Testing Tools (Future)
 
+### Unit & Integration
 - Jest  
 - React Testing Library  
-- Cypress  
+
+### End‑to‑End
 - Playwright  
-- Lighthouse accessibility audits  
+- Cypress  
 
----
-
-## Enterprise Testing (Future)
-
-- Regression test suites  
-- Load testing  
-- Multi‑region performance tests  
-- Compliance‑aligned QA workflows  
+### Visual Regression
+- Chromatic  
+- Percy  
 
 ---
 
 ## Marketplace Testing (Future)
 
-- Vendor onboarding flows  
-- Experience catalog behavior  
-- Search and filter accuracy  
+### Vendor Testing
+- Vendor listings  
+- Vendor profiles  
+- Category filters  
+
+### Search Testing
+- Keyword search  
+- Filter combinations  
+- Pagination (future)  
+
+### Experience Testing
+- Experience cards  
+- Experience details  
+- Booking flows (future)  
 
 ---
 
-## Why This Testing Strategy Works
+## Enterprise Testing (Future)
+
+### Role‑Based Access
+- Admin vs member  
+- Partner‑level permissions  
+- Region‑specific behavior  
+
+### Multi‑Region Testing
+- Region‑specific defaults  
+- Region‑specific themes  
+- Region‑specific languages  
+
+---
+
+## Why Testing Matters
+
+Testing improves:
+
+- Reliability  
+- Engineering velocity  
+- Partner trust  
+- Marketplace stability  
+- Enterprise adoption  
+
+It also reduces long‑term maintenance cost.
+
+---
+
+## Why This Testing System Works
 
 The testing system is:
 
@@ -143,11 +183,11 @@ The testing system is:
 - Scalable  
 - Multi‑tenant aware  
 - Translation‑safe  
-- Mobile‑first  
+- Theme‑driven  
+- Backend‑ready  
 - Enterprise‑aligned  
-- Automation‑ready  
 
-It ensures the platform remains stable as it grows into new industries and backend capabilities.
+It ensures the platform remains stable as it grows into new industries and global markets.
 
 ---
 
@@ -155,11 +195,10 @@ It ensures the platform remains stable as it grows into new industries and backe
 
 The testing strategy provides:
 
-- Structured manual QA  
-- Component and page‑level validation  
-- Tenant‑aware testing  
-- Localization and theme checks  
+- Component isolation  
+- Context‑driven testability  
+- Snapshot‑friendly UI  
 - Automated testing pathways  
-- Enterprise and marketplace expansion  
+- Marketplace and enterprise expansion  
 
-It gives buyers confidence in reliability, quality, and long‑term maintainability.
+It gives buyers confidence in reliability, quality, and long‑term engineering maturity.
