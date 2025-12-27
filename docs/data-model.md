@@ -1,7 +1,7 @@
 # Data Model Overview
 
-This document outlines the platform's current data model, entity relationships, and future extensions for marketplace, admin, and enterprise scalability.  
-It is designed for buyers, engineers, and due‑diligence teams evaluating structure, clarity, and long‑term maintainability.
+This document outlines the platform's data model philosophy, current entity structures, and future enhancements for marketplace, admin, and enterprise environments.  
+It is designed for buyers, engineers, and due‑diligence teams evaluating data clarity, scalability, and long‑term architectural discipline.
 
 ---
 
@@ -10,89 +10,82 @@ It is designed for buyers, engineers, and due‑diligence teams evaluating struc
 The data model is built around five principles:
 
 1. **Hierarchy** — Partner → Group → Experience  
-2. **Isolation** — each partner is a fully separate tenant  
+2. **Predictability** — consistent fields and naming  
 3. **Extensibility** — marketplace, admin, and enterprise entities plug in cleanly  
-4. **Predictability** — consistent naming and structure  
-5. **Future‑Proofing** — backend‑ready, multi‑tenant‑ready, global‑ready  
+4. **Safety** — no ambiguous or undefined fields  
+5. **Multi‑Tenant Awareness** — strict partner isolation  
 
-The data model is treated as a core architectural asset.
-
----
-
-# Current Entities
-
-The platform currently includes three primary entities:
-
-1. **Partner**  
-2. **Group**  
-3. **Experience**
-
-These form the core hierarchy.
+The data model is intentionally simple, scalable, and backend‑ready.
 
 ---
 
-# Partner Entity
+# Core Entities
 
-Partners represent organizations using the platform.
+The platform currently includes three core entities:
+
+- **Partner**
+- **Group**
+- **Experience**
+
+These form the foundation of the hierarchy.
+
+---
+
+# Partner Model
 
 ## Fields
-- `id`  
-- `name`  
-- `logoLight`  
-- `logoDark`  
-- `primaryColor`  
-- `secondaryColor`  
-- `accentColor`  
-- `defaultLanguage`  
-- `groups` (array of group IDs)
+- `id`
+- `name`
+- `logoLight`
+- `logoDark`
+- `primaryColor`
+- `secondaryColor`
+- `accentColor`
+- `defaultLanguage`
+- `groups`
 
-## Responsibilities
-- Defines branding  
-- Defines language defaults  
-- Owns groups  
-- Owns experiences indirectly  
+## Notes
+- Partners define branding  
+- Partners define default language  
+- Partners own groups  
 
 ---
 
-# Group Entity
-
-Groups organize experiences within a partner.
+# Group Model
 
 ## Fields
-- `id`  
-- `partnerId`  
-- `name`  
-- `description`  
-- `image`  
-- `experiences` (array of experience IDs)
+- `id`
+- `partnerId`
+- `name`
+- `description`
+- `image`
+- `experiences`
 
-## Responsibilities
-- Organizes experiences  
-- Provides metadata  
-- Provides group‑level imagery  
+## Notes
+- Groups belong to partners  
+- Groups contain experiences  
+- Groups inherit partner theme and language  
 
 ---
 
-# Experience Entity
-
-Experiences represent activities, services, or listings.
+# Experience Model
 
 ## Fields
-- `id`  
-- `groupId`  
-- `partnerId`  
-- `name`  
-- `description`  
-- `image`  
+- `id`
+- `groupId`
+- `partnerId`
+- `name`
+- `description`
+- `image`
 
-## Responsibilities
-- Provides experience details  
-- Connects to group  
-- Inherits partner branding  
+## Notes
+- Experiences belong to groups  
+- Experiences inherit partner + group context  
+- Experiences are the leaf nodes of the hierarchy  
 
 ---
 
-# Entity Relationships
+# Data Relationships
 
 ```
 Partner
@@ -106,17 +99,13 @@ Partner
           └── Experience
 ```
 
-This hierarchy ensures:
-
-- Clean routing  
-- Predictable data loading  
-- Multi‑tenant isolation  
+Relationships are strictly enforced by loaders and contexts.
 
 ---
 
-# Future Marketplace Entities
+# Marketplace Data Model (Future)
 
-The marketplace layer introduces:
+The marketplace introduces three new entities:
 
 ## Vendor
 - `id`
@@ -132,21 +121,22 @@ The marketplace layer introduces:
 - `icon`
 - `color`
 
-## Marketplace‑Extended Experience (Listing)
+## Listing
+- `id`
 - `vendorId`
 - `categoryId`
-- `price`
+- `name`
+- `description`
+- `image`
+- `price` (future)
 - `tags`
 - `location`
-- `rating` (future)
-
-These plug into the existing structure without breaking it.
 
 ---
 
-# Future Admin Entities
+# Admin Data Model (Future)
 
-Admin tools introduce:
+Admin introduces governance entities:
 
 ## AdminUser
 - `id`
@@ -165,13 +155,11 @@ Admin tools introduce:
 - `name`
 - `description`
 
-These enable governance and operational control.
-
 ---
 
-# Future Enterprise Entities
+# Enterprise Data Model (Future)
 
-Enterprise features introduce:
+Enterprise introduces global‑scale entities:
 
 ## Brand
 - `id`
@@ -186,24 +174,29 @@ Enterprise features introduce:
 - `name`
 - `language`
 - `timezone`
+- `currency` (future)
 - `complianceText`
 
-These support multi‑brand, multi‑region deployments.
+## EnterpriseAdmin
+- `id`
+- `email`
+- `role`
+- `permissions`
 
 ---
 
 # Data Model Evolution Path
 
-The data model is designed to evolve without rewrites:
+As backend APIs are introduced:
 
-1. **Static JSON → API‑Driven Data**  
-2. **Single‑Partner → Multi‑Partner**  
-3. **Groups → Categories (parallel)**  
-4. **Experiences → Listings**  
-5. **Partner Branding → Brand/Region Layers**  
-6. **Basic UI → Full Admin + Marketplace**  
+- Static JSON becomes API responses  
+- IDs become UUIDs  
+- Relationships become enforced by the backend  
+- Pagination and filtering are added  
+- Marketplace and admin models expand  
+- Enterprise models support global deployments  
 
-This ensures long‑term scalability.
+The current structure is already prepared for this evolution.
 
 ---
 
@@ -220,7 +213,7 @@ The data model is:
 - Admin‑aligned  
 - Enterprise‑compatible  
 
-It ensures the platform can grow into a global, multi‑sided SaaS ecosystem.
+It ensures the platform can grow into a global SaaS ecosystem without structural rewrites.
 
 ---
 
@@ -228,9 +221,9 @@ It ensures the platform can grow into a global, multi‑sided SaaS ecosystem.
 
 The data model provides:
 
-- Clean Partner → Group → Experience hierarchy  
+- Clean partner/group/experience hierarchy  
 - Marketplace, admin, and enterprise expansion paths  
 - Backend‑ready structure  
-- Multi‑tenant clarity  
+- Long‑term scalability  
 
-It gives buyers confidence in long‑term scalability and architectural maturity.
+It gives buyers confidence in architectural clarity and future‑proofing.
